@@ -45,7 +45,7 @@ const L_FORM = {
           ],
         },
         { type: 'code', code: '<form action="/buscar" method="get">\n  <label for="q">Buscar</label>\n  <input id="q" name="q">\n  <button>Buscar</button>\n</form>', caption: 'Al enviar con «motos», el navegador va a /buscar?q=motos' },
-        { type: 'p', text: 'Qué hace el servidor con los datos ya no es HTML: es programación en el servidor (como la API de LunaPy, en PHP).' },
+        { type: 'p', text: 'Qué hace el servidor con los datos ya no es HTML: es programación en el servidor (como la API de Moonix, en PHP).' },
       ],
     },
     { id: 'a1', activity: 'html-form-fix' },

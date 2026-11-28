@@ -1,5 +1,5 @@
 <?php
-// Funciones comunes de la API de LunaPy: configuración, base de datos, respuestas y sesiones.
+// Funciones comunes de la API de Moonix: configuración, base de datos, respuestas y sesiones.
 // No se accede a este archivo directamente (el .htaccess lo bloquea); lo incluye index.php.
 declare(strict_types=1);
 

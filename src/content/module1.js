@@ -64,7 +64,7 @@ export const LESSON_ALGORITMOS = {
             'Diseñar el algoritmo': 'Escribir los pasos ordenados que llevan a la solución.',
           },
         },
-        { type: 'callout', tone: 'tip', title: 'Lo usarás en cada ejercicio', text: 'Por eso LunaPy te pregunta a menudo qué datos tienes, qué resultado buscas y qué pasos seguirías **antes** de dejarte programar.' },
+        { type: 'callout', tone: 'tip', title: 'Lo usarás en cada ejercicio', text: 'Por eso Moonix te pregunta a menudo qué datos tienes, qué resultado buscas y qué pasos seguirías **antes** de dejarte programar.' },
         {
           type: 'check', id: 'm1-abstraer', concept: 'descomponer', mode: 'choice',
           question: 'Quieres calcular cuánto paga cada persona de una cena a partes iguales. ¿Qué dato puedes **ignorar**?',
@@ -96,7 +96,7 @@ export const LESSON_ALGORITMOS = {
       blocks: [
         { type: 'p', text: 'El español es un lenguaje **natural**: tiene dobles sentidos, ironía y frases que se entienden «por el contexto». Python es un lenguaje **formal**: cada símbolo significa exactamente una cosa y hay reglas estrictas, la **sintaxis**.' },
         { type: 'p', text: 'El programa que lee tu código y lo ejecuta se llama **intérprete**. Si una línea no sigue las reglas, el intérprete no la adivina: se detiene y te muestra un **error**.' },
-        { type: 'code', run: true, title: 'Un error a propósito', code: 'print("Hola")\nprint("Adiós"', caption: 'Falta un paréntesis. Ejecútalo y lee cómo te lo explica LunaPy: el tipo de error, la línea y qué probar.' },
+        { type: 'code', run: true, title: 'Un error a propósito', code: 'print("Hola")\nprint("Adiós"', caption: 'Falta un paréntesis. Ejecútalo y lee cómo te lo explica Moonix: el tipo de error, la línea y qué probar.' },
         { type: 'callout', tone: 'info', title: 'Equivocarse es normal', text: 'Quienes llevan años programando ven errores a diario. Lo importante es aprender a **leerlos**: te dicen qué ha pasado y en qué línea.' },
         {
           type: 'check', id: 'm1-formal', concept: 'errores', mode: 'choice',
@@ -283,7 +283,7 @@ export const LESSON_PRIMER_PROGRAMA = {
       id: 'textos', title: 'Textos entre comillas', concepts: ['print'],
       blocks: [
         { type: 'p', text: '`print()` muestra en la pantalla lo que pongas entre sus paréntesis. Si es un **texto**, va entre comillas: dobles `"…"` o simples `\'…\'`, las dos valen igual.' },
-        { type: 'code', run: true, code: 'print("¡Hola, mundo!")\nprint(\'LunaPy también habla español: ñ, á, ü\')' },
+        { type: 'code', run: true, code: 'print("¡Hola, mundo!")\nprint(\'Moonix también habla español: ñ, á, ü\')' },
         { type: 'callout', tone: 'tip', title: 'Comillas dentro de un texto', text: 'Si tu texto lleva comillas dobles, rodéalo con simples, y al revés: `print(\'Dijo "hola"\')`.' },
         {
           type: 'check', id: 'm1-comillas', concept: 'print', mode: 'choice',
@@ -600,11 +600,11 @@ export const ACTIVITIES_M1 = {
     id: 'm1p-fix', type: 'code', variant: 'fix', kindLabel: 'Detecta y corrige el error', topic: TOPIC,
     title: 'El programa con tres errores', difficulty: 2, xp: 20, concepts: ['errores', 'print'],
     statement: 'Este programa debería mostrar una tarjeta de bienvenida, pero tiene **tres errores**. Ejecútalo, lee cada error y corrígelos uno a uno.',
-    expected: 'Bienvenida a LunaPy\nHoy aprendo 3 cosas\n¡A programar!',
-    starter: 'Print("Bienvenida a LunaPy")\nprint("Hoy aprendo", 1 + 2, "cosas)\nprint("¡A programar!"',
+    expected: 'Bienvenida a Moonix\nHoy aprendo 3 cosas\n¡A programar!',
+    starter: 'Print("Bienvenida a Moonix")\nprint("Hoy aprendo", 1 + 2, "cosas)\nprint("¡A programar!"',
     spec: {
       skip_tips: ['repeated_numbers'], // las variables llegan en el Módulo 2
-      cases: [{ label: 'Salida esperada', out_lines: ['Bienvenida a LunaPy', 'Hoy aprendo 3 cosas', '¡A programar!'] }],
+      cases: [{ label: 'Salida esperada', out_lines: ['Bienvenida a Moonix', 'Hoy aprendo 3 cosas', '¡A programar!'] }],
       rules: [{ type: 'must_use_op', ops: ['Add'], title: 'Mantén el cálculo', msg: 'Deja que Python calcule 1 + 2 en lugar de escribir el 3 a mano.' }],
       logic_msg: 'Ya no hay errores, pero la salida no coincide. Revisa los textos letra a letra y los espacios: print añade un espacio entre los valores separados por comas.',
     },
@@ -615,14 +615,14 @@ export const ACTIVITIES_M1 = {
       { level: 'Ayuda técnica', text: 'Un texto empieza y acaba con comillas: `"cosas"`. Cada `(` necesita su `)`. Python distingue mayúsculas: `print` no es lo mismo que `Print`.' },
     ],
     solution: {
-      code: 'print("Bienvenida a LunaPy")\nprint("Hoy aprendo", 1 + 2, "cosas")\nprint("¡A programar!")',
+      code: 'print("Bienvenida a Moonix")\nprint("Hoy aprendo", 1 + 2, "cosas")\nprint("¡A programar!")',
       explanation: 'Los errores de sintaxis (comillas y paréntesis sin cerrar) aparecen primero, porque Python revisa todo el programa antes de ejecutarlo. Al corregirlos aparece el `NameError` de `Print`, que solo se detecta al ejecutar.',
     },
-    reference: ['print("Bienvenida a LunaPy")\nprint("Hoy aprendo", 1 + 2, "cosas")\nprint("¡A programar!")'],
+    reference: ['print("Bienvenida a Moonix")\nprint("Hoy aprendo", 1 + 2, "cosas")\nprint("¡A programar!")'],
     wrongs: [
-      { code: 'Print("Bienvenida a LunaPy")\nprint("Hoy aprendo", 1 + 2, "cosas)\nprint("¡A programar!"', category: 'sintaxis' },
-      { code: 'Print("Bienvenida a LunaPy")\nprint("Hoy aprendo", 1 + 2, "cosas")\nprint("¡A programar!")', category: 'ejecucion' },
-      { code: 'print("Bienvenida a LunaPy")\nprint("Hoy aprendo 3 cosas")\nprint("¡A programar!")', category: 'logica' },
+      { code: 'Print("Bienvenida a Moonix")\nprint("Hoy aprendo", 1 + 2, "cosas)\nprint("¡A programar!"', category: 'sintaxis' },
+      { code: 'Print("Bienvenida a Moonix")\nprint("Hoy aprendo", 1 + 2, "cosas")\nprint("¡A programar!")', category: 'ejecucion' },
+      { code: 'print("Bienvenida a Moonix")\nprint("Hoy aprendo 3 cosas")\nprint("¡A programar!")', category: 'logica' },
     ],
   },
   'm1p-build': {

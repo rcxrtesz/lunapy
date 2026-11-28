@@ -1,5 +1,5 @@
 """
-Motor de ejecución de LunaPy.
+Motor de ejecución de Moonix.
 
 Se carga dentro de Pyodide (en un Web Worker) y también puede importarse con
 CPython para las pruebas automáticas (tests/test_runtime.py). No depende de
@@ -224,9 +224,9 @@ def _restore_environment(builtin_keys_before):
 def _tamper_result():
     return {
         "status": "fail", "category": "manipulacion", "title": _t("No se ha podido validar", "It couldn't be validated"),
-        "message": _t("Tu programa ha modificado el funcionamiento interno de LunaPy (por ejemplo, el validador o las funciones de Python). "
+        "message": _t("Tu programa ha modificado el funcionamiento interno de Moonix (por ejemplo, el validador o las funciones de Python). "
                       "Lo hemos restablecido. Vuelve a comprobar tu solución sin esas modificaciones.",
-                      "Your program changed LunaPy's internal workings (for example, the validator or Python's functions). "
+                      "Your program changed Moonix's internal workings (for example, the validator or Python's functions). "
                       "We've restored it. Check your solution again without those changes."),
         "cases": [], "tampered": True,
     }

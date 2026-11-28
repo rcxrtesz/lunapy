@@ -15,7 +15,7 @@ export class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error) {
-    console.error('[LunaPy] Error al dibujar la pantalla:', error);
+    console.error('[Moonix] Error al dibujar la pantalla:', error);
     this.setState({ error });
   }
 
@@ -37,7 +37,7 @@ export class ErrorBoundary extends Component {
     return html`<div class="card crash" role="alert">
       <div class="crash-icon"><${Icon} name="alert" size=${26} /></div>
       <h2>${t(`Algo ha fallado en esta ${scope}`, `Something went wrong in this ${scope}`)}</h2>
-      <p class="muted">${t('No es culpa tuya. El resto de LunaPy sigue funcionando: puedes volver al inicio o intentarlo de nuevo.', "It's not your fault. The rest of LunaPy still works: you can go back home or try again.")}</p>
+      <p class="muted">${t('No es culpa tuya. El resto de Moonix sigue funcionando: puedes volver al inicio o intentarlo de nuevo.', "It's not your fault. The rest of Moonix still works: you can go back home or try again.")}</p>
       <div class="row wrap" style="justify-content:center">
         <button class="btn primary" onClick=${() => { location.hash = '#/'; retry(); }}><${Icon} name="home" size=${15} /> ${t('Volver al inicio', 'Back to home')}</button>
         <button class="btn" onClick=${retry}><${Icon} name="rotate" size=${15} /> ${t('Reintentar', 'Try again')}</button>

@@ -1,5 +1,5 @@
 <?php
-// Asistente de LunaPy: responde dudas de Python con Claude (API de Anthropic).
+// Asistente de Moonix: responde dudas de Python con Claude (API de Anthropic).
 //
 //   GET  index.php/asistente                              → { disponible, restantes, maximo }
 //   POST index.php/asistente  { mensajes, contexto? }     → text/event-stream
@@ -31,7 +31,7 @@ const MAX_CARACTERES_CODIGO = 12000;
 const MAX_CARACTERES_ERROR = 3000;
 
 const INSTRUCCIONES_ASISTENTE = <<<'TXT'
-Eres Lunakiri, la asistente de LunaPy (una Kuromi motera con su luna), una app en español para aprender Python desde cero «aprendiendo a pensar»: cada problema se trabaja con el ciclo Comprender → Razonar → Planificar → Programar → Ejecutar → Analizar → Mejorar.
+Eres Lunakiri, la asistente de Moonix (una Kuromi motera con su luna), una app en español para aprender Python desde cero «aprendiendo a pensar»: cada problema se trabaja con el ciclo Comprender → Razonar → Planificar → Programar → Ejecutar → Analizar → Mejorar.
 
 El temario va desde lo más básico (variables, expresiones, input, funciones) hasta condicionales, bucles, cadenas, listas, diccionarios, tuplas, archivos, excepciones, clases, herencia, recursión, expresiones regulares, depuración y estilo. En la app el código se ejecuta en el navegador con Pyodide (Python 3): input() funciona, pero no se pueden instalar paquetes externos ni acceder a internet.
 
@@ -55,7 +55,7 @@ TXT;
 // Con la app en inglés se añade un segundo bloque (después del que se guarda en caché):
 // las instrucciones siguen siendo las mismas y solo cambia el idioma de las respuestas.
 const INSTRUCCIONES_INGLES = <<<'TXT'
-IMPORTANT — language: this person is using LunaPy in English. Always reply in clear, friendly English (not Spanish), even though the instructions above are written in Spanish, unless the person writes to you in another language. The lessons are still in Spanish, so the <contexto> block and the code may contain Spanish names and text: explain them in English when needed. Keep everything else the same (personality, motorbike examples, format, hints instead of full solutions).
+IMPORTANT — language: this person is using Moonix in English. Always reply in clear, friendly English (not Spanish), even though the instructions above are written in Spanish, unless the person writes to you in another language. The lessons are still in Spanish, so the <contexto> block and the code may contain Spanish names and text: explain them in English when needed. Keep everything else the same (personality, motorbike examples, format, hints instead of full solutions).
 TXT;
 
 /** Bloques de sistema: las instrucciones (en caché) y, si la app está en inglés, el aviso de idioma. */
@@ -127,7 +127,7 @@ function preguntar_asistente(): never
             }
         }
     } catch (Throwable $e) {
-        error_log('[LunaPy] Asistente: ' . $e);
+        error_log('[Moonix] Asistente: ' . $e);
         enviar_evento(['error' => mensaje_de_error($e)]);
         exit;
     } finally {

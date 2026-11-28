@@ -85,7 +85,7 @@ function Bienvenida({ alEntrar }) {
       <div class="bienvenida-cabecera">
         <img class="bienvenida-kuromi" src="./img/kuromi_luna.png" alt="" width="72" height="71" />
         <div>
-          <h1 id="bienvenida-titulo">${t('Bienvenida a LunaPy', 'Welcome to LunaPy')}</h1>
+          <h1 id="bienvenida-titulo">${t('Bienvenida a Moonix', 'Welcome to Moonix')}</h1>
           <p class="muted">${t('Inicia sesión para guardar tu progreso en todos tus dispositivos.', 'Sign in to save your progress on all your devices.')}</p>
         </div>
       </div>
@@ -191,7 +191,7 @@ function App() {
   }
   const isDark = resolved === 'dark';
   const brand = html`<a class="brand" href="#/"><span class="brand-mark"><${Logo} size=${38} /></span>
-    <span><span class="brand-name">LunaPy</span><span class="brand-sub">${CURSO.lema}</span></span></a>`;
+    <span><span class="brand-name">Moonix</span><span class="brand-sub">${t('Aprende a programar pensando', 'Learn to code by thinking')}</span></span></a>`;
 
   return html`<div class="app">
     <aside class="sidebar">
@@ -243,7 +243,7 @@ function App() {
       : puerta ? html`<${Bienvenida} alEntrar=${() => setPuerta(false)} />` : !s.profile.onboarded && html`<${Onboarding} />`}
     ${pwa.updateReady && html`<div class="update-banner" role="status">
       <${Icon} name="sparkle" size=${18} />
-      <span>${t('Hay una versión nueva de LunaPy.', 'A new version of LunaPy is available.')}</span>
+      <span>${t('Hay una versión nueva de Moonix.', 'A new version of Moonix is available.')}</span>
       <button class="btn sm primary" onClick=${applyUpdate}>${t('Actualizar', 'Update')}</button>
     </div>`}
     <${AsistenteFlotante} oculto=${route[0] === 'asistente' || !s.profile.onboarded || puerta || !!enlace} saludar=${splashFuera} />
@@ -275,7 +275,7 @@ subscribe((s) => {
     actions.unlockAchievements(earned.map((a) => a.id)); // una sola actualización: sin avisos repetidos
     earned.forEach((a) => toast({ icon: 'trophy', title: `${t('Logro', 'Achievement')}: ${a.name}`, text: a.desc, duration: 4500 }));
   } catch (e) {
-    console.error('[LunaPy] No se pudieron comprobar los logros:', e);
+    console.error('[Moonix] No se pudieron comprobar los logros:', e);
   }
 });
 

@@ -161,7 +161,7 @@ class AsistenteTests(unittest.TestCase):
         cuerpo = enviado["cuerpo"]
         self.assertEqual(cuerpo["model"], "claude-haiku-5-5")
         self.assertTrue(cuerpo["stream"])
-        self.assertIn("asistente de LunaPy", cuerpo["system"][0]["text"])
+        self.assertIn("asistente de Moonix", cuerpo["system"][0]["text"])
         pregunta = cuerpo["messages"][-1]["content"]
         self.assertTrue(pregunta.startswith("<contexto>"))
         for parte in ("Lección actual: Variables", "print(edad + 1)", "NameError: edad", "¿Por qué falla?"):

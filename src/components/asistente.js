@@ -110,7 +110,7 @@ export function Chat() {
   if (sync.status === 'off') {
     return html`<${Aviso} icono="lock">
       <b>${t('Inicia sesión para hablar con Lunakiri.', 'Sign in to talk to Lunakiri.')}</b>
-      <p class="small muted">${t('Lunakiri funciona a través de tu servidor de LunaPy. Entra con tu cuenta en el Perfil.', 'Lunakiri works through your LunaPy server. Sign in with your account in your Profile.')}</p>
+      <p class="small muted">${t('Lunakiri funciona a través de tu servidor de Moonix. Entra con tu cuenta en el Perfil.', 'Lunakiri works through your Moonix server. Sign in with your account in your Profile.')}</p>
       <a class="btn sm primary" href="#/perfil" onClick=${cerrarAsistente}>${t('Ir al Perfil', 'Go to Profile')}</a>
     </${Aviso}>`;
   }

@@ -65,7 +65,7 @@ export function ProfileView() {
   return html`<div>
     <div class="page-head">
       <div class="eyebrow">${t('Perfil', 'Profile')}</div>
-      <h1>${t('Tu espacio en LunaPy', 'Your space in LunaPy')}</h1>
+      <h1>${t('Tu espacio en Moonix', 'Your space in Moonix')}</h1>
     </div>
 
     <div class="dash-grid" style="margin-top:0">
@@ -140,18 +140,18 @@ export function ProfileView() {
         <div class="card-title"><${Icon} name="layers" /> ${t('Instalar la app', 'Install the app')}
           ${pwa.installed ? html`<span class="tag ok" style="margin-left:auto"><${Icon} name="check" size=${12} /> ${t('Instalada', 'Installed')}</span>` : null}</div>
         ${pwa.installed
-          ? html`<p class="small">${t('Estás usando LunaPy como aplicación instalada.', "You're using LunaPy as an installed app.")}</p>`
+          ? html`<p class="small">${t('Estás usando Moonix como aplicación instalada.', "You're using Moonix as an installed app.")}</p>`
           : pwa.canInstall
             ? html`<p class="small">${t('Instálala en este dispositivo: tendrás su icono, se abrirá en su propia ventana y funcionará sin conexión.', "Install it on this device: you'll get its icon, it'll open in its own window and work offline.")}</p>
-                <button class="btn primary" onClick=${async () => { if (await promptInstall()) toast({ icon: 'check', title: t('LunaPy instalada', 'LunaPy installed') }); }}><${Icon} name="layers" size=${15} /> ${t('Instalar LunaPy', 'Install LunaPy')}</button>`
+                <button class="btn primary" onClick=${async () => { if (await promptInstall()) toast({ icon: 'check', title: t('Moonix instalada', 'Moonix installed') }); }}><${Icon} name="layers" size=${15} /> ${t('Instalar Moonix', 'Install Moonix')}</button>`
             : isIOS
               ? (EN ? html`<p class="small">On iPhone and iPad it's installed from Safari:</p>
                   <ol class="install-steps small"><li>Tap the <b>Share</b> button (the square with the arrow pointing up).</li>
-                    <li>Choose <b>«Add to Home Screen»</b>.</li><li>Tap <b>Add</b>: LunaPy will appear with its icon.</li></ol>`
+                    <li>Choose <b>«Add to Home Screen»</b>.</li><li>Tap <b>Add</b>: Moonix will appear with its icon.</li></ol>`
                 : html`<p class="small">En iPhone y iPad se instala desde Safari:</p>
                   <ol class="install-steps small"><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li>
-                    <li>Elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>Añadir</b>: LunaPy aparecerá con su icono.</li></ol>`)
-              : html`<p class="small">${t(html`Abre LunaPy en <b>Edge</b> o <b>Chrome</b> (también en Android) y elige <b>«Instalar LunaPy»</b> en el menú del navegador o en el icono de instalación de la barra de direcciones.`, html`Open LunaPy in <b>Edge</b> or <b>Chrome</b> (also on Android) and choose <b>«Install LunaPy»</b> from the browser menu or the install icon in the address bar.`)}</p>`}
+                    <li>Elige <b>«Añadir a pantalla de inicio»</b>.</li><li>Pulsa <b>Añadir</b>: Moonix aparecerá con su icono.</li></ol>`)
+              : html`<p class="small">${t(html`Abre Moonix en <b>Edge</b> o <b>Chrome</b> (también en Android) y elige <b>«Instalar Moonix»</b> en el menú del navegador o en el icono de instalación de la barra de direcciones.`, html`Open Moonix in <b>Edge</b> or <b>Chrome</b> (also on Android) and choose <b>«Install Moonix»</b> from the browser menu or the install icon in the address bar.`)}</p>`}
         <div class="tiny muted" style="margin-top:10px">
           ${pwa.devMode ? t('Modo desarrollo: el funcionamiento sin conexión se activa cuando la app se publica.', 'Development mode: offline support is enabled when the app is published.')
             : pwa.offlineReady ? t('✓ Guardada en este dispositivo: funciona sin conexión.', '✓ Saved on this device: works offline.')

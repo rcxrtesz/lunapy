@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "LunaPy · Aprende Python pensando",
-  "short_name": "LunaPy",
-  "description": "Aprende Python desde cero desarrollando pensamiento computacional: lecciones, ejercicios con Python real y repaso espaciado. Funciona sin conexión.",
+  "name": "Moonix · Aprende a programar pensando",
+  "short_name": "Moonix",
+  "description": "Aprende a programar desde cero desarrollando pensamiento computacional: cursos de Python, HTML y CSS con lecciones, ejercicios reales, paso a paso y repaso espaciado. Funciona sin conexión.",
   "lang": "es-ES",
   "dir": "ltr",
   "start_url": "./",

@@ -1,5 +1,5 @@
 """
-Descarga a vendor/ las dependencias que LunaPy necesita para funcionar sin conexión,
+Descarga a vendor/ las dependencias que Moonix necesita para funcionar sin conexión,
 en versiones fijas, y escribe vendor/VENDOR.md con su origen, tamaño y huella SHA-256.
 
     python tools/vendor.py          # descarga lo que falte
@@ -88,7 +88,7 @@ def main():
         rows.append((rel, size, sha256(dest), url))
 
     lines = ["# Dependencias incluidas (vendor/)", "",
-             "Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que LunaPy funcione sin conexión.", "",
+             "Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que Moonix funcione sin conexión.", "",
              "| Archivo | Tamaño | SHA-256 | Origen |", "|---|---|---|---|"]
     for rel, size, digest, url in rows:
         lines.append(f"| `{rel}` | {size / 1024:,.0f} KB | `{digest[:16]}…` | {url} |")

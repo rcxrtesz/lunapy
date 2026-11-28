@@ -1,5 +1,5 @@
 <?php
-// Correos de LunaPy: verificación del registro, bienvenida y recuperación de contraseña.
+// Correos de Moonix: verificación del registro, bienvenida y recuperación de contraseña.
 //
 // Se envían con PHPMailer (api/vendor, Composer). Configuración en config.php → 'correo':
 //   'modo' => 'smtp'     (recomendado: buzón de Dinahosting con usuario y contraseña)
@@ -18,7 +18,7 @@ function config_correo(): array
     return (config()['correo'] ?? []) + [
         'modo' => 'mail',
         'remitente' => 'no-reply@lunadev.es',
-        'nombre' => 'LunaPy',
+        'nombre' => 'Moonix',
         'smtp_host' => '',
         'smtp_puerto' => 465,
         'smtp_usuario' => '',
@@ -58,7 +58,7 @@ function enviar_correo(string $para, string $asunto, string $html, string $texto
         $m->send();
         return true;
     } catch (Throwable $e) {
-        error_log('[LunaPy] No se pudo enviar el correo a ' . $para . ': ' . $m->ErrorInfo . ' ' . $e->getMessage());
+        error_log('[Moonix] No se pudo enviar el correo a ' . $para . ': ' . $m->ErrorInfo . ' ' . $e->getMessage());
         return false;
     }
 }
@@ -159,8 +159,8 @@ function plantilla_correo(string $titulo, string $parrafosHtml, ?string $boton =
         . '<tr><td style="padding:24px 26px 8px">'
         // Cabecera: carita de Kuromi + nombre (como en la bienvenida de la app)
         . '<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>'
-        . '<td style="padding-right:14px;vertical-align:middle"><img src="' . $app . 'img/kuromi_luna.png" width="64" height="63" alt="LunaPy" style="display:block;border:0"></td>'
-        . '<td style="vertical-align:middle"><div style="font-size:21px;font-weight:800;letter-spacing:-.02em;color:#1d1824">LunaPy</div>'
+        . '<td style="padding-right:14px;vertical-align:middle"><img src="' . $app . 'img/kuromi_luna.png" width="64" height="63" alt="Moonix" style="display:block;border:0"></td>'
+        . '<td style="vertical-align:middle"><div style="font-size:21px;font-weight:800;letter-spacing:-.02em;color:#1d1824">Moonix</div>'
         . '<div style="font-size:13px;color:#605870">' . tr('Aprende Python pensando', 'Learn Python by thinking') . '</div></td>'
         . '</tr></table></td></tr>'
         . '<tr><td style="padding:10px 26px 4px"><div style="height:1px;background:#e6dff0;line-height:1px;font-size:0">&nbsp;</div></td></tr>'
@@ -170,7 +170,7 @@ function plantilla_correo(string $titulo, string $parrafosHtml, ?string $boton =
         . '<tr><td style="font-size:15px;line-height:1.6;color:#3a3345;padding:0 0 8px">' . $parrafosHtml . '</td></tr>'
         . $botonHtml
         . '</table></td></tr>'
-        . '<tr><td style="padding:8px 26px 22px;font-size:12px;color:#8a8197">' . tr('Este correo lo envía LunaPy automáticamente: no hace falta que respondas.', "This email is sent automatically by LunaPy: there's no need to reply.") . '</td></tr>'
+        . '<tr><td style="padding:8px 26px 22px;font-size:12px;color:#8a8197">' . tr('Este correo lo envía Moonix automáticamente: no hace falta que respondas.', "This email is sent automatically by Moonix: there's no need to reply.") . '</td></tr>'
         . '</table>'
         // Pie
         . '<div style="font-family:' . $fuente . ';font-size:12px;color:#8a8197;padding-top:16px">developed by '
@@ -182,42 +182,42 @@ function correo_verificacion(string $email, string $token): bool
 {
     $url = url_app() . '#/verificar?t=' . $token;
     if (idioma() === 'en') {
-        $html = plantilla_correo('Activate your LunaPy account',
-            '<p>Hi! To finish creating your LunaPy account, please confirm that this email address is yours.</p>'
+        $html = plantilla_correo('Activate your Moonix account',
+            '<p>Hi! To finish creating your Moonix account, please confirm that this email address is yours.</p>'
             . "<p>The link expires in 48 hours. If this wasn't you, just ignore this message: no account will be created.</p>",
             'Activate my account', $url);
-        $texto = "To finish creating your LunaPy account, open this link (it expires in 48 hours):\n$url\n\nIf this wasn't you, ignore this message.";
-        return enviar_correo($email, 'Activate your LunaPy account', $html, $texto);
+        $texto = "To finish creating your Moonix account, open this link (it expires in 48 hours):\n$url\n\nIf this wasn't you, ignore this message.";
+        return enviar_correo($email, 'Activate your Moonix account', $html, $texto);
     }
-    $html = plantilla_correo('Activa tu cuenta de LunaPy',
-        '<p>¡Hola! Para terminar de crear tu cuenta en LunaPy, confirma que este correo es tuyo.</p>'
+    $html = plantilla_correo('Activa tu cuenta de Moonix',
+        '<p>¡Hola! Para terminar de crear tu cuenta en Moonix, confirma que este correo es tuyo.</p>'
         . '<p>El enlace caduca en 48 horas. Si no has sido tú, ignora este mensaje: no se creará ninguna cuenta.</p>',
         'Activar mi cuenta', $url);
-    $texto = "Para terminar de crear tu cuenta en LunaPy, abre este enlace (caduca en 48 horas):\n$url\n\nSi no has sido tú, ignora este mensaje.";
-    return enviar_correo($email, 'Activa tu cuenta de LunaPy', $html, $texto);
+    $texto = "Para terminar de crear tu cuenta en Moonix, abre este enlace (caduca en 48 horas):\n$url\n\nSi no has sido tú, ignora este mensaje.";
+    return enviar_correo($email, 'Activa tu cuenta de Moonix', $html, $texto);
 }
 
 function correo_bienvenida(string $email): bool
 {
     $url = url_app();
     if (idioma() === 'en') {
-        $html = plantilla_correo('Welcome to LunaPy!',
+        $html = plantilla_correo('Welcome to Moonix!',
             '<p>Your account is now active. 🌙</p>'
             . "<p>Your progress will be saved to your account, so you'll have the same progress on your computer and your phone. "
             . 'If you get stuck, ask <b>Lunakiri</b>, your assistant: she explains the why and guides you with hints.</p>'
             . '<p>Remember the method: <b>Understand → Reason → Plan → Code → Run → Analyse → Improve</b>.</p>',
             'Start learning', $url);
-        $texto = "Your LunaPy account is now active.\nYour progress will be saved to your account and available on all your devices.\nStart here: $url";
-        return enviar_correo($email, 'Welcome to LunaPy!', $html, $texto);
+        $texto = "Your Moonix account is now active.\nYour progress will be saved to your account and available on all your devices.\nStart here: $url";
+        return enviar_correo($email, 'Welcome to Moonix!', $html, $texto);
     }
-    $html = plantilla_correo('¡Te damos la bienvenida a LunaPy!',
+    $html = plantilla_correo('¡Te damos la bienvenida a Moonix!',
         '<p>Tu cuenta ya está activa. 🌙</p>'
         . '<p>Tu progreso se guardará en tu cuenta y lo tendrás igual en el ordenador y en el móvil. '
         . 'Si te atascas, pregúntale a <b>Lunakiri</b>, tu asistente: te explica el porqué y te guía con pistas.</p>'
         . '<p>Recuerda el método: <b>Comprender → Razonar → Planificar → Programar → Ejecutar → Analizar → Mejorar</b>.</p>',
         'Empezar a aprender', $url);
-    $texto = "Tu cuenta de LunaPy ya está activa.\nTu progreso se guardará en tu cuenta y lo tendrás en todos tus dispositivos.\nEmpieza aquí: $url";
-    return enviar_correo($email, '¡Te damos la bienvenida a LunaPy!', $html, $texto);
+    $texto = "Tu cuenta de Moonix ya está activa.\nTu progreso se guardará en tu cuenta y lo tendrás en todos tus dispositivos.\nEmpieza aquí: $url";
+    return enviar_correo($email, '¡Te damos la bienvenida a Moonix!', $html, $texto);
 }
 
 function correo_restablecer(string $email, string $token): bool
@@ -225,16 +225,16 @@ function correo_restablecer(string $email, string $token): bool
     $url = url_app() . '#/restablecer?t=' . $token;
     if (idioma() === 'en') {
         $html = plantilla_correo('Change your password',
-            '<p>We received a request to change the password of your LunaPy account.</p>'
+            '<p>We received a request to change the password of your Moonix account.</p>'
             . "<p>The link expires in 1 hour. If you didn't ask for this, just ignore this message: your password won't change.</p>",
             'Choose a new password', $url);
-        $texto = "To choose a new LunaPy password, open this link (it expires in 1 hour):\n$url\n\nIf you didn't ask for this, ignore this message.";
-        return enviar_correo($email, 'Change your LunaPy password', $html, $texto);
+        $texto = "To choose a new Moonix password, open this link (it expires in 1 hour):\n$url\n\nIf you didn't ask for this, ignore this message.";
+        return enviar_correo($email, 'Change your Moonix password', $html, $texto);
     }
     $html = plantilla_correo('Cambia tu contraseña',
-        '<p>Hemos recibido una petición para cambiar la contraseña de tu cuenta de LunaPy.</p>'
+        '<p>Hemos recibido una petición para cambiar la contraseña de tu cuenta de Moonix.</p>'
         . '<p>El enlace caduca en 1 hora. Si no lo has pedido tú, ignora este mensaje: tu contraseña no cambiará.</p>',
         'Elegir una contraseña nueva', $url);
-    $texto = "Para elegir una contraseña nueva en LunaPy, abre este enlace (caduca en 1 hora):\n$url\n\nSi no lo has pedido tú, ignora este mensaje.";
-    return enviar_correo($email, 'Cambia tu contraseña de LunaPy', $html, $texto);
+    $texto = "Para elegir una contraseña nueva en Moonix, abre este enlace (caduca en 1 hora):\n$url\n\nSi no lo has pedido tú, ignora este mensaje.";
+    return enviar_correo($email, 'Cambia tu contraseña de Moonix', $html, $texto);
 }

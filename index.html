@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>LunaPy · Aprende Python pensando</title>
+  <title>Moonix · Aprende a programar pensando</title>
   <meta name="description" content="Aplicación para aprender Python desde cero desarrollando pensamiento computacional." />
 
   <!-- Aplicación instalable (PWA) -->
@@ -16,7 +16,7 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="LunaPy" />
+  <meta name="apple-mobile-web-app-title" content="Moonix" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- Todo se sirve desde la propia app (vendor/): funciona sin conexión -->
@@ -34,7 +34,7 @@
 </head>
 <body>
   <!-- Pantalla de carga: Kuromi arranca la moto; al terminar de cargar se va (src/lib/splash.js) -->
-  <div id="splash" class="splash" role="status" aria-label="Cargando LunaPy">
+  <div id="splash" class="splash" role="status" aria-label="Cargando Moonix">
     <div class="splash-escena">
       <div class="splash-moto">
         <img src="./img/kuromi_kawasaki.png" alt="" width="250" height="256" />
@@ -42,7 +42,7 @@
       </div>
       <div class="splash-suelo"></div>
     </div>
-    <div class="splash-nombre">LunaPy</div>
+    <div class="splash-nombre">Moonix</div>
     <div class="splash-texto">Arrancando motores<span class="splash-puntos"><i>.</i><i>.</i><i>.</i></span></div>
   </div>
   <script>
@@ -53,14 +53,14 @@
       const en = s && (s.lang === 'es' || s.lang === 'en') ? s.lang === 'en' : !nav.startsWith('es');
       if (en) {
         document.documentElement.lang = 'en';
-        document.title = 'LunaPy · Learn Python by thinking';
-        document.getElementById('splash').setAttribute('aria-label', 'Loading LunaPy');
+        document.title = 'Moonix · Learn to code by thinking';
+        document.getElementById('splash').setAttribute('aria-label', 'Loading Moonix');
         document.querySelector('.splash-texto').firstChild.textContent = 'Starting engines';
       }
     } catch (e) { /* sin almacenamiento: se queda en español */ }
   </script>
   <div id="app"></div>
-  <noscript>LunaPy necesita JavaScript para funcionar.</noscript>
+  <noscript>Moonix necesita JavaScript para funcionar.</noscript>
   <script src="./vendor/codemirror/codemirror.min.js"></script>
   <script src="./vendor/codemirror/python.min.js"></script>
   <script src="./vendor/codemirror/matchbrackets.min.js"></script>

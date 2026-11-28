@@ -23,7 +23,7 @@ const L_DEPURAR = {
         { type: 'p', text: 'Herramientas para encontrarlos:' },
         {
           type: 'more', summary: 'Tu caja de herramientas', items: [
-            'Los **avisos de la Vista previa** de LunaPy: etiquetas sin cerrar o cruzadas, `id` repetidos, imágenes sin `alt`, bloques dentro de un párrafo.',
+            'Los **avisos de la Vista previa** de Moonix: etiquetas sin cerrar o cruzadas, `id` repetidos, imágenes sin `alt`, bloques dentro de un párrafo.',
             'El **paso a paso**: muestra el árbol que ha construido el navegador. Si una caja no está donde esperabas, ahí está el error.',
             'El **validador del W3C** (validator.w3.org): revisa una página entera y explica cada error. Es la herramienta profesional de referencia.',
             'Las **herramientas de desarrollo** del navegador (F12 → Elementos): el árbol real de cualquier web.',

@@ -1,5 +1,5 @@
 <?php
-// API de LunaPy: cuenta y sincronización del progreso entre dispositivos.
+// API de Moonix: cuenta y sincronización del progreso entre dispositivos.
 //
 //   POST   index.php/registro       { email, contrasena }        → 202 { pendiente, email } (envía el correo de verificación)
 //   POST   index.php/verificacion   { token }                    → { token, email } (activa la cuenta y envía la bienvenida)
@@ -43,7 +43,7 @@ try {
         default => responder(404, ['error' => tr('Ruta no encontrada.', 'Route not found.')]),
     };
 } catch (Throwable $e) {
-    error_log('[LunaPy] ' . $e);
+    error_log('[Moonix] ' . $e);
     responder(500, ['error' => tr('Error interno del servidor. Inténtalo más tarde.', 'Internal server error. Try again later.')]);
 }
 

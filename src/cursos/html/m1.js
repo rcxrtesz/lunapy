@@ -79,7 +79,7 @@ const L_ETIQUETAS = {
         { type: 'code', code: '<p>Esto es <strong>muy</strong> importante</p>   ✓\n<p>Esto es <strong>muy</p> importante</strong>   ✗' },
         { type: 'p', text: 'Pulsa **Siguiente** para ver cómo el navegador va construyendo la página, caja a caja. A ese árbol de cajas se le llama **DOM**.' },
         { type: 'trace', code: '<h1>Recetas</h1>\n<p>Hoy toca <strong>tortilla</strong>.</p>' },
-        { type: 'callout', tone: 'tip', title: 'El navegador perdona… pero no adivina', text: 'Si te equivocas, el navegador intenta arreglarlo a su manera y la página puede verse distinta de lo que esperas. La **Vista previa** de LunaPy te avisa de las etiquetas sin cerrar.' },
+        { type: 'callout', tone: 'tip', title: 'El navegador perdona… pero no adivina', text: 'Si te equivocas, el navegador intenta arreglarlo a su manera y la página puede verse distinta de lo que esperas. La **Vista previa** de Moonix te avisa de las etiquetas sin cerrar.' },
         { type: 'code', run: true, title: 'Ejecuta y lee el aviso', code: '<p>Este párrafo tiene <strong>negrita sin cerrar</p>\n<p>¿Y este otro también sale en negrita?</p>' },
         {
           type: 'check', id: 'html-q-anidar', concept: 'html-anidar', mode: 'choice',

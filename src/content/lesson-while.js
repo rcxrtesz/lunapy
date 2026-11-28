@@ -42,7 +42,7 @@ export const LESSON_WHILE = {
       blocks: [
         { type: 'p', text: 'Algo dentro del bloque tiene que acercar la condición a ser **falsa**. Si no, el bucle no termina nunca: un **bucle infinito**.' },
         { type: 'code', title: 'Bucle infinito (no lo ejecutes)', code: 'n = 3\nwhile n > 0:\n    print(n)\n# falta n -= 1: n siempre vale 3' },
-        { type: 'callout', tone: 'info', title: 'Si te pasa en LunaPy', text: 'LunaPy detiene el programa tras unos segundos y te avisa. Revisa qué variable debería cambiar en cada vuelta y si de verdad se acerca a hacer falsa la condición.' },
+        { type: 'callout', tone: 'info', title: 'Si te pasa en Moonix', text: 'Moonix detiene el programa tras unos segundos y te avisa. Revisa qué variable debería cambiar en cada vuelta y si de verdad se acerca a hacer falsa la condición.' },
         {
           type: 'check', id: 'm7w-infinito', concept: 'bucles', mode: 'choice',
           question: '¿Cuál de estos bucles termina?',

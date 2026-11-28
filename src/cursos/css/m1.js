@@ -94,7 +94,7 @@ const L_QUE_ES = {
     {
       id: 'errores', title: 'Cuando el navegador no entiende', concepts: ['css-reglas'],
       blocks: [
-        { type: 'p', text: 'Como con el HTML, el navegador **no muestra errores de CSS**: si no entiende una declaración, la **ignora** y sigue con la siguiente. La Vista previa de LunaPy te avisa de las que ignora.' },
+        { type: 'p', text: 'Como con el HTML, el navegador **no muestra errores de CSS**: si no entiende una declaración, la **ignora** y sigue con la siguiente. La Vista previa de Moonix te avisa de las que ignora.' },
         { type: 'code', run: true, title: 'Ejecuta y lee los avisos', pagina: P_BIENVENIDA, code: 'h1 {\n  colour: red;\n  font-size: grande;\n}\n\np {\n  color: green\n  font-size: 20px;\n}' },
         { type: 'callout', tone: 'warn', title: 'El punto y coma que falta', text: 'Sin `;` tras `green`, el navegador lee `green font-size: 20px` como un único valor de `color`, que no tiene sentido… y pierde las **dos** declaraciones. (En la **última** declaración de una regla el `;` es opcional, pero ponlo siempre: así, si añades otra detrás, no se rompe nada.)' },
       ],

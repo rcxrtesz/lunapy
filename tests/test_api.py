@@ -114,7 +114,7 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.register("intrusa@ejemplo.com")[0], 403)
         self.assertEqual(self.register(EMAIL, "corta")[0], 400)
         self.assertEqual(self.register("no-es-un-correo")[0], 400)
-        status, body = self.register(" Prueba@LunaPy.test ")  # se normaliza
+        status, body = self.register(" Prueba@Moonix.test ")  # se normaliza
         self.assertEqual(status, 202, body)
         self.assertEqual(body, {"pendiente": True, "email": EMAIL})
         # Sin abrir el enlace no se puede entrar

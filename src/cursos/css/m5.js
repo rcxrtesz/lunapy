@@ -25,7 +25,7 @@ const L_TIPOGRAFIA = {
       blocks: [
         { type: 'p', text: 'Ya conoces `font-family` y `font-size`. `font-weight` es el grosor: `normal` (400), `bold` (700) o números de 100 a 900. `font-style: italic` pone cursiva.' },
         { type: 'code', run: true, pagina: P_TEXTO, code: 'body {\n  font-family: system-ui, sans-serif;\n}\n\nh1 {\n  font-weight: 800;\n}\n\n.intro {\n  font-style: italic;\n  font-weight: 300;\n}' },
-        { type: 'more', summary: 'Fuentes web', items: ['Con `@font-face` (o servicios como Google Fonts) la página descarga una fuente que el ordenador no tiene.', 'Tiene un coste: más descarga y, si el servicio es externo, la web avisa a ese servicio de cada visita. Por eso LunaPy guarda sus fuentes en su propio servidor.', 'Siempre con una genérica de respaldo al final de la lista.'] },
+        { type: 'more', summary: 'Fuentes web', items: ['Con `@font-face` (o servicios como Google Fonts) la página descarga una fuente que el ordenador no tiene.', 'Tiene un coste: más descarga y, si el servicio es externo, la web avisa a ese servicio de cada visita. Por eso Moonix guarda sus fuentes en su propio servidor.', 'Siempre con una genérica de respaldo al final de la lista.'] },
       ],
     },
     {

@@ -1,4 +1,4 @@
-// Asistente de LunaPy: conversaciones con Claude a través de la API (api/asistente.php).
+// Asistente de Moonix: conversaciones con Claude a través de la API (api/asistente.php).
 //
 // · Las conversaciones se guardan solo en este dispositivo (localStorage), no se sincronizan.
 // · Cada pregunta puede llevar el contexto de la pantalla: la lección o desafío, el último
@@ -95,7 +95,7 @@ export function registrarEjecucion(codigo, error) {
 }
 
 function textoError(e) {
-  return [e.line && `${t('Línea', 'Line')} ${e.line}${e.code_line ? `: ${e.code_line.trim()}` : ''}`, e.original || e.title, e.explanation && `${t('Explicación de LunaPy', 'LunaPy explanation')}: ${e.explanation}`]
+  return [e.line && `${t('Línea', 'Line')} ${e.line}${e.code_line ? `: ${e.code_line.trim()}` : ''}`, e.original || e.title, e.explanation && `${t('Explicación de Moonix', 'Moonix explanation')}: ${e.explanation}`]
     .filter(Boolean).join('\n');
 }
 
