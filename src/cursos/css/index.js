@@ -11,8 +11,9 @@
 import { doc } from './comun.js';
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
+import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3 };
 
 export const MODULES = [
   {
@@ -39,7 +40,11 @@ export const MODULES = [
     id: 'css-m3', num: 3, title: 'El modelo de caja y la cascada', book: ['MDN · The box model · Handling conflicts'], cisco: '',
     objectives: ['Entender margin, border, padding y contenido', 'Saber qué regla gana: cascada, especificidad y herencia'],
     prerequisites: ['Módulo 2'],
-    lessons: [{ title: 'El modelo de caja' }, { title: 'Cascada, especificidad y herencia' }, { title: 'Reto: arregla los estilos del blog' }],
+    lessons: [
+      { id: 'css-caja', title: 'El modelo de caja' },
+      { id: 'css-cascada', title: 'Cascada, especificidad y herencia' },
+      { title: 'Reto del módulo: arregla los estilos del blog', challenge: 'css-reto-blog' },
+    ],
   },
   {
     id: 'css-m4', num: 4, title: 'Valores, tamaños y decoración', book: ['MDN · Values and units · Sizing · Backgrounds and borders · Overflow'], cisco: '',
@@ -67,9 +72,9 @@ export const MODULES = [
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3];
 
 export const MAPA = {
   intro: 'Siete módulos para dar estilo y maquetar páginas: de la primera regla a Flexbox, Grid y diseño adaptable. Sigue el itinerario de CSS de MDN Web Docs, completado con web.dev y The Odin Project.',

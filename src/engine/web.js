@@ -100,8 +100,8 @@ function comprobarRegla(doc, r) {
   // regla: { selector, prop?, valor? } → existe una regla CSS con ese selector (y esa propiedad).
   // Sirve para lo que no se puede ver sin interactuar: :hover, :focus…
   if (r.regla) {
-    const buscado = normSel(r.regla.selector);
-    return reglasDe(doc).some((x) => normSel(x.selectorText).split(',').includes(buscado)
+    const buscados = [].concat(r.regla.selector).map(normSel); // uno o varios selectores aceptables
+    return reglasDe(doc).some((x) => normSel(x.selectorText).split(',').some((s) => buscados.includes(s))
       && (!r.regla.prop || (x.style.getPropertyValue(r.regla.prop) !== '' && (!r.regla.valor || x.style.getPropertyValue(r.regla.prop).trim() === r.regla.valor))));
   }
   // pseudo: { selector, pseudo: '::before', style } → estilo calculado de un pseudoelemento.
@@ -115,6 +115,9 @@ function comprobarRegla(doc, r) {
   if (els.length < min) return false;
   if (r.max != null && els.length > r.max) return false;
   const objetivo = els.length ? els : [];
+  // ancho / alto: tamaño REAL de la caja en la página (borde incluido), en píxeles.
+  if (r.ancho != null && !objetivo.some((e) => Math.round(e.getBoundingClientRect().width) === r.ancho)) return false;
+  if (r.alto != null && !objetivo.some((e) => Math.round(e.getBoundingClientRect().height) === r.alto)) return false;
   // textoPropio: el elemento tiene texto directamente dentro (no solo en sus hijos), p. ej. el texto alternativo de un vídeo.
   if (r.textoPropio && !objetivo.some((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))) return false;
   if (r.text != null && !objetivo.some((e) => e.textContent.trim().replace(/\s+/g, ' ') === r.text)) return false;
