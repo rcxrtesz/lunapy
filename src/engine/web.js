@@ -66,6 +66,8 @@ function comprobarRegla(doc, r) {
   if (els.length < min) return false;
   if (r.max != null && els.length > r.max) return false;
   const objetivo = els.length ? els : [];
+  // textoPropio: el elemento tiene texto directamente dentro (no solo en sus hijos), p. ej. el texto alternativo de un vídeo.
+  if (r.textoPropio && !objetivo.some((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))) return false;
   if (r.text != null && !objetivo.some((e) => e.textContent.trim().replace(/\s+/g, ' ') === r.text)) return false;
   if (r.textIncludes != null && !objetivo.some((e) => e.textContent.toLowerCase().includes(r.textIncludes.toLowerCase()))) return false;
   if (r.attr) {

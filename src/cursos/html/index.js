@@ -7,8 +7,9 @@
 // organizar; y tablas y formularios al final, porque combinan todo lo anterior.
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
+import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3 };
 
 export const MODULES = [
   {
@@ -38,7 +39,12 @@ export const MODULES = [
     id: 'html-m3', num: 3, title: 'Enlaces, imágenes y multimedia', book: ['MDN · Creating links · HTML images · Video and audio'], cisco: '',
     objectives: ['Enlazar con rutas absolutas y relativas', 'Insertar imágenes accesibles', 'Añadir audio y vídeo'],
     prerequisites: ['Módulo 2'],
-    lessons: [{ title: 'Enlaces y rutas' }, { title: 'Imágenes y texto alternativo' }, { title: 'Audio y vídeo' }, { title: 'Reto: página de presentación' }],
+    lessons: [
+      { id: 'html-enlaces', title: 'Enlaces y rutas' },
+      { id: 'html-imagenes', title: 'Imágenes y texto alternativo' },
+      { id: 'html-multimedia', title: 'Audio y vídeo' },
+      { title: 'Reto del módulo: página de presentación', challenge: 'html-reto-presentacion' },
+    ],
   },
   {
     id: 'html-m4', num: 4, title: 'Estructura semántica y accesibilidad', book: ['MDN · Structuring documents'], cisco: '',
@@ -66,9 +72,9 @@ export const MODULES = [
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3];
 
 export const MAPA = {
   intro: 'Siete módulos para pasar de no saber qué es una etiqueta a construir tu propia página. Sigue el itinerario de HTML de MDN Web Docs, completado con web.dev y The Odin Project.',
