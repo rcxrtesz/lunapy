@@ -61,13 +61,13 @@ export function avisosHTML(code) {
 }
 
 /** Carga el HTML en un iframe invisible, sin scripts, y devuelve su documento. */
-function cargar(code) {
+function cargar(code, ancho = 800) {
   return new Promise((resolve) => {
     const f = document.createElement('iframe');
     f.setAttribute('sandbox', 'allow-same-origin'); // sin allow-scripts: el código no se ejecuta
     f.setAttribute('aria-hidden', 'true');
     f.tabIndex = -1;
-    f.style.cssText = 'position:fixed;left:-10000px;top:0;width:800px;height:600px;border:0;visibility:hidden';
+    f.style.cssText = `position:fixed;left:-10000px;top:0;width:${ancho}px;height:600px;border:0;visibility:hidden`;
     f.onload = () => resolve(f);
     f.srcdoc = code;
     document.body.appendChild(f);
@@ -123,6 +123,8 @@ function comprobarRegla(doc, r) {
   }
   // enColumna: cada elemento está por debajo del anterior.
   if (r.enColumna && !(els.length > 1 && els.every((e, i) => i === 0 || e.getBoundingClientRect().top >= els[i - 1].getBoundingClientRect().bottom - 1))) return false;
+  // centrado: la caja tiene el mismo margen a izquierda y derecha (y alguno).
+  if (r.centrado && !objetivo.some((e) => { const c = doc.defaultView.getComputedStyle(e); const i = parseFloat(c.marginLeft); return i > 0 && Math.abs(i - parseFloat(c.marginRight)) < 1; })) return false;
   // columnas: número de columnas de una rejilla (grid).
   if (r.columnas != null && !objetivo.some((e) => doc.defaultView.getComputedStyle(e).getPropertyValue('grid-template-columns').split(/\s+(?![^(]*\))/).filter(Boolean).length === r.columnas)) return false;
   // ancho / alto: tamaño REAL de la caja en la página (borde incluido), en píxeles.
@@ -221,6 +223,15 @@ class MotorWeb extends MotorBase {
       try {
         const doc = f.contentDocument;
         const casos = spec.dom.map((r) => ({ label: r.label, ok: comprobarRegla(doc, r), regla: r }));
+        // domMovil: las mismas comprobaciones, con la página a 375px de ancho (diseño adaptable).
+        if (spec.domMovil) {
+          const m = await cargar(componer(code, spec.pagina), 375);
+          try {
+            spec.domMovil.forEach((r) => casos.push({ label: `📱 ${r.label}`, ok: comprobarRegla(m.contentDocument, r), regla: r }));
+          } finally {
+            m.remove();
+          }
+        }
         const fallo = casos.find((c) => !c.ok);
         if (fallo) {
           const mis = (spec.misconceptions || []).find((m) => doc.querySelector(m.selector));

@@ -125,10 +125,13 @@ export function useRunner({ onRun, pagina } = {}) {
 /** HTML y CSS: la «salida» es la página renderizada, en un iframe sin scripts. */
 function VistaPrevia({ runner }) {
   const avisos = runner.segs.filter(([k]) => k === 'err').map(([, s]) => s).join('');
+  const [movil, setMovil] = useState(false); // ver la página con el ancho de un móvil (375px)
   return html`<div class="vista-previa">
-    <div class="vista-previa-head"><${Icon} name="eye" size=${14} /> ${t('Vista previa', 'Preview')}<span class="spacer" />
+    <div class="vista-previa-head"><${Icon} name="eye" size=${14} /> ${t('Vista previa', 'Preview')}
+      <button class=${`vista-previa-modo ${movil ? 'on' : ''}`} onClick=${() => setMovil(!movil)} aria-pressed=${movil} title=${t('Ver con el ancho de un móvil', 'View at phone width')}>📱 ${t('Móvil', 'Phone')}</button>
+      <span class="spacer" />
       ${avisos ? html`<span style="color:#ffcf5c">⚠ ${t('Revisa los avisos', 'Check the warnings')}</span>` : html`<span style="color:#3ccf8e">✓ ${t('Página mostrada', 'Page shown')}</span>`}</div>
-    <iframe class="vista-previa-marco" sandbox="" title=${t('Vista previa de tu página', 'Preview of your page')} srcdoc=${runner.preview} />
+    <iframe class=${`vista-previa-marco ${movil ? 'movil' : ''}`} sandbox="" title=${t('Vista previa de tu página', 'Preview of your page')} srcdoc=${runner.preview} />
     ${avisos && html`<pre class="vista-previa-avisos">${avisos}</pre>`}
   </div>`;
 }

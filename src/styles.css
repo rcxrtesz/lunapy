@@ -1063,3 +1063,6 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 .tracer-side .vista-previa-marco { height: 200px; min-height: 160px; }
 .aviso-conexion { display: flex; align-items: center; gap: 4px; color: #b45309; font-weight: 600; margin-top: 2px; }
 [data-theme="dark"] .aviso-conexion { color: #fbbf24; }
+.vista-previa-modo { margin-left: 8px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--code-border); background: none; color: var(--code-text); font: inherit; font-size: .75rem; cursor: pointer; }
+.vista-previa-modo.on { background: var(--accent, #7c3aed); border-color: transparent; color: #fff; }
+.vista-previa-marco.movil { width: 375px; max-width: 100%; margin: 0 auto; border-left: 1px solid var(--code-border); border-right: 1px solid var(--code-border); }

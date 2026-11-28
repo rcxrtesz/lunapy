@@ -15,8 +15,9 @@ import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
+import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7 };
 
 export const MODULES = [
   {
@@ -87,17 +88,21 @@ export const MODULES = [
     id: 'css-m7', num: 7, title: 'Diseño adaptable y proyecto final', book: ['MDN · Responsive design · Media queries · Debugging CSS'], cisco: '',
     objectives: ['Adaptar el diseño al móvil con media queries', 'Depurar CSS', 'Dar estilo completo a una página'],
     prerequisites: ['Módulo 6'],
-    lessons: [{ title: 'Diseño adaptable y media queries' }, { title: 'Depurar CSS' }, { title: 'Proyecto final: dale estilo a tu página personal' }],
+    lessons: [
+      { id: 'css-adaptable', title: 'Diseño adaptable y media queries' },
+      { id: 'css-depurar', title: 'Depurar CSS' },
+      { id: 'css-proyecto', title: 'Proyecto final: dale estilo a tu página personal' },
+    ],
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7];
 
 export const MAPA = {
   intro: 'Siete módulos para dar estilo y maquetar páginas: de la primera regla a Flexbox, Grid y diseño adaptable. Sigue el itinerario de CSS de MDN Web Docs, completado con web.dev y The Odin Project.',
-  estado: 'En construcción: los módulos se van completando en orden.',
+  estado: 'Curso completo: 7 módulos, 19 lecciones y 6 retos.',
 };
 
 const PAGINA_LAB = doc('<header>\n  <h1>Mi laboratorio</h1>\n</header>\n<main>\n  <p class="aviso">Edita el CSS (arriba) o esta página y pulsa Ejecutar.</p>\n  <ul>\n    <li>Uno</li>\n    <li>Dos</li>\n    <li>Tres</li>\n  </ul>\n</main>', 'Laboratorio');
