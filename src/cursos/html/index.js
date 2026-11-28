@@ -8,8 +8,9 @@
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
+import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4 };
 
 export const MODULES = [
   {
@@ -50,7 +51,11 @@ export const MODULES = [
     id: 'html-m4', num: 4, title: 'Estructura semántica y accesibilidad', book: ['MDN · Structuring documents'], cisco: '',
     objectives: ['Organizar una página en zonas con significado', 'Elegir entre elementos semánticos, div y span', 'Pensar en quien usa lector de pantalla'],
     prerequisites: ['Módulo 3'],
-    lessons: [{ title: 'Las zonas de una página' }, { title: 'div y span: cuándo sí y cuándo no' }, { title: 'Reto: estructura una página' }],
+    lessons: [
+      { id: 'html-zonas', title: 'Las zonas de una página' },
+      { id: 'html-div-span', title: 'div y span: cuándo sí y cuándo no' },
+      { title: 'Reto del módulo: estructura una página de contenido', challenge: 'html-reto-estructura' },
+    ],
   },
   {
     id: 'html-m5', num: 5, title: 'Tablas', book: ['MDN · Table basics · Table accessibility'], cisco: '',
@@ -72,9 +77,9 @@ export const MODULES = [
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4];
 
 export const MAPA = {
   intro: 'Siete módulos para pasar de no saber qué es una etiqueta a construir tu propia página. Sigue el itinerario de HTML de MDN Web Docs, completado con web.dev y The Odin Project.',
