@@ -23,6 +23,7 @@ import { FormularioEntrar, PantallaEnlace } from './components/cuenta.js';
 import { SelectorIdioma } from './components/appearance.js';
 import { imagenAvatar } from './state/avatares.js';
 import { t, LANG } from './lib/i18n.js';
+import { CURSO, CURSOS, PYTHON, cambiarCurso } from './lib/curso.js';
 
 const NAV = [
   { href: '#/', icon: 'home', label: t('Inicio', 'Home'), match: (r) => r[0] === '' },
@@ -97,6 +98,30 @@ function Bienvenida({ alEntrar }) {
   </div>`;
 }
 
+/** Selector de curso: Python, HTML, CSS, JavaScript o Java. Cambiar recarga la app. */
+function SelectorCurso() {
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const fuera = (e) => { if (ref.current && !ref.current.contains(e.target)) setAbierto(false); };
+    const esc = (e) => e.key === 'Escape' && setAbierto(false);
+    document.addEventListener('pointerdown', fuera);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', fuera); document.removeEventListener('keydown', esc); };
+  }, [abierto]);
+  const chip = (c) => html`<span class="curso-chip" style=${{ background: c.color }}>${c.corto}</span>`;
+  return html`<div class="curso-selector" ref=${ref}>
+    <button class="curso-boton" onClick=${() => setAbierto(!abierto)} aria-expanded=${abierto} aria-haspopup="menu">
+      ${chip(CURSO)}<span style="flex:1"><span class="tiny muted" style="display:block">${t('Curso', 'Course')}</span><b>${CURSO.nombre}</b></span><${Icon} name="chevRight" size=${14} />
+    </button>
+    ${abierto && html`<div class="curso-menu" role="menu">
+      ${CURSOS.map((c) => html`<button class=${`curso-opcion ${c.id === CURSO.id ? 'on' : ''}`} role="menuitemradio" aria-checked=${c.id === CURSO.id} onClick=${() => cambiarCurso(c.id)}>
+        ${chip(c)}<span><b>${c.nombre}</b><span class="tiny muted">${c.desc}</span></span></button>`)}
+    </div>`}
+  </div>`;
+}
+
 function Onboarding() {
   const s = getState();
   const [name, setName] = useState(s.profile.name);
@@ -165,11 +190,12 @@ function App() {
   }
   const isDark = resolved === 'dark';
   const brand = html`<a class="brand" href="#/"><span class="brand-mark"><${Logo} size=${38} /></span>
-    <span><span class="brand-name">LunaPy</span><span class="brand-sub">${t('Aprende Python pensando', 'Learn Python by thinking')}</span></span></a>`;
+    <span><span class="brand-name">LunaPy</span><span class="brand-sub">${CURSO.lema}</span></span></a>`;
 
   return html`<div class="app">
     <aside class="sidebar">
       ${brand}
+      <${SelectorCurso} />
       <nav aria-label=${t('Principal', 'Main')}>
         ${NAV.map((n) => html`<a class=${`nav-link ${n.match(route) ? 'active' : ''}`} href=${n.href} aria-current=${n.match(route) ? 'page' : undefined}>
           <${Icon} name=${n.icon} size=${19} /> ${n.label}
@@ -183,7 +209,8 @@ function App() {
         </div>
         <div class="engine-pill" title=${eng.error || ''}>
           <span class=${`dot ${eng.state}`} />
-          ${eng.state === 'ready' ? `Python ${eng.python} · ${t('listo', 'ready')}` : eng.state === 'error' ? t('Python no disponible', 'Python unavailable') : t('Cargando Python…', 'Loading Python…')}
+          ${!PYTHON ? (eng.state === 'error' ? t(`${engine.nombre} no disponible`, `${engine.nombre} unavailable`) : eng.state === 'ready' || eng.state === 'idle' ? engine.etiqueta : t(`Cargando ${engine.nombre}…`, `Loading ${engine.nombre}…`))
+            : eng.state === 'ready' ? `Python ${eng.python} · ${t('listo', 'ready')}` : eng.state === 'error' ? t('Python no disponible', 'Python unavailable') : t('Cargando Python…', 'Loading Python…')}
         </div>
         ${!pwa.online && html`<div class="engine-pill" title=${t('Tu progreso se guarda en este dispositivo', 'Your progress is saved on this device')}><span class="dot offline" /> ${t('Sin conexión · todo sigue funcionando', 'Offline · everything still works')}</div>`}
       </div>

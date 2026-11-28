@@ -8,6 +8,7 @@ import { Hints } from './hints.js';
 import { actions, getState, useStore, currentAttempt } from '../state/store.js';
 import { engine } from '../engine/python.js';
 import { t } from '../lib/i18n.js';
+import { CURSO, QUIEN, PYTHON, WEB } from '../lib/curso.js';
 
 const TYPE_ICON = { predict: 'eye', code: 'code', order: 'list' };
 const VARIANT_ICON = { complete: 'puzzle', fix: 'bug', build: 'pencil' };
@@ -74,7 +75,7 @@ export function PredictActivity({ activity, onComplete }) {
     <${ActivityHeader} activity=${activity} />
     <${RepeatNote} activity=${activity} />
     <${Rich} tag="p" className="statement" text=${activity.prompt} />
-    <div class="code-block"><div class="code-block-head"><${Icon} name="code" size=${14} /> programa.py</div><${CodeView} code=${activity.code} /></div>
+    <div class="code-block"><div class="code-block-head"><${Icon} name="code" size=${14} /> ${PYTHON ? 'programa.py' : CURSO.archivo}</div><${CodeView} code=${activity.code} /></div>
     <div class="options">
       ${shuffledIndices(activity.options.length, activity.id).map((i, pos) => {
         const o = activity.options[i];
@@ -91,14 +92,14 @@ export function PredictActivity({ activity, onComplete }) {
     </div>`}
     ${solved && html`<div class="feedback ok">
       <div class="feedback-title"><${Icon} name="check" size=${16} /> ${wrong.length === 0 ? t('¡Correcto a la primera!', 'Correct, first time!') : t('¡Correcto!', 'Correct!')}</div>
-      <div>${t('Así lo razona Python:', 'This is how Python reasons it:')}</div>
+      <div>${t(`Así lo razona ${QUIEN}:`, `This is how ${QUIEN} reasons it:`)}</div>
       <ol style="margin:6px 0 0;padding-left:20px">${activity.explain.map((e) => html`<li><${Rich} text=${e} /></li>`)}</ol>
     </div>
     <div class="row wrap">
-      <button class="btn" onClick=${() => runner.run(activity.code)}><${Icon} name="play" size=${15} /> ${t('Compruébalo en Python', 'Check it in Python')}</button>
-      <button class="btn" onClick=${() => setShowTrace(!showTrace)}><${Icon} name="footsteps" size=${15} /> ${showTrace ? t('Ocultar la ejecución paso a paso', 'Hide the step-by-step execution') : t('Ver la ejecución paso a paso', 'See the step-by-step execution')}</button>
+      <button class="btn" onClick=${() => runner.run(activity.code)}><${Icon} name="play" size=${15} /> ${t(`Compruébalo en ${QUIEN}`, `Check it in ${QUIEN}`)}</button>
+      ${engine.puedeTrazar && html`<button class="btn" onClick=${() => setShowTrace(!showTrace)}><${Icon} name="footsteps" size=${15} /> ${showTrace ? t('Ocultar la ejecución paso a paso', 'Hide the step-by-step execution') : t('Ver la ejecución paso a paso', 'See the step-by-step execution')}</button>`}
     </div>
-    ${runner.status !== 'idle' && html`<${Console} runner=${runner} title=${t('Salida real de Python', 'Real Python output')} />`}
+    ${runner.status !== 'idle' && html`<${Console} runner=${runner} title=${WEB ? t('Vista previa', 'Preview') : t(`Salida real de ${QUIEN}`, `Real ${QUIEN} output`)} />`}
     ${showTrace && html`<${Tracer} code=${activity.code} />`}`}
   </div>`;
 }
@@ -273,16 +274,16 @@ export function CodeActivity({ activity, onComplete }) {
       : html`
       <div class="editor-wrap" ref=${editorRef}>
         <div class="editor-toolbar">
-          <span class="label"><${Icon} name="code" size=${14} /> ${t('solucion.py', 'solution.py')} <span class="tiny hide-mobile">· <kbd>Ctrl</kbd>+<kbd>${t('Intro', 'Enter')}</kbd> ${t('ejecuta', 'runs')}</span></span>
+          <span class="label"><${Icon} name="code" size=${14} /> ${PYTHON ? t('solucion.py', 'solution.py') : CURSO.archivo} <span class="tiny hide-mobile">· <kbd>Ctrl</kbd>+<kbd>${t('Intro', 'Enter')}</kbd> ${t('ejecuta', 'runs')}</span></span>
           <button class="btn sm" onClick=${restore} title=${t('Restaurar el código inicial', 'Restore the starting code')}><${Icon} name="rotate" size=${14} /> <span class="hide-mobile">${t('Restaurar', 'Restore')}</span></button>
-          <button class="btn sm" onClick=${() => { setTracing(code); mark('Ejecutar'); }} title=${t('Ejecutar paso a paso', 'Run step by step')}><${Icon} name="footsteps" size=${14} /> <span class="hide-mobile">${t('Paso a paso', 'Step by step')}</span></button>
+          ${engine.puedeTrazar && html`<button class="btn sm" onClick=${() => { setTracing(code); mark('Ejecutar'); }} title=${t('Ejecutar paso a paso', 'Run step by step')}><${Icon} name="footsteps" size=${14} /> <span class="hide-mobile">${t('Paso a paso', 'Step by step')}</span></button>`}
           <button class="btn sm run" onClick=${run} disabled=${runner.status === 'running'}><${Icon} name="play" size=${14} /> ${t('Ejecutar', 'Run')}</button>
           <button class="btn sm check" onClick=${check} disabled=${checking}><${Icon} name="check" size=${14} /> ${checking ? t('Comprobando…', 'Checking…') : t('Comprobar', 'Check')}</button>
         </div>
         <${Editor} value=${code} onChange=${(v) => { setCode(v); mark('Programar'); }} onRun=${run} errorLine=${errLine} minLines=${6} label=${`${t('Editor de', 'Editor for')} ${activity.title}`} />
       </div>
       <${EngineLoading} />
-      <div class="small muted">${t(html`<b>Ejecutar</b> prueba tu programa como quieras (si usa input(), la consola te pedirá los datos). <b>Comprobar</b> lo pone a prueba con varios casos, incluidos casos límite.`, html`<b>Run</b> tries your program however you like (if it uses input(), the console will ask you for the values). <b>Check</b> tests it with several cases, including edge cases.`)}</div>
+      <div class="small muted">${WEB ? t(html`<b>Ejecutar</b> muestra tu página en la vista previa. <b>Comprobar</b> revisa que cumple cada requisito del enunciado.`, html`<b>Run</b> shows your page in the preview. <b>Check</b> verifies every requirement in the task.`) : t(html`<b>Ejecutar</b> prueba tu programa como quieras (si usa input(), la consola te pedirá los datos). <b>Comprobar</b> lo pone a prueba con varios casos, incluidos casos límite.`, html`<b>Run</b> tries your program however you like (if it uses input(), the console will ask you for the values). <b>Check</b> tests it with several cases, including edge cases.`)}</div>
       ${runner.status !== 'idle' && html`<${Console} runner=${runner} />`}
       ${runner.error && !result && html`<${ErrorCard} error=${runner.error} />`}
       ${tracing && html`<${Tracer} code=${tracing} />`}
@@ -380,7 +381,7 @@ function OrderStage({ stage, activity, onSolved }) {
     </ol>
     ${!(verdict && verdict.ok) && html`<div class="row wrap">
       <button class="btn primary" onClick=${verify}><${Icon} name="check" size=${15} /> ${t('Comprobar orden', 'Check order')}</button>
-      ${stage.code && html`<button class="btn" onClick=${() => runner.run(order.map((id) => byId[id].text).join('\n'))}><${Icon} name="play" size=${15} /> ${t('Probar este orden en Python', 'Try this order in Python')}</button>`}
+      ${stage.code && html`<button class="btn" onClick=${() => runner.run(order.map((id) => byId[id].text).join('\n'))}><${Icon} name="play" size=${15} /> ${t(`Probar este orden en ${QUIEN}`, `Try this order in ${QUIEN}`)}</button>`}
     </div>`}
     ${verdict && !verdict.ok && html`<div class="feedback info">
       <div class="feedback-title"><${Icon} name="list" size=${15} /> ${t('Hay pasos que dependen de otros que van después', 'Some steps depend on others that come later')}</div>
@@ -388,7 +389,7 @@ function OrderStage({ stage, activity, onSolved }) {
     </div>`}
     ${verdict && verdict.ok && html`<div class="feedback ok"><div class="feedback-title"><${Icon} name="check" size=${15} /> ${t('¡Orden correcto!', 'Correct order!')}</div><${Rich} text=${stage.success} /></div>`}
     ${verdict && verdict.ok && stage.code && runner.status === 'idle' && html`<div><button class="btn run" onClick=${() => runner.run(order.map((id) => byId[id].text).join('\n'))}><${Icon} name="play" size=${15} /> ${t('Ejecuta tu programa', 'Run your program')}</button></div>`}
-    ${runner.status !== 'idle' && html`<${Console} runner=${runner} title=${t('Python real', 'Real Python')} />`}
+    ${runner.status !== 'idle' && html`<${Console} runner=${runner} title=${t(`${QUIEN} real`, `Real ${QUIEN}`)} />`}
     <${ErrorCard} error=${runner.error} compact=${true} />
   </div>`;
 }
@@ -413,7 +414,7 @@ export function OrderActivity({ activity, onComplete }) {
     ${activity.stages.map((st, i) => (i <= stage ? html`<div class="card flat" key=${i}>
       <${OrderStage} stage=${st} activity=${activity} onSolved=${() => done(i)} />
       ${solved.includes(i) && i === stage && i + 1 < activity.stages.length && html`<div style="margin-top:14px">
-        <button class="btn primary" onClick=${() => setStage(i + 1)}>${t('Siguiente: traducir a Python', 'Next: translate to Python')} <${Icon} name="arrowRight" size=${15} /></button></div>`}
+        <button class="btn primary" onClick=${() => setStage(i + 1)}>${t(`Siguiente: traducir a ${CURSO.nombre}`, `Next: translate to ${CURSO.nombre}`)} <${Icon} name="arrowRight" size=${15} /></button></div>`}
     </div>` : null))}
   </div>`;
 }

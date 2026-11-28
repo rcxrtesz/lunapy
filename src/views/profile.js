@@ -10,6 +10,7 @@ import { forzarSubida } from '../lib/sync.js';
 import { CuentaCard } from '../components/cuenta.js';
 import { AVATARES, GENEROS, MAX_DESCRIPCION, imagenAvatar } from '../state/avatares.js';
 import { t, EN, LOCALE } from '../lib/i18n.js';
+import { CURSO } from '../lib/curso.js';
 
 const GOALS = [[20, t('Suave', 'Gentle'), '≈ 10 min'], [30, t('Constante', 'Steady'), '≈ 15 min'], [50, t('Intenso', 'Intense'), '≈ 25 min']];
 
@@ -72,7 +73,7 @@ export function ProfileView() {
         <div class="avatar" title=${avatar.nombre}><img src=${imagenAvatar(avatar.id)} alt=${`Avatar: ${avatar.nombre}`} width="84" height="84" /></div>
         <div style="flex:1;min-width:0">
           <h2 style="margin:0">${s.profile.name || t('Estudiante', 'Student')}</h2>
-          <div class="small muted">${t(`Aprendiendo Python desde el ${since}`, `Learning Python since ${since}`)}</div>
+          <div class="small muted">${t(`Aprendiendo ${CURSO.nombre} desde el ${since}`, `Learning ${CURSO.nombre} since ${since}`)}</div>
           ${s.profile.bio && html`<p class="profile-bio">${s.profile.bio}</p>`}
           <div class="row wrap" style="margin-top:10px;gap:6px">
             ${esCumple && html`<span class="tag accent">🎂 ${t('¡Feliz cumpleaños!', 'Happy birthday!')}</span>`}

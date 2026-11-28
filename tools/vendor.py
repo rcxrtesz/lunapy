@@ -46,6 +46,8 @@ FILES = [
     (f"{JSD}/npm/@fontsource-variable/jetbrains-mono@{FONTS}/files/jetbrains-mono-latin-ext-wght-normal.woff2", "fonts/jetbrains-mono-latin-ext.woff2"),
     (f"{JSD}/npm/@fontsource-variable/inter@{FONTS}/LICENSE", "fonts/LICENSE-inter"),
     (f"{JSD}/npm/@fontsource-variable/jetbrains-mono@{FONTS}/LICENSE", "fonts/LICENSE-jetbrains-mono"),
+    # Compilador de Java de Eclipse (ECJ), para el curso de Java (prototipo) — EPL-2.0
+    ("https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.26.0.jar", "java/ecj-3.26.0.jar"),
 ]
 
 

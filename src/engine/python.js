@@ -6,6 +6,7 @@
 // recibe el aviso de tiempo agotado; los demás esperan al worker nuevo.
 
 import { t, LANG } from '../lib/i18n.js';
+import { CURSO, PYTHON } from '../lib/curso.js';
 
 const TIMEOUTS = { run: 5000, trace: 6000, check: 10000 };
 
@@ -121,6 +122,9 @@ function timeoutResult(op) {
   return { status: 'error', segs: [], error, steps: [] };
 }
 
-export const engine = new PythonEngine();
+// Con otro curso, el motor es el de ese lenguaje (misma interfaz: start, run, check, trace).
+const MOTORES = { js: () => import('./js.js'), web: () => import('./web.js'), java: () => import('./java.js') };
+export const engine = PYTHON ? new PythonEngine() : (await MOTORES[CURSO.motor]()).crearMotor();
+if (PYTHON) Object.assign(engine, { nombre: 'Python', puedeTrazar: true });
 
 export const newSeed = () => Math.floor(Math.random() * 1e9);

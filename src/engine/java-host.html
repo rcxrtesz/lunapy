@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Motor de Java de LunaPy</title>
+<!-- Página invisible que aloja la máquina virtual de Java (CheerpJ) y el compilador ECJ.
+     Vive en un iframe aparte: si un programa se cuelga, la app destruye el iframe y crea otro. -->
+<script src="https://cjrtnc.leaningtech.com/4.2/loader.js"></script>
+<script type="module">
+const padre = window.parent;
+const responder = (m) => padre.postMessage({ motorJava: true, ...m }, location.origin);
+const raiz = '/app' + new URL('../../', location.href).pathname; // CheerpJ ve el servidor en /app/
+const ECJ = `${raiz}vendor/java/ecj-3.26.0.jar`;
+let E = null;
+let n = 0;
+// Los archivos se pasan como texto. (Como bytes, ECJ falla dentro de CheerpJ.)
+const bytes = (s) => s;
+
+// ECJ dentro de CheerpJ falla a veces por dentro (ArrayIndexOutOfBounds en su analizador léxico)
+// las primeras veces que compila; al repetir, funciona. Esos fallos no son errores del código.
+const fallaInterna = (salida) => /ArrayIndexOutOfBoundsException[\s\S]*org\.eclipse\.jdt/.test(salida || '');
+
+async function compilarConReintentos(compilador, ruta, destino) {
+  let salida = '';
+  for (let intento = 0; intento < 4; intento++) {
+    salida = await compilador.compilar(ruta, `${destino}${intento}/`);
+    if (!fallaInterna(salida)) return { salida, dir: `${destino}${intento}/` };
+  }
+  return { salida, dir: `${destino}0/` };
+}
+
+async function arrancar() {
+  await cheerpjInit({ version: 8, status: 'none' });
+  // sinJavadoc: ECJ dentro de CheerpJ falla con algunos comentarios /** */ (ver instrumentar en java.js).
+  const sinJavadoc = (s) => s.replace(/\/\*\*/g, '/* ');
+  const [arranque, ejecutor] = await Promise.all(['Arranque', 'Ejecutor'].map(async (c) => sinJavadoc(await (await fetch(`./java/${c}.java`)).text())));
+  // 1) Arranque (mínimo) con ECJ como programa. 2) Ejecutor con ECJ como biblioteca, desde Arranque.
+  cheerpOSAddStringFile('/str/Arranque.java', bytes(arranque));
+  const rc = await cheerpjRunMain('org.eclipse.jdt.internal.compiler.batch.Main', ECJ, '-8', '-nowarn', '-d', '/files/lunapy/', '/str/Arranque.java');
+  if (rc !== 0) throw new Error('No se pudo preparar el compilador de Java');
+  const lib = await cheerpjRunLibrary(`${ECJ}:/files/lunapy/`);
+  const A = await lib.Arranque;
+  cheerpOSAddStringFile('/str/Ejecutor.java', bytes(ejecutor));
+  let err = '';
+  for (let intento = 0; intento < 4; intento++) {
+    err = await A.compilar('/str/Ejecutor.java', '/files/lunapy/', ECJ);
+    if (!fallaInterna(err)) break;
+  }
+  if (err) throw new Error(`No se pudo preparar el ayudante de Java: ${err}`);
+  E = await lib.Ejecutor;
+}
+
+const listo = arrancar().then(() => responder({ tipo: 'listo' }), (e) => responder({ tipo: 'fallo', mensaje: String(e && e.message || e) }));
+
+window.addEventListener('message', async (ev) => {
+  if (ev.origin !== location.origin || ev.source !== padre || !ev.data || ev.data.motorJava !== true) return;
+  await listo;
+  const { id, code, original, entradas, limite } = ev.data;
+  try {
+    const k = ++n;
+    cheerpOSAddStringFile('/str/Main.java', bytes(code));
+    const { salida: compilacion, dir } = await compilarConReintentos(E, '/str/Main.java', `/files/p${k}-`);
+    if (compilacion) {
+      // Los mensajes se dan sobre el código tal como lo escribió la alumna (sin Ejecutor.tick()).
+      cheerpOSAddStringFile('/str/Main.java', bytes(original));
+      const otra = await compilarConReintentos(E, '/str/Main.java', `/files/e${k}-`);
+      return responder({ id, compilacion: otra.salida || compilacion });
+    }
+    const ejecuciones = [];
+    for (const entrada of entradas) {
+      const r = await E.ejecutar(dir, entrada, limite);
+      const i = r.indexOf('\u0000');
+      ejecuciones.push({ salida: r.slice(0, i), error: r.slice(i + 1) });
+    }
+    responder({ id, ejecuciones });
+  } catch (e) {
+    responder({ id, fallo: String(e && e.message || e) });
+  }
+});
+</script>

@@ -4,6 +4,7 @@ import { Rich } from './common.js';
 import { CodeView, Console, useRunner } from './code.js';
 import { shuffledIndices } from '../lib/highlight.js';
 import { t } from '../lib/i18n.js';
+import { QUIEN, WEB } from '../lib/curso.js';
 
 const KEYS = 'ABCDEFG';
 
@@ -80,9 +81,9 @@ export function Question({ item, onFirstAnswer, label = t('Comprueba tu comprens
       ${msg.text && html`<${Rich} text=${msg.text} />`}
     </div>`}
     ${solved && allowRun && item.code && html`<div style="margin-top:12px" class="stack">
-      ${runner.status === 'idle' ? html`<div><button class="btn sm" onClick=${() => runner.run(item.code)}><${Icon} name="play" size=${14} /> ${t('Compruébalo ejecutando en Python', 'Check it by running it in Python')}</button></div>`
-        : html`<${Console} runner=${runner} title=${t('Salida real de Python', 'Real Python output')} />`}
-      ${runner.error && html`<div class="small muted">${t('Python se ha detenido con', 'Python stopped with')} <code>${runner.error.type}</code>: ${runner.error.title}.</div>`}
+      ${runner.status === 'idle' ? html`<div><button class="btn sm" onClick=${() => runner.run(item.code)}><${Icon} name="play" size=${14} /> ${t(`Compruébalo ejecutando en ${QUIEN}`, `Check it by running it in ${QUIEN}`)}</button></div>`
+        : html`<${Console} runner=${runner} title=${WEB ? t('Vista previa', 'Preview') : t(`Salida real de ${QUIEN}`, `Real ${QUIEN} output`)} />`}
+      ${runner.error && html`<div class="small muted">${t(`${QUIEN} se ha detenido con`, `${QUIEN} stopped with`)} <code>${runner.error.type}</code>: ${runner.error.title}.</div>`}
     </div>`}
   </div>`;
 }

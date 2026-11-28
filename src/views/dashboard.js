@@ -5,6 +5,7 @@ import { useStore, levelInfo, streak, lastDays, today } from '../state/store.js'
 import { dailyMissions, weekly, dueReviews, upcomingReviews, lessonProgress, weakPoints, courseCompleted } from '../state/gamification.js';
 import { MODULES } from '../content/curriculum.js';
 import { t, EN } from '../lib/i18n.js';
+import { CURSO } from '../lib/curso.js';
 
 const DAYS = EN ? ['S', 'M', 'T', 'W', 'T', 'F', 'S'] : ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
 
@@ -128,7 +129,7 @@ export function Dashboard() {
       <div class="card span-6">
         <div class="card-title"><${Icon} name="terminal" /> ${t('Acceso rápido', 'Quick access')}</div>
         <div class="grid quick-grid">
-          <a class="btn" href="#/lab"><${Icon} name="code" size=${16} /> ${t('Laboratorio Python', 'Python Lab')}</a>
+          <a class="btn" href="#/lab"><${Icon} name="code" size=${16} /> ${t(`Laboratorio ${CURSO.nombre}`, `${CURSO.nombre} Lab`)}</a>
           <a class="btn" href="#/desafios"><${Icon} name="target" size=${16} /> ${t('Desafíos', 'Challenges')}</a>
           <a class="btn" href="#/mapa"><${Icon} name="map" size=${16} /> ${t('Mapa de aprendizaje', 'Learning map')}</a>
           <a class="btn" href="#/progreso"><${Icon} name="chart" size=${16} /> ${t('Mi progreso', 'My progress')}</a>

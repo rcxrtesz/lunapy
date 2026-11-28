@@ -1,6 +1,7 @@
 // Registro de lecciones disponibles, en el orden del curso.
 import { LESSONS_M1 } from './module1.js';
 import { PAQUETE, traducir } from './traduccion.js';
+import { PAQUETE_CURSO } from '../lib/curso.js';
 import { LESSON_VARIABLES } from './lesson-variables.js';
 import { LESSON_EXPRESIONES } from './lesson-expresiones.js';
 import { LESSON_ENTRADA } from './lesson-entrada.js';
@@ -52,7 +53,7 @@ const ORIGINAL = [...LESSONS_M1, LESSON_VARIABLES, LESSON_EXPRESIONES, LESSON_EN
 
 // Con la app en inglés, las lecciones ya traducidas sustituyen a las originales (mismo id).
 export const LESSONS_ORIGINAL = Object.fromEntries(ORIGINAL.map((l) => [l.id, l]));
-const ALL = ORIGINAL.map((l) => traducir(l, PAQUETE?.LESSONS_EN));
+const ALL = PAQUETE_CURSO ? PAQUETE_CURSO.LESSONS : ORIGINAL.map((l) => traducir(l, PAQUETE?.LESSONS_EN));
 
 export const LESSONS = Object.fromEntries(ALL.map((l) => [l.id, l]));
 export const LESSON_ORDER = ALL.map((l) => l.id);

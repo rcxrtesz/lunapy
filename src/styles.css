@@ -1041,3 +1041,18 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 .cuenta-mensaje { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); }
 .cuenta-mensaje > div { color: var(--text); }
 .cuenta-mensaje p { margin: 4px 0 0; }
+
+/* ---------- Otros cursos: vista previa de HTML y CSS, selector de curso ---------- */
+.vista-previa { border: 1px solid var(--code-border); border-radius: 12px; overflow: hidden; background: var(--code-bg); }
+.vista-previa-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: .8rem; color: var(--code-text); border-bottom: 1px solid var(--code-border); }
+.vista-previa-head .spacer { flex: 1; }
+.vista-previa-marco { display: block; width: 100%; min-height: 220px; height: 280px; border: 0; background: #fff; resize: vertical; }
+.vista-previa-avisos { margin: 0; padding: 10px 12px; font-size: .8rem; color: #ffcf5c; white-space: pre-wrap; border-top: 1px solid var(--code-border); }
+.curso-selector { position: relative; margin: -6px 0 14px; }
+.curso-boton { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; text-align: left; }
+.curso-boton:hover { border-color: var(--accent); }
+.curso-chip { display: inline-grid; place-items: center; min-width: 38px; height: 26px; padding: 0 6px; border-radius: 8px; color: #fff; font-weight: 800; font-size: .72rem; letter-spacing: .02em; }
+.curso-menu { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-lg, 0 10px 30px rgba(0,0,0,.18)); padding: 6px; }
+.curso-opcion { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.curso-opcion:hover, .curso-opcion.on { background: var(--accent-soft, rgba(127,90,240,.12)); }
+.curso-opcion .tiny { display: block; }

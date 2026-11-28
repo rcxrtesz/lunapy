@@ -3,6 +3,7 @@ import { Icon } from '../lib/icons.js';
 import { inlineCode } from '../lib/highlight.js';
 import { engine } from '../engine/python.js';
 import { t } from '../lib/i18n.js';
+import { PYTHON } from '../lib/curso.js';
 
 /** Texto de contenido con `código` y **negrita**. */
 export function Rich({ text, tag = 'span', className = '' }) {
@@ -114,6 +115,10 @@ export function useEngine() {
 export function EngineLoading() {
   const eng = useEngine();
   if (eng.state === 'ready') return null;
+  if (!PYTHON) {
+    if (eng.state === 'error') return html`<div class="error-card"><h4><${Icon} name="alert" /> ${t(`No se pudo cargar ${engine.nombre}`, `${engine.nombre} could not be loaded`)}</h4><div>${t('Comprueba tu conexión a internet. Detalle:', 'Check your internet connection. Details:')} ${eng.error}</div></div>`;
+    return engine.carga ? html`<div class="loading-line"><span class="spinner" /> ${engine.carga}</div>` : null;
+  }
   if (eng.state === 'error') {
     return html`<div class="error-card"><h4><${Icon} name="alert" /> ${t('No se pudo cargar Python', 'Python could not be loaded')}</h4>
       <div>${t('Comprueba tu conexión a internet: la primera vez se descargan unos 10 MB (Pyodide). Detalle:', 'Check your internet connection: the first time, about 10 MB are downloaded (Pyodide). Details:')} ${eng.error}</div></div>`;

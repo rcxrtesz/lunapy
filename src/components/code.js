@@ -5,6 +5,8 @@ import { engine, newSeed } from '../engine/python.js';
 import { actions } from '../state/store.js';
 import { registrarEjecucion, abrirAsistente } from '../lib/asistente.js';
 import { t } from '../lib/i18n.js';
+import { CURSO, PYTHON, WEB, QUIEN } from '../lib/curso.js';
+import { registrarModos } from '../lib/modos.js';
 
 /** Código de solo lectura con resaltado y marcas de línea. */
 export function CodeView({ code, next = null, prev = null, errLine = null }) {
@@ -33,19 +35,20 @@ export function Editor({ value, onChange, onRun, errorLine = null, minLines = 5,
   useEffect(() => {
     const CM = window.CodeMirror;
     if (!CM || !host.current) return undefined;
+    registrarModos(CM);
     const ed = CM(host.current, {
       value: value || '',
-      mode: 'python',
+      mode: CURSO.modo,
       lineNumbers: true,
-      indentUnit: 4,
-      tabSize: 4,
+      indentUnit: PYTHON || CURSO.id === 'java' ? 4 : 2,
+      tabSize: PYTHON || CURSO.id === 'java' ? 4 : 2,
       smartIndent: true,
       matchBrackets: true,
       autoCloseBrackets: true,
       viewportMargin: Infinity,
       screenReaderLabel: label,
       extraKeys: {
-        Tab: (c) => (c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection('    ', 'end')),
+        Tab: (c) => (c.somethingSelected() ? c.indentSelection('add') : c.replaceSelection(PYTHON || CURSO.id === 'java' ? '    ' : '  ', 'end')),
         'Shift-Tab': (c) => c.indentSelection('subtract'),
         'Ctrl-Enter': () => cbs.current.onRun && cbs.current.onRun(),
         'Cmd-Enter': () => cbs.current.onRun && cbs.current.onRun(),
@@ -102,7 +105,7 @@ export function useRunner({ onRun } = {}) {
   const exec = useCallback(async (code, stdin) => {
     set((s) => ({ ...s, status: 'running', stdin }));
     const res = await engine.run(code, stdin, ctx.current.seed).catch((e) => ({ status: 'error', segs: [], error: { title: t('Error interno', 'Internal error'), explanation: String(e.message), suggestion: '', kind: 'ejecucion', original: '' } }));
-    set({ status: res.status === 'need_input' ? 'input' : res.status === 'error' ? 'error' : 'done', segs: res.segs || [], error: res.error, prompt: res.prompt, stdin });
+    set({ status: res.status === 'need_input' ? 'input' : res.status === 'error' ? 'error' : 'done', segs: res.segs || [], error: res.error, prompt: res.prompt, stdin, preview: res.preview });
     registrarEjecucion(code, res.status === 'error' ? res.error : null); // contexto para el asistente
     return res;
   }, []);
@@ -119,7 +122,22 @@ export function useRunner({ onRun } = {}) {
   return { ...st, run, submit, clear };
 }
 
-export function Console({ runner, title = t('Consola', 'Console'), placeholder = t('Pulsa Ejecutar para ver aquí la salida del programa.', "Press Run to see the program's output here.") }) {
+/** HTML y CSS: la «salida» es la página renderizada, en un iframe sin scripts. */
+function VistaPrevia({ runner }) {
+  const avisos = runner.segs.filter(([k]) => k === 'err').map(([, s]) => s).join('');
+  return html`<div class="vista-previa">
+    <div class="vista-previa-head"><${Icon} name="eye" size=${14} /> ${t('Vista previa', 'Preview')}<span class="spacer" />
+      ${avisos ? html`<span style="color:#ffcf5c">⚠ ${t('Revisa los avisos', 'Check the warnings')}</span>` : html`<span style="color:#3ccf8e">✓ ${t('Página mostrada', 'Page shown')}</span>`}</div>
+    <iframe class="vista-previa-marco" sandbox="" title=${t('Vista previa de tu página', 'Preview of your page')} srcdoc=${runner.preview} />
+    ${avisos && html`<pre class="vista-previa-avisos">${avisos}</pre>`}
+  </div>`;
+}
+
+export function Console(props) {
+  return props.runner.preview != null ? html`<${VistaPrevia} runner=${props.runner} />` : html`<${ConsolaTexto} ...${props} />`;
+}
+
+function ConsolaTexto({ runner, title = t('Consola', 'Console'), placeholder = t('Pulsa Ejecutar para ver aquí la salida del programa.', "Press Run to see the program's output here.") }) {
   const [val, setVal] = useState('');
   const inputRef = useRef(null);
   const bodyRef = useRef(null);
@@ -146,7 +164,7 @@ export function Console({ runner, title = t('Consola', 'Console'), placeholder =
         : runner.segs.map(([k, s]) => html`<span class=${`seg-${k}`}>${s}</span>`)}
     </div>
     ${runner.status === 'input' && html`<form class="console-input" onSubmit=${send}>
-      <input ref=${inputRef} value=${val} onInput=${(e) => setVal(e.target.value)} aria-label=${`${t('Dato para input()', 'Value for input()')}: ${runner.prompt || ''}`} placeholder=${t('Escribe y pulsa Intro', 'Type and press Enter')} />
+      <input ref=${inputRef} value=${val} onInput=${(e) => setVal(e.target.value)} aria-label=${`${PYTHON ? t('Dato para input()', 'Value for input()') : t('Dato para el programa', 'Value for the program')}: ${runner.prompt || ''}`} placeholder=${t('Escribe y pulsa Intro', 'Type and press Enter')} />
       <button class="btn sm" type="submit">${t('Enviar', 'Send')}</button>
     </form>`}
   </div>`;
@@ -164,7 +182,7 @@ export function ErrorCard({ error, compact = false }) {
     ${error.code_line && html`<code style="display:inline-block;margin-bottom:6px">${error.code_line.trim()}</code>`}
     <div>${error.explanation}</div>
     ${error.suggestion && html`<div class="sug"><strong>${t('Qué probar:', 'What to try:')}</strong> ${error.suggestion}</div>`}
-    ${!compact && error.original && html`<div class="orig">${t('Mensaje original de Python', 'Original Python message')} → ${error.original}</div>`}
+    ${!compact && error.original && html`<div class="orig">${t(`Mensaje original de ${PYTHON ? 'Python' : CURSO.nombre}`, `Original ${PYTHON ? 'Python' : CURSO.nombre} message`)} → ${error.original}</div>`}
     ${!compact && html`<button class="btn sm asis-preguntar" onClick=${() => abrirAsistente(t('No entiendo este error. ¿Qué significa y por qué me sale?', "I don't understand this error. What does it mean and why am I getting it?"))}>
       <${Icon} name="chat" size=${14} /> ${t('Pregúntale al asistente', 'Ask the assistant')}</button>`}
   </div>`;

@@ -1,4 +1,6 @@
-// Resaltado ligero de Python para fragmentos de solo lectura.
+// Resaltado ligero de Python para fragmentos de solo lectura (en otros cursos, ver modos.js).
+import { CURSO, PYTHON } from './curso.js';
+import { tokensDe } from './modos.js';
 const KW = new Set(['False', 'None', 'True', 'and', 'as', 'assert', 'break', 'class', 'continue', 'def', 'del', 'elif', 'else', 'except', 'finally', 'for', 'from', 'global', 'if', 'import', 'in', 'is', 'lambda', 'not', 'or', 'pass', 'raise', 'return', 'try', 'while', 'with', 'yield']);
 const BUILTINS = new Set(['print', 'input', 'int', 'float', 'str', 'type', 'len', 'round', 'range', 'list', 'dict', 'abs', 'max', 'min', 'sum', 'bool']);
 
@@ -7,6 +9,7 @@ const TOKEN = /(#.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(___)|(\b\d+(?:\.\
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export function highlightLine(line) {
+  if (!PYTHON) return tokensDe(line, CURSO.id).map(([c, s]) => (c ? `<span class="tk-${c}">${esc(s)}</span>` : esc(s))).join('');
   let out = '';
   let last = 0;
   line.replace(TOKEN, (m, com, str, blank, num, word, op, idx) => {

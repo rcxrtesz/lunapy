@@ -10,6 +10,7 @@ import {
   contextoActual, consultarAsistente, fijarBorrador, abrirAsistente,
 } from '../lib/asistente.js';
 import { t } from '../lib/i18n.js';
+import { CURSO } from '../lib/curso.js';
 
 // ---------- Texto de las respuestas (Markdown sencillo) ----------
 
@@ -137,7 +138,7 @@ export function Chat() {
       ${!mensajes.length && html`<div class="asis-bienvenida">
         <img class="asis-motera" src="./img/kuromi_motera.png" alt="Lunakiri" width="120" height="173" />
         <b>${t('¡Hola! Soy Lunakiri. ¿En qué te ayudo?', "Hi! I'm Lunakiri. How can I help?")}</b>
-        <p class="small muted">${t('Pregúntame cualquier duda de Python: conceptos, errores, ejercicios… Te explico el porqué y te doy pistas sin destriparte las soluciones.', "Ask me anything about Python: concepts, errors, exercises… I'll explain the why and give you hints without spoiling the solutions.")}</p>
+        <p class="small muted">${t(`Pregúntame cualquier duda de ${CURSO.nombre}: conceptos, errores, ejercicios… Te explico el porqué y te doy pistas sin destriparte las soluciones.`, `Ask me anything about ${CURSO.nombre}: concepts, errors, exercises… I'll explain the why and give you hints without spoiling the solutions.`)}</p>
         <div class="asis-sugerencias">${SUGERENCIAS.map((s) => html`<button class="btn sm" onClick=${() => preguntar(s, { conContexto })} disabled=${estado.enviando || !pwa.online}>${s}</button>`)}</div>
       </div>`}
       ${mensajes.map((m, i) => (m.role === 'user'
@@ -192,7 +193,7 @@ export function AsistenteFlotante({ oculto, saludar }) {
 
   if (!estado.abierto) {
     return html`<div class="asis-fab-wrap">
-      ${saludo && html`<div class="asis-saludo" role="status">${t(html`¡Hola! Soy <b>Lunakiri</b> 🌙<br />¿Te ayudo con Python?`, html`Hi! I'm <b>Lunakiri</b> 🌙<br />Can I help you with Python?`)}</div>`}
+      ${saludo && html`<div class="asis-saludo" role="status">${t(html`¡Hola! Soy <b>Lunakiri</b> 🌙<br />¿Te ayudo con ${CURSO.nombre}?`, html`Hi! I'm <b>Lunakiri</b> 🌙<br />Can I help you with ${CURSO.nombre}?`)}</div>`}
       <button class="asis-fab" onClick=${() => { setSaludo(false); abrirAsistente(); }}
         aria-label=${t('Abrir a Lunakiri, la asistente', 'Open Lunakiri, the assistant')} title=${t('Pregunta tus dudas a Lunakiri', 'Ask Lunakiri your questions')}>
         <img src="./img/kuromi_vespa.png" alt="" width="79" height="102" draggable="false" /></button>
