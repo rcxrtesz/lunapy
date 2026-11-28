@@ -17,6 +17,7 @@ VENDOR = os.path.join(ROOT, "vendor")
 PYODIDE = "0.27.7"
 CODEMIRROR = "5.65.16"
 HTM = "3.1.1"
+ACORN = "8.14.0"
 FONTS = "5.3.0"
 JSD = "https://cdn.jsdelivr.net"
 
@@ -46,6 +47,9 @@ FILES = [
     (f"{JSD}/npm/@fontsource-variable/jetbrains-mono@{FONTS}/files/jetbrains-mono-latin-ext-wght-normal.woff2", "fonts/jetbrains-mono-latin-ext.woff2"),
     (f"{JSD}/npm/@fontsource-variable/inter@{FONTS}/LICENSE", "fonts/LICENSE-inter"),
     (f"{JSD}/npm/@fontsource-variable/jetbrains-mono@{FONTS}/LICENSE", "fonts/LICENSE-jetbrains-mono"),
+    # Analizador de JavaScript (Acorn), para el paso a paso de JavaScript — MIT
+    (f"{JSD}/npm/acorn@{ACORN}/dist/acorn.mjs", "acorn/acorn.js"),
+    (f"{JSD}/npm/acorn@{ACORN}/LICENSE", "acorn/LICENSE"),
     # Compilador de Java de Eclipse (ECJ), para el curso de Java (prototipo) — EPL-2.0
     ("https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.26.0.jar", "java/ecj-3.26.0.jar"),
 ]

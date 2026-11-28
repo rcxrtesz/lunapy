@@ -15,13 +15,18 @@ export const CURSOS = [
   { id: 'js', nombre: 'JavaScript', corto: 'JS', motor: 'js', modo: 'luna-js', archivo: 'programa.js', comentario: '//', color: '#d4a017',
     lema: t('Aprende JavaScript pensando', 'Learn JavaScript by thinking'), desc: t('Programación con el lenguaje de la web.', 'Programming with the language of the web.') },
   { id: 'java', nombre: 'Java', corto: 'Java', motor: 'java', modo: 'luna-java', archivo: 'Main.java', comentario: '//', color: '#e76f00',
-    lema: t('Aprende Java pensando', 'Learn Java by thinking'), desc: t('Programación orientada a objetos con Java 8.', 'Object-oriented programming with Java 8.') },
+    lema: t('Aprende Java pensando', 'Learn Java by thinking'), desc: t('Programación orientada a objetos con Java 8.', 'Object-oriented programming with Java 8.'),
+    // Java se ejecuta con CheerpJ, que se descarga de internet: es el único curso que no funciona sin conexión.
+    conexion: t('Necesita conexión a internet', 'Needs an internet connection') },
 ];
 
 const CLAVE = 'lunapy.curso';
 
 function detectar() {
   try {
+    // Páginas que fijan su curso (tests.html → python), sin depender del que esté guardado.
+    const fijo = document.documentElement.dataset.cursoFijo;
+    if (fijo && CURSOS.some((c) => c.id === fijo)) return fijo;
     const q = new URLSearchParams(location.search).get('curso');
     if (q && CURSOS.some((c) => c.id === q)) { localStorage.setItem(CLAVE, q); return q; }
     const g = localStorage.getItem(CLAVE);

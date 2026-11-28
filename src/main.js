@@ -115,9 +115,10 @@ function SelectorCurso() {
     <button class="curso-boton" onClick=${() => setAbierto(!abierto)} aria-expanded=${abierto} aria-haspopup="menu">
       ${chip(CURSO)}<span style="flex:1"><span class="tiny muted" style="display:block">${t('Curso', 'Course')}</span><b>${CURSO.nombre}</b></span><${Icon} name="chevRight" size=${14} />
     </button>
+    ${CURSO.conexion && html`<div class="tiny aviso-conexion" style="margin:6px 4px 0"><${Icon} name="alert" size=${12} /> ${t('Java necesita conexión a internet para compilar y ejecutar.', 'Java needs an internet connection to compile and run.')}</div>`}
     ${abierto && html`<div class="curso-menu" role="menu">
       ${CURSOS.map((c) => html`<button class=${`curso-opcion ${c.id === CURSO.id ? 'on' : ''}`} role="menuitemradio" aria-checked=${c.id === CURSO.id} onClick=${() => cambiarCurso(c.id)}>
-        ${chip(c)}<span><b>${c.nombre}</b><span class="tiny muted">${c.desc}</span></span></button>`)}
+        ${chip(c)}<span><b>${c.nombre}</b><span class="tiny muted">${c.desc}</span>${c.conexion && html`<span class="tiny aviso-conexion"><${Icon} name="alert" size=${11} /> ${c.conexion}</span>`}</span></button>`)}
     </div>`}
   </div>`;
 }
@@ -212,6 +213,7 @@ function App() {
           ${!PYTHON ? (eng.state === 'error' ? t(`${engine.nombre} no disponible`, `${engine.nombre} unavailable`) : eng.state === 'ready' || eng.state === 'idle' ? engine.etiqueta : t(`Cargando ${engine.nombre}…`, `Loading ${engine.nombre}…`))
             : eng.state === 'ready' ? `Python ${eng.python} · ${t('listo', 'ready')}` : eng.state === 'error' ? t('Python no disponible', 'Python unavailable') : t('Cargando Python…', 'Loading Python…')}
         </div>
+        ${!pwa.online && CURSO.conexion && html`<div class="error-card" role="alert" style="margin:0;padding:10px 12px;font-size:.8rem"><b>${t('Sin conexión', 'Offline')}</b>: ${t('el curso de Java no puede ejecutar código hasta que vuelva internet. La teoría y las preguntas sí funcionan.', "the Java course can't run code until you're back online. Theory and questions still work.")}</div>`}
         ${!pwa.online && html`<div class="engine-pill" title=${t('Tu progreso se guarda en este dispositivo', 'Your progress is saved on this device')}><span class="dot offline" /> ${t('Sin conexión · todo sigue funcionando', 'Offline · everything still works')}</div>`}
       </div>
     </aside>

@@ -1056,3 +1056,10 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 .curso-opcion { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .curso-opcion:hover, .curso-opcion.on { background: var(--accent-soft, rgba(127,90,240,.12)); }
 .curso-opcion .tiny { display: block; }
+.arbol-dom { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: .78rem; }
+.nodo-dom { padding: 2px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nodo-dom.texto { color: var(--muted, #6b7280); font-style: italic; }
+.nodo-dom.nuevo { background: var(--accent-soft); font-weight: 700; }
+.tracer-side .vista-previa-marco { height: 200px; min-height: 160px; }
+.aviso-conexion { display: flex; align-items: center; gap: 4px; color: #b45309; font-weight: 600; margin-top: 2px; }
+[data-theme="dark"] .aviso-conexion { color: #fbbf24; }

@@ -9,6 +9,8 @@
 //   }
 import { t } from '../lib/i18n.js';
 import { MotorBase, revisarCodigo } from './comprobar.js';
+import { trazaHTML, trazaCSS } from './web-traza.js';
+import { CURSO } from '../lib/curso.js';
 
 const VACIOS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr', '!doctype']);
 const OPCIONALES = new Set(['li', 'p', 'td', 'th', 'tr', 'option', 'html', 'head', 'body', 'tbody', 'thead']);
@@ -79,6 +81,11 @@ function comprobarRegla(doc, r) {
 class MotorWeb extends MotorBase {
   constructor() {
     super({ nombre: 'HTML/CSS', etiqueta: t('Navegador · listo', 'Browser · ready'), carga: '' });
+    this.puedeTrazar = true;
+  }
+
+  trace(code) {
+    return Promise.resolve(CURSO.id === 'css' ? trazaCSS(code) : trazaHTML(code));
   }
 
   run(code) {

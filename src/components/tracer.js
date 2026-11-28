@@ -4,6 +4,7 @@ import { CodeView, ErrorCard } from './code.js';
 import { engine, newSeed } from '../engine/python.js';
 import { EngineLoading } from './common.js';
 import { t } from '../lib/i18n.js';
+import { QUIEN, PYTHON } from '../lib/curso.js';
 
 // Visualizador paso a paso. Los pasos proceden de sys.settrace en Python real:
 // cada paso es el estado JUSTO ANTES de ejecutar su línea.
@@ -35,7 +36,7 @@ function narrate(steps, i, code) {
     return parts.join(' ');
   }
   const prev = steps[i - 1];
-  parts.push(`${t('Python ha ejecutado la línea', 'Python ran line')} ${prev.line}: <code>${esc(lines[prev.line - 1]?.trim() || '')}</code>.`);
+  parts.push(`${t(`${QUIEN} ha ejecutado la línea`, `${QUIEN} ran line`)} ${prev.line}: <code>${esc(lines[prev.line - 1]?.trim() || '')}</code>.`);
   const before = varsOf(prev);
   const after = varsOf(step);
   after.forEach((v, key) => {
@@ -44,13 +45,70 @@ function narrate(steps, i, code) {
     else if (b.repr !== v.repr) parts.push(t(`<b>${esc(v.name)}</b> cambia de <code>${esc(b.repr)}</code> a <code>${esc(v.repr)}</code>.`, `<b>${esc(v.name)}</b> changes from <code>${esc(b.repr)}</code> to <code>${esc(v.repr)}</code>.`));
   });
   if (step.out > prev.out) parts.push(t('Ha aparecido texto nuevo en la consola.', 'New text has appeared in the console.'));
-  if (step.error) parts.push(`<span style="color:var(--err)">${t('Python se detiene', 'Python stops')}: ${esc(step.error.title)}.</span>`);
+  if (step.error) parts.push(`<span style="color:var(--err)">${t(`${QUIEN} se detiene`, `${QUIEN} stops`)}: ${esc(step.error.title)}.</span>`);
   else if (step.end) parts.push(t('<b>El programa ha terminado.</b>', '<b>The program has finished.</b>'));
   else parts.push(`${t('Siguiente: línea', 'Next: line')} ${step.line}.`);
   return parts.join(' ');
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** Controles comunes (reiniciar, atrás, siguiente, auto, barra). */
+function Controles({ i, setI, last, playing, setPlaying }) {
+  const atEnd = i === last;
+  return html`<div class="tracer-controls" role="toolbar" aria-label=${t('Controles del visualizador', 'Visualiser controls')}>
+    <button class="btn sm" onClick=${() => { setI(0); setPlaying(false); }} disabled=${i === 0} title=${t('Reiniciar', 'Restart')} aria-label=${t('Reiniciar', 'Restart')}><${Icon} name="skipBack" size=${15} /></button>
+    <button class="btn sm" onClick=${() => setI(Math.max(0, i - 1))} disabled=${i === 0} aria-label=${t('Paso anterior', 'Previous step')}><${Icon} name="stepBack" size=${15} /> ${t('Atrás', 'Back')}</button>
+    <button class="btn sm primary" onClick=${() => setI(Math.min(last, i + 1))} disabled=${atEnd} aria-label=${t('Paso siguiente', 'Next step')}>${t('Siguiente', 'Next')} <${Icon} name="stepFwd" size=${15} /></button>
+    <button class="btn sm" onClick=${() => { if (atEnd) setI(0); setPlaying(!playing); }} aria-label=${playing ? t('Pausar', 'Pause') : t('Reproducir', 'Play')}>
+      <${Icon} name=${playing ? 'x' : 'play'} size=${14} /> ${playing ? t('Pausa', 'Pause') : 'Auto'}</button>
+    <input type="range" min="0" max=${last} value=${i} onInput=${(e) => setI(Number(e.target.value))} aria-label=${t('Posición en la ejecución', 'Position in the execution')} />
+    <span class="step-count">${t(`Paso ${i} de ${last}`, `Step ${i} of ${last}`)}</span>
+  </div>`;
+}
+
+/** Paso a paso de HTML (construcción del árbol) y de CSS (reglas aplicadas una a una). */
+function TrazaWeb({ code, data, i, setI, playing, setPlaying }) {
+  const steps = data.steps;
+  const last = steps.length - 1;
+  const step = steps[i] || steps[last];
+  const css = data.modo === 'css';
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); setI(Math.min(last, i + 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setI(Math.max(0, i - 1)); }
+  };
+  return html`<div class="stack" style="gap:12px" onKeyDown=${onKey}>
+    <div class="tracer">
+      <div class="code-block">
+        <div class="code-block-head"><${Icon} name="footsteps" size=${14} /> ${css ? t('Reglas aplicadas paso a paso', 'Rules applied step by step') : t('Así construye el navegador la página', 'How the browser builds the page')} <span class="spacer" />
+          <span class="tiny">${t('← → para moverte', '← → to move')}</span></div>
+        <${CodeView} code=${code} next=${step.line || null} />
+        <${Controles} i=${i} setI=${setI} last=${last} playing=${playing} setPlaying=${setPlaying} />
+      </div>
+      <div class="tracer-side">
+        ${!css && html`<div class="memory">
+          <div class="memory-head"><${Icon} name="layers" size=${14} /> ${t('Árbol de la página (DOM)', 'Page tree (DOM)')}</div>
+          <div class="memory-body arbol-dom">
+            ${step.tree && step.tree.length ? step.tree.map((n) => html`<div class=${`nodo-dom ${n.nuevo ? 'nuevo' : ''} ${n.esTexto ? 'texto' : ''}`} style=${{ paddingLeft: `${n.prof * 14}px` }}>${n.texto}</div>`)
+              : html`<span class="faint small">${t('Todavía no hay nada.', 'Nothing yet.')}</span>`}
+          </div>
+        </div>`}
+        ${css && step.regla && html`<div class="memory">
+          <div class="memory-head"><${Icon} name="target" size=${14} /> ${t('Regla aplicada', 'Rule applied')}</div>
+          <div class="memory-body">
+            <div class="var-row new"><span class="mem-name">${step.regla.selector}</span><span class="mem-type">${step.regla.elegidos} ${t('elegidos', 'selected')}</span></div>
+            ${step.regla.decls.map((d) => html`<div class="var-row"><span class="mem-value">${d}</span></div>`)}
+          </div>
+        </div>`}
+        <div class="vista-previa">
+          <div class="vista-previa-head"><${Icon} name="eye" size=${14} /> ${t('Vista previa', 'Preview')}</div>
+          <iframe class="vista-previa-marco" sandbox="" title=${t('Vista previa del paso', 'Preview of the step')} srcdoc=${step.html} />
+        </div>
+      </div>
+    </div>
+    <div class="narration" aria-live="polite" dangerouslySetInnerHTML=${{ __html: step.desc }} />
+  </div>`;
+}
 
 export function Tracer({ code, autoStart = true, onFinish }) {
   const [data, setData] = useState(null);
@@ -90,6 +148,7 @@ export function Tracer({ code, autoStart = true, onFinish }) {
 
   if (!data) return html`<div class="card flat"><${EngineLoading} />${engine.state === 'ready' && html`<div class="loading-line"><span class="spinner" /> ${t('Preparando la visualización…', 'Preparing the visualisation…')}</div>`}</div>`;
 
+  if (data.tipo === 'web') return html`<${TrazaWeb} code=${code} data=${data} i=${i} setI=${setI} playing=${playing} setPlaying=${setPlaying} />`;
   const steps = data.steps || [];
   // Sin pasos (p. ej. se agotó el tiempo dentro de una operación muy larga): no hay nada que recorrer.
   if (!steps.length) {
@@ -163,7 +222,7 @@ export function Tracer({ code, autoStart = true, onFinish }) {
         </div>
       </div>
     </div>
-    <div class="narration" aria-live="polite" dangerouslySetInnerHTML=${{ __html: needInput ? t('El programa ha llegado a <code>input()</code> y espera que escribas un dato en la consola.', 'The program has reached <code>input()</code> and is waiting for you to type a value in the console.') : narrate(steps, i, code) }} />
+    <div class="narration" aria-live="polite" dangerouslySetInnerHTML=${{ __html: needInput ? (PYTHON ? t('El programa ha llegado a <code>input()</code> y espera que escribas un dato en la consola.', 'The program has reached <code>input()</code> and is waiting for you to type a value in the console.') : t('El programa ha llegado a <code>prompt()</code> y espera que escribas un dato en la consola.', 'The program has reached <code>prompt()</code> and is waiting for you to type a value in the console.')) : narrate(steps, i, code) }} />
     ${data.status === 'trace_limit' && atEnd && html`<div class="callout warn"><span class="callout-icon"><${Icon} name="alert" /></span><div>${t(`El programa tiene más de ${data.limit} pasos: mostramos solo los primeros. ¿Hay un bucle que no termina?`, `The program has more than ${data.limit} steps: only the first ones are shown. Is there a loop that never ends?`)}</div></div>`}
     ${step && step.error && html`<${ErrorCard} error=${step.error} />`}
   </div>`;

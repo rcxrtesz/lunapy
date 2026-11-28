@@ -2,6 +2,7 @@
 // con límite de tiempo. Los errores se explican en el idioma de la app, como en Python.
 import { t } from '../lib/i18n.js';
 import { MotorBase, revisarCodigo, evaluarCasos } from './comprobar.js';
+import { instrumentarJS } from './js-traza.js';
 
 const LIMITE_MS = 4000;
 
@@ -47,19 +48,41 @@ export function explicarErrorJS(e, code) {
 class MotorJS extends MotorBase {
   constructor() {
     super({ nombre: 'JavaScript', etiqueta: t('JavaScript · listo', 'JavaScript · ready'), carga: '' });
+    this.puedeTrazar = true;
   }
 
-  _ejecutar(code, stdin) {
+  /** original: el código tal como lo escribió la alumna (para explicar errores si se ha instrumentado). */
+  _ejecutar(code, stdin, { traza = false, original = code } = {}) {
     return new Promise((resolve) => {
       const w = new Worker(new URL('./js-worker.js', import.meta.url));
       const timer = setTimeout(() => { w.terminate(); resolve({ status: 'error', segs: [], error: { name: 'Timeout' } }); }, LIMITE_MS);
       w.onmessage = (e) => { clearTimeout(timer); w.terminate(); resolve(e.data); };
       w.onerror = (e) => { clearTimeout(timer); w.terminate(); e.preventDefault(); resolve({ status: 'error', segs: [], error: { name: 'SyntaxError', message: e.message.replace(/^Uncaught \w+: /, ''), line: null } }); };
-      w.postMessage({ code, stdin });
-    }).then((r) => (r.status === 'error' ? { ...r, error: explicarErrorJS(r.error, code) } : r));
+      w.postMessage({ code, stdin, traza, principal: t('Programa principal', 'Main program') });
+    }).then((r) => {
+      if (r.status !== 'error') return r;
+      const error = explicarErrorJS(r.error, original);
+      if (r.steps && r.steps.length) r.steps[r.steps.length - 1].error = error;
+      return { ...r, error, steps: r.steps || [] };
+    });
   }
 
   run(code, stdin = []) { return this._enCola(() => this._ejecutar(code, stdin)); }
+
+  /** Paso a paso: mismo formato que el de Python (steps con line, frames y out). */
+  trace(code, stdin = []) {
+    return this._enCola(async () => {
+      let instrumentado;
+      try {
+        instrumentado = instrumentarJS(code);
+      } catch {
+        // Código que no se puede analizar: se ejecuta tal cual para dar el error de JavaScript.
+        const r = await this._ejecutar(code, stdin);
+        return { ...r, steps: [] };
+      }
+      return this._ejecutar(instrumentado, stdin, { traza: true, original: code });
+    });
+  }
 
   check(code, spec) {
     return this._enCola(async () => {
