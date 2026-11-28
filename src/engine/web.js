@@ -115,6 +115,16 @@ function comprobarRegla(doc, r) {
   if (els.length < min) return false;
   if (r.max != null && els.length > r.max) return false;
   const objetivo = els.length ? els : [];
+  // enFila: todos los elementos elegidos están a la misma altura (uno al lado del otro).
+  // (misma fila = sus franjas verticales se solapan, aunque tengan alturas distintas)
+  if (r.enFila) {
+    const a = els.length > 1 && els[0].getBoundingClientRect();
+    if (!a || !els.every((e) => { const b = e.getBoundingClientRect(); return b.top < a.bottom - 1 && b.bottom > a.top + 1 && (e === els[0] || b.left >= a.left); })) return false;
+  }
+  // enColumna: cada elemento está por debajo del anterior.
+  if (r.enColumna && !(els.length > 1 && els.every((e, i) => i === 0 || e.getBoundingClientRect().top >= els[i - 1].getBoundingClientRect().bottom - 1))) return false;
+  // columnas: número de columnas de una rejilla (grid).
+  if (r.columnas != null && !objetivo.some((e) => doc.defaultView.getComputedStyle(e).getPropertyValue('grid-template-columns').split(/\s+(?![^(]*\))/).filter(Boolean).length === r.columnas)) return false;
   // ancho / alto: tamaño REAL de la caja en la página (borde incluido), en píxeles.
   if (r.ancho != null && !objetivo.some((e) => Math.round(e.getBoundingClientRect().width) === r.ancho)) return false;
   if (r.alto != null && !objetivo.some((e) => Math.round(e.getBoundingClientRect().height) === r.alto)) return false;
