@@ -11,9 +11,8 @@ La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema
 2. ~~Crear el subdominio.~~ **Hecho el 28/11/2026**: `moonix.lunadev.es`, apuntando a la misma carpeta que la app actual (`www/lunapy`). Misma app, misma base de datos y mismas cuentas, sin duplicar archivos.
 3. ~~Certificado SSL.~~ **Hecho el 28/11/2026** (Let's Encrypt) para `moonix.lunadev.es` y también para `lunapy.lunadev.es`, que no lo tenía. Las dos funcionan por https.
 4. ~~Desplegar en el subdominio.~~ No hace falta: el subdominio sirve la carpeta `www/lunapy`. Ventaja añadida: los subdominios **no pasan por el Varnish** de Dinahosting, que en `lunadev.es/lunapy` guarda los archivos unos minutos y retrasa las actualizaciones de la app.
-5. **Pendiente — redirección 301** de `lunapy.lunadev.es` y `lunadev.es/lunapy` a `moonix.lunadev.es` (regla en `.htaccess` según `%{HTTP_HOST}` y la ruta). Antes de activarla:
-   - El progreso de quien entra **como invitada** se guarda en el navegador y es distinto en cada dirección: al redirigir no se ve en la nueva. Quien tiene cuenta no pierde nada (se sincroniza). Avisar a los compañeros de que inicien sesión, o añadir una forma de llevarse el progreso de invitada.
-   - Cambiar `url_app` en `api/config.php` del servidor a `https://moonix.lunadev.es/` (lo edita la usuaria: tiene contraseñas), para que los enlaces de los correos apunten a la dirección nueva.
+5. ~~Redirección.~~ **Hecha el 28/11/2026, desde la propia app** (`src/lib/mudanza.js`): en `lunapy.lunadev.es` y `lunadev.es/lunapy`, la app empaqueta el progreso de ese navegador y salta a `moonix.lunadev.es`, que lo fusiona. Comprobado en producción con un progreso real (472 XP). No es una 301 del servidor a propósito: las invitadas perderían su progreso, la app instalada no podría actualizarse y la API dejaría de sincronizar. `?sinmudanza` abre la dirección antigua sin saltar.
+   - **Pendiente (lo hace la usuaria):** cambiar `url_app` en `api/config.php` del servidor a `https://moonix.lunadev.es/`, para que los enlaces de los correos apunten a la dirección nueva.
 6. Comprobar después que la app instalada se actualiza bien y que la sesión y la sincronización siguen funcionando.
 
 > Publicar o tocar el hosting solo con confirmación expresa.
