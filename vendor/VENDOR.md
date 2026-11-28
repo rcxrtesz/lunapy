@@ -1,6 +1,6 @@
 # Dependencias incluidas (vendor/)
 
-Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que LunaPy funcione sin conexión.
+Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que Moonix funcione sin conexión.
 
 | Archivo | Tamaño | SHA-256 | Origen |
 |---|---|---|---|

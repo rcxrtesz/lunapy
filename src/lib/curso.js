@@ -5,7 +5,7 @@
 // identificadores propios, así que no se mezclan.
 import { t } from './i18n.js';
 
-export const CURSOS = [
+const TODOS = [
   { id: 'python', nombre: 'Python', corto: 'Py', motor: 'python', modo: 'python', archivo: 'solucion.py', comentario: '#', color: '#3776ab',
     lema: t('Aprende Python pensando', 'Learn Python by thinking'), desc: t('Programación desde cero con Python real.', 'Programming from scratch with real Python.') },
   { id: 'html', nombre: 'HTML', corto: 'HTML', motor: 'web', modo: 'luna-html', archivo: 'index.html', comentario: '<!--', color: '#e34f26',
@@ -20,22 +20,29 @@ export const CURSOS = [
     conexion: t('Necesita conexión a internet', 'Needs an internet connection') },
 ];
 
+// Cursos publicados (los que salen en el selector). JavaScript y Java están en preparación:
+// solo se pueden abrir en local con ?curso=js / ?curso=java (ver BACKLOG.md).
+const EN_PREPARACION = new Set(['js', 'java']);
+const LOCAL = (() => { try { return ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname); } catch { return false; } })();
+export const CURSOS = TODOS.filter((c) => !EN_PREPARACION.has(c.id));
+const DISPONIBLES = LOCAL ? TODOS : CURSOS;
+
 const CLAVE = 'lunapy.curso';
 
 function detectar() {
   try {
     // Páginas que fijan su curso (tests.html → python), sin depender del que esté guardado.
     const fijo = document.documentElement.dataset.cursoFijo;
-    if (fijo && CURSOS.some((c) => c.id === fijo)) return fijo;
+    if (fijo && TODOS.some((c) => c.id === fijo)) return fijo;
     const q = new URLSearchParams(location.search).get('curso');
-    if (q && CURSOS.some((c) => c.id === q)) { localStorage.setItem(CLAVE, q); return q; }
+    if (q && DISPONIBLES.some((c) => c.id === q)) { localStorage.setItem(CLAVE, q); return q; }
     const g = localStorage.getItem(CLAVE);
-    if (CURSOS.some((c) => c.id === g)) return g;
+    if (DISPONIBLES.some((c) => c.id === g)) return g;
   } catch { /* sin almacenamiento */ }
   return 'python';
 }
 
-export const CURSO = CURSOS.find((c) => c.id === detectar());
+export const CURSO = TODOS.find((c) => c.id === detectar());
 export const PYTHON = CURSO.id === 'python';
 /** Quién ejecuta el código, para los textos: «Compruébalo en ${QUIEN}». */
 export const QUIEN = { python: 'Python', html: t('el navegador', 'the browser'), css: t('el navegador', 'the browser'), js: 'JavaScript', java: 'Java' }[CURSO.id];
@@ -43,7 +50,7 @@ export const WEB = CURSO.motor === 'web';
 
 /** Cambia de curso y recarga la app con el contenido y el motor del nuevo curso. */
 export function cambiarCurso(id) {
-  if (id === CURSO.id || !CURSOS.some((c) => c.id === id)) return;
+  if (id === CURSO.id || !DISPONIBLES.some((c) => c.id === id)) return;
   try { localStorage.setItem(CLAVE, id); } catch { /* sin almacenamiento */ }
   const url = new URL(location.href);
   url.searchParams.delete('curso');
