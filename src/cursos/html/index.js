@@ -6,8 +6,9 @@
 // después texto, enlaces y multimedia; la estructura semántica cuando ya hay contenido que
 // organizar; y tablas y formularios al final, porque combinan todo lo anterior.
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
+import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2 };
 
 export const MODULES = [
   {
@@ -25,7 +26,13 @@ export const MODULES = [
     id: 'html-m2', num: 2, title: 'Texto con significado', book: ['MDN · Headings and paragraphs · Emphasis · Lists · Advanced text'], cisco: '',
     objectives: ['Organizar el texto con títulos y párrafos', 'Distinguir énfasis de importancia', 'Usar los tres tipos de lista', 'Marcar citas, código y abreviaturas'],
     prerequisites: ['Módulo 1'],
-    lessons: [{ title: 'Títulos y párrafos: la jerarquía' }, { title: 'Énfasis e importancia' }, { title: 'Listas' }, { title: 'Citas, código y otros textos' }, { title: 'Reto: marca una carta' }],
+    lessons: [
+      { id: 'html-titulos', title: 'Títulos y párrafos: la jerarquía' },
+      { id: 'html-enfasis', title: 'Énfasis e importancia' },
+      { id: 'html-listas', title: 'Listas' },
+      { id: 'html-texto-avanzado', title: 'Citas, código y otros textos' },
+      { title: 'Reto del módulo: marca una carta', challenge: 'html-reto-carta' },
+    ],
   },
   {
     id: 'html-m3', num: 3, title: 'Enlaces, imágenes y multimedia', book: ['MDN · Creating links · HTML images · Video and audio'], cisco: '',
@@ -59,9 +66,9 @@ export const MODULES = [
   },
 ];
 
-export const LESSONS = [...LESSONS_M1];
-export const ACTIVITIES = { ...ACTIVITIES_M1 };
-export const REVIEW_ITEMS = [...REVIEW_M1];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2];
 
 export const MAPA = {
   intro: 'Siete módulos para pasar de no saber qué es una etiqueta a construir tu propia página. Sigue el itinerario de HTML de MDN Web Docs, completado con web.dev y The Odin Project.',
