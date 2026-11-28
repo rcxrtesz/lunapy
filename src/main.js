@@ -21,6 +21,7 @@ import { initPWA, usePWA, applyUpdate } from './lib/pwa.js';
 import { initSync, useSync, estadoSync as getSyncEstado } from './lib/sync.js';
 import { ocultarSplash, useSplashFuera } from './lib/splash.js';
 import { FormularioEntrar, PantallaEnlace } from './components/cuenta.js';
+import { ElegirUsuario } from './components/comunidad.js';
 import { SelectorIdioma } from './components/appearance.js';
 import { imagenAvatar } from './state/avatares.js';
 import { t, LANG } from './lib/i18n.js';
@@ -246,6 +247,7 @@ function App() {
     </nav>
     ${enlace ? html`<${PantallaEnlace} tipo=${enlace[1]} token=${enlace[2]} alTerminar=${terminarEnlace} key=${enlace[2]} />`
       : puerta ? html`<${Bienvenida} alEntrar=${() => setPuerta(false)} />` : !s.profile.onboarded && html`<${Onboarding} />`}
+    <${ElegirUsuario} visible=${!enlace && !puerta && s.profile.onboarded && splashFuera} />
     ${pwa.updateReady && html`<div class="update-banner" role="status">
       <${Icon} name="sparkle" size=${18} />
       <span>${t('Hay una versión nueva de Moonix.', 'A new version of Moonix is available.')}</span>
