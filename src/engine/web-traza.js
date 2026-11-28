@@ -132,7 +132,19 @@ function reglasCSS(css) {
   return out;
 }
 
-export function trazaCSS(code) {
+/**
+ * pagina: si se da, `code` es solo el CSS y se aplica a esa página (curso de CSS); las líneas
+ * de cada paso son las del CSS. Si no, `code` es un documento con un <style> dentro.
+ */
+export function trazaCSS(code, pagina) {
+  if (pagina) {
+    const estilo = '<style>\n';
+    const doc0 = /<\/head>/i.test(pagina) ? pagina.replace(/<\/head>/i, `${estilo}${code}\n</style>\n</head>`) : `${estilo}${code}\n</style>\n${pagina}`;
+    const r = trazaCSS(doc0);
+    const desplazamiento = doc0.slice(0, doc0.indexOf(estilo) + estilo.length).split('\n').length - 1;
+    r.steps.forEach((s) => { if (s.line) s.line -= desplazamiento; });
+    return r;
+  }
   const m = /<style[^>]*>([\s\S]*?)<\/style>/i.exec(code);
   if (!m) return trazaHTML(code);
   const base = m.index + m[0].indexOf('>') + 1;

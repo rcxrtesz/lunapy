@@ -108,33 +108,86 @@ function comprobarRegla(doc, r) {
   return true;
 }
 
+/** Página + CSS: el CSS se inserta en un <style> al final del <head> (o al principio, si no hay head). */
+export function componer(css, pagina) {
+  if (!pagina) return css;
+  const estilo = `<style>\n${css}\n</style>`;
+  return /<\/head>/i.test(pagina) ? pagina.replace(/<\/head>/i, `${estilo}\n</head>`) : `${estilo}\n${pagina}`;
+}
+
+/** Avisos didácticos de CSS: llaves sin cerrar, declaraciones sin «:» y propiedades o valores que el navegador no entiende. */
+export function avisosCSS(css) {
+  const avisos = [];
+  const limpio = css.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '));
+  const lineaDe = (i) => limpio.slice(0, i).split('\n').length;
+  let prof = 0;
+  let inicio = 0;
+  for (let i = 0; i < limpio.length; i++) {
+    const c = limpio[i];
+    if (c === '{') { prof++; inicio = i + 1; continue; }
+    if (c === '}') {
+      if (prof === 0) { avisos.push(t(`Línea ${lineaDe(i)}: esta «}» no cierra nada. ¿Falta la «{» después de algún selector?`, `Line ${lineaDe(i)}: this «}» closes nothing. Is a «{» missing after a selector?`)); continue; }
+      prof--;
+      revisarBloque(limpio.slice(inicio, i), inicio);
+      inicio = i + 1;
+    }
+  }
+  if (prof > 0) avisos.push(t(`Falta cerrar una llave «}» (hay ${prof} sin cerrar).`, `A closing brace «}» is missing (${prof} left open).`));
+  function revisarBloque(texto, base) {
+    if (texto.includes('{')) return; // bloques anidados (@media): se revisan por dentro
+    let pos = 0;
+    for (const trozo of texto.split(';')) {
+      const decl = trozo.trim();
+      const at = base + pos + trozo.indexOf(decl);
+      pos += trozo.length + 1;
+      if (!decl) continue;
+      const k = decl.indexOf(':');
+      if (k < 0) { avisos.push(t(`Línea ${lineaDe(at)}: «${decl}» no tiene «:». ¿Falta un punto y coma en la línea anterior?`, `Line ${lineaDe(at)}: «${decl}» has no «:». Is a semicolon missing on the previous line?`)); continue; }
+      const prop = decl.slice(0, k).trim().toLowerCase();
+      const valor = decl.slice(k + 1).replace(/!important\s*$/i, '').trim();
+      if (prop.startsWith('--') || typeof CSS === 'undefined' || !CSS.supports) continue;
+      if (!CSS.supports(prop, 'inherit')) { avisos.push(t(`Línea ${lineaDe(at)}: «${prop}» no es una propiedad de CSS. ¿Está bien escrita?`, `Line ${lineaDe(at)}: «${prop}» is not a CSS property. Is it spelt correctly?`)); continue; }
+      if (valor.includes(':')) {
+        const antes = valor.split(/\s+/)[0];
+        avisos.push(t(`Línea ${lineaDe(at)}: parece que falta un «;» después de «${antes}». Sin él, el navegador junta dos declaraciones y no entiende ninguna.`, `Line ${lineaDe(at)}: a «;» seems to be missing after «${antes}». Without it, the browser merges two declarations and understands neither.`));
+        continue;
+      }
+      if (valor && !/var\(/.test(valor) && !CSS.supports(prop, valor)) avisos.push(t(`Línea ${lineaDe(at)}: «${valor}» no es un valor válido para «${prop}». El navegador ignora esta declaración.`, `Line ${lineaDe(at)}: «${valor}» is not a valid value for «${prop}». The browser ignores this declaration.`));
+    }
+  }
+  return avisos;
+}
+
 class MotorWeb extends MotorBase {
   constructor() {
     super({ nombre: 'HTML/CSS', etiqueta: t('Navegador · listo', 'Browser · ready'), carga: '' });
     this.puedeTrazar = true;
   }
 
-  trace(code) {
-    return Promise.resolve(CURSO.id === 'css' ? trazaCSS(code) : trazaHTML(code));
+  // Curso de CSS: el código es solo CSS y la página HTML llega aparte (pagina). Sin página,
+  // el código es un documento completo (curso de HTML, o CSS escrito dentro de <style>).
+  trace(code, _stdin, _seed, { pagina } = {}) {
+    return Promise.resolve(CURSO.id === 'css' || pagina ? trazaCSS(code, pagina) : trazaHTML(code));
   }
 
-  run(code) {
-    const avisos = avisosHTML(code);
-    return Promise.resolve({ status: 'done', preview: code, segs: avisos.length ? [['err', avisos.map((a) => `⚠ ${a}`).join('\n') + '\n']] : [] });
+  run(code, _stdin, _seed, { pagina } = {}) {
+    const avisos = pagina ? avisosCSS(code) : avisosHTML(code);
+    return Promise.resolve({ status: 'done', preview: componer(code, pagina), segs: avisos.length ? [['err', avisos.map((a) => `⚠ ${a}`).join('\n') + '\n']] : [] });
   }
 
   check(code, spec) {
     return this._enCola(async () => {
       const previo = revisarCodigo(code, spec);
       if (previo) return previo;
-      const f = await cargar(code);
+      const avisosDe = (c) => (spec.pagina ? avisosCSS(c) : avisosHTML(c));
+      const f = await cargar(componer(code, spec.pagina));
       try {
         const doc = f.contentDocument;
         const casos = spec.dom.map((r) => ({ label: r.label, ok: comprobarRegla(doc, r), regla: r }));
         const fallo = casos.find((c) => !c.ok);
         if (fallo) {
           const mis = (spec.misconceptions || []).find((m) => doc.querySelector(m.selector));
-          const avisos = avisosHTML(code);
+          const avisos = avisosDe(code);
           return {
             status: 'fail', category: mis ? 'comprension' : fallo.regla.category || 'logica',
             title: mis ? mis.title : t('La página todavía no cumple lo que se pide', "The page doesn't meet the requirements yet"),
@@ -144,7 +197,7 @@ class MotorWeb extends MotorBase {
         }
         const lista = casos.map(({ label, ok }) => ({ label, ok }));
         // sinAvisos: la página no debe tener ningún aviso de la Vista previa (aunque el navegador la repare).
-        const avisos = spec.sinAvisos ? avisosHTML(code) : [];
+        const avisos = spec.sinAvisos ? avisosDe(code) : [];
         if (avisos.length) return { status: 'fail', category: 'comprension', title: t('La página funciona, pero tiene avisos', 'The page works, but it has warnings'), message: `${t('Corrige estos avisos de la Vista previa:', 'Fix these Preview warnings:')}\n\n- ${avisos.join('\n- ')}`, cases: lista };
         const regla = revisarReglas(code, spec, lista);
         if (regla) return regla;

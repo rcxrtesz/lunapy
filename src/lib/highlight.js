@@ -8,8 +8,9 @@ const TOKEN = /(#.*$)|("(?:[^"\\]|\\.)*"?|'(?:[^'\\]|\\.)*'?)|(___)|(\b\d+(?:\.\
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export function highlightLine(line) {
-  if (!PYTHON) return tokensDe(line, CURSO.id).map(([c, s]) => (c ? `<span class="tk-${c}">${esc(s)}</span>` : esc(s))).join('');
+/** lang: lenguaje del fragmento (por defecto, el del curso). */
+export function highlightLine(line, lang = PYTHON ? 'python' : CURSO.id) {
+  if (lang !== 'python') return tokensDe(line, lang === 'java' || lang === 'js' || lang === 'css' || lang === 'html' ? lang : 'js').map(([c, s]) => (c ? `<span class="tk-${c}">${esc(s)}</span>` : esc(s))).join('');
   let out = '';
   let last = 0;
   line.replace(TOKEN, (m, com, str, blank, num, word, op, idx) => {

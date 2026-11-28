@@ -110,7 +110,7 @@ function TrazaWeb({ code, data, i, setI, playing, setPlaying }) {
   </div>`;
 }
 
-export function Tracer({ code, autoStart = true, onFinish }) {
+export function Tracer({ code, pagina, autoStart = true, onFinish }) {
   const [data, setData] = useState(null);
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -120,7 +120,7 @@ export function Tracer({ code, autoStart = true, onFinish }) {
   const finished = useRef(false);
 
   const load = async (input) => {
-    const res = await engine.trace(code, input, seed.current);
+    const res = await engine.trace(code, input, seed.current, { pagina });
     setData(res);
     return res;
   };

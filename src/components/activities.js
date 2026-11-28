@@ -1,7 +1,7 @@
 import { html, useEffect, useMemo, useRef, useState } from '../lib/ui.js';
 import { Icon } from '../lib/icons.js';
 import { Rich, Paragraphs, Difficulty, CATEGORY, toast, EngineLoading } from './common.js';
-import { CodeView, Editor, Console, ErrorCard, useRunner } from './code.js';
+import { CodeView, Editor, Console, ErrorCard, useRunner, PaginaFija } from './code.js';
 import { highlightLine as highlight, shuffledIndices } from '../lib/highlight.js';
 import { Tracer } from './tracer.js';
 import { Hints } from './hints.js';
@@ -53,7 +53,7 @@ export function PredictActivity({ activity, onComplete }) {
   const [picked, setPicked] = useState([]);
   const [solved, setSolved] = useState(false);
   const [showTrace, setShowTrace] = useState(false);
-  const runner = useRunner();
+  const runner = useRunner({ pagina: activity.pagina });
 
   const choose = (i) => {
     if (solved || picked.includes(i)) return;
@@ -75,6 +75,7 @@ export function PredictActivity({ activity, onComplete }) {
     <${ActivityHeader} activity=${activity} />
     <${RepeatNote} activity=${activity} />
     <${Rich} tag="p" className="statement" text=${activity.prompt} />
+    <${PaginaFija} pagina=${activity.pagina} abierta=${true} />
     <div class="code-block"><div class="code-block-head"><${Icon} name="code" size=${14} /> ${PYTHON ? 'programa.py' : CURSO.archivo}</div><${CodeView} code=${activity.code} /></div>
     <div class="options">
       ${shuffledIndices(activity.options.length, activity.id).map((i, pos) => {
@@ -100,7 +101,7 @@ export function PredictActivity({ activity, onComplete }) {
       ${engine.puedeTrazar && html`<button class="btn" onClick=${() => setShowTrace(!showTrace)}><${Icon} name="footsteps" size=${15} /> ${showTrace ? t('Ocultar la ejecución paso a paso', 'Hide the step-by-step execution') : t('Ver la ejecución paso a paso', 'See the step-by-step execution')}</button>`}
     </div>
     ${runner.status !== 'idle' && html`<${Console} runner=${runner} title=${WEB ? t('Vista previa', 'Preview') : t(`Salida real de ${QUIEN}`, `Real ${QUIEN} output`)} />`}
-    ${showTrace && html`<${Tracer} code=${activity.code} />`}`}
+    ${showTrace && html`<${Tracer} code=${activity.code} pagina=${activity.pagina} />`}`}
   </div>`;
 }
 
@@ -201,7 +202,7 @@ export function CodeActivity({ activity, onComplete }) {
   const [passed, setPassed] = useState(false); // superada en esta visita
   const [improving, setImproving] = useState(false); // tenía sugerencias y se está puliendo
   const editorRef = useRef(null);
-  const runner = useRunner();
+  const runner = useRunner({ pagina: activity.pagina });
   const mark = (p) => setReached((r) => (r.has(p) ? r : new Set([...r, p])));
 
   useEffect(() => {
@@ -265,6 +266,7 @@ export function CodeActivity({ activity, onComplete }) {
     ${activity.variant === 'build' && html`<${PhaseBar} reached=${reached} />`}
     <${RepeatNote} activity=${activity} />
     <div class="statement"><${Paragraphs} text=${activity.statement} /></div>
+    <${PaginaFija} pagina=${activity.pagina} abierta=${true} />
     ${activity.expected && html`<div><div class="small muted" style="margin-bottom:4px">${t('Salida esperada:', 'Expected output:')}</div><div class="expected-output">${activity.expected}</div></div>`}
     ${activity.note && html`<div class="small muted"><${Rich} text=${activity.note} /></div>`}
 
@@ -286,7 +288,7 @@ export function CodeActivity({ activity, onComplete }) {
       <div class="small muted">${WEB ? t(html`<b>Ejecutar</b> muestra tu página en la vista previa. <b>Comprobar</b> revisa que cumple cada requisito del enunciado.`, html`<b>Run</b> shows your page in the preview. <b>Check</b> verifies every requirement in the task.`) : t(html`<b>Ejecutar</b> prueba tu programa como quieras (si usa input(), la consola te pedirá los datos). <b>Comprobar</b> lo pone a prueba con varios casos, incluidos casos límite.`, html`<b>Run</b> tries your program however you like (if it uses input(), the console will ask you for the values). <b>Check</b> tests it with several cases, including edge cases.`)}</div>
       ${runner.status !== 'idle' && html`<${Console} runner=${runner} />`}
       ${runner.error && !result && html`<${ErrorCard} error=${runner.error} />`}
-      ${tracing && html`<${Tracer} code=${tracing} />`}
+      ${tracing && html`<${Tracer} code=${tracing} pagina=${activity.pagina} />`}
       ${result && html`<div class=${`result ${result.status === 'pass' ? 'pass' : cat ? cat.tone : 'fail'}`} role="status">
         <div class="result-title"><${Icon} name=${cat ? cat.icon : 'info'} size=${18} /> ${result.title}
           ${cat && html`<span class=${`tag ${result.status === 'pass' ? 'ok' : result.category === 'sintaxis' || result.category === 'incompleto' ? 'warn' : result.category === 'comprension' ? 'info' : 'err'}`}>${cat.label}</span>`}</div>

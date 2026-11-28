@@ -18,7 +18,7 @@ const METODO = EN
 function Block({ b }) {
   switch (b.type) {
     case 'p': return html`<${Rich} tag="p" text=${b.text} />`;
-    case 'code': return b.run ? html`<${RunnableCode} code=${b.code} title=${b.title} caption=${b.caption} />`
+    case 'code': return b.run ? html`<${RunnableCode} code=${b.code} title=${b.title} caption=${b.caption} pagina=${b.pagina} />`
       : html`<div><div class="code-block"><${CodeView} code=${b.code} /></div>${b.caption && html`<div class="small muted" style="margin-top:6px">${b.caption}</div>`}</div>`;
     case 'diagram': return html`<div>
       <div class="mem-diagram">${b.vars.map((v) => html`<div class="mem-row"><span class="mem-name">${v.name}</span><span class="mem-arrow">→</span><span class="mem-value">${v.value}</span><span class="mem-type">${v.type}</span></div>`)}</div>
@@ -30,7 +30,7 @@ function Block({ b }) {
       <div class="more-body"><ul>${b.items.map((i) => html`<li><${Rich} text=${i} /></li>`)}</ul></div></details>`;
     case 'check': return html`<${Question} item=${b} onFirstAnswer=${(ok) => { const xp = actions.answerCheck(b.id, b.concept, ok, { prediction: !!b.code }); if (xp) toast({ icon: 'zap', title: `+${xp} XP`, text: t('Pregunta de comprensión', 'Comprehension question'), duration: 2200 }); }} />`;
     case 'classify': return html`<${Classify} block=${b} onFirstAnswer=${(ok) => actions.answerCheck(b.id, b.concept, ok)} />`;
-    case 'trace': return html`<${Tracer} code=${b.code} />`;
+    case 'trace': return html`<${Tracer} code=${b.code} pagina=${b.pagina} />`;
     default: return null;
   }
 }

@@ -17,7 +17,7 @@ export function Question({ item, onFirstAnswer, label = t('Comprueba tu comprens
   const [tries, setTries] = useState(0);
   const [solved, setSolved] = useState(false);
   const [msg, setMsg] = useState(null);
-  const runner = useRunner();
+  const runner = useRunner({ pagina: item.pagina });
 
   const first = (correct) => { if (tries === 0 && onFirstAnswer) onFirstAnswer(correct); };
 

@@ -9,7 +9,7 @@ import { CURSO, PYTHON, WEB, QUIEN } from '../lib/curso.js';
 import { registrarModos } from '../lib/modos.js';
 
 /** Código de solo lectura con resaltado y marcas de línea. */
-export function CodeView({ code, next = null, prev = null, errLine = null }) {
+export function CodeView({ code, next = null, prev = null, errLine = null, lang }) {
   const lines = code.split('\n');
   return html`<pre class="code-pre"><code>${lines.map((ln, i) => {
     const n = i + 1;
@@ -17,7 +17,7 @@ export function CodeView({ code, next = null, prev = null, errLine = null }) {
     return html`<div class=${`code-line ${cls}`} key=${n}>
       <span class="marker">${n === next ? '➜' : ''}</span>
       <span class="ln">${n}</span>
-      <span class="lc" dangerouslySetInnerHTML=${{ __html: highlightLine(ln) || ' ' }} />
+      <span class="lc" dangerouslySetInnerHTML=${{ __html: highlightLine(ln, lang) || ' ' }} />
     </div>`;
   })}</code></pre>`;
 }
@@ -25,7 +25,7 @@ export function CodeView({ code, next = null, prev = null, errLine = null }) {
 /** Editor real (CodeMirror 5): resaltado, sangría automática, números de línea. */
 const LONG_PROGRAM = 300; // líneas a partir de las cuales el editor deja de dibujar todo el documento
 
-export function Editor({ value, onChange, onRun, errorLine = null, minLines = 5, label = t('Editor de código', 'Code editor') }) {
+export function Editor({ value, onChange, onRun, errorLine = null, minLines = 5, label = t('Editor de código', 'Code editor'), modo = CURSO.modo }) {
   const host = useRef(null);
   const cm = useRef(null);
   const cbs = useRef({});
@@ -38,7 +38,7 @@ export function Editor({ value, onChange, onRun, errorLine = null, minLines = 5,
     registrarModos(CM);
     const ed = CM(host.current, {
       value: value || '',
-      mode: CURSO.modo,
+      mode: modo,
       lineNumbers: true,
       indentUnit: PYTHON || CURSO.id === 'java' ? 4 : 2,
       tabSize: PYTHON || CURSO.id === 'java' ? 4 : 2,
@@ -98,17 +98,17 @@ export function Editor({ value, onChange, onRun, errorLine = null, minLines = 5,
  * la consola lo solicita y el programa se vuelve a ejecutar desde el principio
  * con todos los datos introducidos (misma semilla aleatoria, misma salida).
  */
-export function useRunner({ onRun } = {}) {
+export function useRunner({ onRun, pagina } = {}) {
   const [st, set] = useState({ status: 'idle', segs: [], error: null, prompt: null, stdin: [] });
   const ctx = useRef({ code: '', seed: 0 });
 
   const exec = useCallback(async (code, stdin) => {
     set((s) => ({ ...s, status: 'running', stdin }));
-    const res = await engine.run(code, stdin, ctx.current.seed).catch((e) => ({ status: 'error', segs: [], error: { title: t('Error interno', 'Internal error'), explanation: String(e.message), suggestion: '', kind: 'ejecucion', original: '' } }));
+    const res = await engine.run(code, stdin, ctx.current.seed, { pagina }).catch((e) => ({ status: 'error', segs: [], error: { title: t('Error interno', 'Internal error'), explanation: String(e.message), suggestion: '', kind: 'ejecucion', original: '' } }));
     set({ status: res.status === 'need_input' ? 'input' : res.status === 'error' ? 'error' : 'done', segs: res.segs || [], error: res.error, prompt: res.prompt, stdin, preview: res.preview });
     registrarEjecucion(code, res.status === 'error' ? res.error : null); // contexto para el asistente
     return res;
-  }, []);
+  }, [pagina]);
 
   const run = useCallback((code) => {
     ctx.current = { code, seed: newSeed() };
@@ -189,10 +189,20 @@ export function ErrorCard({ error, compact = false }) {
 }
 
 /** Bloque de código de la lección: editable y ejecutable con Python real. */
-export function RunnableCode({ code: initial, title, caption }) {
+/** Curso de CSS: la página HTML a la que se aplica el CSS, en solo lectura. */
+export function PaginaFija({ pagina, abierta = false }) {
+  if (!pagina) return null;
+  return html`<details class="more pagina-fija" open=${abierta}>
+    <summary><span class="chev"><${Icon} name="chevRight" size=${14} /></span> ${t('La página HTML a la que se aplica tu CSS', 'The HTML page your CSS applies to')} <span class="tiny muted">· index.html · ${t('solo lectura', 'read-only')}</span></summary>
+    <div class="code-block" style="margin-top:8px"><${CodeView} code=${pagina} lang="html" /></div>
+  </details>`;
+}
+
+export function RunnableCode({ code: initial, title, caption, pagina }) {
   const [code, setCode] = useState(initial);
-  const runner = useRunner();
+  const runner = useRunner({ pagina });
   return html`<div class="stack" style="gap:10px">
+    <${PaginaFija} pagina=${pagina} />
     <div class="editor-wrap">
       <div class="editor-toolbar">
         <span class="label"><${Icon} name="code" size=${14} /> ${title || t('Pruébalo', 'Try it')} · <span class="tiny">${t('editable', 'editable')}</span></span>
