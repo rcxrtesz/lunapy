@@ -17,6 +17,17 @@ AddType font/woff2 .woff2
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
+# Mudanza a https://moonix.lunadev.es/: en las direcciones antiguas (lunapy.lunadev.es y
+# lunadev.es/lunapy) la página principal se sustituye por mudanza.html, que se lleva el progreso
+# de ese navegador y salta a la nueva. No es una redirección 301 a propósito: con ella se
+# perdería el progreso guardado en el navegador. La API, los archivos y el service worker siguen
+# respondiendo aquí para no romper las apps ya instaladas. ?sinmudanza abre la app antigua.
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP_HOST} ^(lunapy\.lunadev\.es|(www\.)?lunadev\.es)$ [NC]
+  RewriteCond %{QUERY_STRING} !(^|&)sinmudanza
+  RewriteRule ^(index\.html)?$ mudanza.html [L]
+</IfModule>
+
 <IfModule mod_headers.c>
   # Los archivos de la app (todo salvo vendor/) deben comprobarse siempre: así llegan las
   # actualizaciones. OJO: el Varnish de Dinahosting (lunadev.es/…) ignora estas cabeceras y

@@ -53,7 +53,13 @@ export async function direccionDeMudanza() {
 export async function mudarseSiHaceFalta() {
   if (!esDireccionAntigua()) return false;
   let destino = DESTINO;
-  try { destino = await direccionDeMudanza(); } catch { /* sin compresión: se muda igualmente */ }
+  try {
+    // Solo la primera vez se lleva el progreso; después basta con saltar (lo mismo hace mudanza.html).
+    if (!localStorage.getItem('lunapy.mudado')) {
+      destino = await direccionDeMudanza();
+      localStorage.setItem('lunapy.mudado', String(Date.now()));
+    }
+  } catch { /* sin compresión: se muda igualmente */ }
   location.replace(destino);
   return true;
 }

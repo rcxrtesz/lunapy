@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Moonix se ha mudado</title>
+  <!-- Sin JavaScript: a los 5 segundos va a la dirección nueva (sin el progreso guardado). -->
+  <noscript><meta http-equiv="refresh" content="5;url=https://moonix.lunadev.es/"></noscript>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #1a1325; color: #f3e8ff; text-align: center; }
+    main { padding: 24px; max-width: 420px; }
+    h1 { font-size: 1.5rem; margin: 0 0 8px; }
+    p { color: #c4b5fd; line-height: 1.5; }
+    a { color: #f0abfc; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Moonix se ha mudado</h1>
+    <p id="estado">Llevándonos tu progreso a la nueva dirección…</p>
+    <p><a id="enlace" href="https://moonix.lunadev.es/">moonix.lunadev.es</a></p>
+  </main>
+  <script>
+    // Página que el servidor sirve en las direcciones antiguas (lunapy.lunadev.es y
+    // lunadev.es/lunapy) en lugar de la app (ver .htaccess). Se lleva el progreso guardado
+    // en ESTE navegador, quita la app vieja (service worker y su caché) para que las próximas
+    // visitas vengan siempre aquí, y salta a la dirección nueva, que lo recibe y lo fusiona
+    // (src/lib/mudanza.js, ruta #/mudanza?d=…). El progreso va tras «#»: no llega al servidor.
+    (async () => {
+      const DESTINO = 'https://moonix.lunadev.es/';
+      let url = DESTINO;
+      try {
+        const raw = localStorage.getItem('lunapy.v1');
+        // Ya mudado otra vez: solo se salta (el progreso ya está en la dirección nueva).
+        if (raw && window.CompressionStream && !localStorage.getItem('lunapy.mudado')) {
+          const { dayOffset, ...estado } = JSON.parse(raw);
+          const texto = JSON.stringify({ v: 1, estado });
+          const flujo = new Blob([texto]).stream().pipeThrough(new CompressionStream('gzip'));
+          const bytes = new Uint8Array(await new Response(flujo).arrayBuffer());
+          let s = '';
+          for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+          url = `${DESTINO}#/mudanza?d=${btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')}`;
+          localStorage.setItem('lunapy.mudado', String(Date.now()));
+        }
+      } catch { /* sin progreso legible: se va sin él */ }
+      try {
+        const regs = await navigator.serviceWorker?.getRegistrations?.() || [];
+        await Promise.all(regs.map((r) => r.unregister()));
+        const claves = await caches?.keys?.() || [];
+        await Promise.all(claves.filter((k) => k.startsWith('lunapy-')).map((k) => caches.delete(k)));
+      } catch { /* sin service worker */ }
+      document.getElementById('enlace').href = url;
+      location.replace(url);
+    })();
+  </script>
+</body>
+</html>
