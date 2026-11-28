@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "d6b85b6a21e4";
+self.LUNAPY_VERSION = "23362c61c705";
 self.LUNAPY_ASSETS = [
   "./",
   "./icons/apple-touch-icon.png",
@@ -150,6 +150,7 @@ self.LUNAPY_ASSETS = [
   "./src/lib/i18n.js",
   "./src/lib/icons.js",
   "./src/lib/modos.js",
+  "./src/lib/mudanza.js",
   "./src/lib/pwa.js",
   "./src/lib/splash.js",
   "./src/lib/sync.js",

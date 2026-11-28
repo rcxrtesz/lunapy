@@ -23,6 +23,7 @@ import { FormularioEntrar, PantallaEnlace } from './components/cuenta.js';
 import { SelectorIdioma } from './components/appearance.js';
 import { imagenAvatar } from './state/avatares.js';
 import { t, LANG } from './lib/i18n.js';
+import { mudarseSiHaceFalta, recibirMudanza } from './lib/mudanza.js';
 import { CURSO, CURSOS, PYTHON, cambiarCurso } from './lib/curso.js';
 
 const NAV = [
@@ -251,10 +252,18 @@ function App() {
   </div>`;
 }
 
+// ---------- Mudanza a moonix.lunadev.es ----------
+// En una dirección antigua, la app salta a la nueva llevándose el progreso (ver lib/mudanza.js)
+// y no arranca nada más aquí. En la nueva, recoge el progreso que llega.
+const MUDANDOSE = await mudarseSiHaceFalta();
+const MUDANZA = MUDANDOSE ? null : await recibirMudanza();
+
 // ---------- Servicios globales ----------
-engine.start(); // Python se carga en segundo plano desde el primer momento
-initPWA(); // app instalable y sin conexión
-initSync(); // cuenta: sincroniza el progreso entre dispositivos
+if (!MUDANDOSE) {
+  engine.start(); // Python se carga en segundo plano desde el primer momento
+  initPWA(); // app instalable y sin conexión
+  initSync(); // cuenta: sincroniza el progreso entre dispositivos
+}
 
 // Kuromi pasa a ser el color predeterminado: quien seguía con el de antes (índigo) cambia una sola vez.
 try {
@@ -287,4 +296,8 @@ setInterval(() => {
 }, 15000);
 
 
-render(html`<${ErrorBoundary} scope=${t('aplicación', 'app')}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
+if (!MUDANDOSE) {
+  render(html`<${ErrorBoundary} scope=${t('aplicación', 'app')}><${App} /></${ErrorBoundary}>`, document.getElementById('app'));
+  if (MUDANZA === 'ok') toast({ icon: 'sparkle', title: t('¡Bienvenida a la nueva dirección de Moonix!', 'Welcome to Moonix’s new address!'), text: t('Tu progreso se ha venido contigo. Si tenías cuenta, inicia sesión de nuevo en el Perfil.', 'Your progress came with you. If you had an account, sign in again from your Profile.'), duration: 8000 });
+  if (MUDANZA === 'error') toast({ icon: 'alert', title: t('No se pudo traer tu progreso', "Your progress couldn't be brought over"), text: t('Si tienes cuenta, inicia sesión y se recuperará. Si no, abre lunapy.lunadev.es/?sinmudanza, exporta una copia en el Perfil e impórtala aquí.', 'If you have an account, sign in and it will be restored. Otherwise, open lunapy.lunadev.es/?sinmudanza, export a backup from your Profile and import it here.'), duration: 10000 });
+}
