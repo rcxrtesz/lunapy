@@ -4,11 +4,13 @@
 //   spec = {
 //     blanks: true,
 //     dom: [{ label, selector, min, max, text, textIncludes, attr, attrValue,
-//             style: { color: 'rebeccapurple' }, msg, category }],
+//             style: { color: 'rebeccapurple' }, msg, category }   // o { doctype: true, … }
+//     ],
 //     misconceptions: [{ selector, title, msg }],   // si existe, se avisa
+//     must: [{ re, msg, title, category }],         // reglas sobre el código escrito (tras pasar el DOM)
 //   }
 import { t } from '../lib/i18n.js';
-import { MotorBase, revisarCodigo } from './comprobar.js';
+import { MotorBase, revisarCodigo, revisarReglas } from './comprobar.js';
 import { trazaHTML, trazaCSS } from './web-traza.js';
 import { CURSO } from '../lib/curso.js';
 
@@ -58,6 +60,7 @@ function calculado(doc, prop, valor) {
 }
 
 function comprobarRegla(doc, r) {
+  if (r.doctype) return !!doc.doctype && doc.doctype.name.toLowerCase() === 'html' && doc.compatMode === 'CSS1Compat';
   const els = [...doc.querySelectorAll(r.selector)];
   const min = r.min ?? 1;
   if (els.length < min) return false;
@@ -112,7 +115,10 @@ class MotorWeb extends MotorBase {
             case: fallo.label, cases: casos.map(({ label, ok }) => ({ label, ok })),
           };
         }
-        return { status: 'pass', category: 'correcto', title: t('¡Correcto! La página cumple todos los requisitos', 'Correct! The page meets every requirement'), message: '', cases: casos.map(({ label, ok }) => ({ label, ok })) };
+        const lista = casos.map(({ label, ok }) => ({ label, ok }));
+        const regla = revisarReglas(code, spec, lista);
+        if (regla) return regla;
+        return { status: 'pass', category: 'correcto', title: t('¡Correcto! La página cumple todos los requisitos', 'Correct! The page meets every requirement'), message: '', cases: lista };
       } finally {
         f.remove();
       }

@@ -23,7 +23,7 @@ export function revisarCodigo(code, spec) {
 }
 
 /** Con todos los casos superados: reglas sobre el propio código (por ejemplo, «calcula a partir de edad»). */
-function revisarReglas(code, spec, casos) {
+export function revisarReglas(code, spec, casos) {
   for (const r of spec.must || []) {
     if (!new RegExp(r.re, r.flags || '').test(code)) {
       return { status: 'fail', category: r.category || 'comprension', title: r.title || t('Revisa qué pide el enunciado', 'Check what the task asks for'), message: r.msg, cases: casos };

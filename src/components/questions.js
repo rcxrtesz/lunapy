@@ -112,16 +112,16 @@ export function Classify({ block, onFirstAnswer }) {
           <code>${it.text}</code>
           ${st && html`<${Icon} name=${st === 'ok' ? 'check' : 'x'} size=${16} />`}
           <div class="seg" role="group" aria-label=${t(`¿Es válido ${it.text}?`, `Is ${it.text} valid?`)}>
-            <button class=${a === true ? 'on' : ''} onClick=${() => set(i, true)} disabled=${a !== undefined}>${t('Válido', 'Valid')}</button>
-            <button class=${a === false ? 'on' : ''} onClick=${() => set(i, false)} disabled=${a !== undefined}>${t('No válido', 'Not valid')}</button>
+            <button class=${a === true ? 'on' : ''} onClick=${() => set(i, true)} disabled=${a !== undefined}>${block.labels ? block.labels[0] : t('Válido', 'Valid')}</button>
+            <button class=${a === false ? 'on' : ''} onClick=${() => set(i, false)} disabled=${a !== undefined}>${block.labels ? block.labels[1] : t('No válido', 'Not valid')}</button>
           </div>
-          ${a !== undefined && html`<span class="why">${it.valid ? t('Válido. ', 'Valid. ') : t('No válido. ', 'Not valid. ')}${it.why}</span>`}
+          ${a !== undefined && html`<span class="why">${it.valid ? (block.labels ? `${block.labels[0]}. ` : t('Válido. ', 'Valid. ')) : (block.labels ? `${block.labels[1]}. ` : t('No válido. ', 'Not valid. '))}${it.why}</span>`}
         </div>`;
       })}
     </div>
     ${done === block.items.length && html`<div class=${`feedback ${right === done ? 'ok' : 'info'}`}>
       <div class="feedback-title">${right}/${done} ${t('correctas', 'correct')}</div>
-      ${right === done ? t('Dominas las reglas de los nombres.', "You've mastered the naming rules.") : t('Repasa las reglas de los nombres en el desplegable de arriba.', 'Go over the naming rules in the drop-down above.')}
+      ${right === done ? (block.okText || t('Dominas las reglas de los nombres.', "You've mastered the naming rules.")) : (block.failText || t('Repasa las reglas de los nombres en el desplegable de arriba.', 'Go over the naming rules in the drop-down above.'))}
     </div>`}
   </div>`;
 }
