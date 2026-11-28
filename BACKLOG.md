@@ -2,7 +2,7 @@
 
 Tareas acordadas que se harán más adelante (no están en curso).
 
-## Renombrar la app a «Moonix» y llevarla a su propio subdominio
+## ✅ Renombrar la app a «Moonix» y llevarla a su propio subdominio (terminado el 28/11/2026)
 *Añadida el 28/11/2026.*
 
 La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema **«Aprende a programar pensando»**.
@@ -12,7 +12,7 @@ La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema
 3. ~~Certificado SSL.~~ **Hecho el 28/11/2026** (Let's Encrypt) para `moonix.lunadev.es` y también para `lunapy.lunadev.es`, que no lo tenía. Las dos funcionan por https.
 4. ~~Desplegar en el subdominio.~~ No hace falta: el subdominio sirve la carpeta `www/lunapy`. Ventaja añadida: los subdominios **no pasan por el Varnish** de Dinahosting, que en `lunadev.es/lunapy` guarda los archivos unos minutos y retrasa las actualizaciones de la app.
 5. ~~Redirección.~~ **Hecha el 28/11/2026, desde la propia app** (`src/lib/mudanza.js`): en `lunapy.lunadev.es` y `lunadev.es/lunapy`, la app empaqueta el progreso de ese navegador y salta a `moonix.lunadev.es`, que lo fusiona. Comprobado en producción con un progreso real (472 XP). No es una 301 del servidor a propósito: las invitadas perderían su progreso, la app instalada no podría actualizarse y la API dejaría de sincronizar. `?sinmudanza` abre la dirección antigua sin saltar.
-   - **Pendiente (lo hace la usuaria):** cambiar `url_app` en `api/config.php` del servidor a `https://moonix.lunadev.es/`, para que los enlaces de los correos apunten a la dirección nueva.
+   - ~~`url_app` en `api/config.php` del servidor~~ → `https://moonix.lunadev.es/` (**hecho el 28/11/2026**; copia del anterior en `~/copias-config/config.php.antes-moonix`). Los enlaces de los correos ya apuntan a la dirección nueva.
 6. Comprobar después que la app instalada se actualiza bien y que la sesión y la sincronización siguen funcionando.
 
 > Publicar o tocar el hosting solo con confirmación expresa.
