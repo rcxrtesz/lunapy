@@ -8,11 +8,13 @@ Tareas acordadas que se harán más adelante (no están en curso).
 La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema **«Aprende a programar pensando»**.
 
 1. ~~Cambiar el nombre y el lema en la interfaz, el manifiesto de la PWA, los correos de la API y los textos.~~ **Hecho el 28/11/2026** (rama `prototipo-cursos`). Se mantienen a propósito los nombres internos `lunapy.*` del almacenamiento y las cabeceras `X-LunaPy-*` de la API, para no perder el progreso guardado ni romper la sincronización. La web `sitio-lunadev/` sigue enlazando a «LunaPy» en `/lunapy/`: se cambiará con la redirección.
-2. Crear el subdominio nuevo en Dinahosting (nombre por decidir; p. ej. `moonix.lunadev.es`).
-3. Esperar a tener el **certificado SSL** del subdominio.
-4. Desplegar la app en el subdominio nuevo (archivos + `api/config.php` + base de datos; conservar las cuentas y el progreso).
-5. Redirigir la dirección actual al subdominio nuevo **con una redirección 301** para que sigan entrando quienes ya la usan. Confirmar antes cuál es la dirección actual: las notas del despliegue dicen `lunapy.lunadev.es`, y se ha mencionado `lunadev.es/lunapy`. Si se usan las dos, redirigir ambas.
-6. Comprobar que la PWA instalada se actualiza bien (el service worker de la dirección antigua) y que la sesión y la sincronización siguen funcionando.
+2. ~~Crear el subdominio.~~ **Hecho el 28/11/2026**: `moonix.lunadev.es`, apuntando a la misma carpeta que la app actual (`www/lunapy`). Misma app, misma base de datos y mismas cuentas, sin duplicar archivos.
+3. ~~Certificado SSL.~~ **Hecho el 28/11/2026** (Let's Encrypt) para `moonix.lunadev.es` y también para `lunapy.lunadev.es`, que no lo tenía. Las dos funcionan por https.
+4. ~~Desplegar en el subdominio.~~ No hace falta: el subdominio sirve la carpeta `www/lunapy`. Ventaja añadida: los subdominios **no pasan por el Varnish** de Dinahosting, que en `lunadev.es/lunapy` guarda los archivos unos minutos y retrasa las actualizaciones de la app.
+5. **Pendiente — redirección 301** de `lunapy.lunadev.es` y `lunadev.es/lunapy` a `moonix.lunadev.es` (regla en `.htaccess` según `%{HTTP_HOST}` y la ruta). Antes de activarla:
+   - El progreso de quien entra **como invitada** se guarda en el navegador y es distinto en cada dirección: al redirigir no se ve en la nueva. Quien tiene cuenta no pierde nada (se sincroniza). Avisar a los compañeros de que inicien sesión, o añadir una forma de llevarse el progreso de invitada.
+   - Cambiar `url_app` en `api/config.php` del servidor a `https://moonix.lunadev.es/` (lo edita la usuaria: tiene contraseñas), para que los enlaces de los correos apunten a la dirección nueva.
+6. Comprobar después que la app instalada se actualiza bien y que la sesión y la sincronización siguen funcionando.
 
 > Publicar o tocar el hosting solo con confirmación expresa.
 
