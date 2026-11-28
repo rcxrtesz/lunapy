@@ -9,8 +9,11 @@ import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
+import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
+import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
+import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7 };
 
 export const MODULES = [
   {
@@ -61,29 +64,40 @@ export const MODULES = [
     id: 'html-m5', num: 5, title: 'Tablas', book: ['MDN · Table basics · Table accessibility'], cisco: '',
     objectives: ['Representar datos en filas y columnas', 'Hacer tablas accesibles'],
     prerequisites: ['Módulo 4'],
-    lessons: [{ title: 'Filas, celdas y encabezados' }, { title: 'Tablas accesibles' }, { title: 'Reto: tabla de planetas' }],
+    lessons: [
+      { id: 'html-tablas', title: 'Filas, celdas y encabezados' },
+      { id: 'html-tablas-a11y', title: 'Tablas accesibles' },
+      { title: 'Reto del módulo: la tabla de los planetas', challenge: 'html-reto-planetas' },
+    ],
   },
   {
     id: 'html-m6', num: 6, title: 'Formularios', book: ['MDN · Forms and buttons'], cisco: '',
     objectives: ['Recoger datos con campos y etiquetas', 'Elegir el tipo de campo adecuado', 'Validar sin JavaScript'],
     prerequisites: ['Módulo 5'],
-    lessons: [{ title: 'Campos y etiquetas' }, { title: 'Tipos de campo y validación' }, { title: 'Reto: formulario de opinión' }],
+    lessons: [
+      { id: 'html-formularios', title: 'Campos y etiquetas' },
+      { id: 'html-campos', title: 'Tipos de campo y validación' },
+      { title: 'Reto del módulo: formulario de opinión', challenge: 'html-reto-opinion' },
+    ],
   },
   {
     id: 'html-m7', num: 7, title: 'Depuración y proyecto final', book: ['MDN · Debugging HTML'], cisco: '',
     objectives: ['Encontrar y corregir errores de HTML', 'Planificar y construir una página completa'],
     prerequisites: ['Módulos 1–6'],
-    lessons: [{ title: 'Depurar HTML' }, { title: 'Proyecto final: tu página personal' }],
+    lessons: [
+      { id: 'html-depurar', title: 'Depurar HTML' },
+      { id: 'html-proyecto', title: 'Proyecto final: tu página personal' },
+    ],
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7];
 
 export const MAPA = {
   intro: 'Siete módulos para pasar de no saber qué es una etiqueta a construir tu propia página. Sigue el itinerario de HTML de MDN Web Docs, completado con web.dev y The Odin Project.',
-  estado: 'En construcción: los módulos se van completando en orden.',
+  estado: 'Curso completo: 7 módulos, 17 lecciones y 6 retos.',
 };
 
 export const LAB = {
