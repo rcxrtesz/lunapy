@@ -43,8 +43,10 @@ def free_port():
         return s.getsockname()[1]
 
 
-@unittest.skipUnless(PHP, "PHP no está instalado")
-class ApiTests(unittest.TestCase):
+class ServidorApi(unittest.TestCase):
+    """Arranca la API con el servidor integrado de PHP y una base SQLite temporal (sin pruebas propias)."""
+    EMAILS = [EMAIL, "otra@lunapy.test", "nueva@lunapy.test"]  # correos autorizados a registrarse
+
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
@@ -52,7 +54,7 @@ class ApiTests(unittest.TestCase):
         config = os.path.join(cls.tmp, "config.php")
         cls.buzon = os.path.join(cls.tmp, "correos").replace("\\", "/")
         with open(config, "w", encoding="utf-8") as f:
-            f.write(f"<?php return ['dsn' => 'sqlite:{db}', 'emails_permitidos' => ['{EMAIL}', 'otra@lunapy.test', 'nueva@lunapy.test'],\n"
+            f.write(f"<?php return ['dsn' => 'sqlite:{db}', 'emails_permitidos' => {json.dumps(cls.EMAILS)},\n"
                     f"  'url_app' => 'https://lunapy.test/app/', 'correo' => ['modo' => 'archivo', 'carpeta' => '{cls.buzon}']];\n")
         cls.port = free_port()
         ext = os.path.join(os.path.dirname(PHP), "ext")
@@ -108,6 +110,10 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(status, 200, body)
         return body["token"]
 
+
+
+@unittest.skipUnless(PHP, "PHP no está instalado")
+class ApiTests(ServidorApi):
     # ---------- Cuenta ----------
 
     def test_01_registration_rules(self):

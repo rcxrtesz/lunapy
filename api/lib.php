@@ -100,6 +100,7 @@ function crear_tablas(PDO $pdo): void
     foreach ($sentencias as $sql) {
         $pdo->exec($sql);
     }
+    crear_tablas_sociales($pdo, $fin, $texto); // social.php
     // Columna añadida después: las cuentas que ya existían quedan verificadas (DEFAULT 1);
     // las nuevas se crean con 0 hasta que abren el enlace del correo.
     try {

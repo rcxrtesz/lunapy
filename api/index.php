@@ -11,9 +11,10 @@
 //   GET    index.php/cuenta                                       → { email }
 //   POST   index.php/cuenta/borrar  { contrasena }               → { ok }
 //   GET    index.php/estado?desde=N                               → { revision, datos? }
-//   PUT    index.php/estado         { revision_base, datos }     → { revision } | 409 { revision, datos }
+//   PUT    index.php/estado         { revision_base, datos, resumen? } → { revision } | 409 { revision, datos }
 //   GET    index.php/asistente                                    → { disponible, restantes, maximo }
 //   POST   index.php/asistente      { mensajes, contexto? }      → respuesta por partes (asistente.php)
+//   … y las de la comunidad (perfiles públicos, seguir, ranking): ver social.php.
 //
 // Las rutas que tocan datos exigen la cabecera X-LunaPy-Token con el token de la sesión.
 declare(strict_types=1);
@@ -21,11 +22,13 @@ declare(strict_types=1);
 require __DIR__ . '/lib.php';
 require __DIR__ . '/asistente.php';
 require __DIR__ . '/correo.php';
+require __DIR__ . '/social.php';
 
 $ruta = trim((string) ($_SERVER['PATH_INFO'] ?? ''), '/');
 $metodo = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 try {
+    ruta_social($metodo, $ruta);
     match ("$metodo $ruta") {
         'POST registro' => registro(),
         'POST verificacion' => verificar_cuenta(),
@@ -232,6 +235,7 @@ function borrar_cuenta(): never
     }
     $pdo = db();
     $pdo->beginTransaction();
+    borrar_datos_sociales($pdo, $id);
     foreach (['DELETE FROM estados WHERE usuaria_id = ?', 'DELETE FROM uso_asistente WHERE usuaria_id = ?', 'DELETE FROM sesiones WHERE usuaria_id = ?', 'DELETE FROM tokens_correo WHERE usuaria_id = ?', 'DELETE FROM usuarias WHERE id = ?'] as $sql) {
         $pdo->prepare($sql)->execute([$id]);
     }
@@ -275,6 +279,11 @@ function guardar_estado(): never
     $json = json_encode($datos, JSON_UNESCAPED_UNICODE);
     $ahora = time();
     $pdo = db();
+    // Resumen público (nivel, racha…) para la comunidad: se guarda aunque la subida acabe en conflicto,
+    // porque la app reintenta enseguida con el estado fusionado.
+    if (isset($cuerpo['resumen'])) {
+        guardar_resumen($id, $cuerpo['resumen']);
+    }
 
     if ($base === 0) {
         try {
