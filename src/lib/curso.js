@@ -55,7 +55,10 @@ export function cambiarCurso(id) {
   const url = new URL(location.href);
   url.searchParams.delete('curso');
   url.hash = '#/';
-  location.replace(url.toString());
+  // Si la dirección solo cambia en el #, location.replace() NO recarga la página: se cambia
+  // la dirección sin recargar y después se recarga a mano, para cargar el curso nuevo.
+  history.replaceState(null, '', url.toString());
+  location.reload();
 }
 
 /** Contenido del curso activo (null en Python: se usa el contenido original). */
