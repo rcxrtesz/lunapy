@@ -1,4 +1,4 @@
-// Cuenta y sincronización del progreso con la API de LunaPy (api/index.php).
+// Cuenta y sincronización del progreso con la API de Moonix (api/index.php).
 //
 // El progreso sigue viviendo en este dispositivo (funciona sin conexión). Con una sesión
 // iniciada, los cambios se suben al servidor y se traen los de otros dispositivos:

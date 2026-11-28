@@ -27,7 +27,7 @@ export const LESSON_PROYECTO_FINAL = {
   ],
   prerequisites: ['Lección 13.2 «Estilo y buenas prácticas»'],
   teaser: 'Proyecto final: vas a construir un gestor de gastos personal que lee un archivo, lo resume y genera un informe. Todo lo que has aprendido, en un solo programa.',
-  celebration: '¡Has completado LunaPy! Has pasado de print("Hola") a construir un programa completo con clases, archivos, excepciones y diccionarios. Ahora toca crear tus propios proyectos.',
+  celebration: '¡Has completado Moonix! Has pasado de print("Hola") a construir un programa completo con clases, archivos, excepciones y diccionarios. Ahora toca crear tus propios proyectos.',
   steps: [
     // ------------------------------------------------------------------
     {

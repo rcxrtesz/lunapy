@@ -25,9 +25,9 @@ export const LESSON_DEFINIR_FUNCIONES = {
       id: 'por-que', title: 'Why create functions?', concepts: ['funciones'],
       blocks: [
         { type: 'p', text: 'Imagine your program shows the same header in three places. Copy and paste works… until you want to change it and have to do it three times (and forget one).' },
-        { type: 'code', run: true, code: 'print("==========")\nprint("  LunaPy")\nprint("==========")\nprint("Lesson 1")\nprint("==========")\nprint("  LunaPy")\nprint("==========")\nprint("Lesson 2")' },
+        { type: 'code', run: true, code: 'print("==========")\nprint("  Moonix")\nprint("==========")\nprint("Lesson 1")\nprint("==========")\nprint("  Moonix")\nprint("==========")\nprint("Lesson 2")' },
         { type: 'p', text: 'A **function of your own** groups those lines under a name. After that, just writing the name runs them all:' },
-        { type: 'code', run: true, code: 'def header():\n    print("==========")\n    print("  LunaPy")\n    print("==========")\n\nheader()\nprint("Lesson 1")\nheader()\nprint("Lesson 2")' },
+        { type: 'code', run: true, code: 'def header():\n    print("==========")\n    print("  Moonix")\n    print("==========")\n\nheader()\nprint("Lesson 1")\nheader()\nprint("Lesson 2")' },
         {
           type: 'five', items: {
             'Reuse': 'You write the code once and use it as many times as you like.',
@@ -101,7 +101,7 @@ export const LESSON_DEFINIR_FUNCIONES = {
       blocks: [
         { type: 'p', text: 'A function can call another one. When it does, Python **jumps** into the body of the called function, runs all of it and **comes back** exactly where it was. It\'s like a detour that always returns to the road.' },
         { type: 'p', text: 'Move forward step by step and watch the **Memory** panel: each call opens its own frame, which disappears when it finishes.' },
-        { type: 'trace', code: 'def line():\n    print("----------")\n\ndef title():\n    line()\n    print("  LunaPy")\n    line()\n\nprint("Start")\ntitle()\nprint("End")' },
+        { type: 'trace', code: 'def line():\n    print("----------")\n\ndef title():\n    line()\n    print("  Moonix")\n    line()\n\nprint("Start")\ntitle()\nprint("End")' },
         {
           type: 'check', id: 'm3d-flujo', concept: 'funciones', mode: 'choice',
           question: 'What will it show?', code: 'def a():\n    print("A")\n\ndef b():\n    print("B")\n    a()\n\nb()\na()', expectOutput: 'B\nA\nA',
@@ -211,13 +211,13 @@ export const ACTIVITIES_DEFINIR_FUNCIONES = {
     id: 'def-fix', type: 'code', variant: 'fix', kindLabel: 'Find and fix the error', topic: TOPIC,
     title: 'The broken header', difficulty: 2, xp: 20, concepts: ['funciones', 'errores'],
     statement: 'This program should show the header twice, but it has **three errors**. Run it, read each error and fix them one by one.',
-    expected: 'LunaPy\nLearn Python\nLunaPy\nLearn Python',
-    starter: 'def header()\n    print("LunaPy")\n  print("Learn Python")\n\nheader()\nHeader()',
+    expected: 'Moonix\nLearn Python\nMoonix\nLearn Python',
+    starter: 'def header()\n    print("Moonix")\n  print("Learn Python")\n\nheader()\nHeader()',
     spec: {
       functions: [{ name: 'header', params: 0, missing_msg: 'Keep the header function: fix its errors instead of removing it.' }],
-      cases: [{ label: 'Expected output', out_lines: ['LunaPy', 'Learn Python', 'LunaPy', 'Learn Python'] }],
+      cases: [{ label: 'Expected output', out_lines: ['Moonix', 'Learn Python', 'Moonix', 'Learn Python'] }],
       misconceptions: [
-        { out_lines: ['Learn Python', 'LunaPy', 'LunaPy'], title: 'A line has slipped out', msg: '«Learn Python» is shown only once and at the start: that line has ended up outside the function. Give it the same indentation as the one before.' },
+        { out_lines: ['Learn Python', 'Moonix', 'Moonix'], title: 'A line has slipped out', msg: '«Learn Python» is shown only once and at the start: that line has ended up outside the function. Give it the same indentation as the one before.' },
       ],
       rules: [{ type: 'must_call', name: 'header', title: 'Call the function', msg: 'The program must call header() instead of repeating the print lines.' }],
       logic_msg: 'There are no errors left, but the output doesn\'t match. How many times is the function called? Are both lines inside it?',
@@ -229,22 +229,22 @@ export const ACTIVITIES_DEFINIR_FUNCIONES = {
       { level: 'Technical help', text: 'The header ends with `:`. The whole body has 4 spaces. Python is case-sensitive: `header` isn\'t `Header`.' },
     ],
     solution: {
-      code: 'def header():\n    print("LunaPy")\n    print("Learn Python")\n\nheader()\nheader()',
+      code: 'def header():\n    print("Moonix")\n    print("Learn Python")\n\nheader()\nheader()',
       explanation: 'The first two errors are writing errors (the colon is missing and the indentation doesn\'t match) and Python spots them before running. The third, `Header()`, is a NameError that only appears when running.',
     },
-    reference: ['def header():\n    print("LunaPy")\n    print("Learn Python")\n\nheader()\nheader()'],
+    reference: ['def header():\n    print("Moonix")\n    print("Learn Python")\n\nheader()\nheader()'],
     wrongs: [
-      { code: 'def header()\n    print("LunaPy")\n  print("Learn Python")\n\nheader()\nHeader()', category: 'sintaxis' },
-      { code: 'def header():\n    print("LunaPy")\n  print("Learn Python")\n\nheader()\nHeader()', category: 'sintaxis' },
-      { code: 'def header():\n    print("LunaPy")\n    print("Learn Python")\n\nheader()\nHeader()', category: 'ejecucion' },
-      { code: 'def header():\n    print("LunaPy")\nprint("Learn Python")\n\nheader()\nheader()', category: 'comprension' },
+      { code: 'def header()\n    print("Moonix")\n  print("Learn Python")\n\nheader()\nHeader()', category: 'sintaxis' },
+      { code: 'def header():\n    print("Moonix")\n  print("Learn Python")\n\nheader()\nHeader()', category: 'sintaxis' },
+      { code: 'def header():\n    print("Moonix")\n    print("Learn Python")\n\nheader()\nHeader()', category: 'ejecucion' },
+      { code: 'def header():\n    print("Moonix")\nprint("Learn Python")\n\nheader()\nheader()', category: 'comprension' },
     ],
   },
   'def-build': {
     id: 'def-build', type: 'code', variant: 'build', kindLabel: 'Build from scratch', topic: TOPIC,
     title: 'The birthday card', difficulty: 2, xp: 25, concepts: ['funciones', 'descomponer'],
     unlock: { any: ['def-predict', 'def-complete', 'def-fix'], count: 2, text: 'Pass at least 2 of the earlier activities in the lesson' },
-    statement: 'Define two functions:\n\n• `border()`, which shows a line of **20 asterisks**.\n\n• `card()`, which shows the border, the text `Happy birthday!` and the border again, **by calling `border()`**.\n\nWhen checking, LunaPy will call your functions. You can call them yourself too to test them.',
+    statement: 'Define two functions:\n\n• `border()`, which shows a line of **20 asterisks**.\n\n• `card()`, which shows the border, the text `Happy birthday!` and the border again, **by calling `border()`**.\n\nWhen checking, Moonix will call your functions. You can call them yourself too to test them.',
     expected: '********************\nHappy birthday!\n********************',
     plan: [
       {

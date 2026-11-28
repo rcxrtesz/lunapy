@@ -40,7 +40,7 @@ export const LESSON_WHILE = {
       blocks: [
         { type: 'p', text: 'Something inside the block has to bring the condition closer to being **false**. Otherwise the loop never ends: an **infinite loop**.' },
         { type: 'code', title: 'Infinite loop (don\'t run it)', code: 'n = 3\nwhile n > 0:\n    print(n)\n# n -= 1 is missing: n is always 3' },
-        { type: 'callout', tone: 'info', title: 'If it happens to you in LunaPy', text: 'LunaPy stops the program after a few seconds and warns you. Check which variable should change on each lap and whether it really gets closer to making the condition false.' },
+        { type: 'callout', tone: 'info', title: 'If it happens to you in Moonix', text: 'Moonix stops the program after a few seconds and warns you. Check which variable should change on each lap and whether it really gets closer to making the condition false.' },
         {
           type: 'check', id: 'm7w-infinito', concept: 'bucles', mode: 'choice',
           question: 'Which of these loops ends?',

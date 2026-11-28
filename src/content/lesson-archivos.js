@@ -1,6 +1,6 @@
 // Lección 11.1 · Leer y escribir archivos. Contenido original, alineado con el cap. 13
 // de «Piensa en Python» (persistencia, leer y escribir, nombres de archivo) y PE2
-// módulo 4. En LunaPy los archivos viven en un disco virtual del navegador: cada
+// módulo 4. En Moonix los archivos viven en un disco virtual del navegador: cada
 // ejemplo crea los archivos que necesita.
 
 const TOPIC = 'Archivos';
@@ -28,7 +28,7 @@ export const LESSON_ARCHIVOS = {
       id: 'por-que', title: 'Datos que sobreviven', concepts: ['archivos'],
       blocks: [
         { type: 'p', text: 'Las variables viven en la memoria y desaparecen al terminar el programa. Un **archivo** guarda datos en el disco: otro programa (o el mismo, mañana) puede leerlos. A esto se le llama **persistencia**.' },
-        { type: 'callout', tone: 'info', title: 'Los archivos en LunaPy', text: 'LunaPy ejecuta Python dentro del navegador, con un disco virtual propio. Los archivos que crees duran mientras la página esté abierta; al recargarla, desaparecen. Por eso cada ejemplo crea primero los archivos que va a leer.' },
+        { type: 'callout', tone: 'info', title: 'Los archivos en Moonix', text: 'Moonix ejecuta Python dentro del navegador, con un disco virtual propio. Los archivos que crees duran mientras la página esté abierta; al recargarla, desaparecen. Por eso cada ejemplo crea primero los archivos que va a leer.' },
         {
           type: 'check', id: 'm11a-persistencia', concept: 'archivos', mode: 'choice',
           question: '¿Qué pasa con el valor de una variable cuando el programa termina?',
@@ -44,7 +44,7 @@ export const LESSON_ARCHIVOS = {
       id: 'escribir', title: 'Escribir en un archivo', concepts: ['archivos'],
       blocks: [
         { type: 'p', text: '`open(nombre, "w")` abre un archivo para **escribir** (si existe, lo vacía). Con `with`, el archivo se **cierra solo** al terminar el bloque, aunque haya un error.' },
-        { type: 'code', run: true, code: 'with open("saludo.txt", "w") as f:\n    f.write("Hola\\n")\n    f.write("desde LunaPy\\n")\n\nwith open("saludo.txt") as f:\n    print(f.read())' },
+        { type: 'code', run: true, code: 'with open("saludo.txt", "w") as f:\n    f.write("Hola\\n")\n    f.write("desde Moonix\\n")\n\nwith open("saludo.txt") as f:\n    print(f.read())' },
         { type: 'callout', tone: 'warn', title: 'write no añade saltos de línea', text: 'A diferencia de print, `write` escribe exactamente lo que le das. Si quieres una línea por dato, añade `"\\n"` al final de cada uno.' },
         {
           type: 'check', id: 'm11a-salto', concept: 'archivos', mode: 'choice',

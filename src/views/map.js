@@ -7,9 +7,11 @@ import { LESSONS } from '../content/lessons.js';
 import { useStore } from '../state/store.js';
 import { lessonProgress, isUnlocked, currentLessonId } from '../state/gamification.js';
 import { t } from '../lib/i18n.js';
+import { PYTHON, PAQUETE_CURSO } from '../lib/curso.js';
 
 // Módulos con contenido. El resto se muestra bloqueado hasta que se desarrolle.
-const OPEN_MODULES = new Set(['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13']);
+// En los otros cursos (prototipo) todos los módulos se ven; las lecciones aún sin escribir salen como «Próximamente».
+const OPEN_MODULES = new Set(PYTHON ? ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'] : MODULES.map((m) => m.id));
 
 export function MapView() {
   const s = useStore();
@@ -20,8 +22,8 @@ export function MapView() {
     <div class="page-head">
       <div class="eyebrow">${t('Mapa de aprendizaje', 'Learning map')}</div>
       <h1>${t('De cero a nivel intermedio', 'From zero to intermediate')}</h1>
-      <p>${t(html`13 módulos que siguen el orden de <a href="https://libropython.es/" target="_blank" rel="noopener">«Piensa en Python»</a>, el libro de referencia de tu asignatura, complementado con Cisco Python Essentials. Cada módulo indica a qué capítulos corresponde.`, html`13 modules that follow the order of <a href="https://greenteapress.com/wp/think-python-2e/" target="_blank" rel="noopener">«Think Python»</a>, your course's reference book, complemented by Cisco Python Essentials. Each module shows which chapters it covers.`)}</p>
-      <span class="demo-note"><${Icon} name="check" size=${13} /> ${t('Curso completo: los 13 módulos están disponibles', 'Full course: all 13 modules are available')}</span>
+      ${!PYTHON ? html`<p>${PAQUETE_CURSO.MAPA.intro}</p><span class="demo-note"><${Icon} name="info" size=${13} /> ${PAQUETE_CURSO.MAPA.estado}</span>` : html`<p>${t(html`13 módulos que siguen el orden de <a href="https://libropython.es/" target="_blank" rel="noopener">«Piensa en Python»</a>, el libro de referencia de tu asignatura, complementado con Cisco Python Essentials. Cada módulo indica a qué capítulos corresponde.`, html`13 modules that follow the order of <a href="https://greenteapress.com/wp/think-python-2e/" target="_blank" rel="noopener">«Think Python»</a>, your course's reference book, complemented by Cisco Python Essentials. Each module shows which chapters it covers.`)}</p>
+      <span class="demo-note"><${Icon} name="check" size=${13} /> ${t('Curso completo: los 13 módulos están disponibles', 'Full course: all 13 modules are available')}</span>`}
     </div>
     <div class="path">
       ${MODULES.map((m) => {
@@ -40,7 +42,7 @@ export function MapView() {
               <div style="min-width:0;flex:1">
                 <div class="tiny faint" style="font-weight:700;letter-spacing:.05em">${t('MÓDULO', 'MODULE')} ${m.num}</div>
                 <h3 style="margin:2px 0 4px">${m.title}</h3>
-                <div class="book-ref"><${Icon} name="book" size=${13} /> ${m.book.join(' · ')} <span class="faint">· ${m.cisco}</span></div>
+                <div class="book-ref"><${Icon} name="book" size=${13} /> ${m.book.join(' · ')}${m.cisco && html` <span class="faint">· ${m.cisco}</span>`}</div>
               </div>
               <div class="row" style="gap:8px">
                 ${available && (done ? html`<span class="tag ok">${t('Completado', 'Completed')}</span>` : html`<span class=${`tag ${isCurrent ? 'accent' : ''}`}>${isCurrent ? t('En curso · ', 'In progress · ') : ''}${modPct} %</span>`)}

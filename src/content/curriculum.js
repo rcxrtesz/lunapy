@@ -2,8 +2,9 @@
 // española de Think Python 3.ª ed.) y con Cisco Python Essentials 1 (PE1).
 import { t } from '../lib/i18n.js';
 import { PAQUETE, traducir } from './traduccion.js';
+import { PAQUETE_CURSO } from '../lib/curso.js';
 
-export const CONCEPTS = {
+const CONCEPTS_PY = {
   asignacion: { name: t('Asignación de variables', 'Assigning variables'), short: t('Asignación', 'Assignment') },
   reasignacion: { name: t('Modificar una variable', 'Changing a variable'), short: t('Reasignación', 'Reassignment') },
   tipos: { name: t('Tipos: texto y números', 'Types: text and numbers'), short: t('Tipos', 'Types') },
@@ -146,4 +147,6 @@ const ORIGINAL = [
 
 // Con la app en inglés, los módulos ya traducidos sustituyen a los originales (mismo id).
 export const MODULES_ORIGINAL = ORIGINAL;
-export const MODULES = ORIGINAL.map((m) => traducir(m, PAQUETE?.MODULES_EN));
+// Con otro curso (HTML, CSS, JavaScript, Java) el mapa y los conceptos son los de ese curso.
+export const CONCEPTS = PAQUETE_CURSO ? PAQUETE_CURSO.CONCEPTS : CONCEPTS_PY;
+export const MODULES = PAQUETE_CURSO ? PAQUETE_CURSO.MODULES : ORIGINAL.map((m) => traducir(m, PAQUETE?.MODULES_EN));

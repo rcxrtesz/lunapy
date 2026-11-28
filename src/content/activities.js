@@ -43,6 +43,7 @@ import { ACTIVITIES_ESTILO } from './lesson-estilo.js';
 import { ACTIVITIES_PROYECTO_FINAL } from './lesson-proyecto-final.js';
 import { ACTIVITIES_MOTOS } from './desafios-motos.js';
 import { PAQUETE, traducir } from './traduccion.js';
+import { PAQUETE_CURSO } from '../lib/curso.js';
 
 const ACTIVITIES_M2 = {
   // ------------------------------------------------------------------ 1
@@ -466,7 +467,7 @@ const ORIGINAL = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_EXPRESIONES
 
 // Con la app en inglés, las actividades ya traducidas sustituyen a las originales (mismo id).
 export const ACTIVITIES_ORIGINAL = ORIGINAL;
-export const ACTIVITIES = Object.fromEntries(Object.entries(ORIGINAL).map(([id, a]) => [id, traducir(a, PAQUETE?.ACTIVITIES_EN)]));
+export const ACTIVITIES = PAQUETE_CURSO ? PAQUETE_CURSO.ACTIVITIES : Object.fromEntries(Object.entries(ORIGINAL).map(([id, a]) => [id, traducir(a, PAQUETE?.ACTIVITIES_EN)]));
 
 // Zona de desafíos: todas las actividades, en el orden del curso.
 export const CHALLENGES = Object.keys(ACTIVITIES);

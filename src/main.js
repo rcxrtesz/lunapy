@@ -23,6 +23,7 @@ import { FormularioEntrar, PantallaEnlace } from './components/cuenta.js';
 import { SelectorIdioma } from './components/appearance.js';
 import { imagenAvatar } from './state/avatares.js';
 import { t, LANG } from './lib/i18n.js';
+import { CURSO, CURSOS, PYTHON, cambiarCurso } from './lib/curso.js';
 
 const NAV = [
   { href: '#/', icon: 'home', label: t('Inicio', 'Home'), match: (r) => r[0] === '' },
@@ -84,7 +85,7 @@ function Bienvenida({ alEntrar }) {
       <div class="bienvenida-cabecera">
         <img class="bienvenida-kuromi" src="./img/kuromi_luna.png" alt="" width="72" height="71" />
         <div>
-          <h1 id="bienvenida-titulo">${t('Bienvenida a LunaPy', 'Welcome to LunaPy')}</h1>
+          <h1 id="bienvenida-titulo">${t('Bienvenida a Moonix', 'Welcome to Moonix')}</h1>
           <p class="muted">${t('Inicia sesión para guardar tu progreso en todos tus dispositivos.', 'Sign in to save your progress on all your devices.')}</p>
         </div>
       </div>
@@ -94,6 +95,31 @@ function Bienvenida({ alEntrar }) {
       <p class="tiny muted" style="margin:8px 0 0">${t('Como invitado, tu progreso se guarda solo en este dispositivo.', 'As a guest, your progress is only saved on this device.')}</p>
       <${SelectorIdioma} />
     </div>
+  </div>`;
+}
+
+/** Selector de curso: Python, HTML, CSS, JavaScript o Java. Cambiar recarga la app. */
+function SelectorCurso() {
+  const [abierto, setAbierto] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!abierto) return undefined;
+    const fuera = (e) => { if (ref.current && !ref.current.contains(e.target)) setAbierto(false); };
+    const esc = (e) => e.key === 'Escape' && setAbierto(false);
+    document.addEventListener('pointerdown', fuera);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('pointerdown', fuera); document.removeEventListener('keydown', esc); };
+  }, [abierto]);
+  const chip = (c) => html`<span class="curso-chip" style=${{ background: c.color }}>${c.corto}</span>`;
+  return html`<div class="curso-selector" ref=${ref}>
+    <button class="curso-boton" onClick=${() => setAbierto(!abierto)} aria-expanded=${abierto} aria-haspopup="menu">
+      ${chip(CURSO)}<span style="flex:1"><span class="tiny muted" style="display:block">${t('Curso', 'Course')}</span><b>${CURSO.nombre}</b></span><${Icon} name="chevRight" size=${14} />
+    </button>
+    ${CURSO.conexion && html`<div class="tiny aviso-conexion" style="margin:6px 4px 0"><${Icon} name="alert" size=${12} /> ${t('Java necesita conexión a internet para compilar y ejecutar.', 'Java needs an internet connection to compile and run.')}</div>`}
+    ${abierto && html`<div class="curso-menu" role="menu">
+      ${CURSOS.map((c) => html`<button class=${`curso-opcion ${c.id === CURSO.id ? 'on' : ''}`} role="menuitemradio" aria-checked=${c.id === CURSO.id} onClick=${() => cambiarCurso(c.id)}>
+        ${chip(c)}<span><b>${c.nombre}</b><span class="tiny muted">${c.desc}</span>${c.conexion && html`<span class="tiny aviso-conexion"><${Icon} name="alert" size=${11} /> ${c.conexion}</span>`}</span></button>`)}
+    </div>`}
   </div>`;
 }
 
@@ -165,11 +191,12 @@ function App() {
   }
   const isDark = resolved === 'dark';
   const brand = html`<a class="brand" href="#/"><span class="brand-mark"><${Logo} size=${38} /></span>
-    <span><span class="brand-name">LunaPy</span><span class="brand-sub">${t('Aprende Python pensando', 'Learn Python by thinking')}</span></span></a>`;
+    <span><span class="brand-name">Moonix</span><span class="brand-sub">${t('Aprende a programar pensando', 'Learn to code by thinking')}</span></span></a>`;
 
   return html`<div class="app">
     <aside class="sidebar">
       ${brand}
+      <${SelectorCurso} />
       <nav aria-label=${t('Principal', 'Main')}>
         ${NAV.map((n) => html`<a class=${`nav-link ${n.match(route) ? 'active' : ''}`} href=${n.href} aria-current=${n.match(route) ? 'page' : undefined}>
           <${Icon} name=${n.icon} size=${19} /> ${n.label}
@@ -183,8 +210,10 @@ function App() {
         </div>
         <div class="engine-pill" title=${eng.error || ''}>
           <span class=${`dot ${eng.state}`} />
-          ${eng.state === 'ready' ? `Python ${eng.python} · ${t('listo', 'ready')}` : eng.state === 'error' ? t('Python no disponible', 'Python unavailable') : t('Cargando Python…', 'Loading Python…')}
+          ${!PYTHON ? (eng.state === 'error' ? t(`${engine.nombre} no disponible`, `${engine.nombre} unavailable`) : eng.state === 'ready' || eng.state === 'idle' ? engine.etiqueta : t(`Cargando ${engine.nombre}…`, `Loading ${engine.nombre}…`))
+            : eng.state === 'ready' ? `Python ${eng.python} · ${t('listo', 'ready')}` : eng.state === 'error' ? t('Python no disponible', 'Python unavailable') : t('Cargando Python…', 'Loading Python…')}
         </div>
+        ${!pwa.online && CURSO.conexion && html`<div class="error-card" role="alert" style="margin:0;padding:10px 12px;font-size:.8rem"><b>${t('Sin conexión', 'Offline')}</b>: ${t('el curso de Java no puede ejecutar código hasta que vuelva internet. La teoría y las preguntas sí funcionan.', "the Java course can't run code until you're back online. Theory and questions still work.")}</div>`}
         ${!pwa.online && html`<div class="engine-pill" title=${t('Tu progreso se guarda en este dispositivo', 'Your progress is saved on this device')}><span class="dot offline" /> ${t('Sin conexión · todo sigue funcionando', 'Offline · everything still works')}</div>`}
       </div>
     </aside>
@@ -214,7 +243,7 @@ function App() {
       : puerta ? html`<${Bienvenida} alEntrar=${() => setPuerta(false)} />` : !s.profile.onboarded && html`<${Onboarding} />`}
     ${pwa.updateReady && html`<div class="update-banner" role="status">
       <${Icon} name="sparkle" size=${18} />
-      <span>${t('Hay una versión nueva de LunaPy.', 'A new version of LunaPy is available.')}</span>
+      <span>${t('Hay una versión nueva de Moonix.', 'A new version of Moonix is available.')}</span>
       <button class="btn sm primary" onClick=${applyUpdate}>${t('Actualizar', 'Update')}</button>
     </div>`}
     <${AsistenteFlotante} oculto=${route[0] === 'asistente' || !s.profile.onboarded || puerta || !!enlace} saludar=${splashFuera} />
@@ -246,7 +275,7 @@ subscribe((s) => {
     actions.unlockAchievements(earned.map((a) => a.id)); // una sola actualización: sin avisos repetidos
     earned.forEach((a) => toast({ icon: 'trophy', title: `${t('Logro', 'Achievement')}: ${a.name}`, text: a.desc, duration: 4500 }));
   } catch (e) {
-    console.error('[LunaPy] No se pudieron comprobar los logros:', e);
+    console.error('[Moonix] No se pudieron comprobar los logros:', e);
   }
 });
 

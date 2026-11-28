@@ -1,4 +1,4 @@
-"""Servidor local de LunaPy.  Uso:  python serve.py  [puerto]"""
+"""Servidor local de Moonix.  Uso:  python serve.py  [puerto]"""
 
 import http.server
 import socketserver
@@ -45,7 +45,7 @@ class Server(socketserver.ThreadingMixIn, http.server.HTTPServer):
 if __name__ == "__main__":
     with Server(("127.0.0.1", PORT), Handler) as httpd:
         url = f"http://localhost:{PORT}/"
-        print(f"LunaPy disponible en {url}  (Ctrl+C para detener)")
+        print(f"Moonix disponible en {url}  (Ctrl+C para detener)")
         if "--no-browser" not in sys.argv:
             webbrowser.open(url)
         try:

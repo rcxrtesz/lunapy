@@ -1,6 +1,6 @@
 # Dependencias incluidas (vendor/)
 
-Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que LunaPy funcione sin conexión.
+Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que Moonix funcione sin conexión.
 
 | Archivo | Tamaño | SHA-256 | Origen |
 |---|---|---|---|
@@ -25,5 +25,8 @@ Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que Lu
 | `fonts/jetbrains-mono-latin-ext.woff2` | 15 KB | `79bfdab9ba467e26…` | https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/files/jetbrains-mono-latin-ext-wght-normal.woff2 |
 | `fonts/LICENSE-inter` | 4 KB | `3b0a5fca3d17942c…` | https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/LICENSE |
 | `fonts/LICENSE-jetbrains-mono` | 4 KB | `403581b69dac5cff…` | https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/LICENSE |
+| `acorn/acorn.js` | 221 KB | `402f6759c744ea2c…` | https://cdn.jsdelivr.net/npm/acorn@8.14.0/dist/acorn.mjs |
+| `acorn/LICENSE` | 1 KB | `76a876cf886ff9be…` | https://cdn.jsdelivr.net/npm/acorn@8.14.0/LICENSE |
+| `java/ecj-3.26.0.jar` | 3,060 KB | `ac0ba5876eaf7ebb…` | https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.26.0.jar |
 
-**Total:** 13.6 MB
+**Total:** 16.8 MB

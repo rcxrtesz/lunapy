@@ -1,4 +1,4 @@
-// Service worker de LunaPy: guarda la app en el dispositivo para que funcione sin conexión.
+// Service worker de Moonix: guarda la app en el dispositivo para que funcione sin conexión.
 //
 // - Al instalarse, descarga todos los archivos de sw-assets.js (lista generada por tools/build_sw.py).
 // - Después responde desde esa copia local, con o sin conexión.

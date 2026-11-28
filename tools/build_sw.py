@@ -1,5 +1,5 @@
 """
-Genera sw-assets.js: la lista de archivos que el service worker guarda para que LunaPy
+Genera sw-assets.js: la lista de archivos que el service worker guarda para que Moonix
 funcione sin conexión, y una versión calculada a partir de su contenido.
 
     python tools/build_sw.py          # regenera sw-assets.js

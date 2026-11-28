@@ -62,7 +62,7 @@ export const LESSON_ALGORITMOS = {
             'Design the algorithm': 'Write the ordered steps that lead to the solution.',
           },
         },
-        { type: 'callout', tone: 'tip', title: 'You\'ll use it in every exercise', text: 'That\'s why LunaPy often asks you what data you have, what result you\'re after and what steps you\'d follow **before** letting you code.' },
+        { type: 'callout', tone: 'tip', title: 'You\'ll use it in every exercise', text: 'That\'s why Moonix often asks you what data you have, what result you\'re after and what steps you\'d follow **before** letting you code.' },
         {
           type: 'check', id: 'm1-abstraer', concept: 'descomponer', mode: 'choice',
           question: 'You want to work out how much each person pays for a dinner split equally. Which piece of data can you **ignore**?',
@@ -94,7 +94,7 @@ export const LESSON_ALGORITMOS = {
       blocks: [
         { type: 'p', text: 'English is a **natural** language: it has double meanings, irony and sentences you understand «from context». Python is a **formal** language: every symbol means exactly one thing and there are strict rules, the **syntax**.' },
         { type: 'p', text: 'The program that reads your code and runs it is called the **interpreter**. If a line doesn\'t follow the rules, the interpreter doesn\'t guess: it stops and shows you an **error**.' },
-        { type: 'code', run: true, title: 'An error on purpose', code: 'print("Hello")\nprint("Goodbye"', caption: 'A bracket is missing. Run it and read how LunaPy explains it: the type of error, the line and what to try.' },
+        { type: 'code', run: true, title: 'An error on purpose', code: 'print("Hello")\nprint("Goodbye"', caption: 'A bracket is missing. Run it and read how Moonix explains it: the type of error, the line and what to try.' },
         { type: 'callout', tone: 'info', title: 'Making mistakes is normal', text: 'People who have been programming for years see errors every day. What matters is learning to **read** them: they tell you what happened and on which line.' },
         {
           type: 'check', id: 'm1-formal', concept: 'errores', mode: 'choice',
@@ -281,7 +281,7 @@ export const LESSON_PRIMER_PROGRAMA = {
       id: 'textos', title: 'Text in quotes', concepts: ['print'],
       blocks: [
         { type: 'p', text: '`print()` shows on the screen whatever you put between its brackets. If it\'s **text**, it goes in quotes: double `"…"` or single `\'…\'`, both work the same.' },
-        { type: 'code', run: true, code: 'print("Hello, world!")\nprint(\'LunaPy speaks other languages too: ñ, á, ü\')' },
+        { type: 'code', run: true, code: 'print("Hello, world!")\nprint(\'Moonix speaks other languages too: ñ, á, ü\')' },
         { type: 'callout', tone: 'tip', title: 'Quotes inside a text', text: 'If your text contains double quotes, wrap it in single ones, and vice versa: `print(\'She said "hello"\')`.' },
         {
           type: 'check', id: 'm1-comillas', concept: 'print', mode: 'choice',
@@ -598,11 +598,11 @@ export const ACTIVITIES_M1 = {
     id: 'm1p-fix', type: 'code', variant: 'fix', kindLabel: 'Find and fix the error', topic: TOPIC,
     title: 'The program with three errors', difficulty: 2, xp: 20, concepts: ['errores', 'print'],
     statement: 'This program should show a welcome card, but it has **three errors**. Run it, read each error and fix them one by one.',
-    expected: 'Welcome to LunaPy\nToday I learn 3 things\nLet\'s code!',
-    starter: 'Print("Welcome to LunaPy")\nprint("Today I learn", 1 + 2, "things)\nprint("Let\'s code!"',
+    expected: 'Welcome to Moonix\nToday I learn 3 things\nLet\'s code!',
+    starter: 'Print("Welcome to Moonix")\nprint("Today I learn", 1 + 2, "things)\nprint("Let\'s code!"',
     spec: {
       skip_tips: ['repeated_numbers'], // variables arrive in Module 2
-      cases: [{ label: 'Expected output', out_lines: ['Welcome to LunaPy', 'Today I learn 3 things', 'Let\'s code!'] }],
+      cases: [{ label: 'Expected output', out_lines: ['Welcome to Moonix', 'Today I learn 3 things', 'Let\'s code!'] }],
       rules: [{ type: 'must_use_op', ops: ['Add'], title: 'Keep the calculation', msg: 'Let Python work out 1 + 2 instead of writing the 3 yourself.' }],
       logic_msg: 'There are no errors left, but the output doesn\'t match. Check the texts letter by letter and the spaces: print adds a space between values separated by commas.',
     },
@@ -613,14 +613,14 @@ export const ACTIVITIES_M1 = {
       { level: 'Technical help', text: 'A text starts and ends with quotes: `"things"`. Every `(` needs its `)`. Python is case-sensitive: `print` is not the same as `Print`.' },
     ],
     solution: {
-      code: 'print("Welcome to LunaPy")\nprint("Today I learn", 1 + 2, "things")\nprint("Let\'s code!")',
+      code: 'print("Welcome to Moonix")\nprint("Today I learn", 1 + 2, "things")\nprint("Let\'s code!")',
       explanation: 'The syntax errors (unclosed quotes and brackets) appear first, because Python checks the whole program before running it. Once they\'re fixed, the `NameError` for `Print` appears, which is only detected when running.',
     },
-    reference: ['print("Welcome to LunaPy")\nprint("Today I learn", 1 + 2, "things")\nprint("Let\'s code!")'],
+    reference: ['print("Welcome to Moonix")\nprint("Today I learn", 1 + 2, "things")\nprint("Let\'s code!")'],
     wrongs: [
-      { code: 'Print("Welcome to LunaPy")\nprint("Today I learn", 1 + 2, "things)\nprint("Let\'s code!"', category: 'sintaxis' },
-      { code: 'Print("Welcome to LunaPy")\nprint("Today I learn", 1 + 2, "things")\nprint("Let\'s code!")', category: 'ejecucion' },
-      { code: 'print("Welcome to LunaPy")\nprint("Today I learn 3 things")\nprint("Let\'s code!")', category: 'logica' },
+      { code: 'Print("Welcome to Moonix")\nprint("Today I learn", 1 + 2, "things)\nprint("Let\'s code!"', category: 'sintaxis' },
+      { code: 'Print("Welcome to Moonix")\nprint("Today I learn", 1 + 2, "things")\nprint("Let\'s code!")', category: 'ejecucion' },
+      { code: 'print("Welcome to Moonix")\nprint("Today I learn 3 things")\nprint("Let\'s code!")', category: 'logica' },
     ],
   },
   'm1p-build': {

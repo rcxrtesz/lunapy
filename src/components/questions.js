@@ -4,6 +4,7 @@ import { Rich } from './common.js';
 import { CodeView, Console, useRunner } from './code.js';
 import { shuffledIndices } from '../lib/highlight.js';
 import { t } from '../lib/i18n.js';
+import { QUIEN, WEB } from '../lib/curso.js';
 
 const KEYS = 'ABCDEFG';
 
@@ -16,7 +17,7 @@ export function Question({ item, onFirstAnswer, label = t('Comprueba tu comprens
   const [tries, setTries] = useState(0);
   const [solved, setSolved] = useState(false);
   const [msg, setMsg] = useState(null);
-  const runner = useRunner();
+  const runner = useRunner({ pagina: item.pagina });
 
   const first = (correct) => { if (tries === 0 && onFirstAnswer) onFirstAnswer(correct); };
 
@@ -80,9 +81,9 @@ export function Question({ item, onFirstAnswer, label = t('Comprueba tu comprens
       ${msg.text && html`<${Rich} text=${msg.text} />`}
     </div>`}
     ${solved && allowRun && item.code && html`<div style="margin-top:12px" class="stack">
-      ${runner.status === 'idle' ? html`<div><button class="btn sm" onClick=${() => runner.run(item.code)}><${Icon} name="play" size=${14} /> ${t('Compruébalo ejecutando en Python', 'Check it by running it in Python')}</button></div>`
-        : html`<${Console} runner=${runner} title=${t('Salida real de Python', 'Real Python output')} />`}
-      ${runner.error && html`<div class="small muted">${t('Python se ha detenido con', 'Python stopped with')} <code>${runner.error.type}</code>: ${runner.error.title}.</div>`}
+      ${runner.status === 'idle' ? html`<div><button class="btn sm" onClick=${() => runner.run(item.code)}><${Icon} name="play" size=${14} /> ${t(`Compruébalo ejecutando en ${QUIEN}`, `Check it by running it in ${QUIEN}`)}</button></div>`
+        : html`<${Console} runner=${runner} title=${WEB ? t('Vista previa', 'Preview') : t(`Salida real de ${QUIEN}`, `Real ${QUIEN} output`)} />`}
+      ${runner.error && html`<div class="small muted">${t(`${QUIEN} se ha detenido con`, `${QUIEN} stopped with`)} <code>${runner.error.type}</code>: ${runner.error.title}.</div>`}
     </div>`}
   </div>`;
 }
@@ -111,16 +112,16 @@ export function Classify({ block, onFirstAnswer }) {
           <code>${it.text}</code>
           ${st && html`<${Icon} name=${st === 'ok' ? 'check' : 'x'} size=${16} />`}
           <div class="seg" role="group" aria-label=${t(`¿Es válido ${it.text}?`, `Is ${it.text} valid?`)}>
-            <button class=${a === true ? 'on' : ''} onClick=${() => set(i, true)} disabled=${a !== undefined}>${t('Válido', 'Valid')}</button>
-            <button class=${a === false ? 'on' : ''} onClick=${() => set(i, false)} disabled=${a !== undefined}>${t('No válido', 'Not valid')}</button>
+            <button class=${a === true ? 'on' : ''} onClick=${() => set(i, true)} disabled=${a !== undefined}>${block.labels ? block.labels[0] : t('Válido', 'Valid')}</button>
+            <button class=${a === false ? 'on' : ''} onClick=${() => set(i, false)} disabled=${a !== undefined}>${block.labels ? block.labels[1] : t('No válido', 'Not valid')}</button>
           </div>
-          ${a !== undefined && html`<span class="why">${it.valid ? t('Válido. ', 'Valid. ') : t('No válido. ', 'Not valid. ')}${it.why}</span>`}
+          ${a !== undefined && html`<span class="why">${it.valid ? (block.labels ? `${block.labels[0]}. ` : t('Válido. ', 'Valid. ')) : (block.labels ? `${block.labels[1]}. ` : t('No válido. ', 'Not valid. '))}${it.why}</span>`}
         </div>`;
       })}
     </div>
     ${done === block.items.length && html`<div class=${`feedback ${right === done ? 'ok' : 'info'}`}>
       <div class="feedback-title">${right}/${done} ${t('correctas', 'correct')}</div>
-      ${right === done ? t('Dominas las reglas de los nombres.', "You've mastered the naming rules.") : t('Repasa las reglas de los nombres en el desplegable de arriba.', 'Go over the naming rules in the drop-down above.')}
+      ${right === done ? (block.okText || t('Dominas las reglas de los nombres.', "You've mastered the naming rules.")) : (block.failText || t('Repasa las reglas de los nombres en el desplegable de arriba.', 'Go over the naming rules in the drop-down above.'))}
     </div>`}
   </div>`;
 }

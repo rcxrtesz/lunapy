@@ -28,9 +28,9 @@ export const LESSON_DEFINIR_FUNCIONES = {
       id: 'por-que', title: '¿Por qué crear funciones?', concepts: ['funciones'],
       blocks: [
         { type: 'p', text: 'Imagina que tu programa muestra la misma cabecera en tres sitios. Copiar y pegar funciona… hasta que quieres cambiarla y tienes que hacerlo tres veces (y te olvidas de una).' },
-        { type: 'code', run: true, code: 'print("==========")\nprint("  LunaPy")\nprint("==========")\nprint("Lección 1")\nprint("==========")\nprint("  LunaPy")\nprint("==========")\nprint("Lección 2")' },
+        { type: 'code', run: true, code: 'print("==========")\nprint("  Moonix")\nprint("==========")\nprint("Lección 1")\nprint("==========")\nprint("  Moonix")\nprint("==========")\nprint("Lección 2")' },
         { type: 'p', text: 'Una **función propia** agrupa esas líneas bajo un nombre. Después basta con escribir el nombre para ejecutarlas todas:' },
-        { type: 'code', run: true, code: 'def cabecera():\n    print("==========")\n    print("  LunaPy")\n    print("==========")\n\ncabecera()\nprint("Lección 1")\ncabecera()\nprint("Lección 2")' },
+        { type: 'code', run: true, code: 'def cabecera():\n    print("==========")\n    print("  Moonix")\n    print("==========")\n\ncabecera()\nprint("Lección 1")\ncabecera()\nprint("Lección 2")' },
         {
           type: 'five', items: {
             'Reutilizar': 'Escribes el código una vez y lo usas tantas veces como quieras.',
@@ -104,7 +104,7 @@ export const LESSON_DEFINIR_FUNCIONES = {
       blocks: [
         { type: 'p', text: 'Una función puede llamar a otra. Al hacerlo, Python **salta** al cuerpo de la función llamada, lo ejecuta entero y **vuelve** justo donde estaba. Es como un desvío que siempre regresa a la carretera.' },
         { type: 'p', text: 'Avanza paso a paso y fíjate en el panel **Memoria**: cada llamada abre su propio marco, que desaparece al terminar.' },
-        { type: 'trace', code: 'def linea():\n    print("----------")\n\ndef titulo():\n    linea()\n    print("  LunaPy")\n    linea()\n\nprint("Inicio")\ntitulo()\nprint("Fin")' },
+        { type: 'trace', code: 'def linea():\n    print("----------")\n\ndef titulo():\n    linea()\n    print("  Moonix")\n    linea()\n\nprint("Inicio")\ntitulo()\nprint("Fin")' },
         {
           type: 'check', id: 'm3d-flujo', concept: 'funciones', mode: 'choice',
           question: '¿Qué mostrará?', code: 'def a():\n    print("A")\n\ndef b():\n    print("B")\n    a()\n\nb()\na()', expectOutput: 'B\nA\nA',
@@ -214,13 +214,13 @@ export const ACTIVITIES_DEFINIR_FUNCIONES = {
     id: 'def-fix', type: 'code', variant: 'fix', kindLabel: 'Detecta y corrige el error', topic: TOPIC,
     title: 'La cabecera rota', difficulty: 2, xp: 20, concepts: ['funciones', 'errores'],
     statement: 'Este programa debería mostrar la cabecera dos veces, pero tiene **tres errores**. Ejecútalo, lee cada error y corrígelo uno a uno.',
-    expected: 'LunaPy\nAprende Python\nLunaPy\nAprende Python',
-    starter: 'def cabecera()\n    print("LunaPy")\n  print("Aprende Python")\n\ncabecera()\nCabecera()',
+    expected: 'Moonix\nAprende Python\nMoonix\nAprende Python',
+    starter: 'def cabecera()\n    print("Moonix")\n  print("Aprende Python")\n\ncabecera()\nCabecera()',
     spec: {
       functions: [{ name: 'cabecera', params: 0, missing_msg: 'Mantén la función cabecera: corrige sus errores en lugar de quitarla.' }],
-      cases: [{ label: 'Salida esperada', out_lines: ['LunaPy', 'Aprende Python', 'LunaPy', 'Aprende Python'] }],
+      cases: [{ label: 'Salida esperada', out_lines: ['Moonix', 'Aprende Python', 'Moonix', 'Aprende Python'] }],
       misconceptions: [
-        { out_lines: ['Aprende Python', 'LunaPy', 'LunaPy'], title: 'Una línea se ha salido', msg: '«Aprende Python» se muestra una sola vez y al principio: esa línea ha quedado fuera de la función. Dale la misma sangría que la anterior.' },
+        { out_lines: ['Aprende Python', 'Moonix', 'Moonix'], title: 'Una línea se ha salido', msg: '«Aprende Python» se muestra una sola vez y al principio: esa línea ha quedado fuera de la función. Dale la misma sangría que la anterior.' },
       ],
       rules: [{ type: 'must_call', name: 'cabecera', title: 'Llama a la función', msg: 'El programa debe llamar a cabecera() en lugar de repetir los print.' }],
       logic_msg: 'Ya no hay errores, pero la salida no coincide. ¿Cuántas veces se llama a la función? ¿Están las dos líneas dentro?',
@@ -232,22 +232,22 @@ export const ACTIVITIES_DEFINIR_FUNCIONES = {
       { level: 'Ayuda técnica', text: 'La cabecera termina en `:`. Todo el cuerpo lleva 4 espacios. Python distingue mayúsculas: `cabecera` no es `Cabecera`.' },
     ],
     solution: {
-      code: 'def cabecera():\n    print("LunaPy")\n    print("Aprende Python")\n\ncabecera()\ncabecera()',
+      code: 'def cabecera():\n    print("Moonix")\n    print("Aprende Python")\n\ncabecera()\ncabecera()',
       explanation: 'Los dos primeros errores son de escritura (faltan los dos puntos y la sangría no coincide) y Python los detecta antes de ejecutar. El tercero, `Cabecera()`, es un NameError que solo aparece al ejecutar.',
     },
-    reference: ['def cabecera():\n    print("LunaPy")\n    print("Aprende Python")\n\ncabecera()\ncabecera()'],
+    reference: ['def cabecera():\n    print("Moonix")\n    print("Aprende Python")\n\ncabecera()\ncabecera()'],
     wrongs: [
-      { code: 'def cabecera()\n    print("LunaPy")\n  print("Aprende Python")\n\ncabecera()\nCabecera()', category: 'sintaxis' },
-      { code: 'def cabecera():\n    print("LunaPy")\n  print("Aprende Python")\n\ncabecera()\nCabecera()', category: 'sintaxis' },
-      { code: 'def cabecera():\n    print("LunaPy")\n    print("Aprende Python")\n\ncabecera()\nCabecera()', category: 'ejecucion' },
-      { code: 'def cabecera():\n    print("LunaPy")\nprint("Aprende Python")\n\ncabecera()\ncabecera()', category: 'comprension' },
+      { code: 'def cabecera()\n    print("Moonix")\n  print("Aprende Python")\n\ncabecera()\nCabecera()', category: 'sintaxis' },
+      { code: 'def cabecera():\n    print("Moonix")\n  print("Aprende Python")\n\ncabecera()\nCabecera()', category: 'sintaxis' },
+      { code: 'def cabecera():\n    print("Moonix")\n    print("Aprende Python")\n\ncabecera()\nCabecera()', category: 'ejecucion' },
+      { code: 'def cabecera():\n    print("Moonix")\nprint("Aprende Python")\n\ncabecera()\ncabecera()', category: 'comprension' },
     ],
   },
   'def-build': {
     id: 'def-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: TOPIC,
     title: 'La tarjeta de felicitación', difficulty: 2, xp: 25, concepts: ['funciones', 'descomponer'],
     unlock: { any: ['def-predict', 'def-complete', 'def-fix'], count: 2, text: 'Supera al menos 2 de las actividades anteriores de la lección' },
-    statement: 'Define dos funciones:\n\n• `borde()`, que muestra una línea de **20 asteriscos**.\n\n• `tarjeta()`, que muestra el borde, el texto `¡Feliz cumpleaños!` y otra vez el borde, **llamando a `borde()`**.\n\nAl comprobar, LunaPy llamará a tus funciones. Puedes llamarlas tú también para probarlas.',
+    statement: 'Define dos funciones:\n\n• `borde()`, que muestra una línea de **20 asteriscos**.\n\n• `tarjeta()`, que muestra el borde, el texto `¡Feliz cumpleaños!` y otra vez el borde, **llamando a `borde()`**.\n\nAl comprobar, Moonix llamará a tus funciones. Puedes llamarlas tú también para probarlas.',
     expected: '********************\n¡Feliz cumpleaños!\n********************',
     plan: [
       {

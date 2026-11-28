@@ -25,7 +25,7 @@ export const LESSON_ARCHIVOS = {
       id: 'por-que', title: 'Data that survives', concepts: ['archivos'],
       blocks: [
         { type: 'p', text: 'Variables live in memory and disappear when the program ends. A **file** stores data on the disk: another program (or the same one, tomorrow) can read it. This is called **persistence**.' },
-        { type: 'callout', tone: 'info', title: 'Files in LunaPy', text: 'LunaPy runs Python inside the browser, with its own virtual disk. The files you create last while the page is open; when you reload it, they disappear. That\'s why each example first creates the files it\'s going to read.' },
+        { type: 'callout', tone: 'info', title: 'Files in Moonix', text: 'Moonix runs Python inside the browser, with its own virtual disk. The files you create last while the page is open; when you reload it, they disappear. That\'s why each example first creates the files it\'s going to read.' },
         {
           type: 'check', id: 'm11a-persistencia', concept: 'archivos', mode: 'choice',
           question: 'What happens to the value of a variable when the program ends?',
@@ -41,7 +41,7 @@ export const LESSON_ARCHIVOS = {
       id: 'escribir', title: 'Writing to a file', concepts: ['archivos'],
       blocks: [
         { type: 'p', text: '`open(name, "w")` opens a file for **writing** (if it exists, it empties it). With `with`, the file **closes by itself** at the end of the block, even if there\'s an error.' },
-        { type: 'code', run: true, code: 'with open("greeting.txt", "w") as f:\n    f.write("Hello\\n")\n    f.write("from LunaPy\\n")\n\nwith open("greeting.txt") as f:\n    print(f.read())' },
+        { type: 'code', run: true, code: 'with open("greeting.txt", "w") as f:\n    f.write("Hello\\n")\n    f.write("from Moonix\\n")\n\nwith open("greeting.txt") as f:\n    print(f.read())' },
         { type: 'callout', tone: 'warn', title: 'write doesn\'t add newlines', text: 'Unlike print, `write` writes exactly what you give it. If you want one line per piece of data, add `"\\n"` at the end of each one.' },
         {
           type: 'check', id: 'm11a-salto', concept: 'archivos', mode: 'choice',

@@ -86,9 +86,9 @@ export function validateState(input) {
 
 /** Comprueba una copia exportada sin aplicarla: { ok, invalid: [motivos], data }. */
 export function checkBackup(input) {
-  // Campos imprescindibles para considerar el archivo una copia de LunaPy.
+  // Campos imprescindibles para considerar el archivo una copia de Moonix.
   if (!isObj(input) || input.version !== 1 || !('xp' in input) || !('daily' in input)) {
-    return { ok: false, invalid: ['no es una copia de LunaPy'] };
+    return { ok: false, invalid: ['no es una copia de Moonix'] };
   }
   const { data, invalid } = validateState(input);
   return { ok: invalid.length === 0, invalid, data };
@@ -111,7 +111,7 @@ function load() {
       // Reparar en lugar de fallar: los campos dañados vuelven a su valor inicial.
       const base = fresh();
       invalidKeys.forEach((k) => { data[k] = base[k]; });
-      console.warn('[LunaPy] Datos guardados reparados:', invalidKeys.join(', '));
+      console.warn('[Moonix] Datos guardados reparados:', invalidKeys.join(', '));
     }
     return data;
   } catch {
@@ -141,7 +141,7 @@ export function update(fn) {
 // Un oyente que falla no debe impedir que los demás (la interfaz) se actualicen.
 function notify() {
   listeners.forEach((l) => {
-    try { l(state); } catch (e) { console.error('[LunaPy] Error en un oyente del estado:', e); }
+    try { l(state); } catch (e) { console.error('[Moonix] Error en un oyente del estado:', e); }
   });
 }
 
@@ -458,7 +458,7 @@ export const actions = {
   /** Desbloquea varios logros en una sola actualización (así cada aviso aparece una vez). */
   unlockAchievements(ids) { update((s) => { ids.forEach((id) => { s.achievements[id] ||= Date.now(); }); }); },
   advanceDay() { update((s) => { s.dayOffset += 1; }); },
-  /** Restaura una copia exportada. Devuelve false si el archivo no es una copia válida de LunaPy. */
+  /** Restaura una copia exportada. Devuelve false si el archivo no es una copia válida de Moonix. */
   importState(input) {
     const { ok, invalid, data } = checkBackup(input);
     if (!ok) return { ok, invalid };

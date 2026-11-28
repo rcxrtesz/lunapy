@@ -1,5 +1,5 @@
 """
-Prepara las imágenes de LunaPy a partir de los originales: Kuromi (assets-src/kuromi/*.jpg) y los
+Prepara las imágenes de Moonix a partir de los originales: Kuromi (assets-src/kuromi/*.jpg) y los
 avatares (assets-src/avatares/*): quita el fondo blanco, recorta, reduce y genera los iconos de la app.
 
     python tools/kuromi_assets.py

@@ -2,6 +2,7 @@
 // La salida esperada de cada fragmento se verifica con Python real en tests.html.
 
 import { PAQUETE, traducir } from './traduccion.js';
+import { PAQUETE_CURSO } from '../lib/curso.js';
 
 const ORIGINAL = [
   // ---- Módulo 1 · algoritmos y operadores
@@ -595,4 +596,4 @@ const ORIGINAL = [
 
 // Con la app en inglés, las preguntas ya traducidas sustituyen a las originales (mismo id).
 export const REVIEW_ORIGINAL = ORIGINAL;
-export const REVIEW_ITEMS = ORIGINAL.map((r) => traducir(r, PAQUETE?.REVIEW_EN));
+export const REVIEW_ITEMS = PAQUETE_CURSO ? PAQUETE_CURSO.REVIEW_ITEMS : ORIGINAL.map((r) => traducir(r, PAQUETE?.REVIEW_EN));

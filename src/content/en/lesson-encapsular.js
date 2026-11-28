@@ -221,7 +221,7 @@ export const ACTIVITIES_ENCAPSULAR = {
       functions: [{ name: 'frame', params: 1 }],
       cases: [
         { label: 'frame("Hello")', call: 'frame("Hello")', out_lines: ['+-------+', '| Hello |', '+-------+'] },
-        { label: 'frame("LunaPy")', call: 'frame("LunaPy")', out_lines: ['+--------+', '| LunaPy |', '+--------+'] },
+        { label: 'frame("Moonix")', call: 'frame("Moonix")', out_lines: ['+--------+', '| Moonix |', '+--------+'] },
         { label: 'frame("Python rocks!")', call: 'frame("Python rocks!")', out_lines: ['+---------------+', '| Python rocks! |', '+---------------+'] },
       ],
       misconceptions: [

@@ -1,5 +1,5 @@
 <?php
-// Configuración de la API de LunaPy.
+// Configuración de la API de Moonix.
 //
 // 1. Copia este archivo como config.php (en la misma carpeta).
 // 2. Rellena los datos de tu base de datos MySQL de Dinahosting.
@@ -32,7 +32,7 @@ return [
     'correo' => [
         'modo' => 'smtp',                    // 'smtp' | 'mail' | 'archivo' (pruebas: se guardan en api/datos/correos/)
         'remitente' => 'no-reply@lunadev.es',
-        'nombre' => 'LunaPy',
+        'nombre' => 'Moonix',
         'smtp_host' => 'lunadev-es.correoseguro.dinaserver.com', // «Servidor de correo saliente» en el panel
         'smtp_puerto' => 465,                // 465 (SSL) o 587 (STARTTLS)
         'smtp_usuario' => 'no-reply@lunadev.es',

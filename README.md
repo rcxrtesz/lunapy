@@ -1,6 +1,8 @@
-# LunaPy · Aprende Python pensando
+# Moonix · Aprende a programar pensando
 
-Aplicación interactiva para aprender Python desde cero, centrada en el pensamiento computacional:
+*(Antes se llamaba LunaPy.)*
+
+Aplicación interactiva para aprender a programar desde cero (cursos de **Python**, **HTML** y **CSS**), centrada en el pensamiento computacional:
 **Comprender → Razonar → Planificar → Programar → Ejecutar → Analizar → Mejorar.**
 
 Es una **aplicación instalable (PWA)**: se instala en Windows, Android e iPhone desde el navegador y **funciona sin conexión** (Python incluido).
@@ -40,7 +42,7 @@ Con Python real en el navegador: `http://localhost:5173/tests.html` y la suite Q
 python tools/build_sw.py
 ```
 
-`tests/test_pwa.py` falla si se olvida. Cuando la versión cambia, la app instalada descarga la novedad en segundo plano y muestra «Hay una versión nueva de LunaPy · Actualizar».
+`tests/test_pwa.py` falla si se olvida. Cuando la versión cambia, la app instalada descarga la novedad en segundo plano y muestra «Hay una versión nueva de Moonix · Actualizar».
 
 **En desarrollo local** (`localhost`) el service worker está desactivado, para que los cambios se vean al recargar. Para probar el modo sin conexión en local, ejecuta esto en la consola del navegador y recarga la página:
 

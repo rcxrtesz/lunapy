@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-curso-fijo="python">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>LunaPy · Tests de ejercicios</title>
+  <title>Moonix · Tests de ejercicios</title>
   <style>
     body { font-family: system-ui, sans-serif; margin: 24px; background: #f5f6fa; color: #141a2e; }
     h1 { margin: 0 0 6px; }
@@ -159,7 +159,7 @@
 
     const passed = results.filter(Boolean).length;
     document.getElementById('summary').textContent = `${passed}/${results.length} tests superados`;
-    document.title = `${passed}/${results.length} · Tests LunaPy`;
+    document.title = `${passed}/${results.length} · Tests Moonix`;
     window.__testResult = { passed, total: results.length };
   </script>
 </body>
