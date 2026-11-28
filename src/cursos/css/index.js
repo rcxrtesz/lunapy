@@ -13,8 +13,9 @@ import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
+import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5 };
 
 export const MODULES = [
   {
@@ -63,7 +64,11 @@ export const MODULES = [
     id: 'css-m5', num: 5, title: 'Texto', book: ['MDN · Fundamental text and font styling · Styling lists · Styling links'], cisco: '',
     objectives: ['Tipografía: fuentes, tamaño, interlineado', 'Dar estilo a listas y a enlaces en todos sus estados'],
     prerequisites: ['Módulo 4'],
-    lessons: [{ title: 'Fuentes y texto' }, { title: 'Listas y enlaces' }, { title: 'Reto: la portada del colegio' }],
+    lessons: [
+      { id: 'css-tipografia', title: 'Fuentes y texto' },
+      { id: 'css-listas-enlaces', title: 'Listas y enlaces' },
+      { title: 'Reto del módulo: la portada de la escuela', challenge: 'css-reto-colegio' },
+    ],
   },
   {
     id: 'css-m6', num: 6, title: 'Maquetación', book: ['MDN · Introduction to CSS layout · Flexbox · Grid · Positioning'], cisco: '',
@@ -79,9 +84,9 @@ export const MODULES = [
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5];
 
 export const MAPA = {
   intro: 'Siete módulos para dar estilo y maquetar páginas: de la primera regla a Flexbox, Grid y diseño adaptable. Sigue el itinerario de CSS de MDN Web Docs, completado con web.dev y The Odin Project.',
