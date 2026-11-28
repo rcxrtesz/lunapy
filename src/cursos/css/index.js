@@ -10,8 +10,9 @@
 // En este curso la alumna escribe solo el CSS; la página HTML va aparte (ver comun.js).
 import { doc } from './comun.js';
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
+import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2 };
 
 export const MODULES = [
   {
@@ -29,7 +30,10 @@ export const MODULES = [
     id: 'css-m2', num: 2, title: 'Más selectores', book: ['MDN · Pseudo-classes and pseudo-elements · Combinators'], cisco: '',
     objectives: ['Dar estilo según el estado (hover, focus)', 'Elegir por posición (primero, pares…)', 'Elegir por la relación entre elementos'],
     prerequisites: ['Módulo 1'],
-    lessons: [{ title: 'Pseudoclases y pseudoelementos' }, { title: 'Combinadores' }],
+    lessons: [
+      { id: 'css-pseudo', title: 'Pseudoclases y pseudoelementos' },
+      { id: 'css-combinadores', title: 'Combinadores y selectores de atributo' },
+    ],
   },
   {
     id: 'css-m3', num: 3, title: 'El modelo de caja y la cascada', book: ['MDN · The box model · Handling conflicts'], cisco: '',
@@ -63,9 +67,9 @@ export const MODULES = [
   },
 ];
 
-export const LESSONS = [...LESSONS_M1];
-export const ACTIVITIES = { ...ACTIVITIES_M1 };
-export const REVIEW_ITEMS = [...REVIEW_M1];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2];
 
 export const MAPA = {
   intro: 'Siete módulos para dar estilo y maquetar páginas: de la primera regla a Flexbox, Grid y diseño adaptable. Sigue el itinerario de CSS de MDN Web Docs, completado con web.dev y The Odin Project.',

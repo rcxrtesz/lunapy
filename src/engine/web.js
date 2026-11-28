@@ -78,13 +78,37 @@ function cargar(code) {
 function calculado(doc, prop, valor) {
   const p = doc.createElement('div');
   doc.body.appendChild(p);
+  // Sin estilo de borde (o de contorno), su grosor calculado es 0: se da uno para poder medirlo.
+  p.style.borderStyle = 'solid';
+  p.style.outlineStyle = 'solid';
   p.style.setProperty(prop, valor);
   const v = doc.defaultView.getComputedStyle(p).getPropertyValue(prop);
   p.remove();
   return v;
 }
 
+/** Reglas CSS de la página (todas las hojas, entrando en @media), normalizadas. */
+function reglasDe(doc) {
+  const out = [];
+  const recorrer = (lista) => { for (const r of lista) { if (r.cssRules) recorrer(r.cssRules); if (r.selectorText) out.push(r); } };
+  for (const hoja of doc.styleSheets) { try { recorrer(hoja.cssRules); } catch { /* hoja externa */ } }
+  return out;
+}
+const normSel = (s) => s.replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').replace(/::?(before|after|first-letter|first-line)/g, '::$1').trim().toLowerCase();
+
 function comprobarRegla(doc, r) {
+  // regla: { selector, prop?, valor? } → existe una regla CSS con ese selector (y esa propiedad).
+  // Sirve para lo que no se puede ver sin interactuar: :hover, :focus…
+  if (r.regla) {
+    const buscado = normSel(r.regla.selector);
+    return reglasDe(doc).some((x) => normSel(x.selectorText).split(',').includes(buscado)
+      && (!r.regla.prop || (x.style.getPropertyValue(r.regla.prop) !== '' && (!r.regla.valor || x.style.getPropertyValue(r.regla.prop).trim() === r.regla.valor))));
+  }
+  // pseudo: { selector, pseudo: '::before', style } → estilo calculado de un pseudoelemento.
+  if (r.pseudo) {
+    const els = [...doc.querySelectorAll(r.selector)];
+    return els.length > 0 && els.every((e) => Object.entries(r.style).every(([p, v]) => doc.defaultView.getComputedStyle(e, r.pseudo).getPropertyValue(p) === (p === 'content' ? v : calculado(doc, p, v))));
+  }
   if (r.doctype) return !!doc.doctype && doc.doctype.name.toLowerCase() === 'html' && doc.compatMode === 'CSS1Compat';
   const els = [...doc.querySelectorAll(r.selector)];
   const min = r.min ?? 1;
