@@ -8,6 +8,7 @@ import { ACHIEVEMENTS } from '../state/gamification.js';
 import { usePWA, promptInstall, isIOS } from '../lib/pwa.js';
 import { forzarSubida } from '../lib/sync.js';
 import { CuentaCard } from '../components/cuenta.js';
+import { PerfilPublicoCard } from '../components/comunidad.js';
 import { AVATARES, GENEROS, MAX_DESCRIPCION, imagenAvatar } from '../state/avatares.js';
 import { t, EN, LOCALE } from '../lib/i18n.js';
 import { CURSO } from '../lib/curso.js';
@@ -160,6 +161,7 @@ export function ProfileView() {
       </div>
 
       <${CuentaCard} />
+      <${PerfilPublicoCard} />
 
       <div class="card span-6">
         <div class="card-title"><${Icon} name="save" /> ${t('Tus datos', 'Your data')}</div>

@@ -8,6 +8,7 @@
 import { useEffect, useState } from './ui.js';
 import { getState, replaceState, subscribe } from '../state/store.js';
 import { merge } from '../state/merge.js';
+import { resumenPublico } from '../state/resumen.js';
 import { t, LANG } from './i18n.js';
 
 const CUENTA = 'lunapy.cuenta';    // { email, token, revision, ultima }
@@ -67,6 +68,21 @@ async function api(metodo, ruta, cuerpo) {
   let datos = {};
   try { datos = await res.json(); } catch { /* respuesta sin JSON */ }
   return { status: res.status, datos };
+}
+
+/**
+ * Llamada a la API para otros módulos (la comunidad). Devuelve { ok, status, datos, error }.
+ * Sin sesión responde { ok: false, status: 0 }; si la sesión ha caducado, la cierra.
+ */
+export async function llamarApi(metodo, ruta, cuerpo) {
+  if (!cuenta) return { ok: false, status: 0, datos: {}, error: t('Inicia sesión para usar la comunidad.', 'Sign in to use the community.') };
+  try {
+    const { status, datos } = await api(metodo, ruta, cuerpo);
+    sesionCaducada(status);
+    return { ok: status === 200, status, datos, error: status === 200 ? null : datos.error || `Error ${status}` };
+  } catch {
+    return { ok: false, status: 0, datos: {}, error: mensajeRed };
+  }
 }
 
 const mensajeRed = t('No se ha podido contactar con el servidor. Tu progreso sigue guardado en este dispositivo.', "Couldn't reach the server. Your progress is still saved on this device.");
@@ -169,7 +185,7 @@ async function subir() {
   for (let intento = 0; intento < 3; intento++) {
     const local = getState();
     pendiente = false;
-    const { status, datos } = await api('PUT', 'estado', { revision_base: cuenta.revision, datos: local });
+    const { status, datos } = await api('PUT', 'estado', { revision_base: cuenta.revision, datos: local, resumen: resumenPublico(local) });
     if (sesionCaducada(status)) return;
     if (status === 200) {
       cuenta.revision = datos.revision;

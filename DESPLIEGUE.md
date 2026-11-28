@@ -38,7 +38,7 @@ Archivos:
 |---|---|
 | `index.html`, `manifest.webmanifest`, `sw.js`, `sw-assets.js`, `.htaccess` | `tests/`, `tests.html`, `tools/`, `serve.py` |
 | `src/`, `vendor/`, `icons/` | `.git/`, `.claude/`, los `.md` |
-| `api/index.php`, `api/lib.php`, `api/asistente.php`, `api/.htaccess`, `api/config.example.php`, `api/herramientas/`, `api/vendor/` | `api/config.php` de tu ordenador y `api/datos/` (son de pruebas) |
+| `api/index.php`, `api/lib.php`, `api/asistente.php`, `api/correo.php`, `api/social.php`, `api/.htaccess`, `api/config.example.php`, `api/herramientas/`, `api/vendor/` | `api/config.php` de tu ordenador y `api/datos/` (son de pruebas) |
 
 ## 3. Configurar la API en el servidor
 

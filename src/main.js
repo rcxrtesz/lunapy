@@ -14,6 +14,7 @@ import { Review } from './views/review.js';
 import { ProgressView } from './views/progress.js';
 import { ProfileView } from './views/profile.js';
 import { AsistenteView } from './views/asistente.js';
+import { ComunidadView, PerfilAjenoView } from './views/comunidad.js';
 import { AsistenteFlotante } from './components/asistente.js';
 import { ErrorBoundary } from './components/boundary.js';
 import { initPWA, usePWA, applyUpdate } from './lib/pwa.js';
@@ -33,6 +34,7 @@ const NAV = [
   { href: '#/desafios', icon: 'target', label: t('Desafíos', 'Challenges'), match: (r) => r[0] === 'desafios' },
   { href: '#/repaso', icon: 'repeat', label: t('Repaso', 'Review'), match: (r) => r[0] === 'repaso', desktopOnly: true },
   { href: '#/progreso', icon: 'chart', label: t('Mi progreso', 'My progress'), short: t('Progreso', 'Progress'), match: (r) => r[0] === 'progreso' },
+  { href: '#/comunidad', icon: 'users', label: t('Comunidad', 'Community'), match: (r) => r[0] === 'comunidad' || r[0] === 'u', desktopOnly: true },
   { href: '#/asistente', icon: 'chat', label: t('Asistente', 'Assistant'), match: (r) => r[0] === 'asistente', desktopOnly: true },
   { href: '#/perfil', icon: 'user', label: t('Perfil', 'Profile'), match: (r) => r[0] === 'perfil', desktopOnly: true },
 ];
@@ -188,6 +190,8 @@ function App() {
     case 'progreso': view = html`<${ProgressView} />`; break;
     case 'perfil': view = html`<${ProfileView} />`; break;
     case 'asistente': view = html`<${AsistenteView} />`; break;
+    case 'comunidad': view = html`<${ComunidadView} pestana=${route[1]} />`; break;
+    case 'u': view = html`<${PerfilAjenoView} usuario=${decodeURIComponent(route[1] || '')} key=${route[1]} />`; break;
     default: view = html`<${Dashboard} />`;
   }
   const isDark = resolved === 'dark';
