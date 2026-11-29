@@ -7,6 +7,9 @@ import { MODULES } from '../content/curriculum.js';
 import { t, EN } from '../lib/i18n.js';
 import { CURSO } from '../lib/curso.js';
 
+// htm no traduce entidades como &nbsp;: la sangría del ejemplo de CSS va con espacios duros.
+const SANGRIA = '\u00a0\u00a0';
+
 // Adorno del inicio: tres líneas en el lenguaje del curso.
 const V = (x) => html`<span style="color:#c7b8ff">${x}</span>`;
 const N = (x) => html`<span style="color:#ffd27a">${x}</span>`;
@@ -18,7 +21,7 @@ function heroCodigo(pct, dias) {
   const racha = t('racha', 'streak');
   switch (CURSO.id) {
     case 'html': return html`<div>${F('<h1>')}${animo}${F('</h1>')}</div><div>${F('<p>')}${prog}: ${N(`${pct} %`)}${F('</p>')}</div><div>${F('<p>')}${racha}: ${N(dias)}${F('</p>')}</div>`;
-    case 'css': return html`<div>${V('.luna')} {</div><div>&nbsp;&nbsp;${F(prog)}: ${N(`${pct}%`)};</div><div>&nbsp;&nbsp;${F(racha)}: ${N(dias)}; }</div>`;
+    case 'css': return html`<div>${V('.luna')} {</div><div>${SANGRIA}${F(prog)}: ${N(`${pct}%`)};</div><div>${SANGRIA}${F(racha)}: ${N(dias)}; }</div>`;
     case 'js': return html`<div>${F('let')} ${V(prog)} = ${N(pct)};</div><div>${F('let')} ${V(racha)} = ${N(dias)};</div><div>${F('console.log')}(${S(`"${animo}"`)});</div>`;
     case 'java': return html`<div>${F('int')} ${V(prog)} = ${N(pct)};</div><div>${F('int')} ${V(racha)} = ${N(dias)};</div><div>${F('System.out.println')}(${S(`"${animo}"`)});</div>`;
     default: return html`<div>${V(prog)} = ${N(pct)}</div><div>${V(racha)} = ${N(dias)}</div><div>${F('print')}(${S(`"${animo}"`)})</div>`;

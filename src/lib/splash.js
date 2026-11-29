@@ -23,6 +23,12 @@ export function useSplashFuera() {
 export function ocultarSplash() {
   const el = document.getElementById('splash');
   if (!el) return;
+  // Carga sencilla (cambio de curso): sin tiempo mínimo ni salida en moto, solo se desvanece.
+  if (el.classList.contains('simple')) {
+    el.classList.add('salir');
+    setTimeout(() => { el.remove(); fuera = true; oyentes.forEach((f) => f(true)); }, 250);
+    return;
+  }
   const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const espera = Math.max(0, MINIMO - performance.now());
   setTimeout(() => {

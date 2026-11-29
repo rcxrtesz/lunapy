@@ -149,4 +149,6 @@ const ORIGINAL = [
 export const MODULES_ORIGINAL = ORIGINAL;
 // Con otro curso (HTML, CSS, JavaScript, Java) el mapa y los conceptos son los de ese curso.
 export const CONCEPTS = PAQUETE_CURSO ? PAQUETE_CURSO.CONCEPTS : CONCEPTS_PY;
+// Los conceptos de Python siempre, aunque el curso activo sea otro (filtro por curso de «Mi progreso»).
+export const CONCEPTS_PYTHON = CONCEPTS_PY;
 export const MODULES = PAQUETE_CURSO ? PAQUETE_CURSO.MODULES : ORIGINAL.map((m) => traducir(m, PAQUETE?.MODULES_EN));

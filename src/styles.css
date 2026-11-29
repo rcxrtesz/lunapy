@@ -999,6 +999,16 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
   100% { transform: translateX(110vw) rotate(-3deg); }
 }
 @keyframes splashFuera { to { opacity: 0; visibility: hidden; } }
+/* Carga sencilla al cambiar de curso: los colores de la app, el curso y una barra (sin moto) */
+.splash.simple { background: var(--bg); color: var(--text); }
+.splash.simple::before { display: none; }
+.splash-simple { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.splash-simple .curso-chip { width: auto; min-width: 56px; height: 34px; padding: 0 12px; font-size: .9rem; border-radius: 10px; }
+.splash-simple-texto { font-weight: 650; color: var(--muted); }
+.splash-barra { width: 180px; height: 4px; border-radius: 4px; background: var(--border); overflow: hidden; }
+.splash-barra i { display: block; width: 40%; height: 100%; border-radius: 4px; background: var(--accent); animation: barraCarga 1s ease-in-out infinite; }
+@keyframes barraCarga { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.splash.simple.salir { animation: none; transition: opacity .25s; opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .splash *, .splash::before { animation: none !important; }
   .splash.salir { animation: splashFuera .3s forwards; }
@@ -1103,3 +1113,17 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 .interruptor input:checked + .interruptor-pista::after { transform: translateX(18px); }
 .interruptor input:focus-visible + .interruptor-pista { outline: 2px solid var(--accent); outline-offset: 2px; }
 .interruptor input:disabled + .interruptor-pista { opacity: .6; }
+
+/* ---------- Mi progreso: filtro por curso ---------- */
+.filtro-curso { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.filtro-curso .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; font-size: .88rem; }
+.filtro-curso .chip:first-child { padding-left: 14px; }
+.filtro-curso .curso-chip { width: auto; min-width: 34px; height: 22px; font-size: .62rem; }
+.resumen-curso { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--surface-2); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.resumen-curso:hover { border-color: var(--accent); }
+.resumen-curso .progress { margin-top: 6px; }
+
+/* Aviso para instalar Moonix en la dirección nueva (src/components/instalar.js) */
+.aviso-instalar { margin-bottom: 18px; border-color: var(--accent); background: var(--accent-soft); }
+.aviso-instalar .install-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }

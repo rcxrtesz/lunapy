@@ -51,7 +51,11 @@ export const WEB = CURSO.motor === 'web';
 /** Cambia de curso y recarga la app con el contenido y el motor del nuevo curso. */
 export function cambiarCurso(id) {
   if (id === CURSO.id || !DISPONIBLES.some((c) => c.id === id)) return;
-  try { localStorage.setItem(CLAVE, id); } catch { /* sin almacenamiento */ }
+  try {
+    localStorage.setItem(CLAVE, id);
+    // Aviso para index.html: en vez de la pantalla de carga completa (la moto), una sencilla.
+    sessionStorage.setItem('lunapy.cambio-curso', id);
+  } catch { /* sin almacenamiento */ }
   const url = new URL(location.href);
   url.searchParams.delete('curso');
   url.hash = '#/';

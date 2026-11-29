@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "74d4eef29da6";
+self.LUNAPY_VERSION = "21b256cf06e8";
 self.LUNAPY_ASSETS = [
   "./",
   "./icons/apple-touch-icon.png",
@@ -28,6 +28,7 @@ self.LUNAPY_ASSETS = [
   "./src/components/comunidad.js",
   "./src/components/cuenta.js",
   "./src/components/hints.js",
+  "./src/components/instalar.js",
   "./src/components/questions.js",
   "./src/components/tracer.js",
   "./src/content/activities.js",
@@ -162,6 +163,7 @@ self.LUNAPY_ASSETS = [
   "./src/state/gamification.js",
   "./src/state/merge.js",
   "./src/state/palettes.js",
+  "./src/state/progreso-cursos.js",
   "./src/state/resumen.js",
   "./src/state/store.js",
   "./src/styles.css",

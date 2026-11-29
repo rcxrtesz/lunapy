@@ -22,6 +22,7 @@ import { initSync, useSync, estadoSync as getSyncEstado } from './lib/sync.js';
 import { ocultarSplash, useSplashFuera } from './lib/splash.js';
 import { FormularioEntrar, PantallaEnlace } from './components/cuenta.js';
 import { ElegirUsuario } from './components/comunidad.js';
+import { AvisoInstalar, anotarLlegada } from './components/instalar.js';
 import { SelectorIdioma } from './components/appearance.js';
 import { imagenAvatar } from './state/avatares.js';
 import { t, LANG } from './lib/i18n.js';
@@ -80,6 +81,10 @@ function Appearance({ theme, resolved, palette, onClose }) {
     <${ModeChoices} theme=${theme} resolved=${resolved} />
   </div>`;
 }
+
+const DENTRO = 'lunapy.invitada-dentro';
+const leerSesion = (k) => { try { return sessionStorage.getItem(k); } catch { return null; } };
+const escribirSesion = (k) => { try { sessionStorage.setItem(k, '1'); } catch { /* sin almacenamiento */ } };
 
 /** Bienvenida al abrir la app sin sesión: iniciar sesión o entrar como invitado.
  *  Con la sesión iniciada no vuelve a aparecer en este dispositivo (la sesión se recuerda). */
@@ -172,7 +177,9 @@ function App() {
   const sync = useSync();
   const splashFuera = useSplashFuera();
   // Sin sesión, cada vez que se abre la app se ofrece iniciarla o entrar como invitado.
-  const [puerta, setPuerta] = useState(() => sync.status === 'off');
+  // Como invitada se pregunta una vez cada vez que se abre la app: al recargar o cambiar de curso
+  // (misma pestaña o ventana: sessionStorage) no vuelve a salir.
+  const [puerta, setPuerta] = useState(() => sync.status === 'off' && !leerSesion(DENTRO));
   // Si la sesión se recupera sola (dispositivo recordado), la bienvenida sobra.
   useEffect(() => { if (sync.status !== 'off' && puerta) setPuerta(false); }, [sync.status]);
   useEffect(() => { ocultarSplash(); }, []);
@@ -247,14 +254,16 @@ function App() {
         <button class="icon-btn" onClick=${() => actions.setTheme(isDark ? 'light' : 'dark')} aria-label=${isDark ? t('Cambiar a modo día', 'Switch to light mode') : t('Cambiar a modo noche', 'Switch to dark mode')} title=${isDark ? t('Modo día', 'Light mode') : t('Modo noche', 'Dark mode')}>
           <${Icon} name=${isDark ? 'sun' : 'moon'} size=${17} /></button>
       </header>
-      <main class=${`content ${route[0] === 'lab' ? 'wide' : ''}`} id="contenido"><${ErrorBoundary} key=${route.join('/')}>${view}</${ErrorBoundary}></main>
+      <main class=${`content ${route[0] === 'lab' ? 'wide' : ''}`} id="contenido">
+        ${(route[0] === '' || route[0] === 'perfil') && html`<${AvisoInstalar} />`}
+        <${ErrorBoundary} key=${route.join('/')}>${view}</${ErrorBoundary}></main>
       <footer class="site-footer">developed by <a href="https://lunadev.es" target="_blank" rel="noopener">lunadev</a></footer>
     </div>
     <nav class="bottom-nav" aria-label=${t('Principal (móvil)', 'Main (mobile)')}>
       ${NAV.filter((n) => !n.desktopOnly).map((n) => html`<a class=${n.match(route) ? 'active' : ''} href=${n.href}><${Icon} name=${n.icon} size=${21} />${n.short || n.label}</a>`)}
     </nav>
     ${enlace ? html`<${PantallaEnlace} tipo=${enlace[1]} token=${enlace[2]} alTerminar=${terminarEnlace} key=${enlace[2]} />`
-      : puerta ? html`<${Bienvenida} alEntrar=${() => setPuerta(false)} />` : !s.profile.onboarded && html`<${Onboarding} />`}
+      : puerta ? html`<${Bienvenida} alEntrar=${() => { escribirSesion(DENTRO); setPuerta(false); }} />` : !s.profile.onboarded && html`<${Onboarding} />`}
     <${ElegirUsuario} visible=${!enlace && !puerta && s.profile.onboarded && splashFuera} />
     ${pwa.updateReady && html`<div class="update-banner" role="status">
       <${Icon} name="sparkle" size=${18} />
@@ -271,6 +280,7 @@ function App() {
 // y no arranca nada más aquí. En la nueva, recoge el progreso que llega.
 const MUDANDOSE = await mudarseSiHaceFalta();
 const MUDANZA = MUDANDOSE ? null : await recibirMudanza();
+if (!MUDANDOSE) anotarLlegada(MUDANZA); // ¿llega desde la dirección antigua? (aviso para instalar aquí)
 
 // ---------- Servicios globales ----------
 if (!MUDANDOSE) {

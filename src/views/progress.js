@@ -1,9 +1,20 @@
-import { html, useState } from '../lib/ui.js';
+import { html, useEffect, useState } from '../lib/ui.js';
 import { Icon } from '../lib/icons.js';
 import { Progress, Modal, CATEGORY, toast } from '../components/common.js';
 import { actions, useStore, levelInfo, streak, lastDays, INTERVALS, today } from '../state/store.js';
-import { conceptList, weakPoints, ACHIEVEMENTS } from '../state/gamification.js';
+import { datosCursos, conceptosDe, puntosDebilesDe, actividadesSuperadas, logrosDe, logrosGlobales } from '../state/progreso-cursos.js';
+import { CURSO, CURSOS } from '../lib/curso.js';
 import { t, EN, LOCALE } from '../lib/i18n.js';
+
+const TODOS = 'todos';
+const Chip = ({ c }) => html`<span class="curso-chip" style=${{ background: c.color }}>${c.corto}</span>`;
+/** Marca de las secciones que siempre suman todos los cursos (XP, racha, días…). */
+const Global = () => html`<span class="tag" style="margin-left:auto" title=${t('Esta sección suma todos los cursos', 'This section adds up all courses')}>${t('Todos los cursos', 'All courses')}</span>`;
+
+function Logro({ a }) {
+  return html`<div class=${`ach ${a.ok ? 'on' : ''}`}><div class="ach-icon"><${Icon} name=${a.ok ? a.icon : 'lock'} size=${22} /></div>
+    <div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>`;
+}
 
 const STATUS = {
   nuevo: { label: t('Sin empezar', 'Not started'), cls: '' },
@@ -29,15 +40,20 @@ const fmtDay = (k) => { const [y, m, d] = k.split('-').map(Number); return new D
 export function ProgressView() {
   const s = useStore();
   const [confirmReset, setConfirmReset] = useState(false);
+  // Filtro: un curso o todos. Empieza en el curso activo. Los datos de los demás cursos se cargan aquí.
+  const [filtro, setFiltro] = useState(CURSOS.some((c) => c.id === CURSO.id) ? CURSO.id : TODOS);
+  const [cursos, setCursos] = useState(null);
+  useEffect(() => { datosCursos().then(setCursos).catch((e) => { console.error('[Moonix] No se pudieron cargar los cursos:', e); setCursos([]); }); }, []);
   const lvl = levelInfo(s.xp);
   const st = streak(s);
-  const concepts = conceptList(s);
-  const weak = weakPoints(s);
+  const elegidos = cursos ? cursos.filter((d) => filtro === TODOS || d.id === filtro) : null;
+  const concepts = elegidos ? elegidos.flatMap((d) => conceptosDe(d, s)) : [];
+  const weak = puntosDebilesDe(concepts);
   const days = lastDays(14, s);
   const totalSec = Object.values(s.daily).reduce((a, d) => a + (d.seconds || 0), 0);
-  const acts = Object.values(s.activities);
-  const completed = acts.filter((a) => a.completed);
+  const completed = elegidos ? elegidos.flatMap((d) => actividadesSuperadas(d, s)).map((id) => s.activities[id]) : Object.values(s.activities).filter((a) => a.completed);
   const firstTry = completed.filter((a) => a.firstTry).length;
+  const cargando = html`<p class="small muted">${t('Cargando…', 'Loading…')}</p>`;
   const errEntries = Object.entries(s.errors).filter(([k]) => CATEGORY[k]).sort((a, b) => b[1] - a[1]);
   const errMax = Math.max(1, ...errEntries.map(([, v]) => v));
   const maxXp = Math.max(10, ...days.map((d) => d.xp));
@@ -49,20 +65,38 @@ export function ProgressView() {
       <p>${t('Todas las cifras proceden de tu actividad real en esta plataforma, guardada en este navegador.', 'All the figures come from your real activity on this platform, saved in this browser.')}</p>
     </div>
 
+    <div class="filtro-curso" role="tablist" aria-label=${t('Filtrar por curso', 'Filter by course')}>
+      <button role="tab" aria-selected=${filtro === TODOS} class=${`chip ${filtro === TODOS ? 'on' : ''}`} onClick=${() => setFiltro(TODOS)}>${t('Todos los cursos', 'All courses')}</button>
+      ${CURSOS.map((c) => html`<button role="tab" aria-selected=${filtro === c.id} class=${`chip ${filtro === c.id ? 'on' : ''}`} onClick=${() => setFiltro(c.id)}><${Chip} c=${c} /> ${c.nombre}</button>`)}
+    </div>
+
     <div class="dash-grid" style="margin-top:0">
       ${[
         { icon: 'zap', bg: 'var(--xp-soft)', fg: 'var(--xp-text)', v: `${s.xp} XP`, l: `${t('Nivel', 'Level')} ${lvl.level}` },
         { icon: 'flame', bg: 'var(--streak-soft)', fg: 'var(--streak)', v: `${st.days} ${st.days === 1 ? t('día', 'day') : t('días', 'days')}`, l: t('Racha actual', 'Current streak') },
         { icon: 'clock', bg: 'var(--info-soft)', fg: 'var(--info)', v: fmtTime(totalSec), l: t('Tiempo de práctica activa', 'Active practice time') },
         { icon: 'target', bg: 'var(--ok-soft)', fg: 'var(--ok)', v: `${completed.length}`, l: completed.length ? t(`Actividades superadas · ${firstTry} a la primera`, `Activities passed · ${firstTry} first time`) : t('Actividades superadas', 'Activities passed') },
-      ].map((k) => html`<div class="card span-3"><div class="kpi">
+      ].map((k, i) => html`<div class="card span-3"><div class="kpi">
         <div class="kpi-icon" style=${{ background: k.bg, color: k.fg }}><${Icon} name=${k.icon} size=${22} /></div>
-        <div><div class="kpi-value">${k.v}</div><div class="kpi-label">${k.l}</div></div></div></div>`)}
+        <div><div class="kpi-value">${k.v}</div><div class="kpi-label">${k.l}${filtro !== TODOS && i < 3 ? html` <span class="tiny muted">· ${t('todos los cursos', 'all courses')}</span>` : ''}</div></div></div></div>`)}
 
       <div class="card span-7">
         <div class="card-title"><${Icon} name="brain" /> ${t('Dominio por concepto', 'Mastery by concept')}</div>
         <div class="legend" style="margin-bottom:6px">${Object.values(STATUS).map((x) => html`<span class=${`tag ${x.cls}`}>${x.label}</span>`)}</div>
-        ${concepts.map((c) => html`<div class="mastery-row">
+        ${!cursos ? cargando : filtro === TODOS ? elegidos.map((d) => {
+          // Todos los cursos: un resumen por curso; al pulsarlo se filtra.
+          const lista = conceptosDe(d, s);
+          const n = (k) => lista.filter((c) => c.status === k).length;
+          const vistos = lista.length - n('nuevo');
+          return html`<button class="resumen-curso" onClick=${() => setFiltro(d.id)} title=${t(`Ver ${d.nombre}`, `See ${d.nombre}`)}>
+            <${Chip} c=${d} />
+            <span style="min-width:0;flex:1"><b>${d.nombre}</b>
+              <span class="tiny muted" style="display:block">${t(`${vistos} de ${lista.length} conceptos empezados`, `${vistos} of ${lista.length} concepts started`)}</span>
+              <${Progress} value=${lista.length ? (n('dominado') / lista.length) * 100 : 0} kind="ok" /></span>
+            <span class="row wrap" style="gap:4px;justify-content:flex-end">${['dominado', 'practicado', 'aprendido', 'repaso'].filter((k) => n(k)).map((k) => html`<span class=${`tag ${STATUS[k].cls}`}>${n(k)} ${STATUS[k].label.toLowerCase()}</span>`)}</span>
+            <${Icon} name="chevRight" size=${15} />
+          </button>`;
+        }) : concepts.map((c) => html`<div class="mastery-row">
           <div style="min-width:0"><div style="font-weight:650;font-size:.94rem">${c.name}</div>
             <div class="tiny muted">${c.rec?.attempts ? `${c.rec.good} ${t('bien a la primera', 'right first time')} · ${c.rec.wrong} ${t('errores', 'mistakes')} · ${c.rec.next ? (c.rec.next <= today() ? t('repaso: hoy', 'review: today') : `${t('repaso', 'review')}: ${fmtDay(c.rec.next)}`) : ''}` : c.status === 'aprendido' ? t('Teoría vista, falta practicar', 'Theory seen, practice needed') : t('Aún no lo has visto', "You haven't seen it yet")}</div></div>
           <${Progress} value=${(c.box / 5) * 100} kind=${c.status === 'dominado' ? 'ok' : ''} />
@@ -94,14 +128,15 @@ export function ProgressView() {
 
       <div class="card span-5">
         <div class="card-title"><${Icon} name="alert" /> ${t('Mis puntos débiles', 'My weak points')}</div>
+        ${!cursos && cargando}
         ${weak.length === 0 ? html`<div class="empty" style="padding:14px"><div class="small">${Object.keys(s.concepts).length ? t('Ningún concepto presenta dificultades ahora mismo. ¡Bien!', 'No concept is giving you trouble right now. Nice!') : t('Cuando practiques, aquí aparecerán los conceptos en los que más te equivocas y qué tipo de error cometes.', 'When you practise, the concepts you get wrong most often and the kind of mistakes you make will appear here.')}</div></div>`
           : html`<div class="stack">${weak.map((w) => html`<div style="padding:10px 12px;border-radius:12px;background:var(--surface-2)">
-              <div class="row between"><b class="small">${w.name}</b><span class="tag warn">${w.rec.wrong} ${t('errores', 'mistakes')}</span></div>
+              <div class="row between"><b class="small">${filtro === TODOS && html`<${Chip} c=${w.curso} /> `}${w.name}</b><span class="tag warn">${w.rec.wrong} ${t('errores', 'mistakes')}</span></div>
               ${w.topErrors.length > 0 && html`<ul class="tiny muted" style="margin:6px 0 0;padding-left:16px">${w.topErrors.map(([txt, n]) => html`<li>${txt} ×${n}</li>`)}</ul>`}
             </div>`)}
             <a class="btn primary" href="#/repaso"><${Icon} name="repeat" size=${15} /> ${t('Repasar ahora', 'Review now')}</a></div>`}
         <div class="divider" />
-        <div class="card-title" style="margin-bottom:10px"><${Icon} name="bug" size=${16} /> ${t('Tipos de error', 'Error types')}</div>
+        <div class="card-title" style="margin-bottom:10px"><${Icon} name="bug" size=${16} /> ${t('Tipos de error', 'Error types')} ${filtro !== TODOS && html`<${Global} />`}</div>
         ${errEntries.length === 0 ? html`<div class="small muted">${t('Sin errores registrados todavía.', 'No mistakes recorded yet.')}</div>`
           : html`<div class="bars">${errEntries.map(([k, v]) => html`<div class="bar-row">
               <span>${CATEGORY[k].label}</span>
@@ -110,7 +145,7 @@ export function ProgressView() {
       </div>
 
       <div class="card span-7">
-        <div class="card-title"><${Icon} name="chart" /> ${t('Últimos 14 días', 'Last 14 days')} <span class="muted small" style="margin-left:auto">${t('XP por día', 'XP per day')}</span></div>
+        <div class="card-title"><${Icon} name="chart" /> ${t('Últimos 14 días', 'Last 14 days')} <span class="muted small" style="margin-left:auto">${t('XP por día', 'XP per day')}${filtro !== TODOS ? ` · ${t('todos los cursos', 'all courses')}` : ''}</span></div>
         <div class="week" style="grid-template-columns:repeat(14,minmax(0,1fr));gap:4px">
           ${days.map((d, i) => html`<div class=${`week-col ${i === 13 ? 'today' : ''}`} title=${`${fmtDay(d.key)}: ${d.xp} XP · ${fmtTime(d.seconds || 0)}`}>
             <span class="week-val">${d.xp || ''}</span>
@@ -121,7 +156,7 @@ export function ProgressView() {
       </div>
 
       <div class="card span-5">
-        <div class="card-title"><${Icon} name="list" /> ${t('Actividad reciente', 'Recent activity')}</div>
+        <div class="card-title"><${Icon} name="list" /> ${t('Actividad reciente', 'Recent activity')} ${filtro !== TODOS && html`<${Global} />`}</div>
         ${s.log.length === 0 ? html`<div class="small muted">${t('Aquí verás tu historial.', "You'll see your history here.")}</div>`
           : s.log.slice(0, 7).map((e) => html`<div class="history-item">
             <${Icon} name=${e.kind === 'fail' || e.kind === 'review-fail' ? 'x' : e.kind === 'lesson' ? 'trophy' : 'check'} size=${15} />
@@ -131,12 +166,27 @@ export function ProgressView() {
       </div>
 
       <div class="card span-12">
-        <div class="card-title"><${Icon} name="trophy" /> ${t('Logros', 'Achievements')} <span class="muted small">${Object.keys(s.achievements).length}/${ACHIEVEMENTS.length}</span></div>
-        <div class="ach-grid">${ACHIEVEMENTS.map((a) => {
-          const on = !!s.achievements[a.id];
-          return html`<div class=${`ach ${on ? 'on' : ''}`}><div class="ach-icon"><${Icon} name=${on ? a.icon : 'lock'} size=${22} /></div>
-            <div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>`;
-        })}</div>
+        ${(() => {
+          if (!cursos) return html`<div class="card-title"><${Icon} name="trophy" /> ${t('Logros', 'Achievements')}</div>${cargando}`;
+          if (filtro !== TODOS) {
+            const d = elegidos[0];
+            const logros = d ? logrosDe(d, s) : [];
+            return html`<div class="card-title"><${Icon} name="trophy" /> ${t(`Logros de ${d ? d.nombre : ''}`, `${d ? d.nombre : ''} achievements`)} <span class="muted small">${logros.filter((a) => a.ok).length}/${logros.length}</span></div>
+              <div class="ach-grid">${logros.map((a) => html`<${Logro} a=${a} key=${a.id} />`)}</div>`;
+          }
+          const globales = logrosGlobales(s);
+          const porCurso = cursos.map((d) => ({ d, l: logrosDe(d, s) }));
+          const total = globales.length + porCurso.reduce((n, x) => n + x.l.length, 0);
+          const ok = globales.filter((a) => a.ok).length + porCurso.reduce((n, x) => n + x.l.filter((a) => a.ok).length, 0);
+          return html`<div class="card-title"><${Icon} name="trophy" /> ${t('Logros', 'Achievements')} <span class="muted small">${ok}/${total}</span></div>
+            <div class="small" style="font-weight:700;margin:0 0 8px">${t('Generales', 'General')}</div>
+            <div class="ach-grid">${globales.map((a) => html`<${Logro} a=${a} key=${a.id} />`)}</div>
+            <div class="small" style="font-weight:700;margin:16px 0 8px">${t('Por curso', 'By course')}</div>
+            ${porCurso.map(({ d, l }) => html`<button class="resumen-curso" key=${d.id} onClick=${() => setFiltro(d.id)}>
+              <${Chip} c=${d} /><span style="flex:1;min-width:0"><b>${d.nombre}</b>
+                <${Progress} value=${l.length ? (l.filter((a) => a.ok).length / l.length) * 100 : 0} /></span>
+              <span class="tag">${l.filter((a) => a.ok).length}/${l.length}</span><${Icon} name="chevRight" size=${15} /></button>`)}`;
+        })()}
       </div>
 
       <div class="card span-12 flat" style="border-style:dashed">
