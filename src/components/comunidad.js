@@ -88,7 +88,7 @@ export function ElegirUsuario({ visible }) {
         <span class="interruptor-pista" aria-hidden="true" />
         <span><b>${t('Perfil público', 'Public profile')}</b>
           <span class="tiny muted" style="display:block">${publico
-            ? t('Otras personas podrán encontrarte y ver tu avatar, nombre, nivel, racha y logros. Nunca tu correo.', 'Other people will be able to find you and see your avatar, name, level, streak and achievements. Never your email.')
+            ? t('Otras personas podrán encontrarte y ver tu avatar, nombre, nivel, racha, logros y los ejercicios que resuelvas (con tu código). Nunca tu correo.', 'Other people will be able to find you and see your avatar, name, level, streak, achievements and the exercises you solve (with your code). Never your email.')
             : t('Nadie podrá encontrarte hasta que lo actives (también desde el Perfil).', "Nobody can find you until you turn it on (also from your Profile).")}</span></span>
       </label>
       ${error && html`<p class="small" style="color:var(--err);margin:10px 0 0" role="alert">${error}</p>`}
@@ -178,7 +178,7 @@ export function PerfilPublicoCard() {
           ? t('Cualquier persona con cuenta puede encontrarte, ver tu perfil y seguirte.', 'Anyone with an account can find you, see your profile and follow you.')
           : t('Nadie puede encontrarte ni ver tu perfil. Tú sí puedes seguir a otras personas.', "Nobody can find you or see your profile. You can still follow other people.")}</span></span>
     </label>
-    <p class="tiny muted" style="margin:10px 0">${t('Se ve: avatar, nombre, descripción, nivel, XP, racha, logros y cursos. Nunca tu correo, tu cumpleaños ni tu género.', 'Shown: avatar, name, description, level, XP, streak, achievements and courses. Never your email, birthday or gender.')}</p>
+    <p class="tiny muted" style="margin:10px 0">${t('Se ve: avatar, nombre, descripción, nivel, XP, racha, logros, cursos y los ejercicios que has resuelto con tu código. Nunca tu correo, tu cumpleaños ni tu género.', 'Shown: avatar, name, description, level, XP, streak, achievements, courses and the exercises you have solved with your code. Never your email, birthday or gender.')}</p>
     <div class="row wrap">
       <a class="btn primary" href="#/comunidad"><${Icon} name="users" size=${15} /> ${t('Ir a la comunidad', 'Go to the community')}</a>
       <a class="btn" href=${`#/u/${perfil.usuario}`}><${Icon} name="eye" size=${15} /> ${t('Ver cómo me ven', 'See how others see me')}</a>

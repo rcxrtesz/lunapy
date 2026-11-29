@@ -163,6 +163,45 @@ class SocialTests(ServidorApi):
         self.assertNotIn("birthday", r)
 
 
+    def test_16b_all_time_top_five(self):
+        ta = self.perfil(ANA, "ana_luna", xp=10)
+        self.perfil(BEA, "bea", xp=40)
+        self.perfil(CARLA, "carla", xp=99)
+        # Dani tiene el máximo, pero es privado: no sale en el top de las demás
+        self.perfil("dani@lunapy.test", "dani", publico=False, xp=500)
+        top = self.call("GET", "ranking", token=ta)[1]["top"]
+        self.assertEqual([(x["usuario"], x["yo"]) for x in top][:3], [("carla", False), ("bea", False), ("ana_luna", True)])
+        self.assertNotIn("dani", [x["usuario"] for x in top])
+        self.assertLessEqual(len(top), 5)
+        # Una persona bloqueada no aparece
+        self.call("POST", "bloquear", {"usuario": "carla"}, ta)
+        self.assertNotIn("carla", [x["usuario"] for x in self.call("GET", "ranking", token=ta)[1]["top"]])
+        self.call("POST", "desbloquear", {"usuario": "carla"}, ta)
+        self.call("PUT", "perfil", {"publico": True}, self.cuenta("dani@lunapy.test"))
+
+    def test_16c_solved_exercises_with_code(self):
+        ta = self.perfil(ANA, "ana_luna")
+        tb = self.perfil(BEA, "bea")
+        rev = self.call("GET", "estado", token=tb)[1]["revision"]
+        datos = {"version": 1,
+                 "activities": {"m1-build": {"completed": True, "firstTry": True, "completedAt": 2000},
+                                "var-build": {"completed": True, "firstTry": False, "completedAt": 3000},
+                                "exp-build": {"completed": False},
+                                "m1-predict": {"completed": True, "completedAt": 1000}},
+                 "drafts": {"m1-build": "print('hola')", "var-build": "x = 1\nprint(x)", "exp-build": "a medias"}}
+        self.assertEqual(self.call("PUT", "estado", {"revision_base": rev, "datos": datos}, tb)[0], 200)
+        status, body = self.call("GET", "u/bea/ejercicios", token=ta)
+        self.assertEqual(status, 200, body)
+        # Solo los superados con código, lo más reciente primero
+        self.assertEqual([(e["id"], e["a_la_primera"], e["codigo"]) for e in body["ejercicios"]],
+                         [("var-build", False, "x = 1\nprint(x)"), ("m1-build", True, "print('hola')")])
+        # Perfil privado: no se ve (la misma respuesta que si no existiera)
+        self.call("PUT", "perfil", {"publico": False}, tb)
+        self.assertEqual(self.call("GET", "u/bea/ejercicios", token=ta)[0], 404)
+        self.assertEqual(self.call("GET", "u/bea/ejercicios", token=tb)[0], 200)  # ella sí
+        self.call("PUT", "perfil", {"publico": True}, tb)
+        self.assertEqual(self.call("GET", "u/bea/ejercicios")[0], 401)
+
     def test_17_deleting_account_removes_social_data(self):
         ta = self.perfil(ANA, "ana_luna")
         tc = self.perfil(CARLA, "carla")

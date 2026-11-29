@@ -1127,3 +1127,13 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 /* Aviso para instalar Moonix en la dirección nueva (src/components/instalar.js) */
 .aviso-instalar { margin-bottom: 18px; border-color: var(--accent); background: var(--accent-soft); }
 .aviso-instalar .install-steps { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+
+/* Ejercicios resueltos en el perfil (src/views/comunidad.js) */
+.ejercicios { display: flex; flex-direction: column; gap: 6px; }
+.ejercicio { border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+.ejercicio summary { display: flex; align-items: center; gap: 10px; padding: 9px 12px; cursor: pointer; list-style: none; }
+.ejercicio summary::-webkit-details-marker { display: none; }
+.ejercicio summary .curso-chip { width: auto; min-width: 34px; height: 22px; font-size: .62rem; }
+.ejercicio-titulo { flex: 1; min-width: 0; font-weight: 650; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ejercicio[open] summary { border-bottom: 1px solid var(--border); }
+.ejercicio-codigo { margin: 0; padding: 12px 14px; max-height: 360px; overflow: auto; font-family: var(--mono, ui-monospace, monospace); font-size: .84rem; line-height: 1.5; white-space: pre; tab-size: 4; }

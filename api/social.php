@@ -5,13 +5,14 @@
 //   PUT    index.php/perfil  { usuario?, publico?, resumen? } → igual | 409 (nombre de usuario ocupado)
 //   GET    index.php/buscar?q=texto                        → { resultados: [tarjeta] }
 //   GET    index.php/u/<usuario>                           → perfil ajeno | 404 (no existe, es privado o hay un bloqueo)
+//   GET    index.php/u/<usuario>/ejercicios                → { ejercicios: [{ id, en, a_la_primera, codigo }] }
 //   POST   index.php/seguir           { usuario }          → { ok }
 //   POST   index.php/dejar-de-seguir  { usuario }          → { ok }
 //   POST   index.php/quitar-seguidor  { usuario }          → { ok }
 //   POST   index.php/bloquear         { usuario }          → { ok } (también deja de seguirse en los dos sentidos)
 //   POST   index.php/desbloquear      { usuario }          → { ok }
 //   GET    index.php/seguidores | siguiendo | bloqueadas   → { lista: [tarjeta] }
-//   GET    index.php/ranking                               → { lista: [tarjeta + semana, xp_semana, yo] }
+//   GET    index.php/ranking                               → { lista: [tarjeta + yo] (semana, seguidas), top: [tarjeta + yo] (top 5 histórico) }
 //
 // Privacidad: un perfil solo es visible si su dueña activó «Perfil público» y no hay un bloqueo
 // entre las dos cuentas. Si no es visible, la respuesta es la misma que si no existiera.
@@ -48,6 +49,17 @@ function crear_tablas_sociales(PDO $pdo, string $fin, string $texto): void
         )$fin",
     ] as $sql) {
         $pdo->exec($sql);
+    }
+    // Columna añadida después: XP total para el top histórico (se rellena con el resumen guardado).
+    try {
+        $pdo->query('SELECT xp_total FROM perfiles LIMIT 1');
+    } catch (PDOException) {
+        $pdo->exec('ALTER TABLE perfiles ADD COLUMN xp_total INT NOT NULL DEFAULT 0');
+        $up = $pdo->prepare('UPDATE perfiles SET xp_total = ? WHERE usuaria_id = ?');
+        foreach ($pdo->query('SELECT usuaria_id, resumen FROM perfiles')->fetchAll() as $f) {
+            $r = $f['resumen'] !== null ? json_decode($f['resumen'], true) : null;
+            $up->execute([max(0, (int) ($r['xp'] ?? 0)), $f['usuaria_id']]);
+        }
     }
 }
 
@@ -113,8 +125,8 @@ function guardar_resumen(int $id, mixed $resumen): void
     if ($r === null) {
         return;
     }
-    db()->prepare('UPDATE perfiles SET resumen = ?, nombre = ?, xp_semana = ?, actualizado_en = ? WHERE usuaria_id = ?')
-        ->execute([json_encode($r, JSON_UNESCAPED_UNICODE), $r['nombre'], $r['xp_semana'], time(), $id]);
+    db()->prepare('UPDATE perfiles SET resumen = ?, nombre = ?, xp_semana = ?, xp_total = ?, actualizado_en = ? WHERE usuaria_id = ?')
+        ->execute([json_encode($r, JSON_UNESCAPED_UNICODE), $r['nombre'], $r['xp_semana'], min($r['xp'], 2000000000), time(), $id]);
 }
 
 // ---------- Mi perfil ----------
@@ -309,6 +321,39 @@ function ver_perfil(string $usuario): never
     ]);
 }
 
+/**
+ * Ejercicios de código que ha superado una persona, con el código que escribió (su último
+ * borrador guardado). Se leen de su progreso sincronizado; solo si su perfil es visible.
+ * Los títulos los pone la app, que tiene el contenido de los cursos.
+ */
+function ejercicios_de(string $usuario): never
+{
+    $yo = usuaria_autenticada();
+    exigir_perfil($yo);
+    $id = id_visible($yo, $usuario);
+    if ($id === null) {
+        no_disponible();
+    }
+    $st = db()->prepare('SELECT datos FROM estados WHERE usuaria_id = ?');
+    $st->execute([$id]);
+    $d = json_decode((string) $st->fetchColumn(), true) ?: [];
+    $borradores = is_array($d['drafts'] ?? null) ? $d['drafts'] : [];
+    $lista = [];
+    foreach (is_array($d['activities'] ?? null) ? $d['activities'] : [] as $aid => $a) {
+        if (!is_array($a) || empty($a['completed']) || !is_string($borradores[$aid] ?? null) || trim($borradores[$aid]) === '') {
+            continue;
+        }
+        $lista[] = [
+            'id' => (string) $aid,
+            'en' => is_numeric($a['completedAt'] ?? null) ? (int) $a['completedAt'] : 0,
+            'a_la_primera' => !empty($a['firstTry']),
+            'codigo' => mb_substr($borradores[$aid], 0, 20000),
+        ];
+    }
+    usort($lista, fn($x, $y) => $y['en'] <=> $x['en']); // lo más reciente primero
+    responder(200, ['ejercicios' => array_slice($lista, 0, 300)]);
+}
+
 function seguir(): never
 {
     $yo = usuaria_autenticada();
@@ -421,7 +466,11 @@ function ranking(): never
     $st = consulta('SELECT ' . CAMPOS_TARJETA . ' FROM perfiles p
         WHERE (p.usuaria_id = :yo OR p.usuaria_id IN (SELECT seguida_id FROM seguimientos WHERE seguidora_id = :yo))
           AND ' . sql_visible() . ' ORDER BY p.xp_semana DESC LIMIT ' . (MAX_LISTA + 1), ['yo' => $yo]);
-    responder(200, ['lista' => array_map(fn($f) => tarjeta($f) + ['yo' => (int) $f['usuaria_id'] === $yo], $st->fetchAll())]);
+    $marcar = fn($f) => tarjeta($f) + ['yo' => (int) $f['usuaria_id'] === $yo];
+    $lista = array_map($marcar, $st->fetchAll());
+    // Top 5 histórico de toda la comunidad: XP total de los perfiles públicos (y el propio).
+    $top = consulta('SELECT ' . CAMPOS_TARJETA . ' FROM perfiles p WHERE ' . sql_visible() . ' ORDER BY p.xp_total DESC, p.usuario LIMIT 5', ['yo' => $yo]);
+    responder(200, ['lista' => $lista, 'top' => array_map($marcar, $top->fetchAll())]);
 }
 
 /** Rutas de la comunidad. Devuelve false si la ruta no es de aquí. */
@@ -429,6 +478,9 @@ function ruta_social(string $metodo, string $ruta): bool
 {
     if ($metodo === 'GET' && preg_match('#^u/([^/]+)$#', $ruta, $m)) {
         ver_perfil(rawurldecode($m[1]));
+    }
+    if ($metodo === 'GET' && preg_match('#^u/([^/]+)/ejercicios$#', $ruta, $m)) {
+        ejercicios_de(rawurldecode($m[1]));
     }
     match ("$metodo $ruta") {
         'GET perfil' => mi_perfil(),
