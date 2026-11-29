@@ -176,25 +176,57 @@ function normalizar_email(mixed $email): string
 
 // ---------- Sesiones ----------
 
-/** Crea una sesión y devuelve el token (solo se guarda su hash). */
+// La app guarda el token en el almacenamiento del navegador y lo envía en la cabecera
+// X-LunaPy-Token. Además, el servidor deja el token en una cookie HttpOnly («dispositivo
+// recordado»): algunos navegadores borran el almacenamiento de las webs (Safari, a los 7 días
+// sin visitarlas), pero no las cookies que pone el servidor. Si la app arranca sin sesión,
+// pide GET cuenta y, con la cookie, recupera el token sin volver a pedir la contraseña.
+// La cookie SOLO sirve para esa ruta: el resto exige la cabecera (así no hay riesgo de CSRF).
+const COOKIE_SESION = 'moonix_sesion';
+
+/** Crea una sesión y devuelve el token (solo se guarda su hash). También recuerda el dispositivo. */
 function crear_sesion(int $usuariaId): string
 {
     $token = bin2hex(random_bytes(32));
     $ahora = time();
     db()->prepare('INSERT INTO sesiones (hash_token, usuaria_id, creada_en, caduca_en) VALUES (?, ?, ?, ?)')
         ->execute([hash('sha256', $token), $usuariaId, $ahora, $ahora + config()['dias_sesion'] * 86400]);
+    cookie_sesion($token);
     return $token;
 }
 
-function token_de_la_peticion(): string
+/** Pone (o, con null, borra) la cookie del dispositivo recordado. Dura lo mismo que la sesión. */
+function cookie_sesion(?string $token): void
 {
-    return (string) ($_SERVER['HTTP_X_LUNAPY_TOKEN'] ?? '');
+    if (headers_sent()) {
+        return;
+    }
+    $https = ($_SERVER['HTTPS'] ?? '') === 'on' || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' || ($_SERVER['ENV_HTTPS'] ?? '') === 'on';
+    setcookie(COOKIE_SESION, $token ?? '', [
+        'expires' => $token === null ? 1 : time() + config()['dias_sesion'] * 86400,
+        'path' => rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/api/index.php')), '/') . '/', // solo la API
+        'secure' => $https,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
 }
 
-/** Devuelve el id de la usuaria de la sesión, o responde 401. Renueva la caducidad al usarse. */
-function usuaria_autenticada(): int
+function token_de_la_peticion(bool $permitirCookie = false): string
 {
-    $token = token_de_la_peticion();
+    $token = (string) ($_SERVER['HTTP_X_LUNAPY_TOKEN'] ?? '');
+    if ($token === '' && $permitirCookie) {
+        $token = (string) ($_COOKIE[COOKIE_SESION] ?? '');
+    }
+    return $token;
+}
+
+/**
+ * Devuelve el id de la usuaria de la sesión, o responde 401. Renueva la caducidad al usarse
+ * (también la de la cookie). Con $permitirCookie vale la cookie del dispositivo recordado.
+ */
+function usuaria_autenticada(bool $permitirCookie = false): int
+{
+    $token = token_de_la_peticion($permitirCookie);
     if (!preg_match('/^[0-9a-f]{64}$/', $token)) {
         responder(401, ['error' => tr('Inicia sesión para sincronizar.', 'Sign in to sync.')]);
     }
@@ -203,10 +235,12 @@ function usuaria_autenticada(): int
     $st->execute([$hash]);
     $sesion = $st->fetch();
     if (!$sesion || (int) $sesion['caduca_en'] < time()) {
+        cookie_sesion(null);
         responder(401, ['error' => tr('La sesión ha caducado. Vuelve a iniciar sesión.', 'Your session has expired. Sign in again.')]);
     }
     db()->prepare('UPDATE sesiones SET caduca_en = ? WHERE hash_token = ?')
         ->execute([time() + config()['dias_sesion'] * 86400, $hash]);
+    cookie_sesion($token);
     return (int) $sesion['usuaria_id'];
 }
 

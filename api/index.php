@@ -8,7 +8,7 @@
 //   POST   index.php/restablecer    { token, contrasena }        → { token, email }
 //   POST   index.php/sesion         { email, contrasena }        → { token, email } | 403 { sin_verificar }
 //   DELETE index.php/sesion                                       → { ok }
-//   GET    index.php/cuenta                                       → { email }
+//   GET    index.php/cuenta                                       → { email, token } (vale la cookie del dispositivo recordado)
 //   POST   index.php/cuenta/borrar  { contrasena }               → { ok }
 //   GET    index.php/estado?desde=N                               → { revision, datos? }
 //   PUT    index.php/estado         { revision_base, datos, resumen? } → { revision } | 409 { revision, datos }
@@ -209,19 +209,21 @@ function iniciar_sesion(): never
 
 function cerrar_sesion(): never
 {
-    $token = token_de_la_peticion();
+    $token = token_de_la_peticion(true);
     if ($token !== '') {
         db()->prepare('DELETE FROM sesiones WHERE hash_token = ?')->execute([hash('sha256', $token)]);
     }
+    cookie_sesion(null); // el dispositivo deja de estar recordado
     responder(200, ['ok' => true]);
 }
 
+/** Datos de la cuenta. También recupera la sesión de un dispositivo recordado (cookie) que perdió su almacenamiento. */
 function cuenta(): never
 {
-    $id = usuaria_autenticada();
+    $id = usuaria_autenticada(true);
     $st = db()->prepare('SELECT email FROM usuarias WHERE id = ?');
     $st->execute([$id]);
-    responder(200, ['email' => $st->fetchColumn()]);
+    responder(200, ['email' => $st->fetchColumn(), 'token' => token_de_la_peticion(true)]);
 }
 
 function borrar_cuenta(): never
@@ -240,6 +242,7 @@ function borrar_cuenta(): never
         $pdo->prepare($sql)->execute([$id]);
     }
     $pdo->commit();
+    cookie_sesion(null);
     responder(200, ['ok' => true]);
 }
 

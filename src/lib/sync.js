@@ -13,6 +13,7 @@ import { t, LANG } from './i18n.js';
 
 const CUENTA = 'lunapy.cuenta';    // { email, token, revision, ultima }
 const BASE = 'lunapy.cuenta.base'; // último estado sincronizado: el antepasado común al fusionar
+const SALIDA = 'lunapy.cuenta.salida'; // cerró sesión a propósito en este dispositivo: no se recupera sola
 const PAUSA = 8000;                // calma tras un cambio antes de subirlo (ms)
 const PERIODO = 5 * 60 * 1000;     // comprobación periódica (ms)
 
@@ -64,7 +65,8 @@ async function api(metodo, ruta, cuerpo) {
   const headers = { Accept: 'application/json', 'X-LunaPy-Lang': LANG };
   if (cuerpo) headers['Content-Type'] = 'application/json';
   if (cuenta?.token) headers['X-LunaPy-Token'] = cuenta.token;
-  const res = await fetch(url(ruta), { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined, cache: 'no-store' });
+  // credentials: la API está en el mismo sitio; así viaja la cookie del dispositivo recordado.
+  const res = await fetch(url(ruta), { method: metodo, headers, body: cuerpo ? JSON.stringify(cuerpo) : undefined, cache: 'no-store', credentials: 'same-origin' });
   let datos = {};
   try { datos = await res.json(); } catch { /* respuesta sin JSON */ }
   return { status: res.status, datos };
@@ -105,12 +107,36 @@ export async function entrar(email, contrasena, nueva = false) {
 
 /** Guarda la sesión recibida de la API y sincroniza. */
 async function iniciarCon(datos) {
+  escribir(SALIDA, null);
   cuenta = { email: datos.email, token: datos.token, revision: 0, ultima: null };
   guardarCuenta();
   escribir(BASE, null);
   pendiente = true;
   fijar({ status: 'idle', email: cuenta.email, ultima: null, error: null });
+  pedirAlmacenamientoPersistente();
   await sincronizar();
+}
+
+/**
+ * Pide al navegador que no borre el almacenamiento de Moonix por su cuenta (Safari lo borra
+ * a los 7 días sin visitar una web; Chrome, si le falta espacio). No pregunta nada a la persona:
+ * el navegador decide. Si no lo concede, la cookie del dispositivo recordado cubre la sesión.
+ */
+function pedirAlmacenamientoPersistente() {
+  try { navigator.storage?.persist?.().catch(() => {}); } catch { /* no disponible */ }
+}
+
+/**
+ * Al abrir la app sin sesión guardada: si este dispositivo está recordado (cookie de la API),
+ * recupera la sesión sin pedir la contraseña. Así no se pierde al borrar el navegador su
+ * almacenamiento, al mudarse de dirección o al cambiar de curso.
+ */
+async function recuperarSesion() {
+  if (cuenta || leer(SALIDA)) return;
+  try {
+    const { status, datos } = await api('GET', 'cuenta');
+    if (status === 200 && datos.token && !cuenta) await iniciarCon(datos);
+  } catch { /* sin conexión: se queda como invitada */ }
 }
 
 /** Llamada sencilla a la API: devuelve { ok, error?, datos }. */
@@ -144,8 +170,10 @@ export async function restablecerContrasena(token, contrasena) {
 export async function salir() {
   const token = cuenta?.token;
   cerrarLocal();
+  // Si sin conexión no llega a borrarse la cookie, esta marca evita que la sesión vuelva sola.
+  escribir(SALIDA, Date.now());
   if (token) {
-    try { await fetch(url('sesion'), { method: 'DELETE', headers: { 'X-LunaPy-Token': token } }); } catch { /* sin conexión: caducará sola */ }
+    try { await fetch(url('sesion'), { method: 'DELETE', headers: { 'X-LunaPy-Token': token }, credentials: 'same-origin' }); } catch { /* sin conexión: caducará sola */ }
   }
 }
 
@@ -276,6 +304,9 @@ export function initSync() {
     // ¿Hubo cambios después de la última sincronización (por ejemplo, sin conexión) que no llegaron a subirse?
     const base = leer(BASE);
     pendiente = !base || (getState().updatedAt || 0) > (base.updatedAt || 0);
+    pedirAlmacenamientoPersistente();
     sincronizar();
+  } else {
+    recuperarSesion();
   }
 }

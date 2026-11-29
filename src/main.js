@@ -173,6 +173,8 @@ function App() {
   const splashFuera = useSplashFuera();
   // Sin sesión, cada vez que se abre la app se ofrece iniciarla o entrar como invitado.
   const [puerta, setPuerta] = useState(() => sync.status === 'off');
+  // Si la sesión se recupera sola (dispositivo recordado), la bienvenida sobra.
+  useEffect(() => { if (sync.status !== 'off' && puerta) setPuerta(false); }, [sync.status]);
   useEffect(() => { ocultarSplash(); }, []);
   // Enlaces de los correos: #/verificar?t=… y #/restablecer?t=…
   const enlace = /^(verificar|restablecer)\?t=([0-9a-f]{64})$/.exec(route.join('/'));

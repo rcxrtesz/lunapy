@@ -76,18 +76,23 @@ class ServidorApi(unittest.TestCase):
         cls.proc.wait(timeout=5)
         shutil.rmtree(cls.tmp, ignore_errors=True)
 
-    def call(self, method, route, body=None, token=None):
+    def call(self, method, route, body=None, token=None, cookie=None, cabeceras=False):
+        """Llama a la API. cookie: valor de la cookie del dispositivo recordado.
+        Con cabeceras=True devuelve también las cabeceras Set-Cookie de la respuesta."""
         req = urllib.request.Request(f"http://127.0.0.1:{self.port}/api/index.php/{route}", method=method,
                                      data=json.dumps(body).encode() if body is not None else None)
         req.add_header("Content-Type", "application/json")
         if token:
             req.add_header("X-LunaPy-Token", token)
+        if cookie:
+            req.add_header("Cookie", f"moonix_sesion={cookie}")
         try:
             with urllib.request.urlopen(req) as res:
-                return res.status, json.loads(res.read())
+                r = res.status, json.loads(res.read()), res.headers.get_all("Set-Cookie") or []
         except urllib.error.HTTPError as e:
             with e:
-                return e.code, json.loads(e.read() or b"{}")
+                r = e.code, json.loads(e.read() or b"{}"), e.headers.get_all("Set-Cookie") or []
+        return r if cabeceras else r[:2]
 
     def register(self, email=EMAIL, password=CLAVE):
         return self.call("POST", "registro", {"email": email, "contrasena": password})
@@ -168,7 +173,7 @@ class ApiTests(ServidorApi):
     def test_02_login_and_account(self):
         self.assertEqual(self.login(password="incorrecta")[0], 401)
         token = self.token()
-        self.assertEqual(self.call("GET", "cuenta", token=token), (200, {"email": EMAIL}))
+        self.assertEqual(self.call("GET", "cuenta", token=token), (200, {"email": EMAIL, "token": token}))
         self.assertEqual(self.call("GET", "cuenta")[0], 401)
         self.assertEqual(self.call("GET", "cuenta", token="a" * 64)[0], 401)
 
@@ -207,6 +212,31 @@ class ApiTests(ServidorApi):
         token = self.token()
         self.assertEqual(self.call("DELETE", "sesion", token=token)[0], 200)
         self.assertEqual(self.call("GET", "cuenta", token=token)[0], 401)
+
+    def test_06b_remembered_device_cookie(self):
+        # Al iniciar sesión se recuerda el dispositivo: cookie HttpOnly, solo para la API, larga
+        status, body, cookies = self.call("POST", "sesion", {"email": EMAIL, "contrasena": CLAVE}, cabeceras=True)
+        self.assertEqual(status, 200, body)
+        token = body["token"]
+        c = next(x for x in cookies if x.startswith("moonix_sesion="))
+        self.assertIn(f"moonix_sesion={token}", c)
+        for atributo in ["HttpOnly", "path=/api/", "SameSite=Lax"]:
+            self.assertIn(atributo.lower(), c.lower())
+        self.assertNotIn("secure", c.lower())  # por http (pruebas) no puede ser Secure
+        dias = int(c.lower().split("max-age=")[1].split(";")[0]) // 86400
+        self.assertGreaterEqual(dias, 60)
+        # Sin almacenamiento (solo la cookie), GET cuenta recupera la sesión…
+        self.assertEqual(self.call("GET", "cuenta", cookie=token), (200, {"email": EMAIL, "token": token}))
+        # …pero la cookie no sirve para nada más (evita CSRF)
+        self.assertEqual(self.call("GET", "estado", cookie=token)[0], 401)
+        self.assertEqual(self.call("GET", "perfil", cookie=token)[0], 401)
+        # Usar la sesión renueva la cookie
+        self.assertTrue(any(x.startswith("moonix_sesion=") for x in self.call("GET", "estado", token=token, cabeceras=True)[2]))
+        # Cerrar sesión la borra y deja de valer
+        status, body, cookies = self.call("DELETE", "sesion", token=token, cabeceras=True)
+        self.assertTrue(any(x.startswith("moonix_sesion=deleted") or "max-age=0" in x.lower() for x in cookies), cookies)
+        self.assertEqual(self.call("GET", "cuenta", cookie=token)[0], 401)
+        self.assertEqual(self.call("GET", "cuenta", cookie="z" * 64)[0], 401)
 
     def test_07_unknown_route(self):
         self.assertEqual(self.call("GET", "nada")[0], 404)
