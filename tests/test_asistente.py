@@ -170,6 +170,25 @@ class AsistenteTests(unittest.TestCase):
         with sqlite3.connect(self.db) as con:
             self.assertEqual(con.execute("SELECT preguntas, tokens_entrada, tokens_salida FROM uso_asistente").fetchone(), (1, 100, 12))
 
+    def test_conoce_los_cursos_y_el_activo(self):
+        self.reiniciar_cupo()
+        FalsaAnthropic.peticiones.clear()
+        cuerpo = {"mensajes": [{"role": "user", "content": "¿Cómo cambio de curso?"}],
+                  "contexto": {"leccion": "Enlaces", "codigo": "<a href='x'>hola</a>"},
+                  "app": {"curso": "html", "cursos": ["python", "html", "css", "cobol"]}}
+        self.assertEqual(self.call("POST", "asistente", cuerpo, self.token)[0], 200)
+        enviado = FalsaAnthropic.peticiones[-1]["cuerpo"]
+        instrucciones = "\n".join(b["text"] for b in enviado["system"])
+        self.assertNotIn("aprender Python desde cero", instrucciones)
+        self.assertIn("Cambiar de curso", instrucciones)
+        self.assertIn("Cursos que tiene Moonix ahora: Python, HTML y CSS.", instrucciones)
+        self.assertIn("está ahora en el curso de HTML", instrucciones)
+        self.assertNotIn("cobol", instrucciones.lower())
+        self.assertIn("```html\n<a href='x'>hola</a>", enviado["messages"][-1]["content"])
+        # Las instrucciones fijas siguen en caché; el bloque de cursos va aparte
+        self.assertIn("cache_control", enviado["system"][0])
+        self.assertNotIn("cache_control", enviado["system"][1])
+
     def test_historial(self):
         self.reiniciar_cupo()
         mensajes = [{"role": "user", "content": "hola"}, {"role": "assistant", "content": "¡Hola!"}, {"role": "user", "content": "¿y una lista?"}]

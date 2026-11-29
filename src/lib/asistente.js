@@ -9,6 +9,7 @@ import { urlApi, tokenSesion } from './sync.js';
 import { LESSONS } from '../content/lessons.js';
 import { ACTIVITIES } from '../content/activities.js';
 import { t, LANG } from './i18n.js';
+import { CURSO, CURSOS } from './curso.js';
 
 const CLAVE = 'lunapy.asistente';
 const MAX_CONVERSACIONES = 30;
@@ -149,7 +150,8 @@ export async function preguntar(texto, { conContexto = true } = {}) {
     const res = await fetch(urlApi('asistente'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-LunaPy-Token': tokenSesion() || '', 'X-LunaPy-Lang': LANG },
-      body: JSON.stringify({ mensajes: historial, contexto }),
+      // app: el curso activo y los cursos publicados, para que el asistente sepa qué hay en Moonix.
+      body: JSON.stringify({ mensajes: historial, contexto, app: { curso: CURSO.id, cursos: CURSOS.map((c) => c.id) } }),
       signal: peticion.signal,
       cache: 'no-store',
     });
