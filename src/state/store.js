@@ -72,6 +72,58 @@ const FIELDS = {
   lab: { label: 'código del laboratorio', ok: (v) => v === null || typeof v === 'string' },
 };
 
+// ---------- Reparación de registros sueltos ----------
+// Antes, si UN concepto (o actividad, lección, día) tenía un campo inesperado, toda la lista
+// se sustituía por una vacía al cargar o sincronizar, y esa lista vacía se subía a la cuenta:
+// así se perdieron todos los conceptos de alguna alumna. Ahora se repara solo el registro
+// dañado (campos que faltan, números fuera de rango) y se avisa en la consola de cuál era.
+const cuenta = (v) => (isCount(v) ? v : 0);
+const cuentaOpc = (v) => (v === undefined ? undefined : cuenta(v));
+
+const REPARAR = {
+  concepts: (c) => ({
+    ...c,
+    seen: !!c.seen,
+    attempts: cuenta(c.attempts), good: cuenta(c.good), wrong: cuenta(c.wrong),
+    box: Math.min(5, Math.round(cuenta(c.box))),
+    next: typeof c.next === 'string' ? c.next : null,
+    lastPromoted: typeof c.lastPromoted === 'string' ? c.lastPromoted : null,
+    history: Array.isArray(c.history) ? c.history.filter((x) => x === 0 || x === 1).slice(-10) : [],
+    errors: isObj(c.errors) ? Object.fromEntries(Object.entries(c.errors).filter(([, n]) => isCount(n))) : {},
+  }),
+  activities: (a) => {
+    const out = { ...a };
+    ['attempts', 'fails', 'xpEarned', 'hintsMax'].forEach((k) => { if (a[k] !== undefined) out[k] = cuenta(a[k]); });
+    if (a.cur !== undefined) out.cur = isObj(a.cur) ? { ...a.cur, fails: cuenta(a.cur.fails), hints: cuenta(a.cur.hints) } : { fails: 0, hints: 0, solution: false };
+    return out;
+  },
+  lessons: (l) => ({ ...l, step: cuentaOpc(l.step), maxStep: cuentaOpc(l.maxStep) }),
+  daily: (d) => {
+    const out = { ...d };
+    ['xp', 'seconds', 'activities', 'labRuns', 'reviews'].forEach((k) => { if (d[k] !== undefined) out[k] = cuenta(d[k]); });
+    return out;
+  },
+};
+
+/** Repara los registros dañados de las listas (conceptos, actividades…) sin tocar los buenos. */
+function repararListas(data) {
+  for (const [campo, reparar] of Object.entries(REPARAR)) {
+    const lista = data[campo];
+    if (!isObj(lista)) continue;
+    let cambiada = null;
+    for (const [id, reg] of Object.entries(lista)) {
+      const nuevo = isObj(reg) ? reparar(reg) : null;
+      if (nuevo === null || JSON.stringify(nuevo) !== JSON.stringify(reg)) {
+        cambiada ||= { ...lista };
+        if (nuevo === null) delete cambiada[id]; else cambiada[id] = nuevo;
+        console.warn(`[Moonix] Registro reparado en ${campo}: ${id}`, reg);
+      }
+    }
+    if (cambiada) data[campo] = cambiada;
+  }
+  return data;
+}
+
 /** Combina con los valores iniciales y devuelve { data, invalid: [etiquetas de campos no válidos] }. */
 export function validateState(input) {
   if (!isObj(input)) return { data: fresh(), invalid: ['estructura general'] };
@@ -79,7 +131,7 @@ export function validateState(input) {
   let profile = input.profile;
   if (profile === undefined) profile = base.profile; // campo ausente: valor inicial
   else if (isObj(profile)) profile = { ...base.profile, ...profile };
-  const data = { ...base, ...input, profile };
+  const data = repararListas({ ...base, ...input, profile });
   const invalid = Object.entries(FIELDS).filter(([k, f]) => !f.ok(data[k])).map(([k]) => k);
   return { data, invalid: invalid.map((k) => FIELDS[k].label), invalidKeys: invalid };
 }
