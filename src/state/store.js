@@ -121,6 +121,16 @@ function repararListas(data) {
     }
     if (cambiada) data[campo] = cambiada;
   }
+  // Todo XP ganado se suma a la vez al total y al día (gain), así que el total nunca puede ser
+  // menor que la suma de los días. Si lo es (p. ej., tras reiniciar en un dispositivo y que otro
+  // sincronice después: las listas vuelven pero el total se queda a 0), se corrige.
+  if (isCount(data.xp) && isObj(data.daily)) {
+    const dias = Object.values(data.daily).reduce((n, d) => n + (isObj(d) ? cuenta(d.xp) : 0), 0);
+    if (dias > data.xp) {
+      console.warn(`[Moonix] XP total corregido: ${data.xp} → ${dias} (suma de los días)`);
+      data.xp = dias;
+    }
+  }
   return data;
 }
 
