@@ -1057,6 +1057,18 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 .curso-opcion { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
 .curso-opcion:hover, .curso-opcion.on { background: var(--accent-soft, rgba(127,90,240,.12)); }
 .curso-opcion .tiny { display: block; }
+/* En el móvil no hay barra lateral: el curso se cambia desde la etiqueta de la barra de arriba. */
+.curso-selector.compacto { display: none; margin: 0 auto 0 0; }
+.curso-selector.compacto .curso-boton { width: auto; gap: 4px; padding: 4px 6px 4px 4px; border-radius: 10px; color: var(--muted); }
+.curso-selector.compacto .curso-menu { right: auto; width: min(300px, calc(100vw - 32px)); }
+@media (max-width: 900px) {
+  .curso-selector.compacto { display: block; }
+  .topbar .brand { margin-right: 0; }
+}
+/* Móviles estrechos: no caben logo y curso a la vez; el logo sobra (Inicio está en la barra de abajo). */
+@media (max-width: 520px) {
+  .topbar .brand { display: none; }
+}
 .arbol-dom { font-family: var(--mono, 'JetBrains Mono', monospace); font-size: .78rem; }
 .nodo-dom { padding: 2px 6px; border-radius: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nodo-dom.texto { color: var(--muted, #6b7280); font-style: italic; }

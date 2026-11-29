@@ -102,8 +102,9 @@ function Bienvenida({ alEntrar }) {
   </div>`;
 }
 
-/** Selector de curso: Python, HTML, CSS, JavaScript o Java. Cambiar recarga la app. */
-function SelectorCurso() {
+/** Selector de curso: Python, HTML, CSS, JavaScript o Java. Cambiar recarga la app.
+ *  compacto: solo la etiqueta del curso, para la barra de arriba en el móvil (sin barra lateral). */
+function SelectorCurso({ compacto = false }) {
   const [abierto, setAbierto] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
@@ -115,11 +116,15 @@ function SelectorCurso() {
     return () => { document.removeEventListener('pointerdown', fuera); document.removeEventListener('keydown', esc); };
   }, [abierto]);
   const chip = (c) => html`<span class="curso-chip" style=${{ background: c.color }}>${c.corto}</span>`;
-  return html`<div class="curso-selector" ref=${ref}>
-    <button class="curso-boton" onClick=${() => setAbierto(!abierto)} aria-expanded=${abierto} aria-haspopup="menu">
-      ${chip(CURSO)}<span style="flex:1"><span class="tiny muted" style="display:block">${t('Curso', 'Course')}</span><b>${CURSO.nombre}</b></span><${Icon} name="chevRight" size=${14} />
-    </button>
-    ${CURSO.conexion && html`<div class="tiny aviso-conexion" style="margin:6px 4px 0"><${Icon} name="alert" size=${12} /> ${t('Java necesita conexión a internet para compilar y ejecutar.', 'Java needs an internet connection to compile and run.')}</div>`}
+  return html`<div class=${`curso-selector ${compacto ? 'compacto' : ''}`} ref=${ref}>
+    ${compacto
+      ? html`<button class="curso-boton" onClick=${() => setAbierto(!abierto)} aria-expanded=${abierto} aria-haspopup="menu"
+          aria-label=${t(`Curso: ${CURSO.nombre}. Cambiar de curso`, `Course: ${CURSO.nombre}. Change course`)} title=${t('Cambiar de curso', 'Change course')}>
+          ${chip(CURSO)}<${Icon} name="down" size=${13} /></button>`
+      : html`<button class="curso-boton" onClick=${() => setAbierto(!abierto)} aria-expanded=${abierto} aria-haspopup="menu">
+          ${chip(CURSO)}<span style="flex:1"><span class="tiny muted" style="display:block">${t('Curso', 'Course')}</span><b>${CURSO.nombre}</b></span><${Icon} name="chevRight" size=${14} />
+        </button>`}
+    ${!compacto && CURSO.conexion && html`<div class="tiny aviso-conexion" style="margin:6px 4px 0"><${Icon} name="alert" size=${12} /> ${t('Java necesita conexión a internet para compilar y ejecutar.', 'Java needs an internet connection to compile and run.')}</div>`}
     ${abierto && html`<div class="curso-menu" role="menu">
       ${CURSOS.map((c) => html`<button class=${`curso-opcion ${c.id === CURSO.id ? 'on' : ''}`} role="menuitemradio" aria-checked=${c.id === CURSO.id} onClick=${() => cambiarCurso(c.id)}>
         ${chip(c)}<span><b>${c.nombre}</b><span class="tiny muted">${c.desc}</span>${c.conexion && html`<span class="tiny aviso-conexion"><${Icon} name="alert" size=${11} /> ${c.conexion}</span>`}</span></button>`)}
@@ -226,6 +231,7 @@ function App() {
     <div class="main">
       <header class="topbar">
         ${brand}
+        <${SelectorCurso} compacto />
         <span class="stat-chip streak" title=${t('Racha de días de estudio', 'Study streak (days)')}><${Icon} name="flame" size=${16} /> ${st.days}</span>
         <span class="stat-chip xp" title=${t('Puntos de experiencia', 'Experience points')}><${Icon} name="zap" size=${16} /> ${s.xp}</span>
         <span class="stat-chip level" title=${t('Nivel', 'Level')}><${Icon} name="star" size=${16} /> ${t('Nv', 'Lv')} ${lvl.level}</span>
