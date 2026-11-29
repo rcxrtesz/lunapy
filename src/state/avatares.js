@@ -9,6 +9,10 @@ export const AVATARES = [
   { id: 'cinnamoroll', nombre: 'Cinnamoroll' },
   { id: 'keroppi', nombre: 'Keroppi' },
   { id: 'badtz_maru', nombre: 'Badtz-Maru' },
+  { id: 'chococat', nombre: 'Chococat' },
+  { id: 'pompurin', nombre: 'Pompompurin' },
+  { id: 'gudetama', nombre: 'Gudetama' },
+  { id: 'tuxedo', nombre: 'Tuxedosam' },
 ];
 
 export const AVATAR_PREDETERMINADO = 'kuromi';

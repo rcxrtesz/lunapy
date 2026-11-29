@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "6ea8713d5a8c";
+self.LUNAPY_VERSION = "4f1ae3a431b7";
 self.LUNAPY_ASSETS = [
   "./",
   "./icons/apple-touch-icon.png",
@@ -8,11 +8,15 @@ self.LUNAPY_ASSETS = [
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
   "./img/avatares/badtz_maru.png",
+  "./img/avatares/chococat.png",
   "./img/avatares/cinnamoroll.png",
+  "./img/avatares/gudetama.png",
   "./img/avatares/hellokitty.png",
   "./img/avatares/keroppi.png",
   "./img/avatares/kuromi.png",
   "./img/avatares/mymelody.png",
+  "./img/avatares/pompurin.png",
+  "./img/avatares/tuxedo.png",
   "./img/kuromi_kawasaki.png",
   "./img/kuromi_luna.png",
   "./img/kuromi_motera.png",
