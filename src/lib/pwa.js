@@ -60,7 +60,7 @@ export function initPWA() {
     reg.addEventListener('updatefound', () => track(reg.installing));
     navigator.serviceWorker.ready.then(() => set({ offlineReady: true }));
     setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000); // busca versiones nuevas cada hora
-  }).catch((e) => console.warn('[LunaPy] No se pudo activar el modo sin conexión:', e));
+  }).catch((e) => console.warn('[Moonix] No se pudo activar el modo sin conexión:', e));
 }
 
 /** Aplica la versión nueva (el service worker en espera toma el control y la página se recarga). */

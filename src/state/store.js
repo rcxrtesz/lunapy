@@ -2,6 +2,8 @@
 // Todo lo que se muestra como estadística sale de aquí: no hay datos inventados.
 import { useEffect, useState } from '../lib/ui.js';
 import { PALETTES } from './palettes.js';
+import { GENEROS, MAX_DESCRIPCION } from './avatares.js';
+import { LANG } from '../lib/i18n.js';
 
 const KEY = 'lunapy.v1';
 const LEGACY_KEYS = ['pyensa.v1']; // nombre anterior del proyecto: se migra el progreso
@@ -15,9 +17,10 @@ const fresh = () => ({
   version: 1,
   createdAt: Date.now(),
   updatedAt: 0, // última modificación (para decidir qué dispositivo tiene los ajustes más recientes)
-  profile: { name: '', dailyGoal: 30, onboarded: false },
+  profile: { name: '', dailyGoal: 30, onboarded: false, avatar: 'kuromi', birthday: '', gender: '', bio: '' },
   theme: 'system', // 'light' | 'dark' | 'system'
-  palette: 'indigo',
+  palette: 'kuromi',
+  lang: LANG, // 'es' | 'en' (idioma de la interfaz; ver lib/i18n.js)
   dayOffset: 0, // herramienta de demo: simular el paso de los días
   xp: 0,
   daily: {}, // 'AAAA-MM-DD' → { xp, seconds, activities, labRuns, reviews }
@@ -45,9 +48,17 @@ const FIELDS = {
   version: { label: 'versión', ok: (v) => v === 1 },
   createdAt: { label: 'fecha de inicio', ok: isCount },
   updatedAt: { label: 'última modificación', ok: isCount },
-  profile: { label: 'perfil', ok: (v) => isObj(v) && typeof v.name === 'string' && v.name.length <= 60 && [20, 30, 50].includes(v.dailyGoal) && typeof v.onboarded === 'boolean' },
+  profile: { label: 'perfil', ok: (v) => isObj(v) && typeof v.name === 'string' && v.name.length <= 60 && [20, 30, 50].includes(v.dailyGoal) && typeof v.onboarded === 'boolean'
+    // Campos añadidos después: opcionales (las copias antiguas no los tienen).
+    // Avatar: cualquier id con forma válida. Una versión antigua de la app (en caché) no conoce
+    // los avatares nuevos; si los diera por erróneos, borraría el perfil (ver repararPerfil).
+    && (v.avatar === undefined || (typeof v.avatar === 'string' && /^[a-z0-9_-]{1,30}$/.test(v.avatar)))
+    && (v.birthday === undefined || v.birthday === '' || /^\d{4}-\d{2}-\d{2}$/.test(v.birthday))
+    && (v.gender === undefined || GENEROS.some(([g]) => g === v.gender))
+    && (v.bio === undefined || (typeof v.bio === 'string' && v.bio.length <= MAX_DESCRIPCION)) },
   theme: { label: 'modo de color', ok: (v) => ['light', 'dark', 'system'].includes(v) },
   palette: { label: 'paleta', ok: (v) => PALETTE_IDS.includes(v) },
+  lang: { label: 'idioma', ok: (v) => v === 'es' || v === 'en' },
   dayOffset: { label: 'días simulados', ok: (v) => Number.isInteger(v) && v >= 0 && v <= 3650 },
   xp: { label: 'XP', ok: isCount },
   daily: { label: 'actividad diaria', ok: (v) => isObj(v) && Object.values(v).every((d) => isObj(d) && ['xp', 'seconds', 'activities', 'labRuns', 'reviews'].every((k) => optCount(d[k]))) },
@@ -63,23 +74,111 @@ const FIELDS = {
   lab: { label: 'código del laboratorio', ok: (v) => v === null || typeof v === 'string' },
 };
 
+// ---------- Reparación de registros sueltos ----------
+// Antes, si UN concepto (o actividad, lección, día) tenía un campo inesperado, toda la lista
+// se sustituía por una vacía al cargar o sincronizar, y esa lista vacía se subía a la cuenta:
+// así se perdieron todos los conceptos de alguna alumna. Ahora se repara solo el registro
+// dañado (campos que faltan, números fuera de rango) y se avisa en la consola de cuál era.
+const cuenta = (v) => (isCount(v) ? v : 0);
+const cuentaOpc = (v) => (v === undefined ? undefined : cuenta(v));
+
+const REPARAR = {
+  concepts: (c) => ({
+    ...c,
+    seen: !!c.seen,
+    attempts: cuenta(c.attempts), good: cuenta(c.good), wrong: cuenta(c.wrong),
+    box: Math.min(5, Math.round(cuenta(c.box))),
+    next: typeof c.next === 'string' ? c.next : null,
+    lastPromoted: typeof c.lastPromoted === 'string' ? c.lastPromoted : null,
+    history: Array.isArray(c.history) ? c.history.filter((x) => x === 0 || x === 1).slice(-10) : [],
+    errors: isObj(c.errors) ? Object.fromEntries(Object.entries(c.errors).filter(([, n]) => isCount(n))) : {},
+  }),
+  activities: (a) => {
+    const out = { ...a };
+    ['attempts', 'fails', 'xpEarned', 'hintsMax'].forEach((k) => { if (a[k] !== undefined) out[k] = cuenta(a[k]); });
+    if (a.cur !== undefined) out.cur = isObj(a.cur) ? { ...a.cur, fails: cuenta(a.cur.fails), hints: cuenta(a.cur.hints) } : { fails: 0, hints: 0, solution: false };
+    return out;
+  },
+  lessons: (l) => ({ ...l, step: cuentaOpc(l.step), maxStep: cuentaOpc(l.maxStep) }),
+  daily: (d) => {
+    const out = { ...d };
+    ['xp', 'seconds', 'activities', 'labRuns', 'reviews'].forEach((k) => { if (d[k] !== undefined) out[k] = cuenta(d[k]); });
+    return out;
+  },
+};
+
+/** Repara los registros dañados de las listas (conceptos, actividades…) sin tocar los buenos. */
+function repararListas(data) {
+  for (const [campo, reparar] of Object.entries(REPARAR)) {
+    const lista = data[campo];
+    if (!isObj(lista)) continue;
+    let cambiada = null;
+    for (const [id, reg] of Object.entries(lista)) {
+      const nuevo = isObj(reg) ? reparar(reg) : null;
+      if (nuevo === null || JSON.stringify(nuevo) !== JSON.stringify(reg)) {
+        cambiada ||= { ...lista };
+        if (nuevo === null) delete cambiada[id]; else cambiada[id] = nuevo;
+        console.warn(`[Moonix] Registro reparado en ${campo}: ${id}`, reg);
+      }
+    }
+    if (cambiada) data[campo] = cambiada;
+  }
+  // Todo XP ganado se suma a la vez al total y al día (gain), así que el total nunca puede ser
+  // menor que la suma de los días. Si lo es (p. ej., tras reiniciar en un dispositivo y que otro
+  // sincronice después: las listas vuelven pero el total se queda a 0), se corrige.
+  if (isCount(data.xp) && isObj(data.daily)) {
+    const dias = Object.values(data.daily).reduce((n, d) => n + (isObj(d) ? cuenta(d.xp) : 0), 0);
+    if (dias > data.xp) {
+      console.warn(`[Moonix] XP total corregido: ${data.xp} → ${dias} (suma de los días)`);
+      data.xp = dias;
+    }
+  }
+  return data;
+}
+
+// Antes, si un solo campo del perfil no era válido (p. ej. un avatar que una versión antigua no
+// conocía), se sustituía el perfil ENTERO por el inicial: se perdía el nombre y la bienvenida
+// volvía a salir cada vez, y la sincronización lo llevaba a los demás dispositivos.
+// Ahora solo se corrige el campo dañado.
+function repararPerfil(p, base) {
+  const out = { ...p };
+  const valido = {
+    name: (v) => typeof v === 'string' && v.length <= 60,
+    dailyGoal: (v) => [20, 30, 50].includes(v),
+    onboarded: (v) => typeof v === 'boolean',
+    avatar: (v) => typeof v === 'string' && /^[a-z0-9_-]{1,30}$/.test(v),
+    birthday: (v) => v === '' || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)),
+    gender: (v) => GENEROS.some(([g]) => g === v),
+    bio: (v) => typeof v === 'string' && v.length <= MAX_DESCRIPCION,
+  };
+  for (const [k, ok] of Object.entries(valido)) {
+    if (!ok(out[k])) {
+      console.warn(`[Moonix] Perfil: campo «${k}» reparado`);
+      out[k] = k === 'name' && typeof out[k] === 'string' ? out[k].slice(0, 60)
+        : k === 'bio' && typeof out[k] === 'string' ? out[k].slice(0, MAX_DESCRIPCION)
+        : k === 'onboarded' ? !!out[k] : base[k];
+    }
+  }
+  return out;
+}
+
 /** Combina con los valores iniciales y devuelve { data, invalid: [etiquetas de campos no válidos] }. */
 export function validateState(input) {
   if (!isObj(input)) return { data: fresh(), invalid: ['estructura general'] };
   const base = fresh();
   let profile = input.profile;
   if (profile === undefined) profile = base.profile; // campo ausente: valor inicial
-  else if (isObj(profile)) profile = { ...base.profile, ...profile };
-  const data = { ...base, ...input, profile };
+  else if (isObj(profile)) profile = repararPerfil({ ...base.profile, ...profile }, base.profile);
+  const data = repararListas({ ...base, ...input, profile });
   const invalid = Object.entries(FIELDS).filter(([k, f]) => !f.ok(data[k])).map(([k]) => k);
   return { data, invalid: invalid.map((k) => FIELDS[k].label), invalidKeys: invalid };
 }
 
 /** Comprueba una copia exportada sin aplicarla: { ok, invalid: [motivos], data }. */
 export function checkBackup(input) {
-  // Campos imprescindibles para considerar el archivo una copia de LunaPy.
+  // Campos imprescindibles para considerar el archivo una copia de Moonix.
   if (!isObj(input) || input.version !== 1 || !('xp' in input) || !('daily' in input)) {
-    return { ok: false, invalid: ['no es una copia de LunaPy'] };
+    return { ok: false, invalid: ['no es una copia de Moonix'] };
   }
   const { data, invalid } = validateState(input);
   return { ok: invalid.length === 0, invalid, data };
@@ -102,7 +201,7 @@ function load() {
       // Reparar en lugar de fallar: los campos dañados vuelven a su valor inicial.
       const base = fresh();
       invalidKeys.forEach((k) => { data[k] = base[k]; });
-      console.warn('[LunaPy] Datos guardados reparados:', invalidKeys.join(', '));
+      console.warn('[Moonix] Datos guardados reparados:', invalidKeys.join(', '));
     }
     return data;
   } catch {
@@ -132,7 +231,7 @@ export function update(fn) {
 // Un oyente que falla no debe impedir que los demás (la interfaz) se actualicen.
 function notify() {
   listeners.forEach((l) => {
-    try { l(state); } catch (e) { console.error('[LunaPy] Error en un oyente del estado:', e); }
+    try { l(state); } catch (e) { console.error('[Moonix] Error en un oyente del estado:', e); }
   });
 }
 
@@ -260,6 +359,12 @@ export const actions = {
   setProfile(patch) { update((s) => { Object.assign(s.profile, patch); }); },
   setTheme(theme) { update((s) => { s.theme = theme; }); },
   setPalette(palette) { update((s) => { s.palette = palette; }); },
+  /** Cambia el idioma y recarga: los textos se eligen al cargar la app (lib/i18n.js). */
+  setLang(lang) {
+    if (lang !== 'es' && lang !== 'en') return;
+    update((s) => { s.lang = lang; });
+    location.reload();
+  },
 
   markSeen(conceptIds) {
     update((s) => { conceptIds.forEach((id) => { concept(s, id).seen = true; }); });
@@ -443,7 +548,7 @@ export const actions = {
   /** Desbloquea varios logros en una sola actualización (así cada aviso aparece una vez). */
   unlockAchievements(ids) { update((s) => { ids.forEach((id) => { s.achievements[id] ||= Date.now(); }); }); },
   advanceDay() { update((s) => { s.dayOffset += 1; }); },
-  /** Restaura una copia exportada. Devuelve false si el archivo no es una copia válida de LunaPy. */
+  /** Restaura una copia exportada. Devuelve false si el archivo no es una copia válida de Moonix. */
   importState(input) {
     const { ok, invalid, data } = checkBackup(input);
     if (!ok) return { ok, invalid };
@@ -454,8 +559,8 @@ export const actions = {
     return { ok: true, invalid: [] };
   },
   reset() {
-    const { theme, palette } = state;
-    state = { ...fresh(), theme, palette };
+    const { theme, palette, lang } = state;
+    state = { ...fresh(), theme, palette, lang };
     persist();
     notify();
   },

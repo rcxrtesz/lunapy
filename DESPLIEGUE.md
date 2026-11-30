@@ -38,7 +38,7 @@ Archivos:
 |---|---|
 | `index.html`, `manifest.webmanifest`, `sw.js`, `sw-assets.js`, `.htaccess` | `tests/`, `tests.html`, `tools/`, `serve.py` |
 | `src/`, `vendor/`, `icons/` | `.git/`, `.claude/`, los `.md` |
-| `api/index.php`, `api/lib.php`, `api/.htaccess`, `api/config.example.php`, `api/herramientas/` | `api/config.php` de tu ordenador y `api/datos/` (son de pruebas) |
+| `api/index.php`, `api/lib.php`, `api/asistente.php`, `api/correo.php`, `api/social.php`, `api/.htaccess`, `api/config.example.php`, `api/herramientas/`, `api/vendor/` | `api/config.php` de tu ordenador y `api/datos/` (son de pruebas) |
 
 ## 3. Configurar la API en el servidor
 
@@ -98,7 +98,49 @@ no autorizado.
 - «Reiniciar todo el progreso» o «Importar copia» con la sesión iniciada sustituyen
   también la copia del servidor.
 
+## Asistente (Claude)
+
+El asistente usa la API de Anthropic con el modelo **Claude Haiku 5.5**. La clave vive solo en
+`api/config.php` del servidor: la app nunca la ve.
+
+1. **Dependencias de PHP** (en tu ordenador, una vez y cuando cambie `api/composer.json`):
+   `cd api` y `php composer.phar install --no-dev --optimize-autoloader`. Crea `api/vendor/`,
+   que se sube con el resto (no está en GitHub). El `api/.htaccess` impide abrirla desde fuera.
+2. **Clave**: en [console.anthropic.com](https://console.anthropic.com) → *API Keys* → crea una.
+   Recarga saldo en *Billing* y pon un **límite de gasto mensual** (*Limits*).
+3. En el `config.php` del servidor añade:
+   ```php
+   'anthropic_api_key' => 'sk-ant-…',
+   'asistente_max_diario' => 60, // preguntas por día
+   ```
+4. Comprueba que funciona: con la sesión iniciada, abre el botón flotante y pregunta algo.
+
+El consumo de cada día (preguntas y tokens) queda en la tabla `uso_asistente` (phpMyAdmin).
+Las conversaciones se guardan solo en el dispositivo; no pasan por la base de datos.
+
+Si las respuestas aparecen de golpe en vez de poco a poco, el proxy del hosting está
+acumulándolas: funciona igual, solo se ve menos fluido.
+
+## Correos (verificación, bienvenida y recuperar la contraseña)
+
+Al crear una cuenta llega un correo con un enlace para activarla; al abrirlo, la cuenta se activa,
+se inicia sesión y llega un correo de bienvenida. «¿Has olvidado tu contraseña?» envía un enlace
+(válido 1 hora) para elegir otra. Las cuentas que ya existían quedan activadas.
+
+1. Panel → Correo → crea un buzón para enviar (por ejemplo `no-reply@lunadev.es`) y anota su
+   servidor de salida SMTP y el puerto que indica el panel.
+2. En `~/www/lunapy/api/config.php` añade el bloque `'correo' => [...]` y `'url_app'` de
+   `config.example.php` con esos datos (la contraseña del buzón la escribes tú en el servidor).
+3. Sube también `api/vendor/` (incluye PHPMailer).
+4. Prueba: crea una cuenta con un correo permitido y comprueba que llega el mensaje (mira en spam).
+   Si no llega, el motivo queda en el registro de errores de PHP del panel («No se pudo enviar el correo…»).
+
+`'registro_abierto' => true` deja registrarse a cualquiera (siguen haciendo falta el correo de
+verificación); por defecto solo pueden los de `emails_permitidos`.
+
 ## Si olvidas la contraseña
+
+Ahora basta con «¿Has olvidado tu contraseña?» en la pantalla de inicio. Si el correo no funcionara:
 
 1. En tu ordenador: `php api/herramientas/hash_contrasena.php "nueva contraseña"`.
 2. Copia el resultado.
@@ -111,3 +153,5 @@ no autorizado.
 - Registro limitado a los correos autorizados; 5 intentos fallidos de inicio de sesión
   cada 15 minutos por correo y dirección IP.
 - Consultas preparadas (sin inyección SQL) y peticiones de 2 MB como máximo.
+- Asistente: solo con sesión iniciada, con un máximo de preguntas al día por persona; la clave
+  de Anthropic no sale del servidor.

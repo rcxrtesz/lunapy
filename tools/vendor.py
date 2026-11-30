@@ -1,5 +1,5 @@
 """
-Descarga a vendor/ las dependencias que LunaPy necesita para funcionar sin conexión,
+Descarga a vendor/ las dependencias que Moonix necesita para funcionar sin conexión,
 en versiones fijas, y escribe vendor/VENDOR.md con su origen, tamaño y huella SHA-256.
 
     python tools/vendor.py          # descarga lo que falte
@@ -17,6 +17,7 @@ VENDOR = os.path.join(ROOT, "vendor")
 PYODIDE = "0.27.7"
 CODEMIRROR = "5.65.16"
 HTM = "3.1.1"
+ACORN = "8.14.0"
 FONTS = "5.3.0"
 JSD = "https://cdn.jsdelivr.net"
 
@@ -46,6 +47,11 @@ FILES = [
     (f"{JSD}/npm/@fontsource-variable/jetbrains-mono@{FONTS}/files/jetbrains-mono-latin-ext-wght-normal.woff2", "fonts/jetbrains-mono-latin-ext.woff2"),
     (f"{JSD}/npm/@fontsource-variable/inter@{FONTS}/LICENSE", "fonts/LICENSE-inter"),
     (f"{JSD}/npm/@fontsource-variable/jetbrains-mono@{FONTS}/LICENSE", "fonts/LICENSE-jetbrains-mono"),
+    # Analizador de JavaScript (Acorn), para el paso a paso de JavaScript — MIT
+    (f"{JSD}/npm/acorn@{ACORN}/dist/acorn.mjs", "acorn/acorn.js"),
+    (f"{JSD}/npm/acorn@{ACORN}/LICENSE", "acorn/LICENSE"),
+    # Compilador de Java de Eclipse (ECJ), para el curso de Java (prototipo) — EPL-2.0
+    ("https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.26.0.jar", "java/ecj-3.26.0.jar"),
 ]
 
 
@@ -82,7 +88,7 @@ def main():
         rows.append((rel, size, sha256(dest), url))
 
     lines = ["# Dependencias incluidas (vendor/)", "",
-             "Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que LunaPy funcione sin conexión.", "",
+             "Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que Moonix funcione sin conexión.", "",
              "| Archivo | Tamaño | SHA-256 | Origen |", "|---|---|---|---|"]
     for rel, size, digest, url in rows:
         lines.append(f"| `{rel}` | {size / 1024:,.0f} KB | `{digest[:16]}…` | {url} |")

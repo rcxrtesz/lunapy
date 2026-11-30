@@ -223,7 +223,7 @@ export const ACTIVITIES_ENCAPSULAR = {
       functions: [{ name: 'marco', params: 1 }],
       cases: [
         { label: 'marco("Hola")', call: 'marco("Hola")', out_lines: ['+------+', '| Hola |', '+------+'] },
-        { label: 'marco("LunaPy")', call: 'marco("LunaPy")', out_lines: ['+--------+', '| LunaPy |', '+--------+'] },
+        { label: 'marco("Moonix")', call: 'marco("Moonix")', out_lines: ['+--------+', '| Moonix |', '+--------+'] },
         { label: 'marco("¡Python mola!")', call: 'marco("¡Python mola!")', out_lines: ['+---------------+', '| ¡Python mola! |', '+---------------+'] },
       ],
       misconceptions: [

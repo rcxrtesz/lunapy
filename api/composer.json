@@ -1,0 +1,15 @@
+{
+    "require": {
+        "anthropic-ai/sdk": "^1.4",
+        "guzzlehttp/guzzle": "^8.3",
+        "phpmailer/phpmailer": "^7"
+    },
+    "config": {
+        "allow-plugins": {
+            "php-http/discovery": false
+        },
+        "platform": {
+            "php": "8.4"
+        }
+    }
+}

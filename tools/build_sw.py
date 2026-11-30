@@ -1,5 +1,5 @@
 """
-Genera sw-assets.js: la lista de archivos que el service worker guarda para que LunaPy
+Genera sw-assets.js: la lista de archivos que el service worker guarda para que Moonix
 funcione sin conexión, y una versión calculada a partir de su contenido.
 
     python tools/build_sw.py          # regenera sw-assets.js
@@ -19,7 +19,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUTPUT = os.path.join(ROOT, "sw-assets.js")
 
 ROOT_FILES = ["index.html", "manifest.webmanifest"]
-DIRS = {"src": (".js", ".css", ".py"), "icons": (".png", ".svg"), "vendor": (".js", ".css", ".wasm", ".zip", ".json", ".woff2")}
+DIRS = {"src": (".js", ".css", ".py"), "icons": (".png", ".svg"), "img": (".png",), "vendor": (".js", ".css", ".wasm", ".zip", ".json", ".woff2")}
 
 
 def collect():

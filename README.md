@@ -1,6 +1,8 @@
-# LunaPy · Aprende Python pensando
+# Moonix · Aprende a programar pensando
 
-Aplicación interactiva para aprender Python desde cero, centrada en el pensamiento computacional:
+*(Antes se llamaba LunaPy.)*
+
+Aplicación interactiva para aprender a programar desde cero (cursos de **Python**, **HTML** y **CSS**), centrada en el pensamiento computacional:
 **Comprender → Razonar → Planificar → Programar → Ejecutar → Analizar → Mejorar.**
 
 Es una **aplicación instalable (PWA)**: se instala en Windows, Android e iPhone desde el navegador y **funciona sin conexión** (Python incluido).
@@ -28,7 +30,7 @@ Con Python real en el navegador: `http://localhost:5173/tests.html` y la suite Q
 | Pieza | Archivo |
 |---|---|
 | Manifiesto (nombre, iconos, colores, atajos) | `manifest.webmanifest` |
-| Iconos (generados con `python tools/make_icons.py`) | `icons/` |
+| Iconos e imágenes de Kuromi (generados con `python tools/kuromi_assets.py` desde `assets-src/kuromi/`) | `icons/`, `img/` |
 | Service worker (guarda la app en el dispositivo) | `sw.js` |
 | Lista de archivos y versión (generada) | `sw-assets.js` |
 | Registro, actualizaciones e instalación | `src/lib/pwa.js` |
@@ -40,7 +42,7 @@ Con Python real en el navegador: `http://localhost:5173/tests.html` y la suite Q
 python tools/build_sw.py
 ```
 
-`tests/test_pwa.py` falla si se olvida. Cuando la versión cambia, la app instalada descarga la novedad en segundo plano y muestra «Hay una versión nueva de LunaPy · Actualizar».
+`tests/test_pwa.py` falla si se olvida. Cuando la versión cambia, la app instalada descarga la novedad en segundo plano y muestra «Hay una versión nueva de Moonix · Actualizar».
 
 **En desarrollo local** (`localhost`) el service worker está desactivado, para que los cambios se vean al recargar. Para probar el modo sin conexión en local, ejecuta esto en la consola del navegador y recarga la página:
 
@@ -77,7 +79,7 @@ src/
   lib/         ui.js · icons.js · highlight.js · backup.js · pwa.js
 vendor/        pyodide · codemirror · preact · fonts   (dependencias incluidas)
 icons/         iconos de la app
-tools/         vendor.py · build_sw.py · make_icons.py
+tools/         vendor.py · build_sw.py · kuromi_assets.py
 tests/         test_runtime.py · test_pwa.py · qa/
 ```
 

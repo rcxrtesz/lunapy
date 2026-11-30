@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>LunaPy · Aprende Python pensando</title>
+  <title>Moonix · Aprende a programar pensando</title>
   <meta name="description" content="Aplicación para aprender Python desde cero desarrollando pensamiento computacional." />
 
   <!-- Aplicación instalable (PWA) -->
   <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#4a57f0" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0a0d18" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#2b2433" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="./icons/favicon.png" type="image/png" sizes="64x64" />
   <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192" />
   <!-- iPhone / iPad: «Añadir a pantalla de inicio» -->
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="LunaPy" />
+  <meta name="apple-mobile-web-app-title" content="Moonix" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
   <!-- Todo se sirve desde la propia app (vendor/): funciona sin conexión -->
@@ -28,15 +28,51 @@
       const s = JSON.parse((localStorage.getItem('lunapy.v1') || localStorage.getItem('pyensa.v1')) || '{}');
       const t = s.theme && s.theme !== 'system' ? s.theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.dataset.theme = t;
-      document.documentElement.dataset.palette = s.palette || 'indigo';
+      document.documentElement.dataset.palette = s.palette || 'kuromi';
     } catch (e) { document.documentElement.dataset.theme = 'light'; }
   </script>
 </head>
 <body>
-  <div id="app">
-    <div class="boot">Cargando LunaPy…</div>
+  <!-- Pantalla de carga: Kuromi arranca la moto; al terminar de cargar se va (src/lib/splash.js) -->
+  <div id="splash" class="splash" role="status" aria-label="Cargando Moonix">
+    <div class="splash-escena">
+      <div class="splash-moto">
+        <img src="./img/kuromi_kawasaki.png" alt="" width="250" height="256" />
+        <span class="splash-humo h1"></span><span class="splash-humo h2"></span><span class="splash-humo h3"></span>
+      </div>
+      <div class="splash-suelo"></div>
+    </div>
+    <div class="splash-nombre">Moonix</div>
+    <div class="splash-texto">Arrancando motores<span class="splash-puntos"><i>.</i><i>.</i><i>.</i></span></div>
   </div>
-  <noscript>LunaPy necesita JavaScript para funcionar.</noscript>
+  <script>
+    // Idioma antes de que cargue la app (la misma regla que src/lib/i18n.js): textos de la carga.
+    try {
+      const s = JSON.parse(localStorage.getItem('lunapy.v1') || 'null');
+      const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
+      const en = s && (s.lang === 'es' || s.lang === 'en') ? s.lang === 'en' : !nav.startsWith('es');
+      if (en) {
+        document.documentElement.lang = 'en';
+        document.title = 'Moonix · Learn to code by thinking';
+        document.getElementById('splash').setAttribute('aria-label', 'Loading Moonix');
+        document.querySelector('.splash-texto').firstChild.textContent = 'Starting engines';
+      }
+      // Al cambiar de curso (src/lib/curso.js) la carga es sencilla: sin moto, solo el curso y una barra.
+      const curso = sessionStorage.getItem('lunapy.cambio-curso');
+      const C = { python: ['Python', 'Py', '#3776ab'], html: ['HTML', 'HTML', '#e34f26'], css: ['CSS', 'CSS', '#1572b6'], js: ['JavaScript', 'JS', '#d4a017'], java: ['Java', 'Java', '#e76f00'] }[curso];
+      sessionStorage.removeItem('lunapy.cambio-curso');
+      if (C) {
+        const sp = document.getElementById('splash');
+        const texto = en ? 'Getting the ' + C[0] + ' course ready…' : 'Preparando el curso de ' + C[0] + '…';
+        sp.className = 'splash simple';
+        sp.setAttribute('aria-label', texto);
+        sp.innerHTML = '<div class="splash-simple"><span class="curso-chip" style="background:' + C[2] + '">' + C[1] + '</span>'
+          + '<div class="splash-simple-texto">' + texto + '</div><div class="splash-barra"><i></i></div></div>';
+      }
+    } catch (e) { /* sin almacenamiento: se queda en español */ }
+  </script>
+  <div id="app"></div>
+  <noscript>Moonix necesita JavaScript para funcionar.</noscript>
   <script src="./vendor/codemirror/codemirror.min.js"></script>
   <script src="./vendor/codemirror/python.min.js"></script>
   <script src="./vendor/codemirror/matchbrackets.min.js"></script>

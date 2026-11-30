@@ -46,9 +46,16 @@ const P = {
   terminal: 'M4 5h16v14H4zM7 9l3 3-3 3M12 15h5',
   sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+  users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4.5-6.5',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.3-4.3',
+  link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
   flag: 'M5 21V4M5 4h12l-2 4 2 4H5',
   palette: 'M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A4.6 4.6 0 0 0 22 9.8C22 6 17.5 3 12 3zM7.5 12.5h.01M9.5 8h.01M14.5 8h.01M17 12h.01',
   layers: 'm12 3 9 5-9 5-9-5zM3 13l9 5 9-5',
+  chat: 'M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5z',
+  send: 'M22 2 11 13M22 2l-7 20-4-9-9-4z',
+  plus: 'M12 5v14M5 12h14',
+  expand: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',
 };
 
 export function Icon({ name, size = 18, stroke = 2, fill = 'none', className = '' }) {
@@ -59,9 +66,7 @@ export function Icon({ name, size = 18, stroke = 2, fill = 'none', className = '
   </svg>`;
 }
 
+/** Logo de Moonix: la carita de Kuromi con casco y luna (la misma imagen que el favicon). */
 export function Logo({ size = 18 }) {
-  return html`<svg width=${size} height=${size} viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M18.5 6.5A10 10 0 1 0 25.5 22 8 8 0 0 1 18.5 6.5z" fill="white" />
-    <circle cx="23.5" cy="9.5" r="2.4" fill="#f5b23d" />
-  </svg>`;
+  return html`<img src="./icons/icon-192.png" width=${size} height=${size} alt="" aria-hidden="true" style="display:block" />`;
 }

@@ -37,8 +37,8 @@ export const LESSON_INDICES = {
         },
         {
           type: 'check', id: 'm8i-indice', concept: 'cadenas', mode: 'text',
-          question: 'Predice:', code: 's = "LunaPy"\nprint(s[2], s[-3])', answer: 'n a',
-          explain: 'L=0, u=1, n=2. Desde el final: y=−1, P=−2, a=−3.',
+          question: 'Predice:', code: 's = "Moonix"\nprint(s[2], s[-3])', answer: 'o n',
+          explain: 'M=0, o=1, o=2. Desde el final: x=−1, i=−2, n=−3.',
         },
       ],
     },

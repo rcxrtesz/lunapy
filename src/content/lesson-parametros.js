@@ -230,7 +230,7 @@ export const ACTIVITIES_PARAMETROS = {
     id: 'par-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: TOPIC,
     title: 'El conversor de temperatura', difficulty: 3, xp: 30, concepts: ['parametros', 'descomponer'],
     unlock: { any: ['par-predict', 'par-complete', 'par-fix'], count: 2, text: 'Supera al menos 2 de las actividades anteriores de la lección' },
-    statement: 'Define una función `a_fahrenheit(celsius)` que reciba una temperatura en grados Celsius y **devuelva** su equivalente en Fahrenheit:\n\n`F = C × 9 / 5 + 32`\n\nEjemplos: `a_fahrenheit(100)` → `212.0` y `a_fahrenheit(0)` → `32.0`.\n\nLunaPy probará tu función con varias temperaturas; la función no debe mostrar nada, solo devolver.',
+    statement: 'Define una función `a_fahrenheit(celsius)` que reciba una temperatura en grados Celsius y **devuelva** su equivalente en Fahrenheit:\n\n`F = C × 9 / 5 + 32`\n\nEjemplos: `a_fahrenheit(100)` → `212.0` y `a_fahrenheit(0)` → `32.0`.\n\nMoonix probará tu función con varias temperaturas; la función no debe mostrar nada, solo devolver.',
     plan: [
       {
         q: '¿Cuántos parámetros necesita la función?',
