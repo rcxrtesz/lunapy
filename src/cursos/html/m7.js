@@ -9,7 +9,7 @@ export const CONCEPTS_M7 = {
 
 // ===================================================================== 7.1
 const L_DEPURAR = {
-  id: 'html-depurar', moduleId: 'html-m7', code: '7.1', title: 'Depurar HTML', minutes: 25, bonusXp: 25,
+  id: 'html-depurar', moduleId: 'html-m7', code: '7.2', title: 'Depurar HTML', minutes: 25, bonusXp: 25,
   teaser: 'El navegador nunca te dirá «error»: arregla lo que puede y sigue. Por eso los errores de HTML son silenciosos… y hay que saber buscarlos.',
   celebration: 'Ya tienes un método para encontrar errores de HTML aunque el navegador no los muestre.',
   objectives: ['Entender por qué el navegador «perdona» los errores', 'Usar los avisos del validador para encontrarlos', 'Seguir un método de revisión antes de dar una página por terminada'],
@@ -59,6 +59,7 @@ const L_DEPURAR = {
       ],
     },
     { id: 'a1', activity: 'html-dep-fix' },
+    { id: 'a2', activity: 'html-dep-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -70,11 +71,11 @@ const L_DEPURAR = {
 
 // ===================================================================== 7.2
 const L_PROYECTO = {
-  id: 'html-proyecto', moduleId: 'html-m7', code: '7.2', title: 'Proyecto final: tu página personal', minutes: 60, bonusXp: 60,
+  id: 'html-proyecto', moduleId: 'html-m7', code: '7.3', title: 'Proyecto final: tu página personal', minutes: 60, bonusXp: 60,
   teaser: 'Ha llegado el momento de juntarlo todo. Vas a planificar y construir una página completa, como lo haría una profesional.',
   celebration: '¡Has terminado el curso de HTML! Sabes estructurar cualquier contenido con significado. El siguiente paso natural es darle estilo con CSS.',
   objectives: ['Planificar una página antes de escribir código', 'Construir una página completa con todo lo aprendido', 'Revisarla con el método de depuración'],
-  prerequisites: ['Lección 7.1'],
+  prerequisites: ['Lecciones 7.1 y 7.2'],
   steps: [
     {
       id: 'planificar', title: 'Primero se piensa', concepts: ['html-proyecto'],
@@ -179,6 +180,18 @@ export const ACTIVITIES_M7 = {
       code: '<!DOCTYPE html>\n<html lang="es">\n  <head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>Luna · Página personal</title>\n  </head>\n  <body>\n    <header>\n      <h1>Luna</h1>\n      <nav>\n        <ul>\n          <li><a href="#sobre-mi">Sobre mí</a></li>\n          <li><a href="#aficiones">Aficiones</a></li>\n          <li><a href="#horario">Horario</a></li>\n          <li><a href="#contacto">Contacto</a></li>\n        </ul>\n      </nav>\n    </header>\n    <main>\n      <section id="sobre-mi">\n        <h2>Sobre mí</h2>\n        <img src="yo.jpg" alt="Luna con su moto en la puerta del instituto" width="300" height="300">\n        <p>Estudio programación y me encantan las motos.</p>\n      </section>\n      <section id="aficiones">\n        <h2>Aficiones</h2>\n        <ul>\n          <li>Motos</li>\n          <li>Lectura</li>\n          <li>Programar</li>\n        </ul>\n      </section>\n      <section id="horario">\n        <h2>Horario</h2>\n        <table>\n          <caption>Mi semana</caption>\n          <thead>\n            <tr><th scope="col">Día</th><th scope="col">Actividad</th></tr>\n          </thead>\n          <tbody>\n            <tr><th scope="row">Lunes</th><td>Clase de HTML</td></tr>\n            <tr><th scope="row">Sábado</th><td>Ruta en moto</td></tr>\n          </tbody>\n        </table>\n      </section>\n      <section id="contacto">\n        <h2>Contacto</h2>\n        <form action="/contacto" method="post">\n          <p><label for="nombre">Nombre</label> <input id="nombre" name="nombre" required></p>\n          <p><label for="mensaje">Mensaje</label><br><textarea id="mensaje" name="mensaje" required></textarea></p>\n          <button>Enviar</button>\n        </form>\n      </section>\n    </main>\n    <footer>\n      <p>© 2026 Luna · <a href="mailto:hola@ejemplo.com">hola@ejemplo.com</a></p>\n    </footer>\n  </body>\n</html>',
       explanation: 'Todo el curso en una página: documento, zonas semánticas, secciones con índice, imagen, lista, tabla y formulario accesibles.',
     },
+  },
+  'html-dep-predict': {
+    id: 'html-dep-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: '¿Qué repara el navegador?', difficulty: 3, xp: 15, concepts: ['html-depurar'],
+    prompt: 'El navegador no da error. ¿Cuántos párrafos (`p`) hay en el árbol que construye?',
+    code: '<p>Lista de la compra:\n<ul>\n  <li>Pan</li>\n  <li>Leche</li>\n</ul>\n</p>',
+    options: [
+      { text: '2: el primero, cerrado antes de la lista, y uno vacío creado por el </p> suelto', correct: true },
+      { text: '1, con la lista dentro', concept: 'html-depurar', why: 'Un `p` no puede contener una lista: el navegador lo cierra justo antes del `ul`.' },
+      { text: '0: la página no se muestra', concept: 'html-depurar', why: 'HTML es permisivo: siempre muestra algo, reparando a su manera.' },
+    ],
+    explain: ['Al llegar al `ul`, el navegador cierra el párrafo.', 'El `</p>` del final no tiene pareja: el navegador crea un `<p></p>` vacío.', 'Compruébalo con Paso a paso.'],
   },
 };
 

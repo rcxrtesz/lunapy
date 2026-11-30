@@ -110,6 +110,7 @@ const L_TABLAS_A11Y = {
       ],
     },
     { id: 'a1', activity: 'html-taba-build' },
+    { id: 'a2', activity: 'html-taba-fix' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -238,6 +239,28 @@ export const ACTIVITIES_M5 = {
       code: '<table>\n  <caption>Datos de algunos planetas</caption>\n  <thead>\n    <tr>\n      <th scope="col">Tipo</th>\n      <th scope="col">Planeta</th>\n      <th scope="col">Lunas</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td rowspan="2">Rocoso</td>\n      <th scope="row">Mercurio</th>\n      <td>0</td>\n    </tr>\n    <tr>\n      <th scope="row">Tierra</th>\n      <td>1</td>\n    </tr>\n    <tr>\n      <td>Gigante gaseoso</td>\n      <th scope="row">Júpiter</th>\n      <td>95</td>\n    </tr>\n  </tbody>\n</table>',
       explanation: '«Rocoso» ocupa dos filas con `rowspan`, por eso la fila de la Tierra tiene una celda menos.',
     },
+  },
+  'html-taba-fix': {
+    id: 'html-taba-fix', type: 'code', variant: 'fix', kindLabel: 'Detecta y corrige el error', topic: T,
+    title: 'La tabla que no se entiende', difficulty: 3, xp: 25, concepts: ['html-tablas'],
+    statement: 'Un lector de pantalla no sabe qué es esta tabla ni qué celda es un encabezado. Corrígela:\n\n- añade un `caption` **Horario de la piscina**;\n- la primera fila, con `th` y `scope="col"`, dentro de un `thead`;\n- el primer dato de cada fila (el día) es el encabezado de esa fila: `th` con `scope="row"`;\n- el resto de filas, dentro de un `tbody`.',
+    starter: '<table>\n  <tr>\n    <td>Día</td>\n    <td>Mañana</td>\n    <td>Tarde</td>\n  </tr>\n  <tr>\n    <td>Lunes</td>\n    <td>9–13</td>\n    <td>Cerrado</td>\n  </tr>\n  <tr>\n    <td>Sábado</td>\n    <td>10–14</td>\n    <td>16–20</td>\n  </tr>\n</table>',
+    spec: {
+      dom: [
+        { label: 'caption', selector: 'table > caption', text: 'Horario de la piscina', msg: 'El primer hijo de la tabla: `<caption>Horario de la piscina</caption>`.' },
+        { label: 'Encabezados de columna', selector: 'thead th[scope="col"]', min: 3, msg: 'La primera fila, en `thead`, con `<th scope="col">`.' },
+        { label: 'Encabezados de fila', selector: 'tbody th[scope="row"]', min: 2, msg: 'Lunes y Sábado son encabezados de su fila: `<th scope="row">`.' },
+        { label: 'Datos', selector: 'tbody td', min: 4, max: 4, msg: 'Las horas siguen siendo `td` (4 en total).' },
+      ],
+    },
+    hints: [
+      { level: 'Orientación', text: 'Cuatro cambios: título, `thead`, `th` de fila y `tbody`.' },
+      { level: 'Razonamiento', text: 'Una celda es encabezado si explica a las demás de su columna (`col`) o de su fila (`row`).' },
+      { level: 'Pseudocódigo', text: 'table\n  caption\n  thead > tr > th scope=col ×3\n  tbody > tr > th scope=row + td ×2  (×2)', pre: true },
+      { level: 'Ayuda técnica', text: 'Usa Paso a paso para comprobar que el `caption` es el primer hijo de `table`.' },
+    ],
+    solution: { code: '<table>\n  <caption>Horario de la piscina</caption>\n  <thead>\n    <tr>\n      <th scope="col">Día</th>\n      <th scope="col">Mañana</th>\n      <th scope="col">Tarde</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <th scope="row">Lunes</th>\n      <td>9–13</td>\n      <td>Cerrado</td>\n    </tr>\n    <tr>\n      <th scope="row">Sábado</th>\n      <td>10–14</td>\n      <td>16–20</td>\n    </tr>\n  </tbody>\n</table>', explanation: 'Con título y encabezados marcados, el lector dice «Sábado, Tarde: 16–20» en lugar de un número suelto.' },
+    wrongs: [{ code: '<table>\n  <caption>Horario de la piscina</caption>\n  <thead>\n    <tr>\n      <th scope="col">Día</th>\n      <th scope="col">Mañana</th>\n      <th scope="col">Tarde</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Lunes</td>\n      <td>9–13</td>\n      <td>Cerrado</td>\n    </tr>\n    <tr>\n      <td>Sábado</td>\n      <td>10–14</td>\n      <td>16–20</td>\n    </tr>\n  </tbody>\n</table>', category: 'logica' }],
   },
 };
 
