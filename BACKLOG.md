@@ -22,6 +22,11 @@ La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema
 
 Se implementará con **CheerpJ**: la app es de uso no comercial. Debe avisar de que Java necesita conexión a internet (el aviso ya está hecho). El prototipo y sus limitaciones están en `ESTUDIO_CURSOS.md`. Va después de HTML, CSS y JavaScript.
 
+## Curso de SQL
+*Añadida el 30/11/2026.*
+
+Curso de bases de datos con SQL. Pendiente de decidir el temario y el motor (por ejemplo, SQLite en el navegador para ejecutar consultas sin red).
+
 ## ✅ Curso de JavaScript (terminado y publicado el 30/11/2026)
 *Añadida el 28/11/2026.*
 

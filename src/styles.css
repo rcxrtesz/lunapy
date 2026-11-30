@@ -335,6 +335,10 @@ button { font-family: inherit; font-size: inherit; color: inherit; }
 .module-card.locked .module-badge { border-style: dashed; }
 .module-body { padding: 18px 20px; }
 .module-card.locked .module-body { opacity: .86; }
+.ampliacion-sep { margin: 14px 0 0; padding: 14px 18px; border: 2px dashed var(--accent); border-radius: 16px; background: var(--accent-soft); }
+.ampliacion-sep .eyebrow { display: flex; align-items: center; gap: 6px; }
+.ampliacion-sep p { margin: 4px 0 0; }
+.module-card.ampliacion .module-badge { border-style: dotted; font-size: 1rem; }
 .lesson-list { display: grid; gap: 8px; margin-top: 14px; }
 .lesson-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid transparent; text-decoration: none; color: var(--text); font-size: .92rem; }
 a.lesson-item:hover { border-color: var(--accent); background: var(--accent-soft); }

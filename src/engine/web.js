@@ -4,6 +4,7 @@
 //   spec = {
 //     blanks: true,
 //     dom: [{ label, selector, min, max, text, textIncludes, attr, attrValue,
+//             enFila, enColumna, alineados, alFondo, centrado, columnas, ancho, alto,
 //             style: { color: 'rebeccapurple' }, msg, category }   // o { doctype: true, … }
 //     ],
 //     misconceptions: [{ selector, title, msg }],   // si existe, se avisa
@@ -97,6 +98,16 @@ function reglasDe(doc) {
 const normSel = (s) => s.replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').replace(/::?(before|after|first-letter|first-line)/g, '::$1').trim().toLowerCase();
 
 function comprobarRegla(doc, r) {
+  // desplazar: { selector?, y } → antes de comprobar, desplaza ese contenedor (o la página) y luego lo devuelve a su sitio.
+  if (!r.desplazar) return comprobarRegla0(doc, r);
+  const cont = r.desplazar.selector ? doc.querySelector(r.desplazar.selector) : doc.scrollingElement;
+  if (!cont) return false;
+  const antes = cont.scrollTop;
+  cont.scrollTop = r.desplazar.y;
+  try { return comprobarRegla0(doc, r); } finally { cont.scrollTop = antes; }
+}
+
+function comprobarRegla0(doc, r) {
   // regla: { selector, prop?, valor? } → existe una regla CSS con ese selector (y esa propiedad).
   // Sirve para lo que no se puede ver sin interactuar: :hover, :focus…
   if (r.regla) {
@@ -123,6 +134,15 @@ function comprobarRegla(doc, r) {
   }
   // enColumna: cada elemento está por debajo del anterior.
   if (r.enColumna && !(els.length > 1 && els.every((e, i) => i === 0 || e.getBoundingClientRect().top >= els[i - 1].getBoundingClientRect().bottom - 1))) return false;
+  // alineados: 'top' | 'bottom' | 'left' | 'right' → todos los elementos tienen ese borde a la misma altura (o posición).
+  if (r.alineados && !(els.length > 1 && els.every((e) => Math.abs(e.getBoundingClientRect()[r.alineados] - els[0].getBoundingClientRect()[r.alineados]) < 1.5))) return false;
+  // pegado: N → el borde superior del elemento está a N px del borde superior de su contenedor desplazado (o de la ventana).
+  if (r.pegado != null) {
+    const ref = r.desplazar && r.desplazar.selector ? doc.querySelector(r.desplazar.selector).getBoundingClientRect().top + (doc.querySelector(r.desplazar.selector).clientTop || 0) : 0;
+    if (!objetivo.some((e) => Math.abs(e.getBoundingClientRect().top - ref - r.pegado) < 1.5)) return false;
+  }
+  // alFondo: el elemento acaba justo al final de la ventana (p. ej., un pie pegado abajo en una página corta).
+  if (r.alFondo && !objetivo.some((e) => Math.abs(e.getBoundingClientRect().bottom - doc.defaultView.innerHeight) < 1.5)) return false;
   // centrado: la caja tiene el mismo margen a izquierda y derecha (y alguno).
   if (r.centrado && !objetivo.some((e) => { const c = doc.defaultView.getComputedStyle(e); const i = parseFloat(c.marginLeft); return i > 0 && Math.abs(i - parseFloat(c.marginRight)) < 1; })) return false;
   // columnas: número de columnas de una rejilla (grid).

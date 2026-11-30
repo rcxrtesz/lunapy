@@ -43,6 +43,7 @@ const L_TIPOGRAFIA = {
       ],
     },
     { id: 'a1', activity: 'css-tipo-build' },
+    { id: 'a2', activity: 'css-tipo-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -208,6 +209,19 @@ export const ACTIVITIES_M5 = conPaginas({
       { level: 'Ayuda técnica', text: 'Reutiliza tu menú horizontal de la actividad anterior y cambia los colores.' },
     ],
     solution: { code: 'body {\n  font-family: system-ui, sans-serif;\n  line-height: 1.5;\n}\n\nheader {\n  background-color: #1e3a8a;\n  color: white;\n  padding: 1rem;\n}\n\nh1 {\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n}\n\n.menu {\n  list-style: none;\n  padding-left: 0;\n}\n\n.menu li {\n  display: inline;\n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n  padding: 0.25rem 0.75rem;\n}\n\n.menu a:hover,\n.menu a:focus {\n  text-decoration: underline;\n}\n\n.talleres {\n  list-style-type: square;\n}\n\n.talleres li::marker {\n  color: #f59e0b;\n}', explanation: 'Tipografía en `body`, cabecera con contraste, menú horizontal accesible y viñetas con color.' },
+  },
+  'css-tipo-predict': {
+    id: 'css-tipo-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: 'El interlineado', difficulty: 2, xp: 10, concepts: ['css-tipografia'],
+    prompt: '¿Cuánto mide cada línea del párrafo `.intro` (su interlineado)?',
+    pagina: P_TEXTO,
+    code: 'body {\n  font-size: 16px;\n  line-height: 1.5;\n}\n\n.intro {\n  font-size: 20px;\n}',
+    options: [
+      { text: '30px', correct: true },
+      { text: '24px', concept: 'css-tipografia', why: 'Un `line-height` **sin unidad** se hereda como multiplicador: se aplica al tamaño de letra de cada elemento (20 × 1,5).' },
+      { text: '1.5px', concept: 'css-tipografia', why: 'Sin unidad no son píxeles: es «1,5 veces el tamaño de la letra».' },
+    ],
+    explain: ['`line-height: 1.5` sin unidad = 1,5 veces la letra del propio elemento.', '20px × 1,5 = 30px. Por eso se recomienda escribirlo sin unidad.'],
   },
 });
 

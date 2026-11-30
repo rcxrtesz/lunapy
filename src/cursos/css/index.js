@@ -16,8 +16,12 @@ import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
 import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
+import { CONCEPTS_M8, LESSONS_M8, ACTIVITIES_M8, REVIEW_M8 } from './m8.js';
+import { CONCEPTS_M9, LESSONS_M9, ACTIVITIES_M9, REVIEW_M9 } from './m9.js';
+import { CONCEPTS_X1, LESSONS_X1, ACTIVITIES_X1, REVIEW_X1 } from './x1.js';
+import { CONCEPTS_X2, LESSONS_X2, ACTIVITIES_X2, REVIEW_X2 } from './x2.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8, ...CONCEPTS_M9, ...CONCEPTS_X1, ...CONCEPTS_X2 };
 
 export const MODULES = [
   {
@@ -85,24 +89,73 @@ export const MODULES = [
     ],
   },
   {
-    id: 'css-m7', num: 7, title: 'Diseño adaptable y proyecto final', book: ['MDN · Responsive design · Media queries · Debugging CSS'], cisco: '',
-    objectives: ['Adaptar el diseño al móvil con media queries', 'Depurar CSS', 'Dar estilo completo a una página'],
+    id: 'css-m8', num: 7, title: 'Variables, funciones y efectos', book: ['MDN · Custom properties · calc() · clamp() · Transitions · Animations'], cisco: '',
+    objectives: ['Guardar decisiones de diseño en variables', 'Calcular tamaños con calc, min, max y clamp', 'Dar movimiento con transiciones y animaciones'],
     prerequisites: ['Módulo 6'],
     lessons: [
+      { id: 'css-variables', title: 'Variables CSS' },
+      { id: 'css-funciones', title: 'Calcular: calc, min, max y clamp' },
+      { id: 'css-transiciones', title: 'Transformaciones y transiciones' },
+      { id: 'css-animaciones', title: 'Animaciones con @keyframes' },
+      { title: 'Reto del módulo: el sistema de botones', challenge: 'css-reto-efectos' },
+    ],
+  },
+  {
+    id: 'css-m9', num: 8, title: 'Patrones de maquetación', book: ['MDN · Grid template areas · Layout cookbook · object-fit · aspect-ratio'], cisco: '',
+    objectives: ['Maquetar una página entera con áreas de Grid', 'Resolver los patrones de siempre: centrar, pie abajo, tarjetas iguales', 'Encajar imágenes sin deformarlas'],
+    prerequisites: ['Módulo 7'],
+    lessons: [
+      { id: 'css-areas', title: 'Grid con áreas: el esqueleto de la página' },
+      { id: 'css-patrones', title: 'Patrones que verás en todas las webs' },
+      { id: 'css-imagenes', title: 'Imágenes que encajan' },
+      { title: 'Reto del módulo: la web del club, completa', challenge: 'css-reto-portal' },
+    ],
+  },
+  {
+    id: 'css-m7', num: 9, title: 'Adaptable, CSS moderno y proyecto final', book: ['MDN · Responsive design · Media queries · :has() · Nesting · Debugging CSS'], cisco: '',
+    objectives: ['Adaptar el diseño al móvil con media queries', 'Usar el CSS de hoy: modo oscuro, :focus-visible, :has(), anidamiento', 'Organizar y depurar el CSS', 'Dar estilo completo a una página'],
+    prerequisites: ['Módulo 8'],
+    lessons: [
       { id: 'css-adaptable', title: 'Diseño adaptable y media queries' },
+      { id: 'css-moderno', title: 'CSS moderno: modo oscuro, :has() y anidamiento' },
+      { id: 'css-organizar', title: 'Organizar tu CSS' },
       { id: 'css-depurar', title: 'Depurar CSS' },
       { id: 'css-proyecto', title: 'Proyecto final: dale estilo a tu página personal' },
     ],
   },
+  // ---------- Ampliación: después del curso, teoría y retos avanzados ----------
+  {
+    id: 'css-x1', num: 'A1', ampliacion: true, title: 'Scroll y animaciones avanzadas', book: ['MDN · position: sticky · CSS scroll snap · Scroll-driven animations · animation-fill-mode'], cisco: '',
+    objectives: ['Dominar sticky y saber por qué a veces no se pega', 'Hacer carruseles con scroll-snap', 'Animaciones escalonadas, a saltos y con relleno', 'Atar animaciones al desplazamiento'],
+    prerequisites: ['Curso de CSS completo'],
+    lessons: [
+      { id: 'css-amp-sticky', title: 'Sticky a fondo' },
+      { id: 'css-amp-snap', title: 'Carruseles con scroll-snap' },
+      { id: 'css-amp-anim', title: 'Animaciones avanzadas' },
+      { id: 'css-amp-scroll-anim', title: 'Animaciones ligadas al desplazamiento' },
+      { title: 'Reto de ampliación: nuestra historia, con scroll', challenge: 'css-reto-historia' },
+    ],
+  },
+  {
+    id: 'css-x2', num: 'A2', ampliacion: true, title: 'Componentes y arquitectura', book: ['MDN · Container queries · Subgrid · Cascade layers · :is() · :where()'], cisco: '',
+    objectives: ['Componentes que se adaptan a su hueco con container queries', 'Alinear el interior de tarjetas con subgrid', 'Ordenar la cascada con @layer y controlar la especificidad'],
+    prerequisites: ['Ampliación A1 (recomendada)'],
+    lessons: [
+      { id: 'css-amp-container', title: 'Container queries' },
+      { id: 'css-amp-subgrid', title: 'Subgrid: alinear por dentro' },
+      { id: 'css-amp-capas', title: 'Capas de cascada: @layer, :is() y :where()' },
+      { title: 'Reto de ampliación: un componente a prueba de todo', challenge: 'css-reto-componentes' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M8, ...LESSONS_M9, ...LESSONS_M7, ...LESSONS_X1, ...LESSONS_X2];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8, ...ACTIVITIES_M9, ...ACTIVITIES_X1, ...ACTIVITIES_X2 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M8, ...REVIEW_M9, ...REVIEW_M7, ...REVIEW_X1, ...REVIEW_X2];
 
 export const MAPA = {
-  intro: 'Siete módulos para dar estilo y maquetar páginas: de la primera regla a Flexbox, Grid y diseño adaptable. Sigue el itinerario de CSS de MDN Web Docs, completado con web.dev y The Odin Project.',
-  estado: 'Curso completo: 7 módulos, 19 lecciones y 6 retos.',
+  intro: 'Nueve módulos para dar estilo y maquetar páginas: de la primera regla a Flexbox, Grid, variables, animaciones, patrones de maquetación y diseño adaptable. Al terminar, la Ampliación lleva más lejos: sticky, scroll-snap, animaciones con el desplazamiento, container queries y capas. Sigue el itinerario de CSS de MDN Web Docs, completado con web.dev y The Odin Project.',
+  estado: 'Curso completo: 9 módulos, 29 lecciones, 7 retos y un proyecto final. Además, una Ampliación de 2 módulos con 7 lecciones y 2 retos avanzados.',
 };
 
 const PAGINA_LAB = doc('<header>\n  <h1>Mi laboratorio</h1>\n</header>\n<main>\n  <p class="aviso">Edita el CSS (arriba) o esta página y pulsa Ejecutar.</p>\n  <ul>\n    <li>Uno</li>\n    <li>Dos</li>\n    <li>Tres</li>\n  </ul>\n</main>', 'Laboratorio');
@@ -120,6 +173,11 @@ export const LAB = {
     ['a, b · p.clase', 'agrupar y combinar'],
     ['color · background-color', 'color del texto y del fondo'],
     ['font-family · font-size', 'letra y tamaño'],
+    ['--color: red; · var(--color)', 'variable'],
+    ['display: flex · display: grid', 'maquetar en fila · en rejilla'],
+    ['clamp(mín, ideal, máx)', 'tamaño fluido'],
+    ['transition: transform 0.2s', 'suavizar un cambio'],
+    ['@media (min-width: 700px)', 'a partir de un ancho'],
     ['/* … */', 'comentario'],
   ],
 };

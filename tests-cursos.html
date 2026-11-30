@@ -42,7 +42,10 @@
     const CURSOS = { html: { motor: motorWeb(), traza: trazaHTML }, css: { motor: motorWeb(), traza: trazaCSS }, js: { motor: motorJS() } };
     const idsVistos = new Set([...Object.keys(ACT_PY), ...Object.keys(LES_PY)]);
 
+    // ?curso=css prueba solo ese curso (más rápido mientras se escribe uno).
+    const solo = new URLSearchParams(location.search).get('curso');
     for (const [id, c] of Object.entries(CURSOS)) {
+      if (solo && id !== solo) continue;
       const P = await import(`./src/cursos/${id}/index.js`);
       const motor = c.motor;
       motor.start();
