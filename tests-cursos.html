@@ -121,8 +121,9 @@
       for (const [nombre, code, pagina] of ejemplos) {
         try {
           const r = await traza(code, pagina);
-          const ok = r.steps && r.steps.length >= 2;
-          // En JavaScript, un ejemplo pensado para dar error sí puede terminar en error.
+          // En JavaScript, un ejemplo pensado para dar error sí puede terminar en error; si es de
+          // sintaxis no hay pasos (no llega a ejecutarse), pero el paso a paso explica el error.
+          const ok = (r.steps && r.steps.length >= 2) || (id === 'js' && r.error && r.error.kind === 'sintaxis');
           log(ok, `${id} · paso a paso · ${nombre}`, ok ? `${r.steps.length} pasos` : (r.error && r.error.title) || 'sin pasos');
         } catch (e) {
           log(false, `${id} · paso a paso · ${nombre}`, String(e));

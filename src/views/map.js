@@ -71,7 +71,7 @@ export function MapView() {
                       <span class="tag ${lp.completed ? 'ok' : 'accent'}">${lp.completed ? t('Completada', 'Completed') : `${lp.activitiesDone}/${lp.activitiesTotal} ${t('actividades', 'activities')}`}</span>
                     </a>`;
                   }
-                  if (l.challenge) {
+                  if (l.challenge && ACTIVITIES[l.challenge]) {
                     const a = ACTIVITIES[l.challenge];
                     const ok = isUnlocked(a, s);
                     const comp = s.activities[a.id]?.completed;
