@@ -107,16 +107,41 @@ self.onmessage = (e) => {
     steps.push(final);
     return { steps, limit: MAX_PASOS };
   };
-  try {
-    (0, eval)(`${code}\n//# sourceURL=programa.js`);
-    self.postMessage({ status: 'done', segs, ...fin() });
-  } catch (err) {
+  // ---- Asincronía: temporizadores y promesas ----
+  // El programa no ha terminado hasta que no quedan temporizadores pendientes (setTimeout,
+  // setInterval, el fetch de práctica…). Un error dentro de un callback o una promesa
+  // rechazada sin capturar acaban el programa igual que un error normal.
+  const T = { set: self.setTimeout.bind(self), clear: self.clearTimeout.bind(self), setI: self.setInterval.bind(self), clearI: self.clearInterval.bind(self) };
+  const pendientes = new Set();
+  let fallo = null;
+  const proteger = (cb) => (...a) => { if (fallo) return; try { if (typeof cb === 'function') cb(...a); } catch (err) { fallo = err; } };
+  self.setTimeout = (cb, ms = 0, ...a) => { const id = T.set(() => { pendientes.delete(id); proteger(cb)(...a); }, ms); pendientes.add(id); return id; };
+  self.clearTimeout = (id) => { pendientes.delete(id); T.clear(id); };
+  self.setInterval = (cb, ms = 0, ...a) => { const id = T.setI(proteger(cb), Math.max(ms, 10), ...a); pendientes.add(id); return id; };
+  self.clearInterval = (id) => { pendientes.delete(id); T.clearI(id); };
+  self.addEventListener('unhandledrejection', (ev) => { ev.preventDefault(); if (!fallo) fallo = ev.reason; });
+  if (e.data.fetch) Object.defineProperty(self, 'fetch', { value: (0, eval)(e.data.fetch), configurable: true, writable: true });
+
+  const terminar = (err) => {
     if (err instanceof NecesitaDato) return self.postMessage({ status: 'need_input', segs, prompt: err.pregunta, ...fin() });
     if (err instanceof LimitePasos) return self.postMessage({ status: 'trace_limit', segs, ...fin() });
     if (err && err.message === '__LIMITE__') return self.postMessage({ status: 'error', segs, error: { name: 'Limite', message: '' }, ...fin() });
     const m = /programa\.js:(\d+):(\d+)/.exec((err && err.stack) || '');
     const error = { name: (err && err.name) || 'Error', message: (err && err.message) || String(err), line: m ? +m[1] : null };
     // El error se explica en el hilo principal; el paso final lleva su línea.
-    self.postMessage({ status: 'error', segs, error, ...fin({ line: error.line, error }) });
+    return self.postMessage({ status: 'error', segs, error, ...fin({ line: error.line, error }) });
+  };
+  try {
+    (0, eval)(`${code}\n//# sourceURL=programa.js`);
+  } catch (err) {
+    return terminar(err);
   }
+  (async () => {
+    const tic = () => new Promise((r) => T.set(r, 0));
+    await tic();
+    while (pendientes.size && !fallo) await tic();
+    await tic();
+    if (fallo) return terminar(fallo);
+    self.postMessage({ status: 'done', segs, ...fin() });
+  })();
 };

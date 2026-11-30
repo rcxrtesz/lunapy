@@ -1057,6 +1057,8 @@ textarea.input { width: 100%; resize: vertical; min-height: 64px; font: inherit;
 .vista-previa-head { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: .8rem; color: var(--code-text); border-bottom: 1px solid var(--code-border); }
 .vista-previa-head .spacer { flex: 1; }
 .vista-previa-marco { display: block; width: 100%; min-height: 220px; height: 280px; border: 0; background: #fff; resize: vertical; }
+.vista-previa-consola { padding: 8px 12px; border-top: 1px solid var(--code-border); font-family: var(--mono, ui-monospace, monospace); font-size: .82rem; color: var(--code-text); white-space: pre-wrap; max-height: 180px; overflow: auto; }
+.vista-previa-consola .error-card { margin: 6px 0; font-family: inherit; white-space: normal; }
 .vista-previa-avisos { margin: 0; padding: 10px 12px; font-size: .8rem; color: #ffcf5c; white-space: pre-wrap; border-top: 1px solid var(--code-border); }
 .curso-selector { position: relative; margin: -6px 0 14px; }
 .curso-boton { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; font-size: .88rem; cursor: pointer; text-align: left; }

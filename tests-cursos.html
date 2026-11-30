@@ -123,6 +123,8 @@
       } });
       P.LAB.ejemplos.forEach((e) => ejemplos.push([`lab/${e.name}`, e.code, e.pagina]));
       for (const [nombre, code, pagina] of ejemplos) {
+        // JavaScript con página (DOM): se ejecuta dentro de la página, sin paso a paso.
+        if (id === 'js' && pagina) continue;
         try {
           const r = await traza(code, pagina);
           // En JavaScript, un ejemplo pensado para dar error sí puede terminar en error; si es de

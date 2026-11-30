@@ -98,7 +98,7 @@ export function PredictActivity({ activity, onComplete }) {
     </div>
     <div class="row wrap">
       <button class="btn" onClick=${() => runner.run(activity.code)}><${Icon} name="play" size=${15} /> ${t(`Compruébalo en ${QUIEN}`, `Check it in ${QUIEN}`)}</button>
-      ${engine.puedeTrazar && html`<button class="btn" onClick=${() => setShowTrace(!showTrace)}><${Icon} name="footsteps" size=${15} /> ${showTrace ? t('Ocultar la ejecución paso a paso', 'Hide the step-by-step execution') : t('Ver la ejecución paso a paso', 'See the step-by-step execution')}</button>`}
+      ${engine.puedeTrazar && !(activity.pagina && CURSO.motor === 'js') && html`<button class="btn" onClick=${() => setShowTrace(!showTrace)}><${Icon} name="footsteps" size=${15} /> ${showTrace ? t('Ocultar la ejecución paso a paso', 'Hide the step-by-step execution') : t('Ver la ejecución paso a paso', 'See the step-by-step execution')}</button>`}
     </div>
     ${runner.status !== 'idle' && html`<${Console} runner=${runner} title=${WEB ? t('Vista previa', 'Preview') : t(`Salida real de ${QUIEN}`, `Real ${QUIEN} output`)} />`}
     ${showTrace && html`<${Tracer} code=${activity.code} pagina=${activity.pagina} />`}`}
@@ -278,7 +278,7 @@ export function CodeActivity({ activity, onComplete }) {
         <div class="editor-toolbar">
           <span class="label"><${Icon} name="code" size=${14} /> ${PYTHON ? t('solucion.py', 'solution.py') : CURSO.archivo} <span class="tiny hide-mobile">· <kbd>Ctrl</kbd>+<kbd>${t('Intro', 'Enter')}</kbd> ${t('ejecuta', 'runs')}</span></span>
           <button class="btn sm" onClick=${restore} title=${t('Restaurar el código inicial', 'Restore the starting code')}><${Icon} name="rotate" size=${14} /> <span class="hide-mobile">${t('Restaurar', 'Restore')}</span></button>
-          ${engine.puedeTrazar && html`<button class="btn sm" onClick=${() => { setTracing(code); mark('Ejecutar'); }} title=${t('Ejecutar paso a paso', 'Run step by step')}><${Icon} name="footsteps" size=${14} /> <span class="hide-mobile">${t('Paso a paso', 'Step by step')}</span></button>`}
+          ${engine.puedeTrazar && !(activity.pagina && CURSO.motor === 'js') && html`<button class="btn sm" onClick=${() => { setTracing(code); mark('Ejecutar'); }} title=${t('Ejecutar paso a paso', 'Run step by step')}><${Icon} name="footsteps" size=${14} /> <span class="hide-mobile">${t('Paso a paso', 'Step by step')}</span></button>`}
           <button class="btn sm run" onClick=${run} disabled=${runner.status === 'running'}><${Icon} name="play" size=${14} /> ${t('Ejecutar', 'Run')}</button>
           <button class="btn sm check" onClick=${check} disabled=${checking}><${Icon} name="check" size=${14} /> ${checking ? t('Comprobando…', 'Checking…') : t('Comprobar', 'Check')}</button>
         </div>
