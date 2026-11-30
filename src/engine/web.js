@@ -25,10 +25,18 @@ export function avisosHTML(code) {
   // Comentarios, <style> y <script> se tapan con espacios (conservando los saltos de línea,
   // para que los números de línea de los avisos sigan siendo los del código).
   const tapar = (m) => m.replace(/[^\n]/g, ' ');
-  const sinComentarios = code.replace(/<!--[\s\S]*?-->/g, tapar).replace(/(<(style|script)[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, a, _t, c, b) => a + tapar(c) + b);
+  const tapado = code.replace(/<!--[\s\S]*?-->/g, tapar).replace(/(<(style|script)[^>]*>)([\s\S]*?)(<\/\2>)/gi, (m, a, _t, c, b) => a + tapar(c) + b);
   const pila = [];
   const avisos = [];
-  const lineaDe = (i) => sinComentarios.slice(0, i).split('\n').length;
+  const lineaDe = (i) => tapado.slice(0, i).split('\n').length;
+  // Cierres mal escritos («<//h1>», «< /p>»): el navegador no los entiende como cierre. Se avisa
+  // de lo concreto y, para no repetir el aviso como «falta cerrar», se revisa el resto como si
+  // estuvieran bien (misma longitud, para no mover las posiciones).
+  const sinComentarios = tapado.replace(/<\s*\/[\s/]+([a-zA-Z][\w-]*)\s*>|<\s+\/\s*([a-zA-Z][\w-]*)\s*>/g, (m, a, b, i) => {
+    const tag = (a || b).toLowerCase();
+    avisos.push(t(`Línea ${lineaDe(i)}: «${m.trim()}» está mal escrito: el cierre es </${tag}>, con una sola barra y sin espacios. El navegador no lo entiende como cierre.`, `Line ${lineaDe(i)}: «${m.trim()}» is misspelt: the closing tag is </${tag}>, with one slash and no spaces. The browser doesn't read it as a closing tag.`));
+    return `</${tag}>`.padEnd(m.length, ' ');
+  });
   for (const m of sinComentarios.matchAll(/<\/?([a-zA-Z][\w-]*|!doctype)\b[^>]*>/g)) {
     const tag = m[1].toLowerCase();
     if (VACIOS.has(tag) || m[0].endsWith('/>')) continue;
@@ -97,6 +105,20 @@ function reglasDe(doc) {
 }
 const normSel = (s) => s.replace(/\s+/g, ' ').replace(/\s*([>+~,])\s*/g, '$1').replace(/::?(before|after|first-letter|first-line)/g, '::$1').trim().toLowerCase();
 
+const textoDe = (e) => e.textContent.trim().replace(/\s+/g, ' ');
+const mismoTexto = (a, b) => a.toLocaleLowerCase('es') === b.toLocaleLowerCase('es');
+
+/** Si una regla de texto falla, qué dice de verdad la página (para que el mensaje ayude a encontrar el error). */
+function loQueHay(doc, r) {
+  if (r.text == null || !r.selector) return '';
+  let els = [];
+  try { els = [...doc.querySelectorAll(r.selector)]; } catch { return ''; }
+  if (!els.length) return '';
+  const textos = [...new Set(els.map(textoDe))].slice(0, 3).map((x) => `«${x.length > 60 ? `${x.slice(0, 60)}…` : x}»`);
+  const etiqueta = els[0].tagName.toLowerCase();
+  return t(`En tu página, ${els.length === 1 ? `el <${etiqueta}> dice` : `los <${etiqueta}> dicen`} ${textos.join(', ')}; se espera «${r.text}».`, `On your page, ${els.length === 1 ? `the <${etiqueta}> says` : `the <${etiqueta}> elements say`} ${textos.join(', ')}; expected «${r.text}».`);
+}
+
 function comprobarRegla(doc, r) {
   // desplazar: { selector?, y } → antes de comprobar, desplaza ese contenedor (o la página) y luego lo devuelve a su sitio.
   if (!r.desplazar) return comprobarRegla0(doc, r);
@@ -152,7 +174,9 @@ function comprobarRegla0(doc, r) {
   if (r.alto != null && !objetivo.some((e) => Math.round(e.getBoundingClientRect().height) === r.alto)) return false;
   // textoPropio: el elemento tiene texto directamente dentro (no solo en sus hijos), p. ej. el texto alternativo de un vídeo.
   if (r.textoPropio && !objetivo.some((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))) return false;
-  if (r.text != null && !objetivo.some((e) => e.textContent.trim().replace(/\s+/g, ' ') === r.text)) return false;
+  // text: el texto debe coincidir, sin distinguir mayúsculas (las tildes sí cuentan): un ejercicio
+  // de estructura no debe fallar por escribir «Instituto» en vez de «instituto».
+  if (r.text != null && !objetivo.some((e) => mismoTexto(textoDe(e), r.text))) return false;
   if (r.textIncludes != null && !objetivo.some((e) => e.textContent.toLowerCase().includes(r.textIncludes.toLowerCase()))) return false;
   if (r.attr) {
     const ok = objetivo.some((e) => e.hasAttribute(r.attr) && (r.attrValue == null ? e.getAttribute(r.attr).trim() !== '' : e.getAttribute(r.attr).trim() === r.attrValue));
@@ -259,7 +283,7 @@ class MotorWeb extends MotorBase {
           return {
             status: 'fail', category: mis ? 'comprension' : fallo.regla.category || 'logica',
             title: mis ? mis.title : t('La página todavía no cumple lo que se pide', "The page doesn't meet the requirements yet"),
-            message: mis ? mis.msg : fallo.regla.msg + (avisos.length ? `\n\n${t('Además, revisa esto:', 'Also check this:')} ${avisos[0]}` : ''),
+            message: mis ? mis.msg : fallo.regla.msg + (loQueHay(doc, fallo.regla) ? `\n\n${loQueHay(doc, fallo.regla)}` : '') + (avisos.length ? `\n\n${t('Además, revisa esto:', 'Also check this:')} ${avisos[0]}` : ''),
             case: fallo.label, cases: casos.map(({ label, ok }) => ({ label, ok })),
           };
         }
