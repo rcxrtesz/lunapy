@@ -113,7 +113,8 @@ export function merge(local, remote, base = null) {
     createdAt: minDefined(local.createdAt, remote.createdAt) ?? Date.now(),
     updatedAt: Math.max(num(local.updatedAt), num(remote.updatedAt)),
     // Ajustes: del dispositivo que cambió algo más recientemente.
-    profile: newer.profile,
+    // La bienvenida, una vez hecha en un dispositivo, no se deshace al fusionar.
+    profile: { ...newer.profile, onboarded: !!(local.profile?.onboarded || remote.profile?.onboarded) },
     theme: newer.theme,
     palette: newer.palette,
     lang: newer.lang,

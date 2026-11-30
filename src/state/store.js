@@ -2,7 +2,7 @@
 // Todo lo que se muestra como estadística sale de aquí: no hay datos inventados.
 import { useEffect, useState } from '../lib/ui.js';
 import { PALETTES } from './palettes.js';
-import { AVATAR_IDS, GENEROS, MAX_DESCRIPCION } from './avatares.js';
+import { GENEROS, MAX_DESCRIPCION } from './avatares.js';
 import { LANG } from '../lib/i18n.js';
 
 const KEY = 'lunapy.v1';
@@ -50,7 +50,9 @@ const FIELDS = {
   updatedAt: { label: 'última modificación', ok: isCount },
   profile: { label: 'perfil', ok: (v) => isObj(v) && typeof v.name === 'string' && v.name.length <= 60 && [20, 30, 50].includes(v.dailyGoal) && typeof v.onboarded === 'boolean'
     // Campos añadidos después: opcionales (las copias antiguas no los tienen).
-    && (v.avatar === undefined || AVATAR_IDS.includes(v.avatar))
+    // Avatar: cualquier id con forma válida. Una versión antigua de la app (en caché) no conoce
+    // los avatares nuevos; si los diera por erróneos, borraría el perfil (ver repararPerfil).
+    && (v.avatar === undefined || (typeof v.avatar === 'string' && /^[a-z0-9_-]{1,30}$/.test(v.avatar)))
     && (v.birthday === undefined || v.birthday === '' || /^\d{4}-\d{2}-\d{2}$/.test(v.birthday))
     && (v.gender === undefined || GENEROS.some(([g]) => g === v.gender))
     && (v.bio === undefined || (typeof v.bio === 'string' && v.bio.length <= MAX_DESCRIPCION)) },
@@ -134,13 +136,39 @@ function repararListas(data) {
   return data;
 }
 
+// Antes, si un solo campo del perfil no era válido (p. ej. un avatar que una versión antigua no
+// conocía), se sustituía el perfil ENTERO por el inicial: se perdía el nombre y la bienvenida
+// volvía a salir cada vez, y la sincronización lo llevaba a los demás dispositivos.
+// Ahora solo se corrige el campo dañado.
+function repararPerfil(p, base) {
+  const out = { ...p };
+  const valido = {
+    name: (v) => typeof v === 'string' && v.length <= 60,
+    dailyGoal: (v) => [20, 30, 50].includes(v),
+    onboarded: (v) => typeof v === 'boolean',
+    avatar: (v) => typeof v === 'string' && /^[a-z0-9_-]{1,30}$/.test(v),
+    birthday: (v) => v === '' || (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)),
+    gender: (v) => GENEROS.some(([g]) => g === v),
+    bio: (v) => typeof v === 'string' && v.length <= MAX_DESCRIPCION,
+  };
+  for (const [k, ok] of Object.entries(valido)) {
+    if (!ok(out[k])) {
+      console.warn(`[Moonix] Perfil: campo «${k}» reparado`);
+      out[k] = k === 'name' && typeof out[k] === 'string' ? out[k].slice(0, 60)
+        : k === 'bio' && typeof out[k] === 'string' ? out[k].slice(0, MAX_DESCRIPCION)
+        : k === 'onboarded' ? !!out[k] : base[k];
+    }
+  }
+  return out;
+}
+
 /** Combina con los valores iniciales y devuelve { data, invalid: [etiquetas de campos no válidos] }. */
 export function validateState(input) {
   if (!isObj(input)) return { data: fresh(), invalid: ['estructura general'] };
   const base = fresh();
   let profile = input.profile;
   if (profile === undefined) profile = base.profile; // campo ausente: valor inicial
-  else if (isObj(profile)) profile = { ...base.profile, ...profile };
+  else if (isObj(profile)) profile = repararPerfil({ ...base.profile, ...profile }, base.profile);
   const data = repararListas({ ...base, ...input, profile });
   const invalid = Object.entries(FIELDS).filter(([k, f]) => !f.ok(data[k])).map(([k]) => k);
   return { data, invalid: invalid.map((k) => FIELDS[k].label), invalidKeys: invalid };
