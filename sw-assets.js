@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "49dc5f285a39";
+self.LUNAPY_VERSION = "6e3f6d3b80b0";
 self.LUNAPY_ASSETS = [
   "./",
   "./icons/apple-touch-icon.png",
