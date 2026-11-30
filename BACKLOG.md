@@ -22,7 +22,7 @@ La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema
 
 Se implementará con **CheerpJ**: la app es de uso no comercial. Debe avisar de que Java necesita conexión a internet (el aviso ya está hecho). El prototipo y sus limitaciones están en `ESTUDIO_CURSOS.md`. Va después de HTML, CSS y JavaScript.
 
-## ✅ Curso de JavaScript (contenido terminado el 30/11/2026, sin publicar)
+## ✅ Curso de JavaScript (terminado y publicado el 30/11/2026)
 *Añadida el 28/11/2026.*
 
 Temario completo siguiendo «Dynamic scripting with JavaScript» de MDN, completado con javascript.info y The Odin Project: 8 módulos, 25 lecciones, 7 retos y un proyecto final (`src/cursos/js/`). Primeros pasos → textos y tipos → decisiones y bucles → funciones → arrays → objetos y JSON → DOM y eventos → asincronía, fetch, errores y proyecto (lista de tareas).
@@ -30,4 +30,4 @@ Temario completo siguiendo «Dynamic scripting with JavaScript» de MDN, complet
 - Motor: el worker espera a temporizadores y promesas; `fetch` usa una API de práctica sin red (`https://api.moonix.test`, en `src/engine/js-pagina.js`).
 - Módulos 7 y 8: el programa se ejecuta **dentro de una página** (iframe con `allow-scripts`, sin `allow-same-origin`), con consola en vivo; las actividades se comprueban simulando clics, escritura y envíos de formularios. Los bucles llevan un contador para que uno infinito no congele la app.
 - Pruebas: `tests-cursos.html` (todas pasan).
-- **Falta**: quitar `js` de `EN_PREPARACION` en `src/lib/curso.js` y publicarlo (con confirmación expresa).
+- Publicado en moonix.lunadev.es el 30/11/2026.
