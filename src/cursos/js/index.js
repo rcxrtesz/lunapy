@@ -118,7 +118,7 @@ export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW
 
 export const MAPA = {
   intro: 'Ocho módulos para programar con el lenguaje de la web: de la primera línea a manipular páginas, pedir datos y construir una app. Sigue el itinerario de JavaScript de MDN Web Docs, completado con javascript.info y The Odin Project.',
-  estado: 'Curso en construcción: los módulos se van completando por orden.',
+  estado: 'Curso completo: 8 módulos, 25 lecciones, 7 retos y un proyecto final.',
 };
 
 export const LAB = {
