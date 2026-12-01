@@ -44,10 +44,14 @@ def main():
                 if nombre == "lab":
                     q["lab"] = LAB[lang]
                 png = os.path.join(tmp, f"{nombre}-{lang}.png")
-                subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
-                                f"--user-data-dir={os.path.join(tmp, 'perfil-' + nombre + lang)}", f"--window-size={w},{h}",
-                                "--force-device-scale-factor=2", "--virtual-time-budget=40000", f"--screenshot={png}",
-                                f"{URL}?{urllib.parse.urlencode(q)}"], capture_output=True, timeout=180)
+                if w < 500:  # Chrome sin ventana no baja de ~500 px: el móvil se emula aparte
+                    subprocess.run(["node", os.path.join(ROOT, "tools", "captura-movil.mjs"), CHROME,
+                                    f"{URL}?{urllib.parse.urlencode(q)}", png, str(w), str(h)], check=True, timeout=180)
+                else:
+                    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+                                    f"--user-data-dir={os.path.join(tmp, 'perfil-' + nombre + lang)}", f"--window-size={w},{h}",
+                                    "--force-device-scale-factor=2", "--virtual-time-budget=40000", f"--screenshot={png}",
+                                    f"{URL}?{urllib.parse.urlencode(q)}"], capture_output=True, timeout=180)
                 im = Image.open(png).convert("RGB")
                 ancho = 1600 if w > 1000 else 780
                 im = im.resize((ancho, round(im.height * ancho / im.width)), Image.LANCZOS)

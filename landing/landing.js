@@ -39,14 +39,69 @@
     addEventListener('keydown', salir, { once: true });
   }
 
-  // ---------- Portada: brillo que sigue al ratón y código que se escribe solo ----------
+  // ---------- Portada: código escondido que el ratón descubre como una linterna ----------
   const hero = $('[data-hero]');
-  if (hero && finePointer && !reduce) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      hero.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      hero.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-    });
+  const FONDO = [
+    '# Moonix: primero entiendes, luego programas',
+    'def saludar(nombre):',
+    '    return f"Hola, {nombre}"',
+    '',
+    'notas = [7.5, 9, 6.25, 8]',
+    'media = sum(notas) / len(notas)',
+    'for i, nota in enumerate(notas, start=1):',
+    '    if nota >= 5:',
+    '        print(i, "aprobado")',
+    '',
+    'racha = {"dias": 7, "xp": 380}',
+    'while racha["dias"] < 30:',
+    '    racha["dias"] += 1',
+    '',
+    'class Estudiante:',
+    '    def __init__(self, nombre):',
+    '        self.nombre = nombre',
+    '        self.nivel = 1',
+    '',
+    'try:',
+    '    edad = int(input("Edad: "))',
+    'except ValueError:',
+    '    print("Escribe un número")',
+  ];
+  const colorear = (l) => {
+    const esc = l.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    if (esc.trim().startsWith('#')) return `<span class="cm">${esc}</span>`;
+    return esc.replace(/("[^"]*"|f"[^"]*")|\b(def|return|for|in|if|while|class|try|except|self)\b|\b(print|sum|len|enumerate|int|input)\b|\b(\d+(?:\.\d+)?)\b/g,
+      (m, st, kw, fn, nm) => (st ? `<span class="st">${st}</span>` : kw ? `<span class="kw">${kw}</span>` : fn ? `<span class="fn">${fn}</span>` : `<span class="nm">${nm}</span>`));
+  };
+  if (hero) {
+    const capa = document.createElement('div');
+    capa.className = 'cf';
+    capa.setAttribute('aria-hidden', 'true');
+    // Dos columnas de código, desplazadas, repetidas hasta llenar la tarjeta
+    const filas = [];
+    for (let i = 0; i < 46; i++) filas.push(colorear(FONDO[i % FONDO.length].padEnd(52)) + '      ' + colorear(FONDO[(i + 11) % FONDO.length]));
+    const texto = filas.join('\n');
+    capa.innerHTML = `<pre class="cf-base">${texto}</pre><pre class="cf-luz">${texto}</pre><span class="cf-cursor"></span>`;
+    hero.prepend(capa);
+    if (finePointer && !reduce) {
+      let x = 0, y = 0, tx = 0, ty = 0, anim = 0;
+      const seguir = () => {
+        x += (tx - x) * 0.18; y += (ty - y) * 0.18;
+        capa.style.setProperty('--mx', `${x.toFixed(1)}px`);
+        capa.style.setProperty('--my', `${y.toFixed(1)}px`);
+        anim = Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(seguir) : 0;
+      };
+      hero.addEventListener('pointerenter', (e) => {
+        const r = hero.getBoundingClientRect();
+        x = tx = e.clientX - r.left; y = ty = e.clientY - r.top;
+        capa.classList.add('encendida');
+      });
+      hero.addEventListener('pointermove', (e) => {
+        const r = hero.getBoundingClientRect();
+        tx = e.clientX - r.left; ty = e.clientY - r.top;
+        if (!anim) anim = requestAnimationFrame(seguir);
+      });
+      hero.addEventListener('pointerleave', () => capa.classList.remove('encendida'));
+    }
   }
   const resaltar = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;')
     .replace(/("[^"]*")/g, '<span class="st">$1</span>')
@@ -160,11 +215,26 @@
   const final = $('[data-final]');
   if (final) new IntersectionObserver(([e], o) => { if (e.isIntersecting) { final.classList.add('llega'); o.disconnect(); } }, { threshold: 0.45 }).observe(final);
 
+  // ---------- Portada y cierre: crecen hasta todo el ancho al hacer scroll ----------
+  const suave = (x) => x * x * (3 - 2 * x);
+  const expandibles = reduce ? [] : $$('[data-expande]');
+  const expandir = () => {
+    const vh = innerHeight, total = root.clientWidth;
+    for (const el of expandibles) {
+      const base = el.parentElement.clientWidth;
+      const p = el === hero ? scrollY / (vh * 0.45) : (vh * 0.95 - el.parentElement.getBoundingClientRect().top) / (vh * 0.55);
+      const k = suave(clamp(p));
+      el.style.setProperty('--extra', `${(((total - base) / 2) * k).toFixed(1)}px`);
+      el.style.setProperty('--exp', k.toFixed(3));
+    }
+  };
+
   // ---------- Efectos ligados al scroll ----------
   const nav = $('#nav'), flotante = $('[data-flotante]'), linea = $('[data-linea]');
   let pendiente = false;
   const alScroll = () => {
     pendiente = false;
+    expandir();
     const vh = innerHeight;
     nav.classList.toggle('pegada', scrollY > 10);
     if (flotante && hero && final) {

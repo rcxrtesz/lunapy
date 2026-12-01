@@ -65,10 +65,9 @@
 
   <main id="contenido">
     <section class="contenedor portada" aria-labelledby="hero-titulo">
-      <div class="hero" data-hero>
+      <div class="hero" data-hero data-expande>
         <div class="hero-estrellas" aria-hidden="true"></div>
         <div class="hero-texto">
-          <span class="hero-mod" data-entra="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg>Aprende a programar desde cero</span>
           <h1 id="hero-titulo" data-entra="1">Entiende.<br> <span class="h1-luego">Luego programa.</span></h1>
           <p class="hero-sub" data-entra="2">Lecciones cortas, ejercicios que se corrigen al momento y tu código ejecutándose línea a línea. Para aprender a programar desde la primera línea, a tu ritmo.</p>
           <div class="hero-ctas" data-entra="3">
@@ -144,7 +143,8 @@
           <h2 id="cursos-titulo" data-revela>Un mismo método para cada lenguaje.</h2>
           <p class="seccion-sub" data-revela>Empieza por el que quieras. Tu nivel, tu experiencia y tu racha se comparten entre todos.</p>
         </div>
-        <div class="cursos"><a class="card curso" href="app/?curso=python" style="--c:#3776ab" data-revela><span class="curso-chip">Py</span><h3>Python<small>Tu primer lenguaje, desde cero</small></h3><p>Variables, decisiones, bucles, funciones, listas, diccionarios, archivos, excepciones y clases. Hasta un proyecto final.</p><div class="curso-pie"><span><b>40</b> lecciones</span><span><b>165</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><a class="card curso" href="app/?curso=html" style="--c:#e34f26" data-revela><span class="curso-chip">HTML</span><h3>HTML<small>La estructura de cualquier web</small></h3><p>Etiquetas, textos, enlaces, imágenes adaptables, tablas, formularios y accesibilidad, viendo tu página al momento.</p><div class="curso-pie"><span><b>24</b> lecciones</span><span><b>60</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><a class="card curso" href="app/?curso=css" style="--c:#1572b6" data-revela><span class="curso-chip">CSS</span><h3>CSS<small>Diseño que se adapta a todo</small></h3><p>Selectores, cajas, colores, tipografía, Flexbox, Grid, diseño adaptable, transiciones y animaciones.</p><div class="curso-pie"><span><b>36</b> lecciones</span><span><b>84</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><a class="card curso" href="app/?curso=js" style="--c:#d4a017" data-revela><span class="curso-chip">JS</span><h3>JavaScript<small>Páginas que responden</small></h3><p>Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa.</p><div class="curso-pie"><span><b>25</b> lecciones</span><span><b>80</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><div class="card curso curso-pronto" data-revela><span class="curso-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg></span><h3>Más lenguajes en camino</h3><p>Moonix sigue creciendo: pronto habrá nuevos cursos con el mismo método.</p></div></div>
+        <div class="cursos"><a class="card curso" href="app/?curso=python" style="--c:#3776ab" data-revela><span class="curso-chip">Py</span><h3>Python<small>Tu primer lenguaje, desde cero</small></h3><p>Variables, decisiones, bucles, funciones, listas, diccionarios, archivos, excepciones y clases. Hasta un proyecto final.</p><div class="curso-pie"><span><b>40</b> lecciones</span><span><b>165</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><a class="card curso" href="app/?curso=html" style="--c:#e34f26" data-revela><span class="curso-chip">HTML</span><h3>HTML<small>La estructura de cualquier web</small></h3><p>Etiquetas, textos, enlaces, imágenes adaptables, tablas, formularios y accesibilidad, viendo tu página al momento.</p><div class="curso-pie"><span><b>24</b> lecciones</span><span><b>60</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><a class="card curso" href="app/?curso=css" style="--c:#1572b6" data-revela><span class="curso-chip">CSS</span><h3>CSS<small>Diseño que se adapta a todo</small></h3><p>Selectores, cajas, colores, tipografía, Flexbox, Grid, diseño adaptable, transiciones y animaciones.</p><div class="curso-pie"><span><b>36</b> lecciones</span><span><b>84</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a><a class="card curso" href="app/?curso=js" style="--c:#d4a017" data-revela><span class="curso-chip">JS</span><h3>JavaScript<small>Páginas que responden</small></h3><p>Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa.</p><div class="curso-pie"><span><b>25</b> lecciones</span><span><b>80</b> ejercicios</span><span class="curso-ir">Empezar</span></div></a></div>
+        <div class="curso-pronto" data-revela><span class="stat-icono tono-lila"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/></svg></span><div><h3>Más lenguajes en camino</h3><p>Moonix sigue creciendo: pronto habrá nuevos cursos con el mismo método.</p></div></div>
       </div>
     </section>
 
@@ -170,7 +170,7 @@
     </section>
 
     <section class="contenedor final-sec" aria-labelledby="final-titulo">
-      <div class="hero final" data-final>
+      <div class="hero final" data-final data-expande>
         <div class="hero-estrellas" aria-hidden="true"></div>
         <h2 id="final-titulo">¿Arrancamos?</h2>
         <p>Sin registro y sin instalar nada. Abre Moonix y escribe tu primera línea.</p>
@@ -193,7 +193,6 @@
   </footer>
 
   <a class="flotante" href="app/" data-flotante>
-    <img src="img/kuromi_vespa.png" alt="" width="62" height="80" />
     <span class="flotante-pastilla">Abrir Moonix <span class="flotante-flecha"><svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
   </a>
   <noscript><p class="aviso-nojs">Las animaciones necesitan JavaScript, pero todo el contenido está aquí.</p></noscript>

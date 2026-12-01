@@ -295,8 +295,8 @@ def pagina(t):
         f'<div class="curso-pie"><span><b>{c["lecciones"]}</b> {t["lecciones"]}</span><span><b>{c["ejercicios"]}</b> {t["ejercicios"]}</span>'
         f'<span class="curso-ir">{e(t["empezar_curso"])}</span></div></a>'
         for c in CURSOS)
-    cursos += (f'<div class="card curso curso-pronto" data-revela><span class="curso-chip">{icono("chispa")}</span>'
-               f'<h3>{e(t["pronto"][0])}</h3><p>{e(t["pronto"][1])}</p></div>')
+    pronto = (f'<div class="curso-pronto" data-revela><span class="stat-icono tono-lila">{icono("chispa")}</span>'
+              f'<div><h3>{e(t["pronto"][0])}</h3><p>{e(t["pronto"][1])}</p></div></div>')
     metodo = "".join(
         f'<li data-revela><span class="metodo-num">{i + 1}</span><div><h3>{e(h)}</h3><p>{e(txt)}</p></div></li>'
         for i, (h, txt) in enumerate(t["metodo"]))
@@ -374,10 +374,9 @@ def pagina(t):
 
   <main id="contenido">
     <section class="contenedor portada" aria-labelledby="hero-titulo">
-      <div class="hero" data-hero>
+      <div class="hero" data-hero data-expande>
         <div class="hero-estrellas" aria-hidden="true"></div>
         <div class="hero-texto">
-          <span class="hero-mod" data-entra="0">{icono('chispa')}{e(t['hero_mod'])}</span>
           <h1 id="hero-titulo" data-entra="1">{t['h1']}</h1>
           <p class="hero-sub" data-entra="2">{e(t['sub'])}</p>
           <div class="hero-ctas" data-entra="3">
@@ -454,6 +453,7 @@ def pagina(t):
           <p class="seccion-sub" data-revela>{e(t['cursos_sub'])}</p>
         </div>
         <div class="cursos">{cursos}</div>
+        {pronto}
       </div>
     </section>
 
@@ -479,7 +479,7 @@ def pagina(t):
     </section>
 
     <section class="contenedor final-sec" aria-labelledby="final-titulo">
-      <div class="hero final" data-final>
+      <div class="hero final" data-final data-expande>
         <div class="hero-estrellas" aria-hidden="true"></div>
         <h2 id="final-titulo">{e(t['final_h2'])}</h2>
         <p>{e(t['final_sub'])}</p>
@@ -502,7 +502,6 @@ def pagina(t):
   </footer>
 
   <a class="flotante" href="{app}" data-flotante>
-    <img src="{p}img/kuromi_vespa.png" alt="" width="62" height="80" />
     <span class="flotante-pastilla">{e(t['abrir'])} <span class="flotante-flecha">{flecha()}</span></span>
   </a>
   <noscript><p class="aviso-nojs">{e(t['noscript'])}</p></noscript>
