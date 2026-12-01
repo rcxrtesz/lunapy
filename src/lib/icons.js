@@ -68,5 +68,5 @@ export function Icon({ name, size = 18, stroke = 2, fill = 'none', className = '
 
 /** Logo de Moonix: la carita de Kuromi con casco y luna (la misma imagen que el favicon). */
 export function Logo({ size = 18 }) {
-  return html`<img src="./icons/icon-192.png" width=${size} height=${size} alt="" aria-hidden="true" style="display:block" />`;
+  return html`<img src="../icons/icon-192.png" width=${size} height=${size} alt="" aria-hidden="true" style="display:block" />`;
 }

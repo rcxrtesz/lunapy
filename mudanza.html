@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Moonix se ha mudado</title>
   <!-- Sin JavaScript: a los 5 segundos va a la dirección nueva (sin el progreso guardado). -->
-  <noscript><meta http-equiv="refresh" content="5;url=https://moonix.lunadev.es/"></noscript>
+  <noscript><meta http-equiv="refresh" content="5;url=https://moonix.lunadev.es/app/"></noscript>
   <style>
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; font-family: system-ui, sans-serif; background: #1a1325; color: #f3e8ff; text-align: center; }
     main { padding: 24px; max-width: 420px; }
@@ -19,7 +19,7 @@
   <main>
     <h1>Moonix se ha mudado</h1>
     <p id="estado">Llevándonos tu progreso a la nueva dirección…</p>
-    <p><a id="enlace" href="https://moonix.lunadev.es/">moonix.lunadev.es</a></p>
+    <p><a id="enlace" href="https://moonix.lunadev.es/app/">moonix.lunadev.es</a></p>
   </main>
   <script>
     // Página que el servidor sirve en las direcciones antiguas (lunapy.lunadev.es y
@@ -28,7 +28,7 @@
     // visitas vengan siempre aquí, y salta a la dirección nueva, que lo recibe y lo fusiona
     // (src/lib/mudanza.js, ruta #/mudanza?d=…). El progreso va tras «#»: no llega al servidor.
     (async () => {
-      const DESTINO = 'https://moonix.lunadev.es/';
+      const DESTINO = 'https://moonix.lunadev.es/app/';
       let url = DESTINO;
       try {
         const raw = localStorage.getItem('lunapy.v1');

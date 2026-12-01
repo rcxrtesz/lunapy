@@ -49,7 +49,7 @@ export function initPWA() {
     reloading = true;
     location.reload();
   });
-  navigator.serviceWorker.register('./sw.js').then((reg) => {
+  navigator.serviceWorker.register('../sw.js', { scope: '../' }).then((reg) => {
     registration = reg;
     set({ enabled: true });
     const track = (worker) => worker && worker.addEventListener('statechange', () => {

@@ -1,7 +1,8 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "6e3f6d3b80b0";
+self.LUNAPY_VERSION = "de55db8a1b7a";
 self.LUNAPY_ASSETS = [
-  "./",
+  "./app/",
+  "./app/index.html",
   "./icons/apple-touch-icon.png",
   "./icons/favicon.png",
   "./icons/icon-192.png",
@@ -21,7 +22,6 @@ self.LUNAPY_ASSETS = [
   "./img/kuromi_luna.png",
   "./img/kuromi_motera.png",
   "./img/kuromi_vespa.png",
-  "./index.html",
   "./manifest.webmanifest",
   "./src/components/activities.js",
   "./src/components/appearance.js",

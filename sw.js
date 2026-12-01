@@ -38,8 +38,17 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (request.mode === 'navigate') {
-      // Cualquier navegación dentro de la app abre index.html (las rutas van tras «#»).
-      return (await cache.match('./')) || fetch(request);
+      // La app vive en app/ (sus rutas van tras «#») y la portada es la landing pública.
+      const base = new URL(self.registration.scope);
+      const ruta = url.pathname.slice(base.pathname.length);
+      if (ruta === 'app' || ruta.startsWith('app/')) return (await cache.match('./app/')) || fetch(request);
+      // Las apps instaladas antes de la landing (start_url «./») y quien ya usa la app en este
+      // navegador van directas a la app (el navegador conserva lo que va tras «#»). ?inicio muestra la landing.
+      if ((ruta === '' || ruta === 'index.html') && !url.searchParams.has('inicio')) {
+        return Response.redirect(new URL('app/', base).href, 302);
+      }
+      // Resto de páginas públicas (landing en inglés, legales…): siempre de la red.
+      try { return await fetch(request); } catch { return (await cache.match('./app/')) || Response.error(); }
     }
     const hit = await cache.match(request, { ignoreSearch: true });
     if (hit) return hit;

@@ -15,7 +15,7 @@
 import { getState, replaceState, checkBackup } from '../state/store.js';
 import { merge } from '../state/merge.js';
 
-export const DESTINO = 'https://moonix.lunadev.es/';
+export const DESTINO = 'https://moonix.lunadev.es/app/';
 const RUTA = /^#\/mudanza\?d=([A-Za-z0-9_-]+)$/;
 
 /** ¿Está abierta la app en una dirección antigua? */

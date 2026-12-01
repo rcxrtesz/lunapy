@@ -1,82 +1,170 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="sin-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Moonix · Aprende a programar pensando</title>
-  <meta name="description" content="Aplicación para aprender Python desde cero desarrollando pensamiento computacional." />
-
-  <!-- Aplicación instalable (PWA) -->
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#2b2433" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
-  <link rel="icon" href="./icons/favicon.png" type="image/png" sizes="64x64" />
-  <link rel="icon" href="./icons/icon-192.png" type="image/png" sizes="192x192" />
-  <!-- iPhone / iPad: «Añadir a pantalla de inicio» -->
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="Moonix" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-
-  <!-- Todo se sirve desde la propia app (vendor/): funciona sin conexión -->
-  <link rel="stylesheet" href="./vendor/codemirror/codemirror.min.css" />
-  <link rel="stylesheet" href="./src/styles.css" />
+  <title>Moonix · Aprende a programar desde cero, gratis</title>
+  <meta name="description" content="Aprende Python, HTML, CSS y JavaScript desde cero pensando como programador: 125 lecciones, 389 ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión." />
   <script>
-    // Aplica el tema antes de pintar para evitar parpadeos.
-    try {
-      const s = JSON.parse((localStorage.getItem('lunapy.v1') || localStorage.getItem('pyensa.v1')) || '{}');
-      const t = s.theme && s.theme !== 'system' ? s.theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = t;
-      document.documentElement.dataset.palette = s.palette || 'kuromi';
-    } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    // Enlaces antiguos a la app (moonix.lunadev.es/#/…: correos, marcadores, la mudanza): a app/.
+    if (/^#\//.test(location.hash)) location.replace('app/' + location.search + location.hash);
+    document.documentElement.className = 'js';
   </script>
+  <!-- Generado por tools/landing.py: no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="Lunadev" />
+  <meta name="theme-color" content="#0e0b14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/" />
+  <meta property="og:title" content="Moonix · Aprende a programar desde cero, gratis" />
+  <meta property="og:description" content="Aprende Python, HTML, CSS y JavaScript desde cero pensando como programador: 125 lecciones, 389 ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión." />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Moonix: aprende a programar pensando" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Moonix · Aprende a programar desde cero, gratis" />
+  <meta name="twitter:description" content="Aprende Python, HTML, CSS y JavaScript desde cero pensando como programador: 125 lecciones, 389 ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión." />
+  <meta name="twitter:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <link rel="icon" href="icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="preload" href="vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="landing/landing.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://moonix.lunadev.es/#web","url":"https://moonix.lunadev.es/","name":"Moonix","inLanguage":"es","description":"Aprende Python, HTML, CSS y JavaScript desde cero pensando como programador: 125 lecciones, 389 ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión.","publisher":{"@id":"https://moonix.lunadev.es/#lunadev"}},{"@type":"Organization","@id":"https://moonix.lunadev.es/#lunadev","name":"Lunadev","url":"https://lunadev.es/","logo":"https://moonix.lunadev.es/icons/icon-512.png"},{"@type":"WebApplication","name":"Moonix","url":"https://moonix.lunadev.es/app/","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android, iOS, Windows, macOS","inLanguage":["es","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Aprende Python, HTML, CSS y JavaScript desde cero pensando como programador: 125 lecciones, 389 ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión."},{"@type":"Course","name":"Python · Tu primer lenguaje, desde cero","description":"Variables, decisiones, bucles, funciones, listas, diccionarios, archivos, excepciones y clases. Hasta un proyecto final.","inLanguage":"es","url":"https://moonix.lunadev.es/app/?curso=python","provider":{"@id":"https://moonix.lunadev.es/#lunadev"},"isAccessibleForFree":true,"educationalLevel":"Beginner","offers":{"@type":"Offer","category":"Free","price":"0","priceCurrency":"EUR"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT40H"}},{"@type":"Course","name":"HTML · La estructura de cualquier web","description":"Etiquetas, textos, enlaces, imágenes adaptables, tablas, formularios y accesibilidad, viendo tu página al momento.","inLanguage":"es","url":"https://moonix.lunadev.es/app/?curso=html","provider":{"@id":"https://moonix.lunadev.es/#lunadev"},"isAccessibleForFree":true,"educationalLevel":"Beginner","offers":{"@type":"Offer","category":"Free","price":"0","priceCurrency":"EUR"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT24H"}},{"@type":"Course","name":"CSS · Diseño que se adapta a todo","description":"Selectores, cajas, colores, tipografía, Flexbox, Grid, diseño adaptable, transiciones y animaciones.","inLanguage":"es","url":"https://moonix.lunadev.es/app/?curso=css","provider":{"@id":"https://moonix.lunadev.es/#lunadev"},"isAccessibleForFree":true,"educationalLevel":"Beginner","offers":{"@type":"Offer","category":"Free","price":"0","priceCurrency":"EUR"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT36H"}},{"@type":"Course","name":"JavaScript · Páginas que responden","description":"Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa.","inLanguage":"es","url":"https://moonix.lunadev.es/app/?curso=js","provider":{"@id":"https://moonix.lunadev.es/#lunadev"},"isAccessibleForFree":true,"educationalLevel":"Beginner","offers":{"@type":"Offer","category":"Free","price":"0","priceCurrency":"EUR"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","courseWorkload":"PT25H"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Moonix es gratis?","acceptedAnswer":{"@type":"Answer","text":"Sí. Todos los cursos, ejercicios y herramientas son gratuitos y no tienes que registrarte para empezar."}},{"@type":"Question","name":"¿Necesito saber algo antes?","acceptedAnswer":{"@type":"Answer","text":"No. Los cursos empiezan desde cero y explican cada idea con ejemplos que puedes ejecutar. Si ya sabes algo, puedes saltar a cualquier lección del mapa."}},{"@type":"Question","name":"¿Tengo que instalar algo?","acceptedAnswer":{"@type":"Answer","text":"No. Moonix funciona en el navegador: Python, HTML, CSS y JavaScript se ejecutan dentro de la propia página. Si quieres, puedes instalarla como app en el móvil o el ordenador."}},{"@type":"Question","name":"¿Funciona sin conexión?","acceptedAnswer":{"@type":"Answer","text":"Sí. Una vez abierta, Moonix guarda todo lo necesario en tu dispositivo y sigue funcionando sin internet."}},{"@type":"Question","name":"¿Para qué sirve crear una cuenta?","acceptedAnswer":{"@type":"Answer","text":"Para guardar tu progreso en la nube y seguir en otro dispositivo, y para tener perfil en la comunidad. Sin cuenta, el progreso se guarda en tu navegador."}},{"@type":"Question","name":"¿Qué lenguaje aprendo primero?","acceptedAnswer":{"@type":"Answer","text":"Si nunca has programado, Python: es el más fácil de leer. Si te interesa la web, empieza por HTML, sigue con CSS y termina con JavaScript."}},{"@type":"Question","name":"¿Está en inglés?","acceptedAnswer":{"@type":"Answer","text":"Sí. Toda la app y todos los cursos están en español y en inglés."}}]}]}</script>
 </head>
 <body>
-  <!-- Pantalla de carga: Kuromi arranca la moto; al terminar de cargar se va (src/lib/splash.js) -->
-  <div id="splash" class="splash" role="status" aria-label="Cargando Moonix">
-    <div class="splash-escena">
-      <div class="splash-moto">
-        <img src="./img/kuromi_kawasaki.png" alt="" width="250" height="256" />
-        <span class="splash-humo h1"></span><span class="splash-humo h2"></span><span class="splash-humo h3"></span>
-      </div>
-      <div class="splash-suelo"></div>
-    </div>
-    <div class="splash-nombre">Moonix</div>
-    <div class="splash-texto">Arrancando motores<span class="splash-puntos"><i>.</i><i>.</i><i>.</i></span></div>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-cielo"></div>
+    <div class="intro-centro"><svg class="marca-luna" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-lunai" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9ff"/><stop offset="1" stop-color="#b48ef0"/></linearGradient></defs><path d="M21.5 4.2A12 12 0 1 0 27.8 21 9.6 9.6 0 1 1 21.5 4.2z" fill="url(#lg-lunai)"/><circle cx="25" cy="7" r="1.3" fill="#f0abfc"/></svg><span class="intro-nombre"><i style="--i:0">M</i><i style="--i:1">o</i><i style="--i:2">o</i><i style="--i:3">n</i><i style="--i:4">i</i><i style="--i:5">x</i></span></div>
+    <button type="button" class="intro-saltar" tabindex="-1">Saltar</button>
   </div>
-  <script>
-    // Idioma antes de que cargue la app (la misma regla que src/lib/i18n.js): textos de la carga.
-    try {
-      const s = JSON.parse(localStorage.getItem('lunapy.v1') || 'null');
-      const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'es').toLowerCase();
-      const en = s && (s.lang === 'es' || s.lang === 'en') ? s.lang === 'en' : !nav.startsWith('es');
-      if (en) {
-        document.documentElement.lang = 'en';
-        document.title = 'Moonix · Learn to code by thinking';
-        document.getElementById('splash').setAttribute('aria-label', 'Loading Moonix');
-        document.querySelector('.splash-texto').firstChild.textContent = 'Starting engines';
-      }
-      // Al cambiar de curso (src/lib/curso.js) la carga es sencilla: sin moto, solo el curso y una barra.
-      const curso = sessionStorage.getItem('lunapy.cambio-curso');
-      const C = { python: ['Python', 'Py', '#3776ab'], html: ['HTML', 'HTML', '#e34f26'], css: ['CSS', 'CSS', '#1572b6'], js: ['JavaScript', 'JS', '#d4a017'], java: ['Java', 'Java', '#e76f00'] }[curso];
-      sessionStorage.removeItem('lunapy.cambio-curso');
-      if (C) {
-        const sp = document.getElementById('splash');
-        const texto = en ? 'Getting the ' + C[0] + ' course ready…' : 'Preparando el curso de ' + C[0] + '…';
-        sp.className = 'splash simple';
-        sp.setAttribute('aria-label', texto);
-        sp.innerHTML = '<div class="splash-simple"><span class="curso-chip" style="background:' + C[2] + '">' + C[1] + '</span>'
-          + '<div class="splash-simple-texto">' + texto + '</div><div class="splash-barra"><i></i></div></div>';
-      }
-    } catch (e) { /* sin almacenamiento: se queda en español */ }
-  </script>
-  <div id="app"></div>
-  <noscript>Moonix necesita JavaScript para funcionar.</noscript>
-  <script src="./vendor/codemirror/codemirror.min.js"></script>
-  <script src="./vendor/codemirror/python.min.js"></script>
-  <script src="./vendor/codemirror/matchbrackets.min.js"></script>
-  <script src="./vendor/codemirror/closebrackets.min.js"></script>
-  <script type="module" src="./src/main.js"></script>
+
+  <header class="nav" id="nav">
+    <a class="marca" href="#contenido" aria-label="Moonix"><svg class="marca-luna" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-lunan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9ff"/><stop offset="1" stop-color="#b48ef0"/></linearGradient></defs><path d="M21.5 4.2A12 12 0 1 0 27.8 21 9.6 9.6 0 1 1 21.5 4.2z" fill="url(#lg-lunan)"/><circle cx="25" cy="7" r="1.3" fill="#f0abfc"/></svg><span>Moonix</span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="#accion">Cómo funciona</a><a href="#cursos">Cursos</a><a href="#metodo">Método</a><a href="#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="en/" hreflang="en" lang="en" title="English">EN</a>
+      <a class="boton boton-claro boton-sm" href="app/" data-cta>Abrir Moonix <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-titulo">
+      <canvas class="cielo" data-cielo aria-hidden="true"></canvas>
+      <div class="hero-luna" aria-hidden="true"><span></span></div>
+      <div class="chips" aria-hidden="true">
+        <span class="chip-archivo" style="--x:6%;--y:15%;--d:0s" data-par="1.2"><b style="background:#3776ab">Py</b>hola.py</span>
+        <span class="chip-archivo" style="--x:80%;--y:18%;--d:-2s" data-par="0.8"><b style="background:#e34f26">HTML</b>index.html</span>
+        <span class="chip-archivo" style="--x:7%;--y:82%;--d:-4s" data-par="0.6"><b style="background:#1572b6">CSS</b>estilos.css</span>
+        <span class="chip-archivo" style="--x:82%;--y:84%;--d:-1s" data-par="1"><b style="background:#d4a017">JS</b>app.js</span>
+      </div>
+      <div class="hero-texto">
+        <p class="eyebrow" data-entra="0">Aprende a programar desde cero</p>
+        <h1 id="hero-titulo" data-entra="1">Aprende a programar <em class="brillo">pensando</em>,<br class="solo-ancho"> no copiando.</h1>
+        <p class="hero-sub" data-entra="2">Lecciones cortas, ejercicios que se corrigen al momento y una forma de ver tu código ejecutarse línea a línea. Python, HTML, CSS y JavaScript, desde la primera línea.</p>
+        <div class="hero-ctas" data-entra="3">
+          <a class="boton boton-luz" href="app/" data-cta data-cta-continuar="Continuar donde lo dejaste">Empieza gratis <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="boton boton-fantasma" href="#accion">Ver cómo funciona</a>
+        </div>
+        <ul class="hero-notas" data-entra="4"><li>Gratis</li><li>Sin registro</li><li>Funciona sin conexión</li></ul>
+      </div>
+      <a class="desliza" href="#accion" aria-hidden="true" tabindex="-1">Desliza<i></i></a>
+      <noscript><p class="aviso-nojs">Las animaciones necesitan JavaScript, pero todo el contenido está aquí.</p></noscript>
+    </section>
+
+    <section class="capa capa-tinta" id="accion" aria-labelledby="accion-titulo">
+      <div class="contenedor">
+        <p class="eyebrow" data-revela>Moonix en acción</p>
+        <div class="accion-cabecera">
+          <h2 id="accion-titulo" data-revela>De la idea al código que <em class="brillo">entiendes</em>, en cinco pasos.</h2>
+          <dl class="cifras"><div class="cifra" data-revela><dt>cursos completos</dt><dd data-cuenta="4">4</dd></div><div class="cifra" data-revela><dt>lecciones</dt><dd data-cuenta="125">125</dd></div><div class="cifra" data-revela><dt>ejercicios con corrección</dt><dd data-cuenta="389">389</dd></div></dl>
+        </div>
+        <div class="demo" data-demo data-revela data-txt-pausa="Pausar la demostración" data-txt-play="Reproducir la demostración">
+          <div class="demo-ventana" id="demo-ventana" aria-hidden="true">
+            <div class="demo-barra-sup"><span class="puntos"><i></i><i></i><i></i></span><span class="demo-titulo">moonix · python</span><span class="demo-xp" data-demo-xp>⚡ 120 XP</span></div>
+            <div class="demo-cuerpo" data-demo-cuerpo></div>
+          </div>
+          <div class="demo-controles">
+            <button type="button" class="demo-play" data-demo-play aria-label="Pausar la demostración"><span></span></button>
+            <ol class="demo-pasos"><li><button type="button" class="demo-paso" data-paso="0" aria-controls="demo-ventana"><span class="demo-barra"><i></i></span><b>Aprende la idea</b><span class="demo-paso-txt">Una lección corta, con ejemplos que puedes ejecutar.</span></button></li><li><button type="button" class="demo-paso" data-paso="1" aria-controls="demo-ventana"><span class="demo-barra"><i></i></span><b>Predice</b><span class="demo-paso-txt">Antes de ejecutar, piensas qué va a pasar.</span></button></li><li><button type="button" class="demo-paso" data-paso="2" aria-controls="demo-ventana"><span class="demo-barra"><i></i></span><b>Escribe</b><span class="demo-paso-txt">Tu código, en un editor de verdad.</span></button></li><li><button type="button" class="demo-paso" data-paso="3" aria-controls="demo-ventana"><span class="demo-barra"><i></i></span><b>Paso a paso</b><span class="demo-paso-txt">Mira cada línea ejecutarse y cómo cambian las variables.</span></button></li><li><button type="button" class="demo-paso" data-paso="4" aria-controls="demo-ventana"><span class="demo-barra"><i></i></span><b>Repasa</b><span class="demo-paso-txt">Moonix te recuerda cada idea justo antes de olvidarla.</span></button></li></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="capa capa-violeta" aria-labelledby="frase-eyebrow">
+      <div class="contenedor estrecho">
+        <p class="eyebrow centro" id="frase-eyebrow">Por qué Moonix</p>
+        <p class="frase" data-frase>Moonix no te da las respuestas: te enseña a encontrarlas. Primero piensas, luego programas, y entiendes cada línea que escribes.</p>
+      </div>
+    </section>
+
+    <section class="capa capa-crema" aria-labelledby="feat-titulo">
+      <div class="contenedor">
+        <p class="eyebrow" data-revela>Todo en un solo lugar</p>
+        <h2 id="feat-titulo" data-revela>Herramientas pensadas para <em>aprender</em>, no para memorizar.</h2>
+        <div class="feats"><article class="feat feat-tracer" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M5 9h9M5 14h12M5 19h7"/><path d="M2 9l1.5 0" stroke-width="3"/></svg></span><h3>Ejecución paso a paso</h3><p>Avanza línea a línea y mira cómo cambia cada variable. Lo que antes era magia, ahora se ve.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-pistas" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></span><h3>Pistas en cuatro niveles</h3><p>Orientación, razonamiento, pseudocódigo y ayuda técnica. Pides solo la ayuda que necesitas.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-lab" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></span><h3>Laboratorio libre</h3><p>Un espacio para probar tus ideas sin miedo a romper nada.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-repaso" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg></span><h3>Repaso espaciado</h3><p>Cada concepto vuelve cuando estás a punto de olvidarlo, para que se quede.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-asistente" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg></span><h3>Asistente que explica</h3><p>Pregunta lo que no entiendas y te responde a tu nivel, sin darte la solución hecha.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-offline" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18h.01" stroke-width="3"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5 11a10 10 0 0 1 14 0M2 7.5a15 15 0 0 1 20 0"/></svg></span><h3>Instalable y sin conexión</h3><p>Instálala en el móvil o el ordenador y sigue aprendiendo en el tren o sin wifi.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-racha" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 7.5 10 5c-3 2.5-5 6-5 10 0 4.3 3 7 7 7z"/></svg></span><h3>Progreso, nivel y racha</h3><p>Experiencia, objetivo diario y racha para mantener el ritmo.</p><div class="feat-anim" aria-hidden="true"></div></article><article class="feat feat-comunidad" data-revela data-inclina><span class="feat-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/></svg></span><h3>Comunidad</h3><p>Perfil público, gente a la que seguir y un ranking amistoso.</p><div class="feat-anim" aria-hidden="true"></div></article></div>
+      </div>
+    </section>
+
+    <section class="capa capa-tinta" id="cursos" aria-labelledby="cursos-titulo">
+      <div class="contenedor">
+        <p class="eyebrow" data-revela>Cursos</p>
+        <h2 id="cursos-titulo" data-revela>Cuatro lenguajes, <em class="brillo">un mismo método</em>.</h2>
+        <p class="seccion-sub" data-revela>Empieza por el que quieras. Tu nivel, tu experiencia y tu racha se comparten entre todos.</p>
+        <div class="cursos"><a class="curso" href="app/?curso=python" style="--c:#3776ab" data-revela data-inclina><span class="curso-chip">Py</span><h3>Python<small>Tu primer lenguaje, desde cero</small></h3><p>Variables, decisiones, bucles, funciones, listas, diccionarios, archivos, excepciones y clases. Hasta un proyecto final.</p><div class="curso-pie"><span><b>40</b> lecciones</span><span><b>165</b> ejercicios</span><span class="curso-ir">Empezar <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="curso" href="app/?curso=html" style="--c:#e34f26" data-revela data-inclina><span class="curso-chip">HTML</span><h3>HTML<small>La estructura de cualquier web</small></h3><p>Etiquetas, textos, enlaces, imágenes adaptables, tablas, formularios y accesibilidad, viendo tu página al momento.</p><div class="curso-pie"><span><b>24</b> lecciones</span><span><b>60</b> ejercicios</span><span class="curso-ir">Empezar <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="curso" href="app/?curso=css" style="--c:#1572b6" data-revela data-inclina><span class="curso-chip">CSS</span><h3>CSS<small>Diseño que se adapta a todo</small></h3><p>Selectores, cajas, colores, tipografía, Flexbox, Grid, diseño adaptable, transiciones y animaciones.</p><div class="curso-pie"><span><b>36</b> lecciones</span><span><b>84</b> ejercicios</span><span class="curso-ir">Empezar <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a><a class="curso" href="app/?curso=js" style="--c:#d4a017" data-revela data-inclina><span class="curso-chip">JS</span><h3>JavaScript<small>Páginas que responden</small></h3><p>Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa.</p><div class="curso-pie"><span><b>25</b> lecciones</span><span><b>80</b> ejercicios</span><span class="curso-ir">Empezar <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></a></div>
+      </div>
+    </section>
+
+    <section class="capa capa-crema" id="metodo" aria-labelledby="metodo-titulo">
+      <div class="contenedor metodo">
+        <div class="metodo-intro">
+          <p class="eyebrow" data-revela>El método</p>
+          <h2 id="metodo-titulo" data-revela>Pensamiento computacional, <em>de verdad</em>.</h2>
+          <p class="seccion-sub" data-revela>Programar no es escribir código: es resolver problemas. Moonix entrena las cinco habilidades que usa cualquier programador.</p>
+        </div>
+        <ol class="metodo-pasos" data-linea><li data-revela><span class="metodo-num">01</span><div><h3>Descomponer</h3><p>Partir un problema grande en pasos pequeños que sí sabes resolver.</p></div></li><li data-revela><span class="metodo-num">02</span><div><h3>Reconocer patrones</h3><p>Ver lo que se repite para resolverlo una sola vez.</p></div></li><li data-revela><span class="metodo-num">03</span><div><h3>Abstraer</h3><p>Quedarte con lo importante y dar nombre a las ideas.</p></div></li><li data-revela><span class="metodo-num">04</span><div><h3>Diseñar el algoritmo</h3><p>Escribir los pasos en orden, primero en pseudocódigo.</p></div></li><li data-revela><span class="metodo-num">05</span><div><h3>Depurar</h3><p>Leer los errores sin miedo y corregirlos con método.</p></div></li></ol>
+      </div>
+    </section>
+
+    <section class="capa capa-lila" id="preguntas" aria-labelledby="faq-titulo">
+      <div class="contenedor estrecho">
+        <p class="eyebrow centro" data-revela>Preguntas frecuentes</p>
+        <h2 id="faq-titulo" class="centro" data-revela>Lo que nos preguntan antes de empezar.</h2>
+        <div class="faq"><details data-revela><summary>¿Moonix es gratis?<span class="faq-mas" aria-hidden="true"></span></summary><p>Sí. Todos los cursos, ejercicios y herramientas son gratuitos y no tienes que registrarte para empezar.</p></details><details data-revela><summary>¿Necesito saber algo antes?<span class="faq-mas" aria-hidden="true"></span></summary><p>No. Los cursos empiezan desde cero y explican cada idea con ejemplos que puedes ejecutar. Si ya sabes algo, puedes saltar a cualquier lección del mapa.</p></details><details data-revela><summary>¿Tengo que instalar algo?<span class="faq-mas" aria-hidden="true"></span></summary><p>No. Moonix funciona en el navegador: Python, HTML, CSS y JavaScript se ejecutan dentro de la propia página. Si quieres, puedes instalarla como app en el móvil o el ordenador.</p></details><details data-revela><summary>¿Funciona sin conexión?<span class="faq-mas" aria-hidden="true"></span></summary><p>Sí. Una vez abierta, Moonix guarda todo lo necesario en tu dispositivo y sigue funcionando sin internet.</p></details><details data-revela><summary>¿Para qué sirve crear una cuenta?<span class="faq-mas" aria-hidden="true"></span></summary><p>Para guardar tu progreso en la nube y seguir en otro dispositivo, y para tener perfil en la comunidad. Sin cuenta, el progreso se guarda en tu navegador.</p></details><details data-revela><summary>¿Qué lenguaje aprendo primero?<span class="faq-mas" aria-hidden="true"></span></summary><p>Si nunca has programado, Python: es el más fácil de leer. Si te interesa la web, empieza por HTML, sigue con CSS y termina con JavaScript.</p></details><details data-revela><summary>¿Está en inglés?<span class="faq-mas" aria-hidden="true"></span></summary><p>Sí. Toda la app y todos los cursos están en español y en inglés.</p></details></div>
+      </div>
+    </section>
+
+    <section class="capa capa-noche final" aria-labelledby="final-titulo">
+      <canvas class="cielo" data-cielo aria-hidden="true"></canvas>
+      <div class="final-luna" data-luna-sube aria-hidden="true"></div>
+      <div class="contenedor estrecho centro">
+        <h2 id="final-titulo" data-revela>Tu primera línea de código está a <em class="brillo">un clic</em>.</h2>
+        <p class="seccion-sub" data-revela>Sin registro, sin instalar nada y sin pagar. Abre Moonix y empieza.</p>
+        <a class="boton boton-luz boton-grande" href="app/" data-cta data-cta-continuar="Continuar donde lo dejaste" data-revela>Empieza gratis <svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="#contenido"><svg class="marca-luna" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-lunap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9ff"/><stop offset="1" stop-color="#b48ef0"/></linearGradient></defs><path d="M21.5 4.2A12 12 0 1 0 27.8 21 9.6 9.6 0 1 1 21.5 4.2z" fill="url(#lg-lunap)"/><circle cx="25" cy="7" r="1.3" fill="#f0abfc"/></svg><span>Moonix</span></a>
+      <nav class="pie-enlaces" aria-label="Pie"><a href="#cursos">Cursos</a><a href="#metodo">Método</a><a href="#preguntas">Preguntas frecuentes</a><a href="en/" hreflang="en" lang="en">English</a></nav>
+      <p>Hecho con cariño por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+
+  <a class="flotante" href="app/" data-flotante data-cta data-cta-continuar="Continuar donde lo dejaste">Empieza gratis <span><svg class="flecha" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+
+  <script src="landing/landing.js" defer></script>
 </body>
 </html>

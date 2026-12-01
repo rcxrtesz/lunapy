@@ -20,7 +20,7 @@ export const AVATAR_IDS = AVATARES.map((a) => a.id);
 
 /** Ruta de la imagen del avatar (si el id no existe, el predeterminado). */
 export function imagenAvatar(id) {
-  return `./img/avatares/${AVATAR_IDS.includes(id) ? id : AVATAR_PREDETERMINADO}.png`;
+  return `../img/avatares/${AVATAR_IDS.includes(id) ? id : AVATAR_PREDETERMINADO}.png`;
 }
 
 export const GENEROS = [

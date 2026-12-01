@@ -92,7 +92,7 @@ function Bienvenida({ alEntrar }) {
   return html`<div class="bienvenida" role="dialog" aria-modal="true" aria-labelledby="bienvenida-titulo">
     <div class="bienvenida-tarjeta compacta">
       <div class="bienvenida-cabecera">
-        <img class="bienvenida-kuromi" src="./img/kuromi_luna.png" alt="" width="72" height="71" />
+        <img class="bienvenida-kuromi" src="../img/kuromi_luna.png" alt="" width="72" height="71" />
         <div>
           <h1 id="bienvenida-titulo">${t('Bienvenida a Moonix', 'Welcome to Moonix')}</h1>
           <p class="muted">${t('Inicia sesión para guardar tu progreso en todos tus dispositivos.', 'Sign in to save your progress on all your devices.')}</p>

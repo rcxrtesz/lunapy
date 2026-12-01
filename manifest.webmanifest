@@ -2,10 +2,10 @@
   "id": "./",
   "name": "Moonix · Aprende a programar pensando",
   "short_name": "Moonix",
-  "description": "Aprende a programar desde cero desarrollando pensamiento computacional: cursos de Python, HTML y CSS con lecciones, ejercicios reales, paso a paso y repaso espaciado. Funciona sin conexión.",
+  "description": "Aprende a programar desde cero desarrollando pensamiento computacional: cursos de Python, HTML, CSS y JavaScript con lecciones, ejercicios reales, paso a paso y repaso espaciado. Funciona sin conexión.",
   "lang": "es-ES",
   "dir": "ltr",
-  "start_url": "./",
+  "start_url": "./app/",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -19,8 +19,8 @@
     { "src": "icons/favicon.png", "sizes": "64x64", "type": "image/png", "purpose": "any" }
   ],
   "shortcuts": [
-    { "name": "Continuar aprendiendo", "short_name": "Aprender", "url": "./#/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Laboratorio Python", "short_name": "Laboratorio", "url": "./#/lab", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Repaso", "short_name": "Repaso", "url": "./#/repaso", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Continuar aprendiendo", "short_name": "Aprender", "url": "./app/#/", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Laboratorio Python", "short_name": "Laboratorio", "url": "./app/#/lab", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Repaso", "short_name": "Repaso", "url": "./app/#/repaso", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

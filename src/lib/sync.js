@@ -51,7 +51,7 @@ function guardarCuenta() {
 
 function url(ruta) {
   // En desarrollo se puede apuntar a otra API: localStorage['lunapy.api'] = 'http://…/api/index.php'
-  let base = 'api/index.php';
+  let base = '../api/index.php';
   try { base = localStorage.getItem('lunapy.api') || base; } catch { /* sin almacenamiento */ }
   return new URL(`${base}/${ruta}`, location.href).href;
 }
