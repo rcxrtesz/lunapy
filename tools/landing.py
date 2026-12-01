@@ -374,6 +374,7 @@ def pagina(t):
 
   <main id="contenido">
     <section class="contenedor portada" aria-labelledby="hero-titulo">
+      <div class="hero-pista" data-pista>
       <div class="hero" data-hero data-expande>
         <div class="hero-estrellas" aria-hidden="true"></div>
         <div class="hero-texto">
@@ -389,6 +390,7 @@ def pagina(t):
           <img class="hero-kuromi" src="{p}img/kuromi_luna.png" alt="" width="300" height="295" />
           <pre class="hero-code" data-hero-code>{codigo}</pre>
         </div>
+      </div>
       </div>
       <div class="stats">{stats}</div>
     </section>

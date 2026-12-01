@@ -218,11 +218,24 @@
   // ---------- Portada y cierre: crecen hasta todo el ancho al hacer scroll ----------
   const suave = (x) => x * x * (3 - 2 * x);
   const expandibles = reduce ? [] : $$('[data-expande]');
+  const pista = $('[data-pista]');
+  const fijarPista = () => { if (pista && hero) pista.style.setProperty('--pin-top', `${Math.round(pista.getBoundingClientRect().top + scrollY)}px`); };
+  fijarPista();
+  addEventListener('resize', fijarPista);
   const expandir = () => {
     const vh = innerHeight, total = root.clientWidth;
     for (const el of expandibles) {
       const base = el.parentElement.clientWidth;
-      const p = el === hero ? scrollY / (vh * 0.45) : (vh * 0.95 - el.parentElement.getBoundingClientRect().top) / (vh * 0.55);
+      // Portada: se expande mientras está fija (los 45vh de .hero-pista).
+      // Cierre: empieza cuando ya se ve entera con su tamaño de tarjeta y termina tras 30vh de
+      // scroll o, si la página se acaba antes, justo al llegar al final.
+      let p;
+      if (el === hero) p = scrollY / (vh * 0.45);
+      else {
+        const abajo = el.getBoundingClientRect().bottom;
+        const abajoAlFinal = abajo - (root.scrollHeight - vh - scrollY);
+        p = (vh - 16 - abajo) / Math.max(40, Math.min(vh * 0.3, vh - 16 - abajoAlFinal));
+      }
       const k = suave(clamp(p));
       el.style.setProperty('--extra', `${(((total - base) / 2) * k).toFixed(1)}px`);
       el.style.setProperty('--exp', k.toFixed(3));
