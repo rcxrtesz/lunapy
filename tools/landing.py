@@ -67,8 +67,8 @@ T = {
                   ("diana", EJERCICIOS, "ejercicios", "con corrección al momento"),
                   ("wifi", None, "Sin conexión", "instálala y aprende en cualquier sitio")],
         "app_eyebrow": "Así es Moonix",
-        "app_h2": "La app, tal cual es.",
-        "app_sub": "Nada de dibujos: estas son las pantallas que vas a usar.",
+        "app_h2": "Conoce la App.",
+        "app_sub": "Todo lo que contiene Moonix.",
         "pantallas": [
             ("inicio", "Tu día, de un vistazo", "Retoma la lección, mira tu racha y tu objetivo diario, y lo que toca repasar hoy."),
             ("leccion", "Lecciones que se entienden", "Explicaciones cortas, ejemplos que ejecutas y preguntas para comprobar que lo has entendido."),
@@ -147,8 +147,8 @@ T = {
                   ("diana", EJERCICIOS, "exercises", "with instant feedback"),
                   ("wifi", None, "Offline", "install it and learn anywhere")],
         "app_eyebrow": "See Moonix",
-        "app_h2": "The app, just as it is.",
-        "app_sub": "No drawings: these are the screens you'll actually use.",
+        "app_h2": "Get to know the App.",
+        "app_sub": "Everything Moonix has inside.",
         "pantallas": [
             ("inicio", "Your day at a glance", "Pick up your lesson, check your streak and daily goal, and what's due for review today."),
             ("leccion", "Lessons that make sense", "Short explanations, examples you can run and questions to check you've understood."),
