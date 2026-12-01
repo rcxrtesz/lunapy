@@ -158,7 +158,7 @@ Ahora basta con «¿Has olvidado tu contraseña?» en la pantalla de inicio. Si 
 
 ## Landing pública y app en /app/ (12/2026)
 
-- `index.html` y `en/index.html` son la **landing** (lo que indexa Google). Se generan con `python tools/landing.py`; no se editan a mano. Animaciones y estilos en `landing/`. Las imágenes para compartir se rehacen con `python tools/landing.py --og`.
+- `index.html` y `en/index.html` son la **landing** (lo que indexa Google). Se generan con `python tools/landing.py`; no se editan a mano. Animaciones y estilos en `landing/`. Las imágenes para compartir se rehacen con `python tools/landing.py --og`, y las capturas reales de la app (`landing/capturas/`) con `python tools/capturas_landing.py` (con `serve.py` en marcha en el puerto 5180).
 - La **app** vive en `app/index.html` (lleva `noindex`). El resto de archivos (`src/`, `vendor/`, `sw.js`, `api/`…) sigue en la raíz.
 - Enlaces antiguos `moonix.lunadev.es/#/…` (correos, marcadores, mudanza): la landing los manda a `app/#/…`.
 - El service worker manda la portada a `app/` a quien ya usa la app (también a las apps instaladas con `start_url` antiguo). `?inicio` muestra la landing igualmente.

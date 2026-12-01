@@ -38,50 +38,71 @@ CURSOS = [
 LECCIONES = sum(c["lecciones"] for c in CURSOS)
 EJERCICIOS = sum(c["ejercicios"] for c in CURSOS)
 
+
+NOMBRES_CURSOS = [c["nombre"] for c in CURSOS]
+
+
+def lista(nombres, y):
+    return ", ".join(nombres[:-1]) + f" {y} " + nombres[-1] if len(nombres) > 1 else nombres[0]
+
+
 T = {
     "es": {
         "lang": "es", "locale": "es_ES", "pre": "", "url": BASE, "app": "app/",
-        "title": "Moonix · Aprende a programar desde cero, gratis",
-        "desc": f"Aprende Python, HTML, CSS y JavaScript desde cero pensando como programador: {LECCIONES} lecciones, {EJERCICIOS} ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión.",
-        "og_alt": "Moonix: aprende a programar pensando",
-        "nav": [("#accion", "Cómo funciona"), ("#cursos", "Cursos"), ("#metodo", "Método"), ("#preguntas", "Preguntas")],
+        "title": "Moonix · Aprende a programar desde cero",
+        "desc": f"Aprende a programar desde cero entendiendo cada línea: {lista(NOMBRES_CURSOS, 'y')}. Lecciones cortas, ejercicios con corrección al momento, ejecución paso a paso y repaso espaciado. Gratis, sin registro y sin conexión.",
+        "og_alt": "Moonix: entiende, luego programa",
+        "marca_sub": "Aprende a programar pensando",
+        "nav": [("#app", "Así es Moonix"), ("#cursos", "Cursos"), ("#metodo", "Método"), ("#preguntas", "Preguntas")],
         "otro_idioma": ("en/", "EN", "English", "en"),
         "abrir": "Abrir Moonix", "continuar": "Continuar donde lo dejaste",
-        "eyebrow": "Aprende a programar desde cero",
-        "h1": 'Aprende a programar <em class="brillo">pensando</em>,<br class="solo-ancho"> no copiando.',
-        "sub": "Lecciones cortas, ejercicios que se corrigen al momento y una forma de ver tu código ejecutarse línea a línea. Python, HTML, CSS y JavaScript, desde la primera línea.",
-        "cta": "Empieza gratis", "cta2": "Ver cómo funciona",
-        "notas": ["Gratis", "Sin registro", "Funciona sin conexión"],
-        "desliza": "Desliza",
-        "accion_eyebrow": "Moonix en acción",
-        "accion_h2": 'De la idea al código que <em class="brillo">entiendes</em>, en cinco pasos.',
-        "cifras": [(4, "cursos completos"), (LECCIONES, "lecciones"), (EJERCICIOS, "ejercicios con corrección")],
-        "demo_pasos": [("Aprende la idea", "Una lección corta, con ejemplos que puedes ejecutar."),
-                       ("Predice", "Antes de ejecutar, piensas qué va a pasar."),
-                       ("Escribe", "Tu código, en un editor de verdad."),
-                       ("Paso a paso", "Mira cada línea ejecutarse y cómo cambian las variables."),
-                       ("Repasa", "Moonix te recuerda cada idea justo antes de olvidarla.")],
-        "demo_pausa": "Pausar la demostración", "demo_play": "Reproducir la demostración",
-        "frase": "Moonix no te da las respuestas: te enseña a encontrarlas. Primero piensas, luego programas, y entiendes cada línea que escribes.",
-        "frase_eyebrow": "Por qué Moonix",
-        "feat_eyebrow": "Todo en un solo lugar",
-        "feat_h2": 'Herramientas pensadas para <em>aprender</em>, no para memorizar.',
-        "feats": [
-            ("tracer", "Ejecución paso a paso", "Avanza línea a línea y mira cómo cambia cada variable. Lo que antes era magia, ahora se ve."),
-            ("pistas", "Pistas en cuatro niveles", "Orientación, razonamiento, pseudocódigo y ayuda técnica. Pides solo la ayuda que necesitas."),
-            ("lab", "Laboratorio libre", "Un espacio para probar tus ideas sin miedo a romper nada."),
-            ("repaso", "Repaso espaciado", "Cada concepto vuelve cuando estás a punto de olvidarlo, para que se quede."),
-            ("asistente", "Asistente que explica", "Pregunta lo que no entiendas y te responde a tu nivel, sin darte la solución hecha."),
-            ("offline", "Instalable y sin conexión", "Instálala en el móvil o el ordenador y sigue aprendiendo en el tren o sin wifi."),
-            ("racha", "Progreso, nivel y racha", "Experiencia, objetivo diario y racha para mantener el ritmo."),
-            ("comunidad", "Comunidad", "Perfil público, gente a la que seguir y un ranking amistoso."),
+        "splash": "Arrancando motores",
+        "hero_mod": "Aprende a programar desde cero",
+        "h1": 'Entiende.<br> <span class="h1-luego">Luego programa.</span>',
+        "sub": "Lecciones cortas, ejercicios que se corrigen al momento y tu código ejecutándose línea a línea. Para aprender a programar desde la primera línea, a tu ritmo.",
+        "cta": "Empieza a aprender", "cta2": "Ver cómo es",
+        "notas": ["Sin registro", "Funciona sin conexión", "En español e inglés"],
+        "hero_codigo": ['idea = "entender"', 'codigo = programar(idea)', 'print("¡Ahora sí!")'],
+        "stats": [("libro", LECCIONES, "lecciones", "cortas y con ejemplos que ejecutas"),
+                  ("diana", EJERCICIOS, "ejercicios", "con corrección al momento"),
+                  ("wifi", None, "Sin conexión", "instálala y aprende en cualquier sitio")],
+        "app_eyebrow": "Así es Moonix",
+        "app_h2": "La app, tal cual es.",
+        "app_sub": "Nada de dibujos: estas son las pantallas que vas a usar.",
+        "pantallas": [
+            ("inicio", "Tu día, de un vistazo", "Retoma la lección, mira tu racha y tu objetivo diario, y lo que toca repasar hoy."),
+            ("leccion", "Lecciones que se entienden", "Explicaciones cortas, ejemplos que ejecutas y preguntas para comprobar que lo has entendido."),
+            ("desafio", "Desafíos con corrección", "Escribe, ejecuta y comprueba. Si te atascas, pide pistas por niveles."),
+            ("lab", "Laboratorio libre", "Tu espacio para probar código, con chuleta y ejecución paso a paso."),
+            ("mapa", "Todo el curso en un mapa", "Módulos ordenados de cero a intermedio, con tu avance en cada uno."),
+            ("progreso", "Tu progreso, con datos reales", "Qué dominas, qué toca reforzar y dónde fallas más."),
         ],
+        "alt_pantalla": "Captura de Moonix: ",
+        "luna_nombre": "Lunakiri", "luna_rol": "tu asistente en Moonix",
+        "frase": "Moonix no te da las respuestas: te enseña a encontrarlas. Primero entiendes, luego programas, y sabes qué hace cada línea que escribes.",
+        "feat_eyebrow": "Todo en un solo lugar",
+        "feat_h2": "Herramientas para entender, no para memorizar.",
+        "feats": [
+            ("tracer", "lila", "Ejecución paso a paso", "Avanza línea a línea y mira cómo cambia cada variable."),
+            ("pistas", "ambar", "Pistas en cuatro niveles", "Orientación, razonamiento, pseudocódigo y ayuda técnica."),
+            ("lab", "verde", "Laboratorio libre", "Prueba tus ideas sin miedo a romper nada."),
+            ("repaso", "lila", "Repaso espaciado", "Cada idea vuelve justo antes de que la olvides."),
+            ("asistente", "rosa", "Lunakiri te explica", "Pregúntale lo que no entiendas y te responde a tu nivel."),
+            ("offline", "azul", "Sin conexión", "Instálala en el móvil o el ordenador y sigue sin internet."),
+            ("racha", "naranja", "Racha y objetivo diario", "Experiencia, niveles y racha para mantener el ritmo."),
+            ("comunidad", "azul", "Comunidad", "Perfil público, gente a la que seguir y ranking."),
+        ],
+        "movil_eyebrow": "Donde quieras",
+        "movil_h2": "En el móvil, en el ordenador y sin conexión.",
+        "movil_puntos": ["Instálala como una app más, desde el navegador.", "Sigue funcionando sin internet: en el tren, en clase o sin wifi.", "Con cuenta, tu progreso viaja contigo de un dispositivo a otro."],
+        "movil_alt": "Moonix en un móvil, en modo oscuro",
         "cursos_eyebrow": "Cursos",
-        "cursos_h2": 'Cuatro lenguajes, <em class="brillo">un mismo método</em>.',
+        "cursos_h2": "Un mismo método para cada lenguaje.",
         "cursos_sub": "Empieza por el que quieras. Tu nivel, tu experiencia y tu racha se comparten entre todos.",
         "lecciones": "lecciones", "ejercicios": "ejercicios", "empezar_curso": "Empezar",
+        "pronto": ("Más lenguajes en camino", "Moonix sigue creciendo: pronto habrá nuevos cursos con el mismo método."),
         "metodo_eyebrow": "El método",
-        "metodo_h2": 'Pensamiento computacional, <em>de verdad</em>.',
+        "metodo_h2": "Pensamiento computacional, de verdad.",
         "metodo_sub": "Programar no es escribir código: es resolver problemas. Moonix entrena las cinco habilidades que usa cualquier programador.",
         "metodo": [("Descomponer", "Partir un problema grande en pasos pequeños que sí sabes resolver."),
                    ("Reconocer patrones", "Ver lo que se repite para resolverlo una sola vez."),
@@ -91,64 +112,77 @@ T = {
         "faq_eyebrow": "Preguntas frecuentes",
         "faq_h2": "Lo que nos preguntan antes de empezar.",
         "faq": [
-            ("¿Moonix es gratis?", "Sí. Todos los cursos, ejercicios y herramientas son gratuitos y no tienes que registrarte para empezar."),
+            ("¿Cuánto cuesta Moonix?", "Nada. Moonix es gratuito: todos los cursos, ejercicios y herramientas, sin planes de pago. Ni siquiera tienes que registrarte para empezar."),
             ("¿Necesito saber algo antes?", "No. Los cursos empiezan desde cero y explican cada idea con ejemplos que puedes ejecutar. Si ya sabes algo, puedes saltar a cualquier lección del mapa."),
-            ("¿Tengo que instalar algo?", "No. Moonix funciona en el navegador: Python, HTML, CSS y JavaScript se ejecutan dentro de la propia página. Si quieres, puedes instalarla como app en el móvil o el ordenador."),
+            ("¿Tengo que instalar algo?", "No. Moonix funciona en el navegador: el código se ejecuta dentro de la propia página. Si quieres, puedes instalarla como app en el móvil o el ordenador."),
             ("¿Funciona sin conexión?", "Sí. Una vez abierta, Moonix guarda todo lo necesario en tu dispositivo y sigue funcionando sin internet."),
             ("¿Para qué sirve crear una cuenta?", "Para guardar tu progreso en la nube y seguir en otro dispositivo, y para tener perfil en la comunidad. Sin cuenta, el progreso se guarda en tu navegador."),
-            ("¿Qué lenguaje aprendo primero?", "Si nunca has programado, Python: es el más fácil de leer. Si te interesa la web, empieza por HTML, sigue con CSS y termina con JavaScript."),
+            ("¿Por qué lenguaje empiezo?", "Si nunca has programado, por Python: es el más fácil de leer. Si te interesa la web, empieza por HTML y sigue con CSS y JavaScript."),
             ("¿Está en inglés?", "Sí. Toda la app y todos los cursos están en español y en inglés."),
         ],
-        "final_h2": 'Tu primera línea de código está a <em class="brillo">un clic</em>.',
-        "final_sub": "Sin registro, sin instalar nada y sin pagar. Abre Moonix y empieza.",
-        "pie_hecho": "Hecho con cariño por",
-        "pie_enlaces": [("#cursos", "Cursos"), ("#metodo", "Método"), ("#preguntas", "Preguntas frecuentes")],
+        "final_h2": "¿Arrancamos?",
+        "final_sub": "Sin registro y sin instalar nada. Abre Moonix y escribe tu primera línea.",
+        "pie_hecho": "Hecho por",
+        "pie_enlaces": [("#app", "Así es Moonix"), ("#cursos", "Cursos"), ("#metodo", "Método"), ("#preguntas", "Preguntas frecuentes")],
         "noscript": "Las animaciones necesitan JavaScript, pero todo el contenido está aquí.",
-        "saltar": "Saltar al contenido", "intro_saltar": "Saltar",
+        "saltar": "Saltar al contenido", "pausa": "Pausar el pase de pantallas", "play": "Reanudar el pase de pantallas",
     },
     "en": {
         "lang": "en", "locale": "en_GB", "pre": "../", "url": BASE + "en/", "app": "../app/",
-        "title": "Moonix · Learn to code from scratch, for free",
-        "desc": f"Learn Python, HTML, CSS and JavaScript from scratch by thinking like a programmer: {LECCIONES} lessons, {EJERCICIOS} exercises with instant feedback, step-by-step execution and spaced review. Free, no sign-up, works offline.",
-        "og_alt": "Moonix: learn to code by thinking",
-        "nav": [("#accion", "How it works"), ("#cursos", "Courses"), ("#metodo", "Method"), ("#preguntas", "FAQ")],
+        "title": "Moonix · Learn to code from scratch",
+        "desc": f"Learn to code from scratch by understanding every line: {lista(NOMBRES_CURSOS, 'and')}. Short lessons, exercises with instant feedback, step-by-step execution and spaced review. Free, no sign-up, works offline.",
+        "og_alt": "Moonix: understand, then code",
+        "marca_sub": "Learn to code by thinking",
+        "nav": [("#app", "See Moonix"), ("#cursos", "Courses"), ("#metodo", "Method"), ("#preguntas", "FAQ")],
         "otro_idioma": ("../", "ES", "Español", "es"),
         "abrir": "Open Moonix", "continuar": "Pick up where you left off",
-        "eyebrow": "Learn to code from scratch",
-        "h1": 'Learn to code by <em class="brillo">thinking</em>,<br class="solo-ancho"> not copying.',
-        "sub": "Short lessons, exercises with instant feedback and a way to watch your code run line by line. Python, HTML, CSS and JavaScript, from your very first line.",
-        "cta": "Start for free", "cta2": "See how it works",
-        "notas": ["Free", "No sign-up", "Works offline"],
-        "desliza": "Scroll",
-        "accion_eyebrow": "Moonix in action",
-        "accion_h2": 'From the idea to code you <em class="brillo">understand</em>, in five steps.',
-        "cifras": [(4, "complete courses"), (LECCIONES, "lessons"), (EJERCICIOS, "exercises with feedback")],
-        "demo_pasos": [("Learn the idea", "A short lesson, with examples you can run."),
-                       ("Predict", "Before running, you think about what will happen."),
-                       ("Write", "Your code, in a real editor."),
-                       ("Step by step", "Watch each line run and how the variables change."),
-                       ("Review", "Moonix brings each idea back right before you forget it.")],
-        "demo_pausa": "Pause the demo", "demo_play": "Play the demo",
-        "frase": "Moonix doesn't hand you the answers: it teaches you to find them. First you think, then you code, and you understand every line you write.",
-        "frase_eyebrow": "Why Moonix",
-        "feat_eyebrow": "All in one place",
-        "feat_h2": 'Tools built for <em>learning</em>, not memorising.',
-        "feats": [
-            ("tracer", "Step-by-step execution", "Move line by line and watch every variable change. What felt like magic becomes visible."),
-            ("pistas", "Hints in four levels", "Orientation, reasoning, pseudocode and technical help. You only ask for the help you need."),
-            ("lab", "Free lab", "A space to try out your ideas without fear of breaking anything."),
-            ("repaso", "Spaced review", "Each concept comes back just as you're about to forget it, so it sticks."),
-            ("asistente", "An assistant that explains", "Ask whatever you don't understand and get an answer at your level, without the solution handed to you."),
-            ("offline", "Installable and offline", "Install it on your phone or computer and keep learning on the train or without wifi."),
-            ("racha", "Progress, level and streak", "Experience, a daily goal and a streak to keep you going."),
-            ("comunidad", "Community", "A public profile, people to follow and a friendly leaderboard."),
+        "splash": "Starting engines",
+        "hero_mod": "Learn to code from scratch",
+        "h1": 'Understand.<br> <span class="h1-luego">Then code.</span>',
+        "sub": "Short lessons, exercises with instant feedback and your code running line by line. To learn to code from your very first line, at your own pace.",
+        "cta": "Start learning", "cta2": "See what it's like",
+        "notas": ["No sign-up", "Works offline", "In English and Spanish"],
+        "hero_codigo": ['idea = "understand"', 'code = program(idea)', 'print("Now I get it!")'],
+        "stats": [("libro", LECCIONES, "lessons", "short, with examples you can run"),
+                  ("diana", EJERCICIOS, "exercises", "with instant feedback"),
+                  ("wifi", None, "Offline", "install it and learn anywhere")],
+        "app_eyebrow": "See Moonix",
+        "app_h2": "The app, just as it is.",
+        "app_sub": "No drawings: these are the screens you'll actually use.",
+        "pantallas": [
+            ("inicio", "Your day at a glance", "Pick up your lesson, check your streak and daily goal, and what's due for review today."),
+            ("leccion", "Lessons that make sense", "Short explanations, examples you can run and questions to check you've understood."),
+            ("desafio", "Challenges with feedback", "Write, run and check. If you get stuck, ask for hints level by level."),
+            ("lab", "Free lab", "Your space to try out code, with a cheat sheet and step-by-step execution."),
+            ("mapa", "The whole course on a map", "Modules in order from zero to intermediate, with your progress in each."),
+            ("progreso", "Your progress, with real data", "What you've mastered, what needs work and where you slip most."),
         ],
+        "alt_pantalla": "Moonix screenshot: ",
+        "luna_nombre": "Lunakiri", "luna_rol": "your assistant in Moonix",
+        "frase": "Moonix doesn't hand you the answers: it teaches you to find them. First you understand, then you code, and you know what every line you write does.",
+        "feat_eyebrow": "All in one place",
+        "feat_h2": "Tools for understanding, not memorising.",
+        "feats": [
+            ("tracer", "lila", "Step-by-step execution", "Move line by line and watch every variable change."),
+            ("pistas", "ambar", "Hints in four levels", "Orientation, reasoning, pseudocode and technical help."),
+            ("lab", "verde", "Free lab", "Try out your ideas without fear of breaking anything."),
+            ("repaso", "lila", "Spaced review", "Each idea comes back right before you forget it."),
+            ("asistente", "rosa", "Lunakiri explains", "Ask whatever you don't understand and get an answer at your level."),
+            ("offline", "azul", "Offline", "Install it on your phone or computer and keep going without internet."),
+            ("racha", "naranja", "Streak and daily goal", "Experience, levels and a streak to keep you going."),
+            ("comunidad", "azul", "Community", "A public profile, people to follow and a leaderboard."),
+        ],
+        "movil_eyebrow": "Wherever you are",
+        "movil_h2": "On your phone, on your computer and offline.",
+        "movil_puntos": ["Install it like any other app, straight from the browser.", "Keeps working without internet: on the train, in class or without wifi.", "With an account, your progress follows you from one device to another."],
+        "movil_alt": "Moonix on a phone, in dark mode",
         "cursos_eyebrow": "Courses",
-        "cursos_h2": 'Four languages, <em class="brillo">one method</em>.',
+        "cursos_h2": "One method for every language.",
         "cursos_sub": "Start with whichever you like. Your level, experience and streak are shared across all of them.",
         "lecciones": "lessons", "ejercicios": "exercises", "empezar_curso": "Start",
+        "pronto": ("More languages on the way", "Moonix keeps growing: new courses with the same method are coming soon."),
         "metodo_eyebrow": "The method",
-        "metodo_h2": 'Computational thinking, <em>for real</em>.',
+        "metodo_h2": "Computational thinking, for real.",
         "metodo_sub": "Programming isn't writing code: it's solving problems. Moonix trains the five skills every programmer uses.",
         "metodo": [("Decompose", "Split a big problem into small steps you do know how to solve."),
                    ("Spot patterns", "See what repeats so you solve it only once."),
@@ -158,20 +192,20 @@ T = {
         "faq_eyebrow": "FAQ",
         "faq_h2": "What people ask before starting.",
         "faq": [
-            ("Is Moonix free?", "Yes. Every course, exercise and tool is free, and you don't need to sign up to start."),
+            ("How much does Moonix cost?", "Nothing. Moonix is free: every course, exercise and tool, with no paid plans. You don't even need to sign up to start."),
             ("Do I need to know anything first?", "No. The courses start from scratch and explain each idea with examples you can run. If you already know some, you can jump to any lesson on the map."),
-            ("Do I have to install anything?", "No. Moonix runs in your browser: Python, HTML, CSS and JavaScript run inside the page itself. If you like, you can install it as an app on your phone or computer."),
+            ("Do I have to install anything?", "No. Moonix runs in your browser: the code runs inside the page itself. If you like, you can install it as an app on your phone or computer."),
             ("Does it work offline?", "Yes. Once opened, Moonix saves everything it needs on your device and keeps working without internet."),
             ("Why create an account?", "To keep your progress in the cloud and carry on from another device, and to have a community profile. Without an account, progress is saved in your browser."),
-            ("Which language should I learn first?", "If you've never programmed, Python: it's the easiest to read. If you're into the web, start with HTML, then CSS and finish with JavaScript."),
+            ("Which language should I start with?", "If you've never programmed, Python: it's the easiest to read. If you're into the web, start with HTML and carry on with CSS and JavaScript."),
             ("Is it in Spanish too?", "Yes. The whole app and every course are available in English and Spanish."),
         ],
-        "final_h2": 'Your first line of code is <em class="brillo">one click</em> away.',
-        "final_sub": "No sign-up, nothing to install and nothing to pay. Open Moonix and start.",
-        "pie_hecho": "Made with care by",
-        "pie_enlaces": [("#cursos", "Courses"), ("#metodo", "Method"), ("#preguntas", "FAQ")],
+        "final_h2": "Ready to ride?",
+        "final_sub": "No sign-up and nothing to install. Open Moonix and write your first line.",
+        "pie_hecho": "Made by",
+        "pie_enlaces": [("#app", "See Moonix"), ("#cursos", "Courses"), ("#metodo", "Method"), ("#preguntas", "FAQ")],
         "noscript": "Animations need JavaScript, but all the content is here.",
-        "saltar": "Skip to content", "intro_saltar": "Skip",
+        "saltar": "Skip to content", "pausa": "Pause the screen tour", "play": "Resume the screen tour",
     },
 }
 
@@ -179,14 +213,18 @@ T = {
 ICONOS = {
     "tracer": '<path d="M5 4h14M5 9h9M5 14h12M5 19h7"/><path d="M2 9l1.5 0" stroke-width="3"/>',
     "pistas": '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
-    "lab": '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/>',
+    "lab": '<path d="M4 17l6-6-6-6M12 19h8"/>',
     "repaso": '<path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/>',
-    "asistente": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/>',
+    "asistente": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>',
     "offline": '<path d="M12 18h.01" stroke-width="3"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5 11a10 10 0 0 1 14 0M2 7.5a15 15 0 0 1 20 0"/>',
+    "wifi": '<path d="M12 18h.01" stroke-width="3"/><path d="M8.5 14.5a5 5 0 0 1 7 0M5 11a10 10 0 0 1 14 0M2 7.5a15 15 0 0 1 20 0"/>',
     "racha": '<path d="M12 22c4 0 7-2.7 7-7 0-4-3-6.5-4-10-2 2-2.5 4-2.5 5.5C11 9 10 7.5 10 5c-3 2.5-5 6-5 10 0 4.3 3 7 7 7z"/>',
     "comunidad": '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/>',
+    "libro": '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+    "diana": '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+    "check": '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    "chispa": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
 }
-LUNA = '<svg class="marca-luna" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg-luna{n}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d9ff"/><stop offset="1" stop-color="#b48ef0"/></linearGradient></defs><path d="M21.5 4.2A12 12 0 1 0 27.8 21 9.6 9.6 0 1 1 21.5 4.2z" fill="url(#lg-luna{n})"/><circle cx="25" cy="7" r="1.3" fill="#f0abfc"/></svg>'
 
 
 def e(s):
@@ -194,7 +232,7 @@ def e(s):
 
 
 def icono(nombre):
-    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONOS[nombre]}</svg>'
+    return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONOS[nombre]}</svg>'
 
 
 def flecha():
@@ -210,6 +248,7 @@ def datos_estructurados(t):
          "logo": BASE + "icons/icon-512.png"},
         {"@type": "WebApplication", "name": "Moonix", "url": BASE + "app/", "applicationCategory": "EducationalApplication",
          "operatingSystem": "Web, Android, iOS, Windows, macOS", "inLanguage": [t["lang"], otro],
+         "image": f"{BASE}landing/capturas/inicio-{t['lang']}.webp",
          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "description": t["desc"]},
     ]
     for c in CURSOS:
@@ -227,37 +266,49 @@ def datos_estructurados(t):
 
 
 def pagina(t):
-    p, app = t["pre"], t["app"]
+    p, app, L = t["pre"], t["app"], t["lang"]
     otro_href, otro_corto, otro_largo, otro_lang = t["otro_idioma"]
     nav = "".join(f'<a href="{h}">{e(x)}</a>' for h, x in t["nav"])
-    notas = "".join(f"<li>{e(n)}</li>" for n in t["notas"])
-    cifras = "".join(
-        f'<div class="cifra" data-revela><dt>{e(txt)}</dt><dd data-cuenta="{n}">{n}</dd></div>' for n, txt in t["cifras"])
-    pasos = "".join(
-        f'<li><button type="button" class="demo-paso" data-paso="{i}" aria-controls="demo-ventana"><span class="demo-barra"><i></i></span>'
-        f'<b>{e(nom)}</b><span class="demo-paso-txt">{e(txt)}</span></button></li>'
-        for i, (nom, txt) in enumerate(t["demo_pasos"]))
+    notas = "".join(f"<li>{icono('check')}{e(n)}</li>" for n in t["notas"])
+    codigo = "".join(f'<span class="hc-linea" data-hc="{e(l)}">{e(l)}</span>' for l in t["hero_codigo"])
+    stats = "".join(
+        f'<div class="card stat" data-revela><span class="stat-icono tono-{["lila", "verde", "azul"][i]}">{icono(ic)}</span>'
+        f'<div><b{f" data-cuenta={n}" if n else ""}>{n if n else e(titulo)}</b>{f" <span>{e(titulo)}</span>" if n else ""}<small>{e(txt)}</small></div></div>'
+        for i, (ic, n, titulo, txt) in enumerate(t["stats"]))
+    tabs = "".join(
+        f'<li><button type="button" class="pant-tab" data-pant="{i}" aria-controls="pant-marco"><span class="pant-barra"><i></i></span>'
+        f'<b>{e(tit)}</b><span class="pant-txt">{e(txt)}</span></button></li>'
+        for i, (_, tit, txt) in enumerate(t["pantallas"]))
+    capturas = "".join(
+        f'<img class="pant-img{" on" if i == 0 else ""}" src="{p}landing/capturas/{k}-{L}.webp" width="1600" height="1000" '
+        f'alt="{e(t["alt_pantalla"] + tit)}" {"fetchpriority=high" if i == 0 else "loading=lazy"} decoding="async" />'
+        for i, (k, tit, _) in enumerate(t["pantallas"]))
     feats = "".join(
-        f'<article class="feat feat-{k}" data-revela data-inclina><span class="feat-icono">{icono(k)}</span>'
-        f'<h3>{e(h)}</h3><p>{e(txt)}</p><div class="feat-anim" aria-hidden="true"></div></article>'
-        for k, h, txt in t["feats"])
+        f'<article class="card feat" data-revela><span class="stat-icono tono-{tono}">{icono(k)}</span>'
+        f'<h3>{e(h)}</h3><p>{e(txt)}</p></article>'
+        for k, tono, h, txt in t["feats"])
+    puntos = "".join(f"<li data-revela>{icono('check')}<span>{e(x)}</span></li>" for x in t["movil_puntos"])
     cursos = "".join(
-        f'<a class="curso" href="{app}?curso={c["id"]}" style="--c:{c["color"]}" data-revela data-inclina>'
-        f'<span class="curso-chip">{c["chip"]}</span><h3>{c["nombre"]}<small>{e(c[t["lang"]][0])}</small></h3>'
-        f'<p>{e(c[t["lang"]][1])}</p>'
+        f'<a class="card curso" href="{app}?curso={c["id"]}" style="--c:{c["color"]}" data-revela>'
+        f'<span class="curso-chip">{c["chip"]}</span><h3>{c["nombre"]}<small>{e(c[L][0])}</small></h3>'
+        f'<p>{e(c[L][1])}</p>'
         f'<div class="curso-pie"><span><b>{c["lecciones"]}</b> {t["lecciones"]}</span><span><b>{c["ejercicios"]}</b> {t["ejercicios"]}</span>'
-        f'<span class="curso-ir">{e(t["empezar_curso"])} {flecha()}</span></div></a>'
+        f'<span class="curso-ir">{e(t["empezar_curso"])}</span></div></a>'
         for c in CURSOS)
+    cursos += (f'<div class="card curso curso-pronto" data-revela><span class="curso-chip">{icono("chispa")}</span>'
+               f'<h3>{e(t["pronto"][0])}</h3><p>{e(t["pronto"][1])}</p></div>')
     metodo = "".join(
-        f'<li data-revela><span class="metodo-num">{i + 1:02d}</span><div><h3>{e(h)}</h3><p>{e(txt)}</p></div></li>'
+        f'<li data-revela><span class="metodo-num">{i + 1}</span><div><h3>{e(h)}</h3><p>{e(txt)}</p></div></li>'
         for i, (h, txt) in enumerate(t["metodo"]))
     faq = "".join(
-        f'<details data-revela><summary>{e(q)}<span class="faq-mas" aria-hidden="true"></span></summary><p>{e(a)}</p></details>'
+        f'<details class="card" data-revela><summary>{e(q)}<span class="faq-mas" aria-hidden="true"></span></summary><p>{e(a)}</p></details>'
         for q, a in t["faq"])
     pie = "".join(f'<a href="{h}">{e(x)}</a>' for h, x in t["pie_enlaces"])
+    marca = (f'<img src="{p}icons/icon-192.png" width="38" height="38" alt="" />'
+             f'<span><span class="marca-nombre">Moonix</span><span class="marca-sub">{e(t["marca_sub"])}</span></span>')
     url_es, url_en = BASE, BASE + "en/"
     return f"""<!doctype html>
-<html lang="{t['lang']}" class="sin-js">
+<html lang="{L}" class="sin-js">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -275,21 +326,22 @@ def pagina(t):
   <link rel="alternate" hreflang="x-default" href="{url_es}" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Lunadev" />
-  <meta name="theme-color" content="#0e0b14" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Moonix" />
   <meta property="og:locale" content="{t['locale']}" />
   <meta property="og:url" content="{t['url']}" />
   <meta property="og:title" content="{e(t['title'])}" />
   <meta property="og:description" content="{e(t['desc'])}" />
-  <meta property="og:image" content="{BASE}landing/og-{t['lang']}.png" />
+  <meta property="og:image" content="{BASE}landing/og-{L}.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="{e(t['og_alt'])}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{e(t['title'])}" />
   <meta name="twitter:description" content="{e(t['desc'])}" />
-  <meta name="twitter:image" content="{BASE}landing/og-{t['lang']}.png" />
+  <meta name="twitter:image" content="{BASE}landing/og-{L}.png" />
   <link rel="icon" href="{p}icons/favicon.png" type="image/png" sizes="64x64" />
   <link rel="icon" href="{p}icons/icon-192.png" type="image/png" sizes="192x192" />
   <link rel="apple-touch-icon" href="{p}icons/apple-touch-icon.png" />
@@ -300,128 +352,160 @@ def pagina(t):
 <body>
   <a class="saltar" href="#contenido">{e(t['saltar'])}</a>
 
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-cielo"></div>
-    <div class="intro-centro">{LUNA.format(n="i")}<span class="intro-nombre">{''.join(f'<i style="--i:{i}">{ch}</i>' for i, ch in enumerate('Moonix'))}</span></div>
-    <button type="button" class="intro-saltar" tabindex="-1">{e(t['intro_saltar'])}</button>
+  <!-- La misma pantalla de carga que la app: Kuromi arranca la moto -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-escena">
+      <div class="splash-moto"><img src="{p}img/kuromi_kawasaki.png" alt="" width="250" height="256" />
+        <span class="splash-humo h1"></span><span class="splash-humo h2"></span><span class="splash-humo h3"></span></div>
+      <div class="splash-suelo"></div>
+    </div>
+    <div class="splash-nombre">Moonix</div>
+    <div class="splash-texto">{e(t['splash'])}<span class="splash-puntos"><i>.</i><i>.</i><i>.</i></span></div>
   </div>
 
   <header class="nav" id="nav">
-    <a class="marca" href="#contenido" aria-label="Moonix">{LUNA.format(n="n")}<span>Moonix</span></a>
-    <nav class="nav-enlaces" aria-label="{'Secciones' if t['lang'] == 'es' else 'Sections'}">{nav}</nav>
+    <a class="marca" href="#contenido" aria-label="Moonix">{marca}</a>
+    <nav class="nav-enlaces" aria-label="{'Secciones' if L == 'es' else 'Sections'}">{nav}</nav>
     <div class="nav-acciones">
       <a class="nav-idioma" href="{otro_href}" hreflang="{otro_lang}" lang="{otro_lang}" title="{otro_largo}">{otro_corto}</a>
-      <a class="boton boton-claro boton-sm" href="{app}" data-cta>{e(t['abrir'])} {flecha()}</a>
+      <a class="btn primary" href="{app}" data-cta>{e(t['abrir'])}</a>
     </div>
   </header>
 
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-titulo">
-      <canvas class="cielo" data-cielo aria-hidden="true"></canvas>
-      <div class="hero-luna" aria-hidden="true"><span></span></div>
-      <div class="chips" aria-hidden="true">
-        <span class="chip-archivo" style="--x:6%;--y:15%;--d:0s" data-par="1.2"><b style="background:#3776ab">Py</b>hola.py</span>
-        <span class="chip-archivo" style="--x:80%;--y:18%;--d:-2s" data-par="0.8"><b style="background:#e34f26">HTML</b>index.html</span>
-        <span class="chip-archivo" style="--x:7%;--y:82%;--d:-4s" data-par="0.6"><b style="background:#1572b6">CSS</b>estilos.css</span>
-        <span class="chip-archivo" style="--x:82%;--y:84%;--d:-1s" data-par="1"><b style="background:#d4a017">JS</b>app.js</span>
-      </div>
-      <div class="hero-texto">
-        <p class="eyebrow" data-entra="0">{e(t['eyebrow'])}</p>
-        <h1 id="hero-titulo" data-entra="1">{t['h1']}</h1>
-        <p class="hero-sub" data-entra="2">{e(t['sub'])}</p>
-        <div class="hero-ctas" data-entra="3">
-          <a class="boton boton-luz" href="{app}" data-cta data-cta-continuar="{e(t['continuar'])}">{e(t['cta'])} {flecha()}</a>
-          <a class="boton boton-fantasma" href="#accion">{e(t['cta2'])}</a>
-        </div>
-        <ul class="hero-notas" data-entra="4">{notas}</ul>
-      </div>
-      <a class="desliza" href="#accion" aria-hidden="true" tabindex="-1">{e(t['desliza'])}<i></i></a>
-      <noscript><p class="aviso-nojs">{e(t['noscript'])}</p></noscript>
-    </section>
-
-    <section class="capa capa-tinta" id="accion" aria-labelledby="accion-titulo">
-      <div class="contenedor">
-        <p class="eyebrow" data-revela>{e(t['accion_eyebrow'])}</p>
-        <div class="accion-cabecera">
-          <h2 id="accion-titulo" data-revela>{t['accion_h2']}</h2>
-          <dl class="cifras">{cifras}</dl>
-        </div>
-        <div class="demo" data-demo data-revela data-txt-pausa="{e(t['demo_pausa'])}" data-txt-play="{e(t['demo_play'])}">
-          <div class="demo-ventana" id="demo-ventana" aria-hidden="true">
-            <div class="demo-barra-sup"><span class="puntos"><i></i><i></i><i></i></span><span class="demo-titulo">moonix · python</span><span class="demo-xp" data-demo-xp>⚡ 120 XP</span></div>
-            <div class="demo-cuerpo" data-demo-cuerpo></div>
+    <section class="contenedor portada" aria-labelledby="hero-titulo">
+      <div class="hero" data-hero>
+        <div class="hero-estrellas" aria-hidden="true"></div>
+        <div class="hero-texto">
+          <span class="hero-mod" data-entra="0">{icono('chispa')}{e(t['hero_mod'])}</span>
+          <h1 id="hero-titulo" data-entra="1">{t['h1']}</h1>
+          <p class="hero-sub" data-entra="2">{e(t['sub'])}</p>
+          <div class="hero-ctas" data-entra="3">
+            <a class="btn lg primary" href="{app}" data-cta data-cta-continuar="{e(t['continuar'])}">{e(t['cta'])}</a>
+            <a class="btn lg glass" href="#app">{e(t['cta2'])}</a>
           </div>
-          <div class="demo-controles">
-            <button type="button" class="demo-play" data-demo-play aria-label="{e(t['demo_pausa'])}"><span></span></button>
-            <ol class="demo-pasos">{pasos}</ol>
+          <ul class="hero-notas" data-entra="4">{notas}</ul>
+        </div>
+        <div class="hero-lado" aria-hidden="true">
+          <img class="hero-kuromi" src="{p}img/kuromi_luna.png" alt="" width="300" height="295" />
+          <pre class="hero-code" data-hero-code>{codigo}</pre>
+        </div>
+      </div>
+      <div class="stats">{stats}</div>
+    </section>
+
+    <section class="seccion" id="app" aria-labelledby="app-titulo">
+      <div class="contenedor">
+        <div class="cabecera-seccion">
+          <p class="eyebrow" data-revela>{e(t['app_eyebrow'])}</p>
+          <h2 id="app-titulo" data-revela>{e(t['app_h2'])}</h2>
+          <p class="seccion-sub" data-revela>{e(t['app_sub'])}</p>
+        </div>
+        <div class="pantallas" data-pantallas data-txt-pausa="{e(t['pausa'])}" data-txt-play="{e(t['play'])}" data-revela>
+          <div class="pant-ventana">
+            <div class="pant-barra-sup"><span class="puntos"><i></i><i></i><i></i></span><span class="pant-url">moonix.lunadev.es/app</span>
+              <button type="button" class="pant-play" data-pant-play aria-label="{e(t['pausa'])}"><span></span></button></div>
+            <div class="pant-marco" id="pant-marco">{capturas}</div>
           </div>
+          <ol class="pant-tabs">{tabs}</ol>
         </div>
       </div>
     </section>
 
-    <section class="capa capa-violeta" aria-labelledby="frase-eyebrow">
-      <div class="contenedor estrecho">
-        <p class="eyebrow centro" id="frase-eyebrow">{e(t['frase_eyebrow'])}</p>
-        <p class="frase" data-frase>{e(t['frase'])}</p>
+    <section class="seccion seccion-luna" aria-labelledby="luna-nombre">
+      <div class="contenedor luna-fila">
+        <img class="luna-kuromi" src="{p}img/kuromi_motera.png" alt="Lunakiri" width="200" height="288" loading="lazy" data-revela />
+        <div class="burbuja" data-revela>
+          <p class="burbuja-quien"><b id="luna-nombre">{e(t['luna_nombre'])}</b> · {e(t['luna_rol'])}</p>
+          <p class="frase" data-frase>{e(t['frase'])}</p>
+        </div>
       </div>
     </section>
 
-    <section class="capa capa-crema" aria-labelledby="feat-titulo">
+    <section class="seccion" aria-labelledby="feat-titulo">
       <div class="contenedor">
-        <p class="eyebrow" data-revela>{e(t['feat_eyebrow'])}</p>
-        <h2 id="feat-titulo" data-revela>{t['feat_h2']}</h2>
+        <div class="cabecera-seccion">
+          <p class="eyebrow" data-revela>{e(t['feat_eyebrow'])}</p>
+          <h2 id="feat-titulo" data-revela>{e(t['feat_h2'])}</h2>
+        </div>
         <div class="feats">{feats}</div>
       </div>
     </section>
 
-    <section class="capa capa-tinta" id="cursos" aria-labelledby="cursos-titulo">
+    <section class="seccion" aria-labelledby="movil-titulo">
+      <div class="contenedor movil">
+        <div class="movil-telefono" data-revela>
+          <div class="telefono"><img src="{p}landing/capturas/movil-{L}.webp" width="780" height="1688" alt="{e(t['movil_alt'])}" loading="lazy" decoding="async" /></div>
+          <img class="movil-vespa" src="{p}img/kuromi_vespa.png" alt="" width="160" height="206" loading="lazy" />
+        </div>
+        <div>
+          <p class="eyebrow" data-revela>{e(t['movil_eyebrow'])}</p>
+          <h2 id="movil-titulo" data-revela>{e(t['movil_h2'])}</h2>
+          <ul class="movil-puntos">{puntos}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="cursos" aria-labelledby="cursos-titulo">
       <div class="contenedor">
-        <p class="eyebrow" data-revela>{e(t['cursos_eyebrow'])}</p>
-        <h2 id="cursos-titulo" data-revela>{t['cursos_h2']}</h2>
-        <p class="seccion-sub" data-revela>{e(t['cursos_sub'])}</p>
+        <div class="cabecera-seccion">
+          <p class="eyebrow" data-revela>{e(t['cursos_eyebrow'])}</p>
+          <h2 id="cursos-titulo" data-revela>{e(t['cursos_h2'])}</h2>
+          <p class="seccion-sub" data-revela>{e(t['cursos_sub'])}</p>
+        </div>
         <div class="cursos">{cursos}</div>
       </div>
     </section>
 
-    <section class="capa capa-crema" id="metodo" aria-labelledby="metodo-titulo">
+    <section class="seccion" id="metodo" aria-labelledby="metodo-titulo">
       <div class="contenedor metodo">
         <div class="metodo-intro">
           <p class="eyebrow" data-revela>{e(t['metodo_eyebrow'])}</p>
-          <h2 id="metodo-titulo" data-revela>{t['metodo_h2']}</h2>
+          <h2 id="metodo-titulo" data-revela>{e(t['metodo_h2'])}</h2>
           <p class="seccion-sub" data-revela>{e(t['metodo_sub'])}</p>
         </div>
         <ol class="metodo-pasos" data-linea>{metodo}</ol>
       </div>
     </section>
 
-    <section class="capa capa-lila" id="preguntas" aria-labelledby="faq-titulo">
+    <section class="seccion" id="preguntas" aria-labelledby="faq-titulo">
       <div class="contenedor estrecho">
-        <p class="eyebrow centro" data-revela>{e(t['faq_eyebrow'])}</p>
-        <h2 id="faq-titulo" class="centro" data-revela>{e(t['faq_h2'])}</h2>
+        <div class="cabecera-seccion centro">
+          <p class="eyebrow" data-revela>{e(t['faq_eyebrow'])}</p>
+          <h2 id="faq-titulo" data-revela>{e(t['faq_h2'])}</h2>
+        </div>
         <div class="faq">{faq}</div>
       </div>
     </section>
 
-    <section class="capa capa-noche final" aria-labelledby="final-titulo">
-      <canvas class="cielo" data-cielo aria-hidden="true"></canvas>
-      <div class="final-luna" data-luna-sube aria-hidden="true"></div>
-      <div class="contenedor estrecho centro">
-        <h2 id="final-titulo" data-revela>{t['final_h2']}</h2>
-        <p class="seccion-sub" data-revela>{e(t['final_sub'])}</p>
-        <a class="boton boton-luz boton-grande" href="{app}" data-cta data-cta-continuar="{e(t['continuar'])}" data-revela>{e(t['cta'])} {flecha()}</a>
+    <section class="contenedor final-sec" aria-labelledby="final-titulo">
+      <div class="hero final" data-final>
+        <div class="hero-estrellas" aria-hidden="true"></div>
+        <h2 id="final-titulo">{e(t['final_h2'])}</h2>
+        <p>{e(t['final_sub'])}</p>
+        <a class="btn lg primary" href="{app}" data-cta data-cta-continuar="{e(t['continuar'])}">{e(t['abrir'])}</a>
+        <div class="final-carretera" aria-hidden="true">
+          <div class="final-moto"><img src="{p}img/kuromi_kawasaki.png" alt="" width="250" height="256" loading="lazy" />
+            <span class="splash-humo h1"></span><span class="splash-humo h2"></span><span class="splash-humo h3"></span></div>
+          <div class="splash-suelo"></div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="pie">
     <div class="contenedor pie-fila">
-      <a class="marca" href="#contenido">{LUNA.format(n="p")}<span>Moonix</span></a>
-      <nav class="pie-enlaces" aria-label="{'Pie' if t['lang'] == 'es' else 'Footer'}">{pie}<a href="{otro_href}" hreflang="{otro_lang}" lang="{otro_lang}">{otro_largo}</a></nav>
+      <a class="marca" href="#contenido">{marca}</a>
+      <nav class="pie-enlaces" aria-label="{'Pie' if L == 'es' else 'Footer'}">{pie}<a href="{otro_href}" hreflang="{otro_lang}" lang="{otro_lang}">{otro_largo}</a></nav>
       <p>{e(t['pie_hecho'])} <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
     </div>
   </footer>
 
-  <a class="flotante" href="{app}" data-flotante data-cta data-cta-continuar="{e(t['continuar'])}">{e(t['cta'])} <span>{flecha()}</span></a>
+  <a class="flotante" href="{app}" data-flotante>
+    <img src="{p}img/kuromi_vespa.png" alt="" width="62" height="80" />
+    <span class="flotante-pastilla">{e(t['abrir'])} <span class="flotante-flecha">{flecha()}</span></span>
+  </a>
+  <noscript><p class="aviso-nojs">{e(t['noscript'])}</p></noscript>
 
   <script src="{p}landing/landing.js" defer></script>
 </body>
@@ -450,45 +534,40 @@ SALIDAS = {
 
 
 def imagenes_og():
-    """Imagen de 1200×630 para redes y mensajería (necesita Pillow y una fuente del sistema)."""
-    import math
+    """Imagen de 1200×630 para redes y mensajería, con los colores y la Kuromi de la app.
+    Necesita Pillow y las fuentes Segoe UI del sistema (Windows)."""
     import random
     from PIL import Image, ImageDraw, ImageFilter, ImageFont
     fuente = lambda nombre, t: ImageFont.truetype(os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts", nombre), t)
     W, H = 1200, 630
-    textos = {"es": ("Aprende a programar", "pensando.", "Python · HTML · CSS · JavaScript — gratis y sin registro"),
-              "en": ("Learn to code", "by thinking.", "Python · HTML · CSS · JavaScript — free, no sign-up")}
+    textos = {"es": ("Entiende.", "Luego programa.", "Aprende a programar desde cero, a tu ritmo"),
+              "en": ("Understand.", "Then code.", "Learn to code from scratch, at your own pace")}
     for lang, (l1, l2, pie) in textos.items():
-        img = Image.new("RGB", (W, H), "#0e0b14")
-        fondo = Image.new("RGB", (W, H))
-        d = ImageDraw.Draw(fondo)
-        for y in range(H):  # degradado vertical noche → violeta
-            k = y / H
-            d.line([(0, y), (W, y)], fill=(int(14 + 30 * k), int(11 + 12 * k), int(20 + 50 * k)))
-        img.paste(fondo)
+        img = Image.new("RGB", (W, H))
+        d = ImageDraw.Draw(img)
+        a, b, c = (0x2b, 0x24, 0x33), (0x4b, 0x34, 0x70), (0x8a, 0x5c, 0xc9)  # degradado del hero de la app
+        for x in range(W):
+            for y in range(0, H, 3):
+                k = (x / W) * .65 + (y / H) * .35
+                col = tuple(int(a[i] + (b[i] - a[i]) * k / .55) for i in range(3)) if k < .55 else tuple(int(b[i] + (c[i] - b[i]) * (k - .55) / .45) for i in range(3))
+                d.line([(x, y), (x, y + 2)], fill=col)
         brillo = Image.new("L", (W, H), 0)
-        ImageDraw.Draw(brillo).ellipse((760, -160, 1320, 400), fill=150)
-        img.paste(Image.new("RGB", (W, H), "#7a4cc2"), mask=brillo.filter(ImageFilter.GaussianBlur(90)))
+        ImageDraw.Draw(brillo).ellipse((780, -200, 1380, 400), fill=110)
+        img.paste(Image.new("RGB", (W, H), "#ffffff"), mask=brillo.filter(ImageFilter.GaussianBlur(120)))
         d = ImageDraw.Draw(img)
-        rnd = random.Random(7)
-        for _ in range(170):
-            x, y, r = rnd.randrange(W), rnd.randrange(H), rnd.choice((1, 1, 1, 2))
-            c = rnd.randrange(120, 255)
-            d.ellipse((x - r, y - r, x + r, y + r), fill=(c, int(c * .92), 255) if rnd.random() > .12 else (240, 171, 252))
-        # Luna creciente
-        luna = Image.new("L", (W, H), 0)
-        dl = ImageDraw.Draw(luna)
-        dl.ellipse((860, 70, 1100, 310), fill=255)
-        dl.ellipse((930, 30, 1150, 250), fill=0)
-        color = Image.new("RGB", (W, H), "#d9c2fa")
-        img.paste(Image.new("RGB", (W, H), "#b48ef0"), mask=luna.filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * .6)))
-        img.paste(color, mask=luna)
-        d = ImageDraw.Draw(img)
-        d.text((84, 86), "Moonix", font=fuente("segoeuib.ttf", 46), fill="#ffffff")
-        d.text((84, 214), l1, font=fuente("segoeuib.ttf", 84), fill="#ffffff")
-        d.text((84, 312), l2, font=fuente("segoeuib.ttf", 84), fill="#d4b4fb")
-        d.text((86, 470), pie, font=fuente("segoeui.ttf", 32), fill="#b9afc8")
-        d.rounded_rectangle((84, 540, 84 + 8 * math.pi * 10, 548), radius=4, fill="#c39cf2")
+        rnd = random.Random(3)
+        for _ in range(60):
+            x, y, r = rnd.randrange(W), rnd.randrange(H), rnd.choice((1, 1, 2))
+            d.ellipse((x - r, y - r, x + r, y + r), fill=rnd.choice(["#fff3b0", "#e2cbfb", "#ffffff"]))
+        logo = Image.open(os.path.join(ROOT, "icons", "icon-192.png")).convert("RGBA").resize((76, 76), Image.LANCZOS)
+        img.paste(logo, (80, 70), logo)
+        d.text((172, 82), "Moonix", font=fuente("segoeuib.ttf", 46), fill="#ffffff")
+        d.text((80, 206), l1, font=fuente("segoeuib.ttf", 84), fill="#ffffff")
+        d.text((80, 306), l2, font=fuente("segoeuib.ttf", 84), fill="#e2cbfb")
+        d.text((82, 470), pie, font=fuente("segoeui.ttf", 32), fill="#d9cbec")
+        kuromi = Image.open(os.path.join(ROOT, "img", "kuromi_luna.png")).convert("RGBA")
+        kuromi.thumbnail((290, 290), Image.LANCZOS)
+        img.paste(kuromi, (W - kuromi.width - 80, (H - kuromi.height) // 2 + 20), kuromi)
         ruta = os.path.join(ROOT, "landing", f"og-{lang}.png")
         img.save(ruta, optimize=True)
         print("escrito", os.path.relpath(ruta, ROOT))
