@@ -250,6 +250,11 @@
     expandir();
     const vh = innerHeight;
     nav.classList.toggle('pegada', scrollY > 10);
+    // ¿Qué hay detrás del menú? Si es una tarjeta morada, letras claras.
+    const rn = nav.getBoundingClientRect();
+    const detras = document.elementsFromPoint(rn.left + rn.width / 2, rn.top + rn.height / 2).find((el) => !nav.contains(el));
+    const detras2 = document.elementsFromPoint(rn.left + 24, rn.top + rn.height / 2).find((el) => !nav.contains(el));
+    nav.classList.toggle('sobre-oscuro', !!(detras && detras.closest('.hero')) || !!(detras2 && detras2.closest('.hero')));
     if (flotante && hero && final) {
       flotante.classList.toggle('ve', hero.getBoundingClientRect().bottom < vh * 0.3 && final.getBoundingClientRect().top > vh * 0.75);
     }
