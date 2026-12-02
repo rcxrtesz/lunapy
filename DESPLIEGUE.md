@@ -161,6 +161,6 @@ Ahora basta con «¿Has olvidado tu contraseña?» en la pantalla de inicio. Si 
 - `index.html` y `en/index.html` son la **landing** (lo que indexa Google). Se generan con `python tools/landing.py`; no se editan a mano. Animaciones y estilos en `landing/`. Las imágenes para compartir se rehacen con `python tools/landing.py --og`, y las capturas reales de la app (`landing/capturas/`) con `python tools/capturas_landing.py` (con `serve.py` en marcha en el puerto 5180).
 - La **app** vive en `app/index.html` (lleva `noindex`). El resto de archivos (`src/`, `vendor/`, `sw.js`, `api/`…) sigue en la raíz.
 - Enlaces antiguos `moonix.lunadev.es/#/…` (correos, marcadores, mudanza): la landing los manda a `app/#/…`.
-- El service worker manda la portada a `app/` a quien ya usa la app (también a las apps instaladas con `start_url` antiguo). `?inicio` muestra la landing igualmente.
+- La portada (y las páginas de cursos) se sirven siempre de la red, también a quien ya usa la app: la app solo se abre con «Abrir Moonix» (`app/`). Sin conexión, la portada abre la app guardada (apps instaladas con el `start_url` antiguo). Si solo cambia `sw.js` y no la app, el service worker nuevo se activa solo.
 - `robots.txt` y `sitemap.xml` en la raíz. Tras publicar: dar de alta el sitio en Google Search Console y enviar el sitemap.
 - Al subir: incluir `index.html`, `en/`, `landing/`, `app/`, `robots.txt`, `sitemap.xml`, `.htaccess`, `sw.js`, `sw-assets.js`, `manifest.webmanifest` y los `src/` cambiados.

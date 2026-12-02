@@ -11,9 +11,13 @@ const CACHE = `lunapy-${self.LUNAPY_VERSION}`;
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
+    // Si la app no ha cambiado (misma versión) y solo cambia este archivo, no hay nada que
+    // «Actualizar»: el service worker nuevo se activa solo, sin esperar a la persona.
+    const mismaApp = await caches.has(CACHE);
     const cache = await caches.open(CACHE);
     // cache: 'reload' evita copiar versiones antiguas guardadas por el navegador.
     await cache.addAll(self.LUNAPY_ASSETS.map((url) => new Request(url, { cache: 'reload' })));
+    if (mismaApp) self.skipWaiting();
   })());
 });
 
@@ -42,13 +46,14 @@ self.addEventListener('fetch', (event) => {
       const base = new URL(self.registration.scope);
       const ruta = url.pathname.slice(base.pathname.length);
       if (ruta === 'app' || ruta.startsWith('app/')) return (await cache.match('./app/')) || fetch(request);
-      // Las apps instaladas antes de la landing (start_url «./») y quien ya usa la app en este
-      // navegador van directas a la app (el navegador conserva lo que va tras «#»). ?inicio muestra la landing.
-      if ((ruta === '' || ruta === 'index.html') && !url.searchParams.has('inicio')) {
-        return Response.redirect(new URL('app/', base).href, 302);
+      // La landing y el resto de páginas públicas (cursos, inglés…): siempre de la red, también
+      // para quien ya usa la app; la app solo se abre con «Abrir Moonix» (app/).
+      // Sin conexión, la portada abre la app guardada: así las apps instaladas antes de la landing
+      // (start_url «./») siguen funcionando offline hasta que el navegador actualice su manifiesto.
+      try { return await fetch(request); } catch {
+        if (ruta === '' || ruta === 'index.html') return (await cache.match('./app/')) || Response.error();
+        return Response.error();
       }
-      // Resto de páginas públicas (landing en inglés, legales…): siempre de la red.
-      try { return await fetch(request); } catch { return (await cache.match('./app/')) || Response.error(); }
     }
     const hit = await cache.match(request, { ignoreSearch: true });
     if (hit) return hit;
