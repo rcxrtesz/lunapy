@@ -23,10 +23,11 @@
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
+import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4 };
 
 export const MODULES = [
   {
@@ -62,15 +63,27 @@ export const MODULES = [
       { title: 'Reto del módulo: el escaparate tecnológico', challenge: 'sql-reto-escaparate' },
     ],
   },
+  {
+    id: 'sql-m4', num: 4, title: 'Funciones: texto, números, fechas y CASE', book: ['W3Schools · SQL Functions · CASE · NULL Functions (IFNULL, ISNULL, COALESCE, NVL)'], cisco: '',
+    objectives: ['Transformar textos (mayúsculas, trozos, sustituciones)', 'Redondear, dividir y convertir números', 'Trabajar con fechas: partes, sumas y diferencias', 'Crear columnas con condiciones (CASE) y sustituir los NULL'],
+    prerequisites: ['Módulo 3'],
+    lessons: [
+      { id: 'sql-texto', title: 'Funciones de texto' },
+      { id: 'sql-numeros', title: 'Números: redondear, dividir y convertir' },
+      { id: 'sql-fechas', title: 'Fechas' },
+      { id: 'sql-case', title: 'Decidir con CASE y sustituir los NULL' },
+      { title: 'Reto del módulo: el informe de préstamos', challenge: 'sql-reto-prestamos' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: módulos 1 a 3 de 8.',
+  estado: 'En preparación: módulos 1 a 4 de 8.',
 };
 
 export const LAB = {
