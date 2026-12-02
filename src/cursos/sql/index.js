@@ -27,10 +27,11 @@ import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
 import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
+import { CONCEPTS_M8, LESSONS_M8, ACTIVITIES_M8, REVIEW_M8 } from './m8.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8 };
 
 export const MODULES = [
   {
@@ -112,15 +113,25 @@ export const MODULES = [
       { title: 'Reto del módulo: por encima de la media', challenge: 'sql-reto-por-encima' },
     ],
   },
+  {
+    id: 'sql-m8', num: 8, title: 'Funciones de ventana y proyecto final', book: ['Más allá de W3Schools · OVER · PARTITION BY · ROW_NUMBER · RANK · LAG · LEAD'], cisco: '',
+    objectives: ['Calcular sobre grupos sin perder las filas con OVER y PARTITION BY', 'Hacer rankings y sacar los N primeros de cada grupo', 'Calcular totales acumulados y comparar con la fila anterior (LAG, LEAD)', 'Construir un informe real por pasos'],
+    prerequisites: ['Módulo 7'],
+    lessons: [
+      { id: 'sql-ventana', title: 'Funciones de ventana y rankings' },
+      { id: 'sql-acumulados', title: 'Acumulados, LAG y LEAD' },
+      { id: 'sql-proyecto', title: 'Proyecto final: el informe de ventas' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: módulos 1 a 7 de 8.',
+  estado: 'En preparación: Consultas completo (módulos 1 a 8); falta la Ampliación.',
 };
 
 export const LAB = {
