@@ -36,3 +36,18 @@ Temario completo siguiendo «Dynamic scripting with JavaScript» de MDN, complet
 - Módulos 7 y 8: el programa se ejecuta **dentro de una página** (iframe con `allow-scripts`, sin `allow-same-origin`), con consola en vivo; las actividades se comprueban simulando clics, escritura y envíos de formularios. Los bucles llevan un contador para que uno infinito no congele la app.
 - Pruebas: `tests-cursos.html` (todas pasan).
 - Publicado en moonix.lunadev.es el 30/11/2026.
+
+## Revisar cuántas personas pueden usar Moonix a la vez
+*Añadida el 02/12/2026.*
+
+Comprobar hasta cuántos usuarios simultáneos aguanta Moonix sin problemas, antes de darle más difusión.
+
+- **Lo que apenas carga el servidor:** el código de los ejercicios se ejecuta en el navegador de cada persona (Pyodide, el motor web), y la landing, las páginas de los cursos y la app son archivos estáticos que el service worker guarda en el dispositivo.
+- **Lo que sí depende del hosting:** la API en PHP + MySQL (inicio de sesión, sincronización del progreso, comunidad y ranking) y el asistente Lunakiri, que llama a la API de Anthropic.
+- **Qué mirar:**
+  - Límites del plan Hosting Avanzado de Dinahosting: procesos PHP simultáneos, conexiones a MySQL, CPU y memoria (panel → Utilización de recursos).
+  - Cada cuánto sincroniza la app y cuántas peticiones hace por persona y minuto.
+  - Asistente: límite de peticiones de la API de Anthropic, `asistente_max_diario` en `api/config.php` y el gasto por día.
+  - Primera visita: tamaño de lo que se descarga (Pyodide pesa bastante) y el ancho de banda del plan.
+- **Cómo probarlo:** una prueba de carga contra una copia de la API (no contra la de producción), por ejemplo con `k6` o `ab`, subiendo poco a poco el número de usuarios simulados y anotando cuándo empiezan los errores o la lentitud.
+- **Resultado esperado:** un número aproximado de usuarios a la vez, el primer cuello de botella y qué haría falta si se queda corto (subir de plan, espaciar la sincronización, caché en la API…).
