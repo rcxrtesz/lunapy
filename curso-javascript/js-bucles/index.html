@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bucles for y while en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Repetir es lo que mejor hace un ordenador: mil veces, sin cansarse ni equivocarse. Con los bucles, tu programa repite tanto como haga falta. Repetir mientras se cumpla una condición con while · Repetir un número de veces con for" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-bucles/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-bucles/" />
+  <meta property="og:title" content="Bucles for y while en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Repetir es lo que mejor hace un ordenador: mil veces, sin cansarse ni equivocarse. Con los bucles, tu programa repite tanto como haga falta. Repetir mientras se cumpla una condición con while · Repetir un número de veces con for" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Bucles for y while"}]},{"@type":"LearningResource","name":"Bucles for y while en JavaScript","description":"Repetir es lo que mejor hace un ordenador: mil veces, sin cansarse ni equivocarse. Con los bucles, tu programa repite tanto como haga falta. Repetir mientras se cumpla una condición con while · Repetir un número de veces con for","url":"https://moonix.lunadev.es/curso-javascript/js-bucles/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Repetir mientras se cumpla una condición con while","Repetir un número de veces con for","Contar y acumular dentro de un bucle","Salir antes con break y saltar con continue"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-bucles">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Bucles for y while</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Decisiones y bucles</p>
+        <h1>Bucles for y while en JavaScript</h1>
+        <p class="pc-entradilla">Repetir es lo que mejor hace un ordenador: mil veces, sin cansarse ni equivocarse. Con los bucles, tu programa repite tanto como haga falta.</p>
+        <p class="pc-meta">3.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Repetir mientras se cumpla una condición con while</li><li>Repetir un número de veces con for</li><li>Contar y acumular dentro de un bucle</li><li>Salir antes con break y saltar con continue</li></ul></section>
+      <section class="pc-paso"><h2>while: mientras se cumpla</h2><p><code>while (condición) { … }</code> repite el bloque <strong>mientras</strong> la condición sea verdadera. Dentro, algo tiene que cambiar para que algún día deje de serlo.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> vasos = <span class="nm">3</span>;
+<span class="kw">while</span> (vasos &gt; <span class="nm">0</span>) {
+  console.log(<span class="st">`Quedan ${vasos} vasos`</span>);
+  vasos--;
+}
+console.log(<span class="st">&quot;¡Jarra vacía!&quot;</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p class="pc-titulo-codigo">Un bucle infinito (se detiene a los 4 s)</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> i = <span class="nm">0</span>;
+<span class="kw">while</span> (i &lt; <span class="nm">5</span>) {
+  console.log(i);
+  <span class="cm">// falta i++: i siempre vale 0</span>
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> n = <span class="nm">1</span>;
+<span class="kw">while</span> (n &lt; <span class="nm">20</span>) {
+  n = n * <span class="nm">3</span>;
+}
+console.log(n);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 27</p><p>n pasa por 1, 3, 9 y 27; con 27 la condición ya es falsa.</p></details></div></section><section class="pc-paso"><h2>for: un número de veces</h2><p>El bucle <code>for</code> reúne en una línea las tres partes de un bucle con contador: <strong>inicio</strong>; <strong>condición</strong>; <strong>paso</strong>.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">1</span>; i &lt;= <span class="nm">5</span>; i++) {
+  console.log(i);
+}</code></pre><p class="pc-pie">empieza en 1 · sigue mientras i &lt;= 5 · tras cada vuelta, i++</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> n = <span class="nm">7</span>;
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">1</span>; i &lt;= <span class="nm">4</span>; i++) {
+  console.log(<span class="st">`${n} x ${i} = ${n * i}`</span>);
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p><code>for i in range(1, 6)</code> se escribe <code>for (let i = 1; i &lt; 6; i++)</code>. Más largo, pero puedes contar como quieras: de 2 en 2 (<code>i += 2</code>) o hacia atrás (<code>i--</code>).</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuántas veces se repite <code>for (let i = 0; i &lt; 10; i += 2)</code>?</p><ul class="pc-opciones"><li>5 (i = 0, 2, 4, 6 y 8)</li><li>10</li><li>6 (hasta i = 10)</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5 (i = 0, 2, 4, 6 y 8)</p></details></div></section><section class="pc-paso"><h2>Contar, acumular y salir antes</h2><p>Dos patrones muy útiles: un <strong>contador</strong> empieza en 0 y suma 1 cada vez que pasa algo; un <strong>acumulador</strong> empieza en 0 y va sumando valores. Se declaran <strong>fuera</strong> del bucle.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> suma = <span class="nm">0</span>;
+<span class="kw">let</span> pares = <span class="nm">0</span>;
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">1</span>; i &lt;= <span class="nm">6</span>; i++) {
+  suma += i;
+  <span class="kw">if</span> (i % <span class="nm">2</span> === <span class="nm">0</span>) {
+    pares++;
+  }
+}
+console.log(<span class="st">&quot;Suma:&quot;</span>, suma, <span class="st">&quot;· Pares:&quot;</span>, pares);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Con <code>for…of</code> recorres un texto <strong>letra a letra</strong>. <code>break</code> sale del bucle en el acto y <code>continue</code> salta al siguiente paso.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">for</span> (<span class="kw">const</span> letra <span class="kw">of</span> <span class="st">&quot;Hola&quot;</span>) {
+  console.log(letra);
+}
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">1</span>; i &lt;= <span class="nm">10</span>; i++) {
+  <span class="kw">if</span> (i === <span class="nm">3</span>) continue;  <span class="cm">// se salta el 3</span>
+  <span class="kw">if</span> (i === <span class="nm">6</span>) break;     <span class="cm">// sale al llegar al 6</span>
+  console.log(<span class="st">&quot;i =&quot;</span>, i);
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> total = <span class="nm">0</span>;
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">1</span>; i &lt;= <span class="nm">4</span>; i++) {
+  total += i * <span class="nm">10</span>;
+}
+console.log(total);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 100</p><p>10 + 20 + 30 + 40 = 100.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-bucles">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-logicos/"><small>Lección anterior</small>Operadores lógicos, switch y ternario</a><a class="pc-sig" href="../js-funciones/"><small>Lección siguiente</small>Funciones, parámetros y return</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

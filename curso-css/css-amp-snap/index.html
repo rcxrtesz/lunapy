@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Carruseles con scroll-snap en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Deslizas el dedo y la foto se coloca sola, justo en su sitio. Ese «imán» se hace con dos propiedades de CSS, sin una línea de JavaScript. Activar el imán en el contenedor con scroll-snap-type · Decidir dónde encaja cada elemento con scroll-snap-align" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-amp-snap/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-amp-snap/" />
+  <meta property="og:title" content="Carruseles con scroll-snap en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Deslizas el dedo y la foto se coloca sola, justo en su sitio. Ese «imán» se hace con dos propiedades de CSS, sin una línea de JavaScript. Activar el imán en el contenedor con scroll-snap-type · Decidir dónde encaja cada elemento con scroll-snap-align" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Carruseles con scroll-snap"}]},{"@type":"LearningResource","name":"Carruseles con scroll-snap en CSS","description":"Deslizas el dedo y la foto se coloca sola, justo en su sitio. Ese «imán» se hace con dos propiedades de CSS, sin una línea de JavaScript. Activar el imán en el contenedor con scroll-snap-type · Decidir dónde encaja cada elemento con scroll-snap-align","url":"https://moonix.lunadev.es/curso-css/css-amp-snap/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Activar el imán en el contenedor con scroll-snap-type","Decidir dónde encaja cada elemento con scroll-snap-align","Hacer un carrusel horizontal que deja ver la siguiente diapositiva"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-amp-snap">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Carruseles con scroll-snap</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A1 · Scroll y animaciones avanzadas</p>
+        <h1>Carruseles con scroll-snap en CSS</h1>
+        <p class="pc-entradilla">Deslizas el dedo y la foto se coloca sola, justo en su sitio. Ese «imán» se hace con dos propiedades de CSS, sin una línea de JavaScript.</p>
+        <p class="pc-meta">A1.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Activar el imán en el contenedor con <code>scroll-snap-type</code></li><li>Decidir dónde encaja cada elemento con <code>scroll-snap-align</code></li><li>Hacer un carrusel horizontal que deja ver la siguiente diapositiva</li></ul></section>
+      <section class="pc-paso"><h2>Contenedor e hijos</h2><p>Como en Flexbox, hay dos partes. El <strong>contenedor</strong> que se desplaza declara el imán: <code>scroll-snap-type: x mandatory</code> (horizontal; <code>mandatory</code> = siempre encaja, <code>proximity</code> = solo si estás cerca). Cada <strong>hijo</strong> dice por dónde encaja: <code>scroll-snap-align: start</code> (su borde izquierdo con el del contenedor) o <code>center</code>.</p><pre class="pc-codigo"><code class="language-css">.carrusel {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding-bottom: 0.5rem;
+}
+
+.diapo {
+  flex: 0 0 70%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.diapo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}</code></pre><p>Desliza la galería (con la rueda y Mayús, o arrastrando la barra): cada foto se centra sola. <code>flex: 0 0 70%</code> hace que cada diapositiva mida el 70 % y <strong>no encoja</strong>, así que se ve un trozo de la siguiente: una pista visual de que se puede deslizar. <code>overscroll-behavior-x: contain</code> evita que, al llegar al final, se desplace la página entera.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Pones <code>scroll-snap-align: start</code> en las diapositivas, pero no encajan. ¿Qué falta casi seguro?</p><ul class="pc-opciones"><li><code>scroll-snap-type</code> en el contenedor</li><li><code>position: sticky</code></li><li><code>display: grid</code> en las diapositivas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>scroll-snap-type</code> en el contenedor</p></details></div></section><section class="pc-paso"><h2>Secciones a pantalla completa</h2><p>En vertical se usa para presentaciones o portadas a pantalla completa: <code>scroll-snap-type: y mandatory</code> en el contenedor y <code>height: 100dvh</code> + <code>scroll-snap-align: start</code> en cada sección. Úsalo con cuidado: si una sección tiene más contenido del que cabe, <code>mandatory</code> puede impedir leerlo. En ese caso, <code>proximity</code>.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-amp-snap">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-amp-sticky/"><small>Lección anterior</small>Sticky a fondo</a><a class="pc-sig" href="../css-amp-anim/"><small>Lección siguiente</small>Animaciones avanzadas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

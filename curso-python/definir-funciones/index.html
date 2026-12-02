@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Definir tus propias funciones en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Hasta ahora usabas funciones que otros habían escrito. Hoy creas las tuyas: les pones nombre, decides qué hacen y las reutilizas. Explicar para qué sirve crear funciones propias · Definir una función con def, dos puntos y sangría" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/definir-funciones/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/definir-funciones/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/definir-funciones/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/definir-funciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/definir-funciones/" />
+  <meta property="og:title" content="Definir tus propias funciones en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Hasta ahora usabas funciones que otros habían escrito. Hoy creas las tuyas: les pones nombre, decides qué hacen y las reutilizas. Explicar para qué sirve crear funciones propias · Definir una función con def, dos puntos y sangría" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Definir tus propias funciones"}]},{"@type":"LearningResource","name":"Definir tus propias funciones en Python","description":"Hasta ahora usabas funciones que otros habían escrito. Hoy creas las tuyas: les pones nombre, decides qué hacen y las reutilizas. Explicar para qué sirve crear funciones propias · Definir una función con def, dos puntos y sangría","url":"https://moonix.lunadev.es/curso-python/definir-funciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explicar para qué sirve crear funciones propias","Definir una función con def, dos puntos y sangría","Distinguir entre definir una función y llamarla","Seguir el flujo de ejecución cuando unas funciones llaman a otras","Corregir los errores típicos: sangría, dos puntos y nombres"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/definir-funciones/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/definir-funciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Definir tus propias funciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Funciones, parámetros y argumentos</p>
+        <h1>Definir tus propias funciones en Python</h1>
+        <p class="pc-entradilla">Hasta ahora usabas funciones que otros habían escrito. Hoy creas las tuyas: les pones nombre, decides qué hacen y las reutilizas.</p>
+        <p class="pc-meta">3.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar para qué sirve crear funciones propias</li><li>Definir una función con def, dos puntos y sangría</li><li>Distinguir entre definir una función y llamarla</li><li>Seguir el flujo de ejecución cuando unas funciones llaman a otras</li><li>Corregir los errores típicos: sangría, dos puntos y nombres</li></ul></section>
+      <section class="pc-paso"><h2>¿Por qué crear funciones?</h2><p>Imagina que tu programa muestra la misma cabecera en tres sitios. Copiar y pegar funciona… hasta que quieres cambiarla y tienes que hacerlo tres veces (y te olvidas de una).</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;  Moonix&quot;</span>)
+print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;Lección 1&quot;</span>)
+print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;  Moonix&quot;</span>)
+print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;Lección 2&quot;</span>)</code></pre><p>Una <strong>función propia</strong> agrupa esas líneas bajo un nombre. Después basta con escribir el nombre para ejecutarlas todas:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> cabecera():
+    print(<span class="st">&quot;==========&quot;</span>)
+    print(<span class="st">&quot;  Moonix&quot;</span>)
+    print(<span class="st">&quot;==========&quot;</span>)
+
+cabecera()
+print(<span class="st">&quot;Lección 1&quot;</span>)
+cabecera()
+print(<span class="st">&quot;Lección 2&quot;</span>)</code></pre><dl class="pc-cinco"><div><dt>Reutilizar</dt><dd>Escribes el código una vez y lo usas tantas veces como quieras.</dd></div><div><dt>Dar nombre</dt><dd><code>cabecera()</code> explica qué hace mejor que tres <code>print</code> seguidos.</dd></div><div><dt>Cambiar en un sitio</dt><dd>Si modificas la función, cambia en todos los lugares donde la llamas.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Quieres cambiar el texto de la cabecera. ¿Cuántos cambios haces en la versión con función?</p><ul class="pc-opciones"><li>Uno: dentro de la función</li><li>Dos: uno por cada vez que la llamo</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Uno: dentro de la función</p></details></div></section><section class="pc-paso"><h2>Definir y llamar</h2><p>Una <strong>definición</strong> tiene una cabecera y un cuerpo:</p><dl class="pc-cinco"><div><dt>def</dt><dd>La palabra que indica «voy a definir una función».</dd></div><div><dt>Nombre y ()</dt><dd>Mismas reglas que las variables: <code>cabecera</code>, <code>mostrar_menu</code>…</dd></div><div><dt>Dos puntos</dt><dd>Al final de la cabecera: <code>def cabecera():</code></dd></div><div><dt>Cuerpo con sangría</dt><dd>Las líneas de la función, desplazadas 4 espacios a la derecha.</dd></div></dl><aside class="pc-aviso pc-warn"><strong>Definir no es ejecutar</strong><p>Al leer <code>def</code>, Python solo <strong>aprende</strong> la función: no ejecuta su cuerpo. El cuerpo se ejecuta cada vez que la <strong>llamas</strong> escribiendo su nombre con paréntesis.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> hola():
+    print(<span class="st">&quot;Hola&quot;</span>)
+
+print(<span class="st">&quot;Fin&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Fin</p><p>La función se define, pero nadie la llama: su <code>print</code> no llega a ejecutarse.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> eco():
+    print(<span class="st">&quot;¡Hola!&quot;</span>)
+
+eco()
+eco()</code></pre><ul class="pc-opciones"><li>¡Hola! dos veces, una por línea</li><li>¡Hola! una vez</li><li>¡Hola! tres veces</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> ¡Hola! dos veces, una por línea</p></details></div></section><section class="pc-paso"><h2>La sangría marca el cuerpo</h2><p>En Python, la <strong>sangría</strong> (los espacios a la izquierda) no es decorativa: decide qué líneas forman parte de la función. En cuanto una línea vuelve al margen, la función ha terminado.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu():
+    print(<span class="st">&quot;1. Jugar&quot;</span>)
+    print(<span class="st">&quot;2. Opciones&quot;</span>)
+print(<span class="st">&quot;Bienvenida&quot;</span>)   <span class="cm"># fuera de la función</span>
+menu()</code></pre><p class="pc-titulo-codigo">Sin sangría</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu():
+print(<span class="st">&quot;1. Jugar&quot;</span>)</code></pre><p class="pc-titulo-codigo">Sin dos puntos</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu()
+    print(<span class="st">&quot;1. Jugar&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Cuatro espacios</strong><p>Usa siempre 4 espacios (el editor los pone al pulsar Tab). Mezclar 2 y 4 espacios en el mismo cuerpo produce un IndentationError.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu():
+    print(<span class="st">&quot;1. Jugar&quot;</span>)
+print(<span class="st">&quot;2. Salir&quot;</span>)
+menu()</code></pre><ul class="pc-opciones"><li>«2. Salir» y después «1. Jugar»</li><li>«1. Jugar» y después «2. Salir»</li><li>Solo «1. Jugar»</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> «2. Salir» y después «1. Jugar»</p></details></div></section><section class="pc-paso"><h2>Funciones que llaman a funciones</h2><p>Una función puede llamar a otra. Al hacerlo, Python <strong>salta</strong> al cuerpo de la función llamada, lo ejecuta entero y <strong>vuelve</strong> justo donde estaba. Es como un desvío que siempre regresa a la carretera.</p><p>Avanza paso a paso y fíjate en el panel <strong>Memoria</strong>: cada llamada abre su propio marco, que desaparece al terminar.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> linea():
+    print(<span class="st">&quot;----------&quot;</span>)
+
+<span class="kw">def</span> titulo():
+    linea()
+    print(<span class="st">&quot;  Moonix&quot;</span>)
+    linea()
+
+print(<span class="st">&quot;Inicio&quot;</span>)
+titulo()
+print(<span class="st">&quot;Fin&quot;</span>)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> a():
+    print(<span class="st">&quot;A&quot;</span>)
+
+<span class="kw">def</span> b():
+    print(<span class="st">&quot;B&quot;</span>)
+    a()
+
+b()
+a()</code></pre><ul class="pc-opciones"><li>B, A, A (una por línea)</li><li>A, B, A</li><li>B, A</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> B, A, A (una por línea)</p></details></div></section><section class="pc-paso"><h2>Primero definir, después llamar</h2><p>Python lee el programa de arriba abajo. Si llamas a una función antes de que su <code>def</code> se haya ejecutado, todavía no la conoce:</p><pre class="pc-codigo"><code class="language-python">saludar()
+
+<span class="kw">def</span> saludar():
+    print(<span class="st">&quot;Hola&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Una estructura que funciona siempre</strong><p>Pon todas las definiciones arriba y el programa principal (las llamadas) abajo. Dentro de una función sí puedes llamar a otra definida más abajo, siempre que la llamada ocurra cuando ambas ya existen.</p></aside><details class="pc-mas"><summary>Consejos para nombrar funciones</summary><ul><li>Usa verbos que describan la acción: <code>mostrar_menu</code>, <code>dibujar_linea</code>, <code>saludar</code>.</li><li>No reutilices el nombre de una variable ni de una función de Python como <code>print</code> o <code>len</code>: la taparías.</li><li>Python distingue mayúsculas: <code>Saludar()</code> y <code>saludar()</code> son nombres distintos.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">despedir()
+
+<span class="kw">def</span> despedir():
+    print(<span class="st">&quot;Adiós&quot;</span>)</code></pre><ul class="pc-opciones"><li>NameError: despedir todavía no existe</li><li>Muestra Adiós</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> NameError: despedir todavía no existe</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/definir-funciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../llamar-funciones/"><small>Lección anterior</small>Llamar a funciones</a><a class="pc-sig" href="../parametros/"><small>Lección siguiente</small>Parámetros y variables locales</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>map, filter, find y reduce en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Transformar todos los elementos, quedarse con algunos, encontrar uno, resumirlos en un número… Los métodos de array hacen en una línea lo que antes era un bucle entero. Transformar cada elemento con map · Quedarte con algunos con filter" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-metodos-array/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-metodos-array/" />
+  <meta property="og:title" content="map, filter, find y reduce en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Transformar todos los elementos, quedarse con algunos, encontrar uno, resumirlos en un número… Los métodos de array hacen en una línea lo que antes era un bucle entero. Transformar cada elemento con map · Quedarte con algunos con filter" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"map, filter, find y reduce"}]},{"@type":"LearningResource","name":"map, filter, find y reduce en JavaScript","description":"Transformar todos los elementos, quedarse con algunos, encontrar uno, resumirlos en un número… Los métodos de array hacen en una línea lo que antes era un bucle entero. Transformar cada elemento con map · Quedarte con algunos con filter","url":"https://moonix.lunadev.es/curso-javascript/js-metodos-array/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Transformar cada elemento con map","Quedarte con algunos con filter","Encontrar el primero que cumple algo con find","Resumir un array con reduce"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-metodos-array">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">map, filter, find y reduce</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Arrays</p>
+        <h1>map, filter, find y reduce en JavaScript</h1>
+        <p class="pc-entradilla">Transformar todos los elementos, quedarse con algunos, encontrar uno, resumirlos en un número… Los métodos de array hacen en una línea lo que antes era un bucle entero.</p>
+        <p class="pc-meta">5.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Transformar cada elemento con map</li><li>Quedarte con algunos con filter</li><li>Encontrar el primero que cumple algo con find</li><li>Resumir un array con reduce</li></ul></section>
+      <section class="pc-paso"><h2>map: transformar cada elemento</h2><p><code>lista.map(f)</code> crea un array <strong>nuevo</strong> con el resultado de aplicar <code>f</code> a cada elemento. El array original no cambia. Siempre tiene el <strong>mismo número</strong> de elementos.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> precios = [<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>];
+<span class="kw">const</span> rebajados = precios.map((p) =&gt; p / <span class="nm">2</span>);
+console.log(rebajados);
+console.log(precios);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombres = [<span class="st">&quot;ana&quot;</span>, <span class="st">&quot;luis&quot;</span>, <span class="st">&quot;eva&quot;</span>];
+console.log(nombres.map((n) =&gt; n.toUpperCase()));
+console.log(nombres.map((n) =&gt; n.length));
+console.log([<span class="st">&quot;1&quot;</span>, <span class="st">&quot;2&quot;</span>, <span class="st">&quot;3&quot;</span>].map(Number));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log([<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>].map((n) =&gt; n * n));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [1, 4, 9]</p><p>Cada número se sustituye por su cuadrado.</p></details></div></section><section class="pc-paso"><h2>filter y find: elegir</h2><p><code>lista.filter(f)</code> crea un array nuevo con los elementos para los que <code>f</code> devuelve <strong>true</strong>. <code>lista.find(f)</code> devuelve el <strong>primero</strong> que cumple (o <code>undefined</code>), y <code>findIndex</code>, su posición.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> edades = [<span class="nm">12</span>, <span class="nm">25</span>, <span class="nm">17</span>, <span class="nm">40</span>, <span class="nm">8</span>];
+<span class="kw">const</span> adultas = edades.filter((e) =&gt; e &gt;= <span class="nm">18</span>);
+console.log(adultas);
+console.log(edades.find((e) =&gt; e &lt; <span class="nm">10</span>));
+console.log(edades.find((e) =&gt; e &gt; <span class="nm">100</span>));
+console.log(edades.findIndex((e) =&gt; e === <span class="nm">40</span>));</code></pre><p>Como <code>map</code> y <code>filter</code> devuelven arrays, se pueden <strong>encadenar</strong>: primero filtrar, después transformar.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> palabras = [<span class="st">&quot;sol&quot;</span>, <span class="st">&quot;estrella&quot;</span>, <span class="st">&quot;luna&quot;</span>, <span class="st">&quot;cometa&quot;</span>];
+<span class="kw">const</span> largas = palabras
+  .filter((p) =&gt; p.length &gt; <span class="nm">4</span>)
+  .map((p) =&gt; p.toUpperCase());
+console.log(largas);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log([<span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">1</span>, <span class="nm">6</span>].filter((n) =&gt; n &gt; <span class="nm">2</span>).length);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p>Pasan el filtro 3, 8 y 6.</p></details></div></section><section class="pc-paso"><h2>reduce: resumir</h2><p><code>lista.reduce((acc, x) =&gt; …, inicial)</code> recorre el array llevando un <strong>acumulador</strong>: empieza en <code>inicial</code> y, en cada elemento, pasa a valer lo que devuelve la función. Es el patrón del acumulador del módulo 3, en una línea.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> gastos = [<span class="nm">12</span>, <span class="nm">30</span>, <span class="nm">8</span>];
+<span class="kw">const</span> total = gastos.reduce((acc, g) =&gt; acc + g, <span class="nm">0</span>);
+console.log(<span class="st">&quot;Total:&quot;</span>, total);
+<span class="kw">const</span> mayor = gastos.reduce((m, g) =&gt; (g &gt; m ? g : m), gastos[<span class="nm">0</span>]);
+console.log(<span class="st">&quot;Mayor:&quot;</span>, mayor);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><details class="pc-mas"><summary>some y every</summary><ul><li><code>lista.some(f)</code>: ¿<strong>alguno</strong> cumple? → true/false.</li><li><code>lista.every(f)</code>: ¿<strong>todos</strong> cumplen? → true/false.</li><li><code>[5, 7, 9].every((n) =&gt; n % 2 === 1)</code> es true: todos son impares.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log([<span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>].reduce((acc, n) =&gt; acc * n, <span class="nm">1</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 24</p><p>Empieza en 1: 1 × 2 = 2, 2 × 3 = 6, 6 × 4 = 24.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-metodos-array">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-arrays/"><small>Lección anterior</small>Arrays: crear, leer y recorrer</a><a class="pc-sig" href="../js-ordenar/"><small>Lección siguiente</small>Ordenar, buscar y unir</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

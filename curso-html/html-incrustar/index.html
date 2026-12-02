@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Incrustar mapas y vídeos en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="El mapa de Google o de OpenStreetMap, un vídeo de YouTube, un formulario de otra web… Todos se meten en tu página con el mismo elemento: iframe. Incrustar otra página con &lt;iframe&gt; · Hacerlo accesible con title" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-incrustar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-incrustar/" />
+  <meta property="og:title" content="Incrustar mapas y vídeos en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="El mapa de Google o de OpenStreetMap, un vídeo de YouTube, un formulario de otra web… Todos se meten en tu página con el mismo elemento: iframe. Incrustar otra página con &lt;iframe&gt; · Hacerlo accesible con title" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Incrustar mapas y vídeos"}]},{"@type":"LearningResource","name":"Incrustar mapas y vídeos en HTML","description":"El mapa de Google o de OpenStreetMap, un vídeo de YouTube, un formulario de otra web… Todos se meten en tu página con el mismo elemento: iframe. Incrustar otra página con <iframe> · Hacerlo accesible con title","url":"https://moonix.lunadev.es/curso-html/html-incrustar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Incrustar otra página con <iframe>","Hacerlo accesible con title","Retrasar su carga y limitar permisos"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-incrustar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Incrustar mapas y vídeos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Enlaces, imágenes y multimedia</p>
+        <h1>Incrustar mapas y vídeos en HTML</h1>
+        <p class="pc-entradilla">El mapa de Google o de OpenStreetMap, un vídeo de YouTube, un formulario de otra web… Todos se meten en tu página con el mismo elemento: iframe.</p>
+        <p class="pc-meta">3.5 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Incrustar otra página con <code>&lt;iframe&gt;</code></li><li>Hacerlo accesible con <code>title</code></li><li>Retrasar su carga y limitar permisos</li></ul></section>
+      <section class="pc-paso"><h2>Una ventana a otra web</h2><p><code>&lt;iframe&gt;</code> es una <strong>ventana</strong> dentro de tu página que muestra otra página completa. Casi todas las webs que se pueden incrustar (mapas, vídeos) tienen un botón «Compartir → Insertar» que te da el código ya hecho. Tu trabajo: revisarlo y completarlo.</p><pre class="pc-codigo"><code class="language-html">&lt;iframe
+  src=&quot;https://www.youtube-nocookie.com/embed/ID_DEL_VIDEO&quot;
+  title=&quot;Vídeo: cómo cambiar el aceite de la moto&quot;
+  width=&quot;560&quot; height=&quot;315&quot;
+  loading=&quot;lazy&quot;
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre><details class="pc-mas"><summary>Qué hace cada atributo</summary><ul><li><code>src</code>: la dirección de la página que se muestra.</li><li><code>title</code>: <strong>obligatorio para la accesibilidad</strong>. Un lector de pantalla anuncia «marco: Vídeo: cómo cambiar el aceite». Sin él, solo dice «marco».</li><li><code>width</code> y <code>height</code>: el tamaño de la ventana (con CSS se puede hacer adaptable).</li><li><code>loading=&quot;lazy&quot;</code>: como en las imágenes, no se carga hasta que te acercas. Un iframe pesa mucho: es casi una página entera.</li><li><code>allowfullscreen</code>: permite poner el vídeo a pantalla completa.</li></ul></details><aside class="pc-aviso pc-info"><strong>youtube-nocookie.com</strong><p>YouTube tiene un dominio «sin cookies» para incrustar: no guarda datos de la visitante hasta que pulsa reproducir. Mejor para la privacidad.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué atributo necesita un <code>&lt;iframe&gt;</code> para que un lector de pantalla sepa qué contiene?</p><ul class="pc-opciones"><li><code>title</code></li><li><code>alt</code></li><li><code>name</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>title</code></p></details></div></section><section class="pc-paso"><h2>Confiar, pero no demasiado</h2><p>Lo que hay dentro de un iframe es <strong>de otra web</strong>. El atributo <code>sandbox</code> lo encierra: sin valor, el contenido no puede ejecutar programas, enviar formularios ni abrir ventanas. Puedes devolverle permisos uno a uno: <code>sandbox=&quot;allow-scripts&quot;</code>. ¡La vista previa de Moonix es justo eso: un iframe con <code>sandbox</code>!</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Este marco muestra una página escrita aquí mismo con &lt;code&gt;srcdoc&lt;/code&gt;:&lt;/p&gt;
+&lt;iframe
+  title=&quot;Ejemplo de página incrustada&quot;
+  srcdoc=&quot;&lt;h1&gt;Hola desde dentro&lt;/h1&gt;&lt;p&gt;Soy otra página.&lt;/p&gt;&quot;
+  sandbox
+  width=&quot;300&quot; height=&quot;150&quot;&gt;
+&lt;/iframe&gt;</code></pre><p>Y al revés: muchas webs (bancos, redes sociales) <strong>prohíben</strong> que las metan en un iframe, para que nadie pueda disfrazarlas. Si ves un marco vacío o con un error, no es tu código: es que esa web no se deja incrustar.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-incrustar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-img-adaptables/"><small>Lección anterior</small>Imágenes adaptables</a><a class="pc-sig" href="../html-zonas/"><small>Lección siguiente</small>Las zonas de una página</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

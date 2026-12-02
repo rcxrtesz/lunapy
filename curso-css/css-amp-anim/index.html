@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Animaciones avanzadas en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Listas que aparecen elemento a elemento, texto que se escribe solo, animaciones que se pausan al pasar el ratón. Todo con @keyframes… y unos cuantos detalles que casi nadie conoce. Escribir animaciones de varios pasos con porcentajes · Entender animation-fill-mode (por qué «salta» al acabar)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-amp-anim/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-amp-anim/" />
+  <meta property="og:title" content="Animaciones avanzadas en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Listas que aparecen elemento a elemento, texto que se escribe solo, animaciones que se pausan al pasar el ratón. Todo con @keyframes… y unos cuantos detalles que casi nadie conoce. Escribir animaciones de varios pasos con porcentajes · Entender animation-fill-mode (por qué «salta» al acabar)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Animaciones avanzadas"}]},{"@type":"LearningResource","name":"Animaciones avanzadas en CSS","description":"Listas que aparecen elemento a elemento, texto que se escribe solo, animaciones que se pausan al pasar el ratón. Todo con @keyframes… y unos cuantos detalles que casi nadie conoce. Escribir animaciones de varios pasos con porcentajes · Entender animation-fill-mode (por qué «salta» al acabar)","url":"https://moonix.lunadev.es/curso-css/css-amp-anim/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT45M","teaches":["Escribir animaciones de varios pasos con porcentajes","Entender animation-fill-mode (por qué «salta» al acabar)","Escalonar con una variable por elemento y calc()","Animar a saltos con steps()","Pausar con animation-play-state"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-amp-anim">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Animaciones avanzadas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A1 · Scroll y animaciones avanzadas</p>
+        <h1>Animaciones avanzadas en CSS</h1>
+        <p class="pc-entradilla">Listas que aparecen elemento a elemento, texto que se escribe solo, animaciones que se pausan al pasar el ratón. Todo con @keyframes… y unos cuantos detalles que casi nadie conoce.</p>
+        <p class="pc-meta">A1.3 · 45 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir animaciones de varios pasos con porcentajes</li><li>Entender <code>animation-fill-mode</code> (por qué «salta» al acabar)</li><li>Escalonar con una variable por elemento y <code>calc()</code></li><li>Animar a saltos con <code>steps()</code></li><li>Pausar con <code>animation-play-state</code></li></ul></section>
+      <section class="pc-paso"><h2>Pasos y relleno</h2><p>Entre <code>0%</code> y <code>100%</code> puedes poner los pasos que quieras. Y un detalle que confunde mucho: <strong>antes</strong> de empezar (durante el retraso) y <strong>después</strong> de acabar, el elemento vuelve a su estilo normal, como si no hubiera animación. Por eso «salta». <code>animation-fill-mode</code> lo cambia: <code>backwards</code> aplica el primer paso durante el retraso, <code>forwards</code> mantiene el último al acabar y <code>both</code> hace las dos cosas.</p><pre class="pc-codigo"><code class="language-css">@keyframes entrar {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  70% {
+    transform: translateY(-4px); /* se pasa un poco… */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);   /* …y vuelve: rebote */
+  }
+}
+
+.lista li {
+  animation: entrar 0.6s ease-out both;
+  animation-delay: calc(var(--i) * 150ms);
+}</code></pre><p>Cada <code>li</code> del HTML lleva su número en una variable (<code>style=&quot;--i: 2&quot;</code>), y el retraso se calcula: 0ms, 150ms, 300ms, 450ms. Es el <strong>efecto escalonado</strong>. Quita <code>both</code> y vuelve a ejecutar: los elementos se ven un instante antes de su animación, porque durante el retraso no se aplica el <code>0%</code>.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una animación lleva la opacidad de 1 a 0 y, al terminar, el elemento vuelve a aparecer. ¿Qué falta?</p><ul class="pc-opciones"><li><code>animation-fill-mode: forwards</code> (o <code>both</code>)</li><li><code>animation-iteration-count: 1</code></li><li><code>opacity: 0</code> en <code>@keyframes</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>animation-fill-mode: forwards</code> (o <code>both</code>)</p></details></div></section><section class="pc-paso"><h2>A saltos: steps()</h2><p>Las curvas normales (<code>ease</code>, <code>linear</code>) son continuas. <code>steps(n)</code> divide la animación en <strong>n saltos</strong>. Con la unidad <code>ch</code> (el ancho de un carácter en fuentes monoespaciadas) se hace el efecto <strong>máquina de escribir</strong>: el ancho crece de carácter en carácter. Dos animaciones a la vez, separadas por comas: una escribe y otra hace parpadear el cursor (un borde derecho).</p><pre class="pc-codigo"><code class="language-css">@keyframes escribir {
+  from { width: 0; }
+  to { width: 12ch; }
+}
+
+@keyframes cursor {
+  50% { border-color: transparent; }
+}
+
+.maquina {
+  width: 12ch;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: ui-monospace, monospace;
+  border-right: 3px solid #7c3aed;
+  animation:
+    escribir 2s steps(12) both,
+    cursor 0.8s step-end infinite;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">«Hola, Moonix» tiene 12 caracteres. ¿Cuántos saltos debe dar <code>steps()</code> para aparecer letra a letra? (solo el número)</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 12</p><p>Un salto por carácter.</p></details></div></section><section class="pc-paso"><h2>Pausar y combinar</h2><p><code>animation-play-state: paused</code> congela una animación donde esté; con <code>:hover</code> se hace «pasa el ratón para parar». Y recuerda: si una animación cambia <code>transform</code>, cualquier otro <code>transform</code> del elemento (por ejemplo en <code>:hover</code>) queda <strong>sustituido</strong> mientras dura. Para combinar, usa propiedades separadas: <code>translate</code>, <code>scale</code> y <code>rotate</code> existen por su cuenta y no se pisan.</p><pre class="pc-codigo"><code class="language-css">@keyframes orbitar {
+  to { rotate: 360deg; }
+}
+
+.planeta {
+  display: inline-block;
+  font-size: 3rem;
+  animation: orbitar 4s linear infinite;
+  transition: scale 0.2s;
+}
+
+.planeta:hover {
+  animation-play-state: paused;
+  scale: 1.3; /* no se pisa con rotate */
+}</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-amp-anim">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-amp-snap/"><small>Lección anterior</small>Carruseles con scroll-snap</a><a class="pc-sig" href="../css-amp-scroll-anim/"><small>Lección siguiente</small>Animaciones ligadas al desplazamiento</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

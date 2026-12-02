@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Fuentes y texto en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="La mayor parte de una web es texto. Una buena tipografía hace que se lea sin esfuerzo; una mala, que se abandone. Elegir pila de fuentes y peso · Ajustar el interlineado (line-height) y el espaciado" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-tipografia/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-tipografia/" />
+  <meta property="og:title" content="Fuentes y texto en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="La mayor parte de una web es texto. Una buena tipografía hace que se lea sin esfuerzo; una mala, que se abandone. Elegir pila de fuentes y peso · Ajustar el interlineado (line-height) y el espaciado" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Fuentes y texto"}]},{"@type":"LearningResource","name":"Fuentes y texto en CSS","description":"La mayor parte de una web es texto. Una buena tipografía hace que se lea sin esfuerzo; una mala, que se abandone. Elegir pila de fuentes y peso · Ajustar el interlineado (line-height) y el espaciado","url":"https://moonix.lunadev.es/curso-css/css-tipografia/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Elegir pila de fuentes y peso","Ajustar el interlineado (line-height) y el espaciado","Transformar y decorar texto","Saber cómo se usan fuentes web"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-tipografia">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Fuentes y texto</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Texto</p>
+        <h1>Fuentes y texto en CSS</h1>
+        <p class="pc-entradilla">La mayor parte de una web es texto. Una buena tipografía hace que se lea sin esfuerzo; una mala, que se abandone.</p>
+        <p class="pc-meta">5.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Elegir pila de fuentes y peso</li><li>Ajustar el interlineado (<code>line-height</code>) y el espaciado</li><li>Transformar y decorar texto</li><li>Saber cómo se usan fuentes web</li></ul></section>
+      <section class="pc-paso"><h2>Fuente, peso y estilo</h2><p>Ya conoces <code>font-family</code> y <code>font-size</code>. <code>font-weight</code> es el grosor: <code>normal</code> (400), <code>bold</code> (700) o números de 100 a 900. <code>font-style: italic</code> pone cursiva.</p><pre class="pc-codigo"><code class="language-css">body {
+  font-family: system-ui, sans-serif;
+}
+
+h1 {
+  font-weight: 800;
+}
+
+.intro {
+  font-style: italic;
+  font-weight: 300;
+}</code></pre><details class="pc-mas"><summary>Fuentes web</summary><ul><li>Con <code>@font-face</code> (o servicios como Google Fonts) la página descarga una fuente que el ordenador no tiene.</li><li>Tiene un coste: más descarga y, si el servicio es externo, la web avisa a ese servicio de cada visita. Por eso Moonix guarda sus fuentes en su propio servidor.</li><li>Siempre con una genérica de respaldo al final de la lista.</li></ul></details></section><section class="pc-paso"><h2>Texto cómodo de leer</h2><p><code>line-height</code> es el interlineado: para texto corrido, entre <code>1.4</code> y <code>1.7</code> (sin unidad: se multiplica por el tamaño de letra). <code>letter-spacing</code> separa las letras, <code>text-transform: uppercase</code> pasa a mayúsculas y <code>text-decoration</code> añade o quita subrayados.</p><pre class="pc-codigo"><code class="language-css">p {
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+h1 {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}</code></pre><aside class="pc-aviso pc-tip"><strong>La unidad <code>ch</code></strong><p><code>ch</code> es el ancho de un carácter «0». <code>max-width: 60ch</code> limita las líneas a unos 60 caracteres: la medida cómoda que viste en 4.2.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Un párrafo de <code>20px</code> con <code>line-height: 1.5</code>. ¿Cuántos píxeles mide cada línea? (solo el número)</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 30</p><p>Sin unidad, se multiplica por el tamaño de letra: 1,5 × 20 = 30.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-tipografia">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-overflow/"><small>Lección anterior</small>Desbordamiento</a><a class="pc-sig" href="../css-listas-enlaces/"><small>Lección siguiente</small>Listas y enlaces</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

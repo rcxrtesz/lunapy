@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Expresiones booleanas en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 5: antes de que tus programas tomen decisiones, necesitan saber hacer preguntas de sí o no. Reconocer el tipo bool y sus dos valores: True y False · Comparar valores con ==, !=, &lt;, &gt;, &lt;= y &gt;=" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/booleanas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/booleanas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/booleanas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/booleanas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/booleanas/" />
+  <meta property="og:title" content="Expresiones booleanas en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 5: antes de que tus programas tomen decisiones, necesitan saber hacer preguntas de sí o no. Reconocer el tipo bool y sus dos valores: True y False · Comparar valores con ==, !=, &lt;, &gt;, &lt;= y &gt;=" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Expresiones booleanas"}]},{"@type":"LearningResource","name":"Expresiones booleanas en Python","description":"Empiezas el Módulo 5: antes de que tus programas tomen decisiones, necesitan saber hacer preguntas de sí o no. Reconocer el tipo bool y sus dos valores: True y False · Comparar valores con ==, !=, <, >, <= y >=","url":"https://moonix.lunadev.es/curso-python/booleanas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Reconocer el tipo bool y sus dos valores: True y False","Comparar valores con ==, !=, <, >, <= y >=","Distinguir = (asignar) de == (comparar)","Combinar condiciones con and, or y not","Escribir funciones que devuelven True o False"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/booleanas/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/booleanas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Expresiones booleanas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Condicionales, lógica booleana y recursión</p>
+        <h1>Expresiones booleanas en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 5: antes de que tus programas tomen decisiones, necesitan saber hacer preguntas de sí o no.</p>
+        <p class="pc-meta">5.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Reconocer el tipo bool y sus dos valores: True y False</li><li>Comparar valores con ==, !=, &lt;, &gt;, &lt;= y &gt;=</li><li>Distinguir = (asignar) de == (comparar)</li><li>Combinar condiciones con and, or y not</li><li>Escribir funciones que devuelven True o False</li></ul></section>
+      <section class="pc-paso"><h2>Verdadero o falso</h2><p>Una <strong>expresión booleana</strong> es una pregunta de sí o no. Su resultado es uno de dos valores: <code>True</code> (verdadero) o <code>False</code> (falso). Su tipo se llama <code>bool</code>.</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">5</span> &gt; <span class="nm">3</span>)
+print(<span class="nm">2</span> == <span class="nm">7</span>)
+print(type(<span class="kw">True</span>))
+mayor_de_edad = <span class="nm">20</span> &gt;= <span class="nm">18</span>
+print(mayor_de_edad)</code></pre><aside class="pc-aviso pc-info"><strong>Con mayúscula</strong><p><code>True</code> y <code>False</code> se escriben con la primera letra en mayúscula y sin comillas. <code>true</code> daría un NameError y <code>&quot;True&quot;</code> sería un texto.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">edad = <span class="nm">15</span>
+print(edad &gt;= <span class="nm">18</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> False</p><p>15 no es mayor o igual que 18: la comparación vale False.</p></details></div></section><section class="pc-paso"><h2>Operadores de comparación</h2><dl class="pc-cinco"><div><dt>==</dt><dd>Igual a: <code>3 == 3</code> → True</dd></div><div><dt>!=</dt><dd>Distinto de: <code>3 != 4</code> → True</dd></div><div><dt>&lt; y &gt;</dt><dd>Menor que y mayor que</dd></div><div><dt>&lt;= y &gt;=</dt><dd>Menor o igual y mayor o igual</dd></div></dl><aside class="pc-aviso pc-warn"><strong>= no es ==</strong><p><code>x = 5</code> <strong>guarda</strong> 5 en x. <code>x == 5</code> <strong>pregunta</strong> si x vale 5. Confundirlos es el error más típico de este módulo.</p></aside><p>También se comparan textos: <code>==</code> exige que sean idénticos (mayúsculas incluidas), y <code>&lt;</code> compara por orden alfabético.</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;hola&quot;</span> == <span class="st">&quot;Hola&quot;</span>)
+print(<span class="st">&quot;ana&quot;</span> &lt; <span class="st">&quot;luis&quot;</span>)
+print(<span class="nm">1</span> &lt; <span class="nm">5</span> &lt; <span class="nm">10</span>)   <span class="cm"># se pueden encadenar</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">clave = <span class="st">&quot;Luna&quot;</span>
+print(clave == <span class="st">&quot;luna&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> False</p><p>Para Python, &quot;Luna&quot; y &quot;luna&quot; son textos distintos: la L mayúscula cuenta.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">nota = <span class="nm">7</span>
+print(<span class="nm">5</span> &lt;= nota &lt; <span class="nm">9</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> True</p><p>7 está entre 5 (incluido) y 9 (excluido): la comparación encadenada es verdadera.</p></details></div></section><section class="pc-paso"><h2>and, or y not</h2><p>Las condiciones se combinan con tres <strong>operadores lógicos</strong>:</p><dl class="pc-cinco"><div><dt>and</dt><dd>True solo si las <strong>dos</strong> partes son True: <code>tiene_entrada and edad &gt;= 18</code>.</dd></div><div><dt>or</dt><dd>True si <strong>al menos una</strong> parte es True: <code>es_socia or es_estudiante</code>.</dd></div><div><dt>not</dt><dd>Le da la vuelta: <code>not lloviendo</code>.</dd></div></dl><pre class="pc-codigo"><code class="language-python">edad = <span class="nm">20</span>
+tiene_entrada = <span class="kw">False</span>
+print(edad &gt;= <span class="nm">18</span> <span class="kw">and</span> tiene_entrada)
+print(edad &gt;= <span class="nm">18</span> <span class="kw">or</span> tiene_entrada)
+print(<span class="kw">not</span> tiene_entrada)</code></pre><aside class="pc-aviso pc-tip"><strong>Orden de prioridad</strong><p>Primero las comparaciones, después <code>not</code>, luego <code>and</code> y por último <code>or</code>. Si una condición mezcla <code>and</code> y <code>or</code>, añade paréntesis: se lee mejor y evitas sorpresas.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">15</span>
+print(x &gt; <span class="nm">10</span> <span class="kw">and</span> x &lt; <span class="nm">12</span>)</code></pre><ul class="pc-opciones"><li>False</li><li>True</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> False</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Queremos saber si <code>dia</code> es &quot;sábado&quot; o &quot;domingo&quot;. ¿Qué expresión es correcta?</p><ul class="pc-opciones"><li>dia == &quot;sábado&quot; or dia == &quot;domingo&quot;</li><li>dia == &quot;sábado&quot; or &quot;domingo&quot;</li><li>dia == &quot;sábado&quot; and dia == &quot;domingo&quot;</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> dia == &quot;sábado&quot; or dia == &quot;domingo&quot;</p></details></div></section><section class="pc-paso"><h2>Preguntas con %</h2><p>En la lección 2.2 usaste <code>%</code> para obtener restos. Combinado con <code>==</code> responde preguntas muy útiles:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">14</span>
+print(n % <span class="nm">2</span> == <span class="nm">0</span>)    <span class="cm"># ¿es par?</span>
+print(n % <span class="nm">7</span> == <span class="nm">0</span>)    <span class="cm"># ¿es múltiplo de 7?</span>
+print(n % <span class="nm">10</span> == <span class="nm">4</span>)   <span class="cm"># ¿termina en 4?</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">9</span>
+print(n % <span class="nm">2</span> == <span class="nm">0</span> <span class="kw">or</span> n % <span class="nm">3</span> == <span class="nm">0</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> True</p><p>9 no es par (False), pero sí es múltiplo de 3 (True). Con <code>or</code> basta una: True.</p></details></div></section><section class="pc-paso"><h2>Funciones que responden sí o no</h2><p>Una función puede <strong>devolver</strong> un booleano. Su nombre suele empezar por <code>es_</code> o <code>tiene_</code>, para que la llamada se lea como una pregunta:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> es_par(n):
+    <span class="kw">return</span> n % <span class="nm">2</span> == <span class="nm">0</span>
+
+<span class="kw">def</span> puede_votar(edad, nacionalidad):
+    <span class="kw">return</span> edad &gt;= <span class="nm">18</span> <span class="kw">and</span> nacionalidad == <span class="st">&quot;española&quot;</span>
+
+print(es_par(<span class="nm">10</span>), es_par(<span class="nm">7</span>))
+print(puede_votar(<span class="nm">20</span>, <span class="st">&quot;española&quot;</span>))</code></pre><aside class="pc-aviso pc-tip"><strong>Devuelve la comparación directamente</strong><p>La comparación <strong>ya es</strong> True o False: <code>return n % 2 == 0</code> basta. No hace falta ningún paso extra.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> es_positivo(x):
+    <span class="kw">return</span> x &gt; <span class="nm">0</span>
+
+print(es_positivo(-<span class="nm">3</span>), es_positivo(<span class="nm">8</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> False True</p><p>-3 &gt; 0 es False y 8 &gt; 0 es True.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/booleanas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../refactorizar/"><small>Lección anterior</small>Refactorización</a><a class="pc-sig" href="../condicionales/"><small>Lección siguiente</small>if, elif y else</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

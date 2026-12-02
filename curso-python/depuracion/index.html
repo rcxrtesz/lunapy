@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Estrategias de depuración en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Último módulo: llevas todo el curso corrigiendo errores. Hoy los ordenas en un método que podrás usar con cualquier programa. Identificar si un error es de sintaxis, de ejecución o de lógica, y qué hacer en cada caso · Leer un traceback con varias llamadas hasta la línea culpable" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/depuracion/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/depuracion/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/depuracion/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/depuracion/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/depuracion/" />
+  <meta property="og:title" content="Estrategias de depuración en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Último módulo: llevas todo el curso corrigiendo errores. Hoy los ordenas en un método que podrás usar con cualquier programa. Identificar si un error es de sintaxis, de ejecución o de lógica, y qué hacer en cada caso · Leer un traceback con varias llamadas hasta la línea culpable" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Estrategias de depuración"}]},{"@type":"LearningResource","name":"Estrategias de depuración en Python","description":"Último módulo: llevas todo el curso corrigiendo errores. Hoy los ordenas en un método que podrás usar con cualquier programa. Identificar si un error es de sintaxis, de ejecución o de lógica, y qué hacer en cada caso · Leer un traceback con varias llamadas hasta la línea culpable","url":"https://moonix.lunadev.es/curso-python/depuracion/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Identificar si un error es de sintaxis, de ejecución o de lógica, y qué hacer en cada caso","Leer un traceback con varias llamadas hasta la línea culpable","Depurar con método: observar, formular una hipótesis y comprobarla","Comprobar funciones automáticamente con assert","Probar los casos límite"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/depuracion/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/depuracion">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Estrategias de depuración</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 13 · Depuración, buenas prácticas y proyectos</p>
+        <h1>Estrategias de depuración en Python</h1>
+        <p class="pc-entradilla">Último módulo: llevas todo el curso corrigiendo errores. Hoy los ordenas en un método que podrás usar con cualquier programa.</p>
+        <p class="pc-meta">13.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Identificar si un error es de sintaxis, de ejecución o de lógica, y qué hacer en cada caso</li><li>Leer un traceback con varias llamadas hasta la línea culpable</li><li>Depurar con método: observar, formular una hipótesis y comprobarla</li><li>Comprobar funciones automáticamente con assert</li><li>Probar los casos límite</li></ul></section>
+      <section class="pc-paso"><h2>Tres familias de errores</h2><dl class="pc-cinco"><div><dt>Sintaxis</dt><dd>Python no entiende cómo está escrito y no empieza a ejecutar. Mira la línea indicada… y la anterior (paréntesis o comillas sin cerrar).</dd></div><div><dt>Ejecución</dt><dd>El programa se detiene a mitad (NameError, TypeError, IndexError…). Lee el tipo, el mensaje y la línea.</dd></div><div><dt>Lógica</dt><dd>No hay mensaje de error, pero el resultado es incorrecto. Es la más difícil: hay que investigar.</dd></div></dl></section><section class="pc-paso"><h2>Leer un error con varias llamadas</h2><p>Cuando el error ocurre dentro de una función llamada desde otra, Python muestra la <strong>cadena de llamadas</strong> (el *traceback*). La pista más importante está <strong>al final</strong>: el tipo de error y la línea donde ocurrió.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> media(notas):
+    <span class="kw">return</span> sum(notas) / len(notas)
+
+<span class="kw">def</span> informe(alumna, notas):
+    <span class="kw">return</span> f<span class="st">&quot;{alumna}: {media(notas):.2f}&quot;</span>
+
+print(informe(<span class="st">&quot;Ana&quot;</span>, [<span class="nm">7</span>, <span class="nm">8</span>]))
+print(informe(<span class="st">&quot;Leo&quot;</span>, []))</code></pre><aside class="pc-aviso pc-tip"><strong>De abajo arriba</strong><p>El error salta en media (dividir entre cero), pero la causa está en quien la llamó con una lista vacía. Lee primero dónde ocurre y después pregúntate de dónde vienen esos datos.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En ese ejemplo, ¿cuál es la mejor corrección?</p><ul class="pc-opciones"><li>Que media compruebe si la lista está vacía y lo resuelva (por ejemplo, devolviendo None)</li><li>Borrar la línea de Leo</li><li>Cambiar / por //</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Que media compruebe si la lista está vacía y lo resuelva (por ejemplo, devolviendo None)</p></details></div></section><section class="pc-paso"><h2>Depurar con método</h2><p>Con los errores de lógica, cambiar cosas al azar casi nunca funciona. Funciona pensar como una científica:</p><dl class="pc-cinco"><div><dt>1 · Observa</dt><dd>¿Qué sale y qué debería salir? Busca el caso más pequeño que falla.</dd></div><div><dt>2 · Hipótesis</dt><dd>«Creo que el total se reinicia en cada vuelta».</dd></div><div><dt>3 · Experimento</dt><dd>Un print de un valor intermedio, el visor paso a paso o un assert.</dd></div><div><dt>4 · Conclusión</dt><dd>Si la hipótesis era cierta, corrige; si no, formula otra.</dd></div></dl><aside class="pc-aviso pc-info"><strong>El patito de goma</strong><p>Explicar el código línea a línea en voz alta (a alguien, o a un patito de goma) obliga a fijarse en lo que realmente hace, no en lo que crees que hace. Sorprende lo a menudo que el error aparece a mitad de la explicación.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una función de 30 líneas da un resultado incorrecto. ¿Qué haces primero?</p><ul class="pc-opciones"><li>Buscar el ejemplo más pequeño que falla y mostrar valores intermedios</li><li>Reescribirla entera de otra forma</li><li>Cambiar líneas hasta que salga bien</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Buscar el ejemplo más pequeño que falla y mostrar valores intermedios</p></details></div></section><section class="pc-paso"><h2>Comprobar con assert</h2><p><code>assert condición</code> no hace nada si la condición es verdadera, y detiene el programa con un <strong>AssertionError</strong> si es falsa. Es perfecto para escribir <strong>pruebas</strong> de tus funciones que se ejecutan solas:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> es_par(n):
+    <span class="kw">return</span> n % <span class="nm">2</span> == <span class="nm">0</span>
+
+assert es_par(<span class="nm">4</span>)
+assert <span class="kw">not</span> es_par(<span class="nm">7</span>)
+assert es_par(<span class="nm">0</span>)
+print(<span class="st">&quot;Todas las pruebas pasan&quot;</span>)</code></pre><p>Si una prueba falla, sabes enseguida qué caso no funciona. Añade un mensaje para que sea aún más claro:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> doble(x):
+    <span class="kw">return</span> x * <span class="nm">3</span>        <span class="cm"># error de lógica</span>
+
+assert doble(<span class="nm">2</span>) == <span class="nm">4</span>, <span class="st">&quot;doble(2) debería ser 4&quot;</span>
+print(<span class="st">&quot;ok&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(a, b):
+    <span class="kw">return</span> a * b
+
+assert area(<span class="nm">2</span>, <span class="nm">3</span>) == <span class="nm">6</span>
+assert area(<span class="nm">0</span>, <span class="nm">5</span>) == <span class="nm">0</span>
+print(<span class="st">&quot;Pruebas superadas&quot;</span>)</code></pre><ul class="pc-opciones"><li>Muestra «Pruebas superadas»</li><li>AssertionError</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Muestra «Pruebas superadas»</p></details></div></section><section class="pc-paso"><h2>Los casos límite</h2><p>Muchos errores solo aparecen con datos «raros». Antes de dar una función por buena, pruébala con:</p><dl class="pc-cinco"><div><dt>Vacío</dt><dd>Lista vacía, texto vacío, diccionario vacío.</dd></div><div><dt>Uno solo</dt><dd>Una lista de un elemento.</dd></div><div><dt>Cero y negativos</dt><dd>0, −1, números muy grandes.</dd></div><div><dt>Justo en el límite</dt><dd>Si la regla es «≥ 5», prueba con 5 y con 4.99.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Pruebas <code>aprobados(notas)</code>, que cuenta las notas de 5 o más. ¿Qué lista detecta mejor un <code>&gt;</code> donde debía ir <code>&gt;=</code>?</p><ul class="pc-opciones"><li>[5]</li><li>[9, 8]</li><li>[2, 3]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [5]</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/depuracion">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../herencia/"><small>Lección anterior</small>Herencia</a><a class="pc-sig" href="../estilo/"><small>Lección siguiente</small>Estilo y buenas prácticas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

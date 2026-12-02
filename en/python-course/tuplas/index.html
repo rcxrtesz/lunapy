@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tuples in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;ve already used tuples without knowing it: when returning two values and when going through items(). Today you give them a name and learn their tricks. Create tuples and explain how they differ from lists · Unpack a tuple into several variables (and swap two values)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/tuplas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/tuplas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/tuplas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/tuplas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/tuplas/" />
+  <meta property="og:title" content="Tuples in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;ve already used tuples without knowing it: when returning two values and when going through items(). Today you give them a name and learn their tricks. Create tuples and explain how they differ from lists · Unpack a tuple into several variables (and swap two values)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Tuples"}]},{"@type":"LearningResource","name":"Tuples in Python","description":"You've already used tuples without knowing it: when returning two values and when going through items(). Today you give them a name and learn their tricks. Create tuples and explain how they differ from lists · Unpack a tuple into several variables (and swap two values)","url":"https://moonix.lunadev.es/en/python-course/tuplas/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Create tuples and explain how they differ from lists","Unpack a tuple into several variables (and swap two values)","Recognise the tuples in return a, b and in d.items()","Pair up two lists with zip","Sort a list of tuples by whichever item you want"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/tuplas/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/tuplas">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Tuples</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 10 · Dictionaries and tuples</p>
+        <h1>Tuples in Python</h1>
+        <p class="pc-entradilla">You&#x27;ve already used tuples without knowing it: when returning two values and when going through items(). Today you give them a name and learn their tricks.</p>
+        <p class="pc-meta">10.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Create tuples and explain how they differ from lists</li><li>Unpack a tuple into several variables (and swap two values)</li><li>Recognise the tuples in return a, b and in d.items()</li><li>Pair up two lists with zip</li><li>Sort a list of tuples by whichever item you want</li></ul></section>
+      <section class="pc-paso"><h2>A list that doesn&#x27;t change</h2><p>A <strong>tuple</strong> is a sequence like a list, but <strong>immutable</strong>: once created, it can&#x27;t be changed. It&#x27;s written with round brackets (or just with commas).</p><pre class="pc-codigo"><code class="language-python">point = (<span class="nm">3</span>, <span class="nm">4</span>)
+date = <span class="nm">29</span>, <span class="nm">10</span>, <span class="nm">2026</span>   <span class="cm"># the brackets are optional</span>
+print(point[<span class="nm">0</span>], date[-<span class="nm">1</span>], len(date))
+print(type(date))
+single = (<span class="nm">5</span>,)          <span class="cm"># with one item, the comma is needed</span>
+print(type(single))</code></pre><dl class="pc-cinco"><div><dt>List</dt><dd>For collections that grow or change: the shopping basket.</dd></div><div><dt>Tuple</dt><dd>For data that goes <strong>together</strong> and doesn&#x27;t change: some coordinates, a date, a name with its mark.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python">colour = (<span class="nm">255</span>, <span class="nm">128</span>, <span class="nm">0</span>)
+colour[<span class="nm">0</span>] = <span class="nm">200</span></code></pre><ul class="pc-opciones"><li>TypeError: tuples can&#x27;t be changed</li><li>colour becomes (200, 128, 0)</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> TypeError: tuples can&#x27;t be changed</p></details></div></section><section class="pc-paso"><h2>Unpacking</h2><p>You can share out the items of a tuple between several variables in a single line. That&#x27;s how <code>return a, b</code> and <code>x, y = function()</code> from Module 6 worked.</p><pre class="pc-codigo"><code class="language-python">point = (<span class="nm">3</span>, <span class="nm">4</span>)
+x, y = point
+print(x, y)
+
+a, b = <span class="nm">1</span>, <span class="nm">2</span>
+a, b = b, a          <span class="cm"># swap in one line</span>
+print(a, b)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">x, y, z = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>
+x, y, z = z, x, y
+print(x, y, z)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3 1 2</p><p>The right-hand side is evaluated first (3, 1, 2) and then shared out: x = 3, y = 1, z = 2.</p></details></div></section><section class="pc-paso"><h2>Tuples everywhere</h2><p><code>d.items()</code> gives (key, value) tuples, and <code>enumerate</code> gives (position, item) tuples. That&#x27;s why you can unpack them in the for:</p><pre class="pc-codigo"><code class="language-python">marks = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">8</span>, <span class="st">&quot;Luis&quot;</span>: <span class="nm">6</span>}
+print(list(marks.items()))
+<span class="kw">for</span> name, mark <span class="kw">in</span> marks.items():
+    print(name, mark)</code></pre><p>Tuples can be dictionary <strong>keys</strong> (lists can&#x27;t, because they change):</p><pre class="pc-codigo"><code class="language-python">cities = {(<span class="nm">40.4</span>, -<span class="nm">3.7</span>): <span class="st">&quot;Madrid&quot;</span>, (<span class="nm">41.4</span>, <span class="nm">2.2</span>): <span class="st">&quot;Barcelona&quot;</span>}
+print(cities[(<span class="nm">40.4</span>, -<span class="nm">3.7</span>)])</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">d = {<span class="st">&quot;a&quot;</span>: <span class="nm">1</span>, <span class="st">&quot;b&quot;</span>: <span class="nm">2</span>}
+print(list(d.items())[<span class="nm">1</span>])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> (&#x27;b&#x27;, 2)</p><p>items() gives the (key, value) pairs in order; the one at position 1 is (&quot;b&quot;, 2).</p></details></div></section><section class="pc-paso"><h2>Pairing up with zip</h2><p><code>zip</code> pairs up two (or more) lists item by item and gives tuples. It stops when the shortest one runs out.</p><pre class="pc-codigo"><code class="language-python">names = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;Eva&quot;</span>]
+marks = [<span class="nm">8</span>, <span class="nm">6.5</span>, <span class="nm">9</span>]
+<span class="kw">for</span> name, mark <span class="kw">in</span> zip(names, marks):
+    print(f<span class="st">&quot;{name}: {mark}&quot;</span>)
+
+print(dict(zip(names, marks)))   <span class="cm"># a dictionary in one line</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(list(zip([<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>], <span class="st">&quot;ab&quot;</span>)))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [(1, &#x27;a&#x27;), (2, &#x27;b&#x27;)]</p><p>zip stops at the shortest: &quot;ab&quot; has two characters.</p></details></div></section><section class="pc-paso"><h2>Sorting tuples</h2><p>A list of tuples is sorted by the <strong>first</strong> item (and, if they tie, by the second…). To sort by another item, pass <code>sorted</code> a <strong>key function</strong> that says what to look at:</p><pre class="pc-codigo"><code class="language-python">students = [(<span class="st">&quot;Eva&quot;</span>, <span class="nm">9</span>), (<span class="st">&quot;Ana&quot;</span>, <span class="nm">8</span>), (<span class="st">&quot;Luis&quot;</span>, <span class="nm">6.5</span>)]
+print(sorted(students))                 <span class="cm"># by name</span>
+
+<span class="kw">def</span> mark(pair):
+    <span class="kw">return</span> pair[<span class="nm">1</span>]
+
+print(sorted(students, key=mark))        <span class="cm"># by mark</span>
+print(sorted(students, key=mark, reverse=<span class="kw">True</span>)[<span class="nm">0</span>])  <span class="cm"># the best</span></code></pre><aside class="pc-aviso pc-info"><strong>key receives a function</strong><p>You write the function&#x27;s name <strong>without brackets</strong>: <code>key=mark</code>. sorted calls it with each item to know what to sort by. It works with max and min too: <code>max(students, key=mark)</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> second(t):
+    <span class="kw">return</span> t[<span class="nm">1</span>]
+
+print(min([(<span class="st">&quot;a&quot;</span>, <span class="nm">3</span>), (<span class="st">&quot;b&quot;</span>, <span class="nm">1</span>), (<span class="st">&quot;c&quot;</span>, <span class="nm">2</span>)], key=second))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> (&#x27;b&#x27;, 1)</p><p>min compares by the second item: the smallest is 1.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/tuplas">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../diccionarios/"><small>Previous lesson</small>Dictionaries</a><a class="pc-sig" href="../proyecto-texto/"><small>Next lesson</small>Project: text analysis</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

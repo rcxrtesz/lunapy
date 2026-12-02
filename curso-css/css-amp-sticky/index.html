@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sticky a fondo en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="position: sticky parece mágico… hasta que no funciona y no sabes por qué. Hoy entenderás exactamente cómo decide dónde pegarse, y harás agendas y tablas con cabeceras que se quedan arriba. Explicar las dos cajas que limitan a un elemento sticky · Hacer cabeceras de sección que se empujan unas a otra" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-amp-sticky/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-amp-sticky/" />
+  <meta property="og:title" content="Sticky a fondo en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="position: sticky parece mágico… hasta que no funciona y no sabes por qué. Hoy entenderás exactamente cómo decide dónde pegarse, y harás agendas y tablas con cabeceras que se quedan arriba. Explicar las dos cajas que limitan a un elemento sticky · Hacer cabeceras de sección que se empujan unas a otra" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Sticky a fondo"}]},{"@type":"LearningResource","name":"Sticky a fondo en CSS","description":"position: sticky parece mágico… hasta que no funciona y no sabes por qué. Hoy entenderás exactamente cómo decide dónde pegarse, y harás agendas y tablas con cabeceras que se quedan arriba. Explicar las dos cajas que limitan a un elemento sticky · Hacer cabeceras de sección que se empujan unas a otra","url":"https://moonix.lunadev.es/curso-css/css-amp-sticky/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT40M","teaches":["Explicar las dos cajas que limitan a un elemento sticky","Hacer cabeceras de sección que se empujan unas a otras","Fijar la cabecera de una tabla larga","Diagnosticar por qué un sticky no se pega","Compensar una cabecera fija con scroll-margin-top"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-amp-sticky">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Sticky a fondo</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A1 · Scroll y animaciones avanzadas</p>
+        <h1>Sticky a fondo en CSS</h1>
+        <p class="pc-entradilla"><code>position: sticky</code> parece mágico… hasta que no funciona y no sabes por qué. Hoy entenderás exactamente cómo decide dónde pegarse, y harás agendas y tablas con cabeceras que se quedan arriba.</p>
+        <p class="pc-meta">A1.1 · 40 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar las dos cajas que limitan a un elemento sticky</li><li>Hacer cabeceras de sección que se empujan unas a otras</li><li>Fijar la cabecera de una tabla larga</li><li>Diagnosticar por qué un sticky no se pega</li><li>Compensar una cabecera fija con <code>scroll-margin-top</code></li></ul></section>
+      <section class="pc-paso"><h2>Cómo funciona de verdad</h2><p>Un elemento <code>sticky</code> se comporta como <code>relative</code> hasta que, al desplazarte, su borde llega a la distancia que marcas (<code>top: 0</code>). Entonces se queda <strong>pegado</strong>… pero solo dentro de dos límites:</p><details class="pc-mas"><summary>Los dos límites de un sticky</summary><ul><li>1. <strong>El contenedor de desplazamiento</strong> más cercano: el antepasado con <code>overflow</code> distinto de <code>visible</code> (o la página). <code>top: 0</code> se mide desde el borde de <strong>ese</strong> contenedor.</li><li>2. <strong>Su bloque padre</strong>: el sticky nunca sale de su padre. Cuando el padre se acaba, el sticky se va con él. Por eso las cabeceras de sección «se empujan»: cada una vive en su sección.</li></ul></details><pre class="pc-codigo"><code class="language-css">.agenda {
+  height: 220px;
+  overflow-y: auto;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+}
+
+.letra {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 0.25rem 1rem;
+  background-color: #ede9fe;
+}
+
+ul {
+  margin: 0;
+}</code></pre><p>Desplázate dentro de la agenda: la «A» se queda arriba mientras dura su sección, y la «B» llega y la <strong>empuja</strong> hacia fuera. Fíjate en el <code>background-color</code>: sin fondo, la lista se vería por debajo de la letra.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué la «A» deja de estar pegada cuando llega la «B»?</p><ul class="pc-opciones"><li>Porque se acaba su sección (su padre), y un sticky no sale de su padre</li><li>Porque la «B» tiene más <code>z-index</code></li><li>Porque <code>top: 0</code> solo vale para el primero</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque se acaba su sección (su padre), y un sticky no sale de su padre</p></details></div></section><section class="pc-paso"><h2>Por qué no se pega</h2><p>Los cuatro motivos por los que un sticky «no hace nada», de más a menos frecuente:</p><details class="pc-mas"><summary>El checklist del sticky</summary><ul><li><strong>Falta <code>top</code></strong> (o <code>bottom</code>, <code>left</code>, <code>right</code>): sin distancia, no sabe dónde pegarse.</li><li><strong>Un antepasado tiene <code>overflow: hidden</code> (o <code>auto</code>)</strong>: ese pasa a ser su contenedor de desplazamiento, y si no se desplaza, el sticky nunca se mueve.</li><li><strong>El padre mide lo mismo que el sticky</strong>: no hay espacio para «viajar». Pasa mucho en Grid y Flexbox, porque los hijos se <strong>estiran</strong> (<code>align-self: stretch</code>): una barra lateral sticky dentro de una rejilla necesita <code>align-self: start</code>.</li><li><strong>Está en un elemento en línea</strong> o en una tabla antigua: dale <code>display: block</code>, o aplícalo a <code>th</code>/<code>td</code>, que sí funcionan.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una barra lateral con <code>position: sticky; top: 0</code> dentro de una rejilla de dos columnas no se pega. ¿Qué le añades?</p><ul class="pc-opciones"><li><code>align-self: start</code>, para que no se estire a toda la altura de la fila</li><li><code>z-index: 10</code></li><li><code>position: fixed</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>align-self: start</code>, para que no se estire a toda la altura de la fila</p></details></div></section><section class="pc-paso"><h2>Tablas con cabecera fija</h2><p>En una tabla larga, lo útil es que la fila de títulos se quede visible. El sticky se pone en las celdas <code>th</code> (no en <code>thead</code> ni en <code>tr</code>, que en algunos navegadores no funcionan), y el contenedor de la tabla es el que se desplaza.</p><pre class="pc-codigo"><code class="language-css">.contenedor {
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background-color: #4c1d95;
+  color: white;
+}
+
+th,
+td {
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+}</code></pre></section><section class="pc-paso"><h2>Anclas y cabeceras fijas</h2><p>Un problema clásico: tu cabecera es sticky y, al pulsar un enlace interno (<code>href=&quot;#capitulo-3&quot;</code>), el título del capítulo queda <strong>escondido debajo</strong> de la cabecera. La solución es <code>scroll-margin-top</code> en los destinos: «cuando te lleven aquí, deja este margen arriba».</p><pre class="pc-codigo"><code class="language-css">h2 {
+  scroll-margin-top: 4rem; /* lo que mide la cabecera, más un poco */
+}
+
+html {
+  scroll-behavior: smooth; /* desplazamiento suave al pulsar enlaces internos */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-amp-sticky">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-proyecto/"><small>Lección anterior</small>Proyecto final: dale estilo a tu página personal</a><a class="pc-sig" href="../css-amp-snap/"><small>Lección siguiente</small>Carruseles con scroll-snap</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

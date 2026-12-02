@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Herencia en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Un perro y un gato tienen mucho en común: son animales. La herencia te permite escribir lo común una vez y lo particular en cada clase. Crear una clase hija que hereda atributos y métodos de una clase madre · Añadir atributos propios llamando a super().__init__" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/herencia/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/herencia/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/herencia/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/herencia/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/herencia/" />
+  <meta property="og:title" content="Herencia en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Un perro y un gato tienen mucho en común: son animales. La herencia te permite escribir lo común una vez y lo particular en cada clase. Crear una clase hija que hereda atributos y métodos de una clase madre · Añadir atributos propios llamando a super().__init__" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Herencia"}]},{"@type":"LearningResource","name":"Herencia en Python","description":"Un perro y un gato tienen mucho en común: son animales. La herencia te permite escribir lo común una vez y lo particular en cada clase. Crear una clase hija que hereda atributos y métodos de una clase madre · Añadir atributos propios llamando a super().__init__","url":"https://moonix.lunadev.es/curso-python/herencia/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Crear una clase hija que hereda atributos y métodos de una clase madre","Añadir atributos propios llamando a super().__init__","Sobrescribir un método para cambiar su comportamiento","Aprovechar el polimorfismo: tratar igual a objetos de clases distintas","Comprobar el tipo de un objeto con isinstance"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/herencia/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/herencia">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Herencia</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 12 · Clases, objetos y programación orientada a objetos</p>
+        <h1>Herencia en Python</h1>
+        <p class="pc-entradilla">Un perro y un gato tienen mucho en común: son animales. La herencia te permite escribir lo común una vez y lo particular en cada clase.</p>
+        <p class="pc-meta">12.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear una clase hija que hereda atributos y métodos de una clase madre</li><li>Añadir atributos propios llamando a super().__init__</li><li>Sobrescribir un método para cambiar su comportamiento</li><li>Aprovechar el polimorfismo: tratar igual a objetos de clases distintas</li><li>Comprobar el tipo de un objeto con isinstance</li></ul></section>
+      <section class="pc-paso"><h2>Heredar de otra clase</h2><p>Con <code>class Hija(Madre):</code>, la clase hija <strong>hereda</strong> todo lo que tiene la madre: sus atributos y sus métodos. Después puede añadir los suyos.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Animal:
+    <span class="kw">def</span> __init__(self, nombre):
+        self.nombre = nombre
+
+    <span class="kw">def</span> presentarse(self):
+        <span class="kw">return</span> f<span class="st">&quot;Soy {self.nombre}&quot;</span>
+
+<span class="kw">class</span> Perro(Animal):
+    <span class="kw">def</span> ladrar(self):
+        <span class="kw">return</span> <span class="st">&quot;¡Guau!&quot;</span>
+
+toby = Perro(<span class="st">&quot;Toby&quot;</span>)
+print(toby.presentarse())   <span class="cm"># heredado de Animal</span>
+print(toby.ladrar())        <span class="cm"># propio de Perro</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Vehiculo:
+    <span class="kw">def</span> ruedas(self):
+        <span class="kw">return</span> <span class="nm">4</span>
+
+<span class="kw">class</span> Coche(Vehiculo):
+    <span class="kw">pass</span>
+
+print(Coche().ruedas())</code></pre><ul class="pc-opciones"><li>Muestra 4</li><li>AttributeError: Coche no tiene ruedas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Muestra 4</p></details></div></section><section class="pc-paso"><h2>Añadir atributos con super()</h2><p>Si la hija necesita datos propios, define su propio <code>__init__</code>. Para no repetir lo que ya hace la madre, la llama con <code>super().__init__(…)</code>:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Animal:
+    <span class="kw">def</span> __init__(self, nombre):
+        self.nombre = nombre
+
+<span class="kw">class</span> Gato(Animal):
+    <span class="kw">def</span> __init__(self, nombre, vidas=<span class="nm">7</span>):
+        super().__init__(nombre)   <span class="cm"># la madre guarda el nombre</span>
+        self.vidas = vidas         <span class="cm"># la hija añade lo suyo</span>
+
+michi = Gato(<span class="st">&quot;Michi&quot;</span>)
+print(michi.nombre, michi.vidas)</code></pre><aside class="pc-aviso pc-warn"><strong>Si olvidas super().__init__</strong><p>El __init__ de la hija sustituye al de la madre. Si no la llamas, los atributos que guardaba la madre (aquí, nombre) no existirán: AttributeError.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Persona:
+    <span class="kw">def</span> __init__(self, nombre):
+        self.nombre = nombre
+
+<span class="kw">class</span> Alumna(Persona):
+    <span class="kw">def</span> __init__(self, nombre, curso):
+        self.curso = curso
+
+print(Alumna(<span class="st">&quot;Eva&quot;</span>, <span class="nm">2</span>).nombre)</code></pre><ul class="pc-opciones"><li>AttributeError: nombre no se ha guardado</li><li>Muestra Eva</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> AttributeError: nombre no se ha guardado</p></details></div></section><section class="pc-paso"><h2>Sobrescribir métodos</h2><p>Si la hija define un método con el <strong>mismo nombre</strong> que la madre, el suyo <strong>sustituye</strong> al heredado. Así cada clase puede reaccionar a su manera:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Animal:
+    <span class="kw">def</span> __init__(self, nombre):
+        self.nombre = nombre
+
+    <span class="kw">def</span> sonido(self):
+        <span class="kw">return</span> <span class="st">&quot;...&quot;</span>
+
+    <span class="kw">def</span> hablar(self):
+        <span class="kw">return</span> f<span class="st">&quot;{self.nombre} dice {self.sonido()}&quot;</span>
+
+<span class="kw">class</span> Perro(Animal):
+    <span class="kw">def</span> sonido(self):
+        <span class="kw">return</span> <span class="st">&quot;guau&quot;</span>
+
+<span class="kw">class</span> Gato(Animal):
+    <span class="kw">def</span> sonido(self):
+        <span class="kw">return</span> <span class="st">&quot;miau&quot;</span>
+
+print(Perro(<span class="st">&quot;Toby&quot;</span>).hablar())
+print(Gato(<span class="st">&quot;Michi&quot;</span>).hablar())
+print(Animal(<span class="st">&quot;Pez&quot;</span>).hablar())</code></pre><p class="pc-pie">hablar está solo en Animal, pero llama a self.sonido(): se usa la versión de la clase del objeto.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> A:
+    <span class="kw">def</span> saludo(self):
+        <span class="kw">return</span> <span class="st">&quot;hola&quot;</span>
+
+<span class="kw">class</span> B(A):
+    <span class="kw">def</span> saludo(self):
+        <span class="kw">return</span> <span class="st">&quot;buenas&quot;</span>
+
+print(A().saludo(), B().saludo())</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> hola buenas</p><p>B sobrescribe saludo; A conserva el suyo.</p></details></div></section><section class="pc-paso"><h2>Polimorfismo e isinstance</h2><p><strong>Polimorfismo</strong>: si varias clases tienen el mismo método, puedes recorrer objetos de clases distintas y llamarlo sin preguntar de qué clase es cada uno. Cada objeto responde a su manera:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> math
+
+<span class="kw">class</span> Figura:
+    <span class="kw">def</span> area(self):
+        <span class="kw">return</span> <span class="nm">0</span>
+
+<span class="kw">class</span> Cuadrado(Figura):
+    <span class="kw">def</span> __init__(self, lado):
+        self.lado = lado
+    <span class="kw">def</span> area(self):
+        <span class="kw">return</span> self.lado ** <span class="nm">2</span>
+
+<span class="kw">class</span> Circulo(Figura):
+    <span class="kw">def</span> __init__(self, radio):
+        self.radio = radio
+    <span class="kw">def</span> area(self):
+        <span class="kw">return</span> math.pi * self.radio ** <span class="nm">2</span>
+
+figuras = [Cuadrado(<span class="nm">2</span>), Circulo(<span class="nm">1</span>), Cuadrado(<span class="nm">3</span>)]
+print(round(sum([f.area() <span class="kw">for</span> f <span class="kw">in</span> figuras]), <span class="nm">2</span>))
+print(isinstance(figuras[<span class="nm">1</span>], Circulo), isinstance(figuras[<span class="nm">1</span>], Figura))</code></pre><aside class="pc-aviso pc-info"><strong>isinstance y la herencia</strong><p><code>isinstance(obj, Clase)</code> es True si obj es de esa clase <strong>o de una hija</strong>. Un Círculo es también una Figura.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Animal:
+    <span class="kw">pass</span>
+
+<span class="kw">class</span> Perro(Animal):
+    <span class="kw">pass</span>
+
+t = Perro()
+print(isinstance(t, Perro), isinstance(t, Animal), isinstance(Animal(), Perro))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> True True False</p><p>Un Perro es un Animal, pero un Animal cualquiera no es necesariamente un Perro.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/herencia">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../metodos-clase/"><small>Lección anterior</small>Métodos</a><a class="pc-sig" href="../depuracion/"><small>Lección siguiente</small>Estrategias de depuración</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

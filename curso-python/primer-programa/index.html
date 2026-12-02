@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tu primer programa con print() en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Hoy escribes, ejecutas y depuras tus primeros programas completos: textos, comentarios, tipos y errores. Mostrar textos y números con print(), solos o combinados · Escribir comentarios útiles" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/primer-programa/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/primer-programa/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/primer-programa/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/primer-programa/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/primer-programa/" />
+  <meta property="og:title" content="Tu primer programa con print() en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Hoy escribes, ejecutas y depuras tus primeros programas completos: textos, comentarios, tipos y errores. Mostrar textos y números con print(), solos o combinados · Escribir comentarios útiles" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Tu primer programa con print()"}]},{"@type":"LearningResource","name":"Tu primer programa con print() en Python","description":"Hoy escribes, ejecutas y depuras tus primeros programas completos: textos, comentarios, tipos y errores. Mostrar textos y números con print(), solos o combinados · Escribir comentarios útiles","url":"https://moonix.lunadev.es/curso-python/primer-programa/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Mostrar textos y números con print(), solos o combinados","Escribir comentarios útiles","Reconocer los tipos int, float y str con type()","Leer un mensaje de error y corregir el programa paso a paso"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/primer-programa/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/primer-programa">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Tu primer programa con print()</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Pensamiento computacional y Python</p>
+        <h1>Tu primer programa con print() en Python</h1>
+        <p class="pc-entradilla">Hoy escribes, ejecutas y depuras tus primeros programas completos: textos, comentarios, tipos y errores.</p>
+        <p class="pc-meta">1.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Mostrar textos y números con print(), solos o combinados</li><li>Escribir comentarios útiles</li><li>Reconocer los tipos int, float y str con type()</li><li>Leer un mensaje de error y corregir el programa paso a paso</li></ul></section>
+      <section class="pc-paso"><h2>Textos entre comillas</h2><p><code>print()</code> muestra en la pantalla lo que pongas entre sus paréntesis. Si es un <strong>texto</strong>, va entre comillas: dobles <code>&quot;…&quot;</code> o simples <code>&#x27;…&#x27;</code>, las dos valen igual.</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;¡Hola, mundo!&quot;</span>)
+print(<span class="st">&#x27;Moonix también habla español: ñ, á, ü&#x27;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Comillas dentro de un texto</strong><p>Si tu texto lleva comillas dobles, rodéalo con simples, y al revés: <code>print(&#x27;Dijo &quot;hola&quot;&#x27;)</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál de estas líneas es correcta?</p><ul class="pc-opciones"><li><code>print(&quot;Me llamo Ana&quot;)</code></li><li><code>print(Me llamo Ana)</code></li><li><code>print(&quot;Me llamo Ana&#x27;)</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>print(&quot;Me llamo Ana&quot;)</code></p></details></div></section><section class="pc-paso"><h2>Mostrar varias cosas a la vez</h2><p>Puedes pasar <strong>varios valores</strong> a <code>print()</code> separándolos con comas: los muestra en la misma línea, con un espacio entre ellos. Pueden ser textos, números o cálculos.</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Tengo&quot;</span>, <span class="nm">3</span>, <span class="st">&quot;gatos&quot;</span>)
+print(<span class="st">&quot;2 + 2 =&quot;</span>, <span class="nm">2</span> + <span class="nm">2</span>)
+print()
+print(<span class="st">&quot;Después de una línea en blanco&quot;</span>)</code></pre><aside class="pc-aviso pc-info"><strong>print() vacío</strong><p>Escribe una línea en blanco: útil para separar partes de la salida.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;3 + 4&quot;</span>)</code></pre><ul class="pc-opciones"><li>3 + 4</li><li>7</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3 + 4</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice (cuidado con los espacios):</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Total:&quot;</span>, <span class="nm">5</span> * <span class="nm">4</span>, <span class="st">&quot;€&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Total: 20 €</p><p>print separa con un espacio cada valor: «Total:», el resultado 20 y «€».</p></details></div></section><section class="pc-paso"><h2>Comentarios: notas para personas</h2><p>Todo lo que va detrás de <code>#</code> es un <strong>comentario</strong>: Python lo ignora. Sirve para explicar el código a quien lo lea, incluida tú dentro de un mes.</p><pre class="pc-codigo"><code class="language-python"><span class="cm"># Programa que calcula los segundos de una hora</span>
+print(<span class="nm">60</span> * <span class="nm">60</span>)  <span class="cm"># 60 minutos de 60 segundos</span></code></pre><aside class="pc-aviso pc-tip"><strong>Buenos comentarios</strong><p>Explica <strong>por qué</strong> haces algo, no lo que ya se ve. <code># 60 minutos de 60 segundos</code> ayuda; <code># multiplico</code> no aporta nada.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;A&quot;</span>)  <span class="cm"># print(&quot;B&quot;)</span></code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> A</p><p>Todo lo que hay detrás de # se ignora, aunque esté en la misma línea.</p></details></div></section><section class="pc-paso"><h2>Tipos de valores</h2><p>Cada valor tiene un <strong>tipo</strong>. De momento te bastan tres: <code>int</code> (enteros, como 7), <code>float</code> (decimales, como 2.5) y <code>str</code> (textos, como &quot;hola&quot;). La función <code>type()</code> te dice el tipo de cualquier valor:</p><pre class="pc-codigo"><code class="language-python">print(type(<span class="nm">7</span>))
+print(type(<span class="nm">2.5</span>))
+print(type(<span class="st">&quot;hola&quot;</span>))
+print(type(<span class="st">&quot;7&quot;</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>&quot;7&quot; no es 7</strong><p>Con comillas es un texto, aunque parezca un número. Lo verás a fondo en la lección de variables.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿De qué tipo es el resultado de <code>10 / 2</code>?</p><pre class="pc-codigo"><code class="language-python">print(type(<span class="nm">10</span> / <span class="nm">2</span>))</code></pre><ul class="pc-opciones"><li><code>float</code> (decimal)</li><li><code>int</code> (entero)</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>float</code> (decimal)</p></details></div></section><section class="pc-paso"><h2>Depurar: leer los errores</h2><p>Un error en un programa (en inglés, *bug*) es algo que impide que funcione como esperas. <strong>Depurar</strong> es encontrarlo y corregirlo, como una detective: observas, formulas una hipótesis y la compruebas.</p><p class="pc-titulo-codigo">Mayúsculas</p><pre class="pc-codigo"><code class="language-python">Print(<span class="st">&quot;Hola&quot;</span>)</code></pre><p class="pc-titulo-codigo">Comillas sin cerrar</p><pre class="pc-codigo"><code class="language-python">print(&quot;Hola)</code></pre><p class="pc-titulo-codigo">Paréntesis sin cerrar</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Hola&quot;</span></code></pre><p>Cada mensaje de error te da tres pistas: el <strong>tipo</strong> de error, la <strong>línea</strong> y una <strong>explicación</strong>. Empieza siempre por la línea que indica.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre al ejecutar este programa?</p><pre class="pc-codigo"><code class="language-python">Print(<span class="st">&quot;Hola&quot;</span>)</code></pre><ul class="pc-opciones"><li>NameError: Python no conoce <code>Print</code></li><li>SyntaxError</li><li>Muestra Hola</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> NameError: Python no conoce <code>Print</code></p><p>Python distingue mayúsculas y minúsculas: la función se llama <code>print</code>, en minúsculas.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/primer-programa">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../calculadora/"><small>Lección anterior</small>Python como calculadora</a><a class="pc-sig" href="../variables/"><small>Lección siguiente</small>Variables: dar nombre a los datos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

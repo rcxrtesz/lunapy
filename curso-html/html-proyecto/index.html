@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proyecto final: tu página personal en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Ha llegado el momento de juntarlo todo. Vas a planificar y construir una página completa, como lo haría una profesional. Planificar una página antes de escribir código · Construir una página completa con todo lo aprendido" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-proyecto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-proyecto/" />
+  <meta property="og:title" content="Proyecto final: tu página personal en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Ha llegado el momento de juntarlo todo. Vas a planificar y construir una página completa, como lo haría una profesional. Planificar una página antes de escribir código · Construir una página completa con todo lo aprendido" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Proyecto final: tu página personal"}]},{"@type":"LearningResource","name":"Proyecto final: tu página personal en HTML","description":"Ha llegado el momento de juntarlo todo. Vas a planificar y construir una página completa, como lo haría una profesional. Planificar una página antes de escribir código · Construir una página completa con todo lo aprendido","url":"https://moonix.lunadev.es/curso-html/html-proyecto/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT60M","teaches":["Planificar una página antes de escribir código","Construir una página completa con todo lo aprendido","Revisarla con el método de depuración"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-proyecto">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Proyecto final: tu página personal</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Publicar, depurar y proyecto final</p>
+        <h1>Proyecto final: tu página personal en HTML</h1>
+        <p class="pc-entradilla">Ha llegado el momento de juntarlo todo. Vas a planificar y construir una página completa, como lo haría una profesional.</p>
+        <p class="pc-meta">7.3 · 60 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Planificar una página antes de escribir código</li><li>Construir una página completa con todo lo aprendido</li><li>Revisarla con el método de depuración</li></ul></section>
+      <section class="pc-paso"><h2>Primero se piensa</h2><p>Antes de escribir una sola etiqueta: ¿qué <strong>contenido</strong> va a tener la página? ¿Cómo se <strong>agrupa</strong>? ¿Qué elemento corresponde a cada cosa? Un boceto en papel con cajas ahorra mucho tiempo.</p><pre class="pc-codigo"><code class="language-html">┌ header ─────────────────────┐
+│ h1 nombre · nav (índice)    │
+├ main ───────────────────────┤
+│ section «Sobre mí»: img, p  │
+│ section «Aficiones»: ul     │
+│ section «Horario»: table    │
+│ section «Contacto»: form    │
+├ footer ─────────────────────┤
+│ © y enlace mailto           │
+└─────────────────────────────┘</code></pre><p class="pc-pie">Boceto de la página</p><aside class="pc-aviso pc-tip"><strong>Ve por partes</strong><p>Escribe el esqueleto, ejecuta, añade una sección, ejecuta… Si algo se rompe, sabrás que fue lo último que tocaste.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-proyecto">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-depurar/"><small>Lección anterior</small>Depurar HTML</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

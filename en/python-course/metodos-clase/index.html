@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Methods in Python · Python course · Moonix</title>
+  <meta name="description" content="An object doesn&#x27;t just store data: it also knows how to do things with it. Today you give your classes behaviour. Define methods: functions that belong to a class · Call a method with object.method() and understand the role of self" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/metodos-clase/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos-clase/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos-clase/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos-clase/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/metodos-clase/" />
+  <meta property="og:title" content="Methods in Python · Python course · Moonix" />
+  <meta property="og:description" content="An object doesn&#x27;t just store data: it also knows how to do things with it. Today you give your classes behaviour. Define methods: functions that belong to a class · Call a method with object.method() and understand the role of self" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Methods"}]},{"@type":"LearningResource","name":"Methods in Python","description":"An object doesn't just store data: it also knows how to do things with it. Today you give your classes behaviour. Define methods: functions that belong to a class · Call a method with object.method() and understand the role of self","url":"https://moonix.lunadev.es/en/python-course/metodos-clase/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Define methods: functions that belong to a class","Call a method with object.method() and understand the role of self","Tell apart methods that query (return) from those that change the object","Control how an object is shown with __str__","Protect the object's state by validating inside the methods"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/metodos-clase/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/metodos-clase">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Methods</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 12 · Classes, objects and object-oriented programming</p>
+        <h1>Methods in Python</h1>
+        <p class="pc-entradilla">An object doesn&#x27;t just store data: it also knows how to do things with it. Today you give your classes behaviour.</p>
+        <p class="pc-meta">12.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Define methods: functions that belong to a class</li><li>Call a method with object.method() and understand the role of self</li><li>Tell apart methods that query (return) from those that change the object</li><li>Control how an object is shown with __str__</li><li>Protect the object&#x27;s state by validating inside the methods</li></ul></section>
+      <section class="pc-paso"><h2>Functions inside the class</h2><p>A <strong>method</strong> is a function defined <strong>inside</strong> the class. Its first parameter is always <code>self</code>: the object it&#x27;s called on. That way, the method can use that object&#x27;s attributes.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Rectangle:
+    <span class="kw">def</span> __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    <span class="kw">def</span> area(self):
+        <span class="kw">return</span> self.width * self.height
+
+    <span class="kw">def</span> is_square(self):
+        <span class="kw">return</span> self.width == self.height
+
+r = Rectangle(<span class="nm">3</span>, <span class="nm">4</span>)
+print(r.area(), r.is_square())
+print(Rectangle(<span class="nm">5</span>, <span class="nm">5</span>).is_square())</code></pre><aside class="pc-aviso pc-info"><strong>r.area() is Rectangle.area(r)</strong><p>When you write <code>r.area()</code>, Python calls the method passing <code>r</code> as self. That&#x27;s why you don&#x27;t write self when calling: it&#x27;s already «in front of the dot».</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Circle:
+    <span class="kw">def</span> __init__(self, radius):
+        self.radius = radius
+
+    <span class="kw">def</span> diameter(self):
+        <span class="kw">return</span> self.radius * <span class="nm">2</span>
+
+c = Circle(<span class="nm">7</span>)
+print(c.diameter())</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 14</p><p>diameter uses the radius of the object it&#x27;s called on: 7 × 2.</p></details></div></section><section class="pc-paso"><h2>Methods that change the object</h2><p>Some methods <strong>query</strong> (return something without changing the object) and others <strong>change</strong> its state. A bank account is the classic example:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Account:
+    <span class="kw">def</span> __init__(self, holder):
+        self.holder = holder
+        self.balance = <span class="nm">0</span>
+
+    <span class="kw">def</span> deposit(self, amount):       <span class="cm"># changes</span>
+        self.balance += amount
+
+    <span class="kw">def</span> withdraw(self, amount):      <span class="cm"># changes</span>
+        self.balance -= amount
+
+    <span class="kw">def</span> overdrawn(self):             <span class="cm"># queries</span>
+        <span class="kw">return</span> self.balance &lt; <span class="nm">0</span>
+
+c = Account(<span class="st">&quot;Ana&quot;</span>)
+c.deposit(<span class="nm">100</span>)
+c.withdraw(<span class="nm">30</span>)
+print(c.balance, c.overdrawn())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Counter:
+    <span class="kw">def</span> __init__(self):
+        self.value = <span class="nm">0</span>
+
+    <span class="kw">def</span> add(self):
+        self.value += <span class="nm">1</span>
+
+c = Counter()
+c.add()
+c.add()
+d = Counter()
+d.add()
+print(c.value, d.value)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 2 1</p><p>Each counter keeps its own count: c adds twice and d once.</p></details></div></section><section class="pc-paso"><h2>Looking good: __str__</h2><p>If you do <code>print(object)</code>, Python shows something not very useful like <code>&lt;__main__.Account object at 0x…&gt;</code>. The special method <code>__str__</code> decides which text represents the object:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Account:
+    <span class="kw">def</span> __init__(self, holder, balance=<span class="nm">0</span>):
+        self.holder = holder
+        self.balance = balance
+
+    <span class="kw">def</span> __str__(self):
+        <span class="kw">return</span> f<span class="st">&quot;{self.holder}&#x27;s account: {self.balance:.2f} €&quot;</span>
+
+c = Account(<span class="st">&quot;Ana&quot;</span>, <span class="nm">75.5</span>)
+print(c)
+print(<span class="st">&quot;Summary →&quot;</span>, str(c))</code></pre><aside class="pc-aviso pc-tip"><strong>__str__ returns, it doesn&#x27;t show</strong><p><code>__str__</code> has to <strong>return</strong> a text with return. It&#x27;s print that shows it.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Point:
+    <span class="kw">def</span> __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    <span class="kw">def</span> __str__(self):
+        <span class="kw">return</span> f<span class="st">&quot;({self.x}, {self.y})&quot;</span>
+
+print(Point(<span class="nm">2</span>, -<span class="nm">1</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> (2, -1)</p><p>print uses __str__ to know how to show the object.</p></details></div></section><section class="pc-paso"><h2>Methods that protect the state</h2><p>One advantage of methods: they can <strong>check</strong> that the change makes sense before making it. That way the object never ends up in an absurd state:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Account:
+    <span class="kw">def</span> __init__(self):
+        self.balance = <span class="nm">0</span>
+
+    <span class="kw">def</span> withdraw(self, amount):
+        <span class="kw">if</span> amount &lt;= <span class="nm">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="st">&quot;the amount must be positive&quot;</span>)
+        <span class="kw">if</span> amount &gt; self.balance:
+            <span class="kw">raise</span> ValueError(<span class="st">&quot;insufficient funds&quot;</span>)
+        self.balance -= amount
+
+c = Account()
+c.balance = <span class="nm">50</span>
+c.withdraw(<span class="nm">20</span>)
+print(c.balance)
+<span class="kw">try</span>:
+    c.withdraw(<span class="nm">100</span>)
+<span class="kw">except</span> ValueError <span class="kw">as</span> e:
+    print(<span class="st">&quot;Couldn&#x27;t do it:&quot;</span>, e)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Lamp:
+    <span class="kw">def</span> __init__(self):
+        self.on = <span class="kw">False</span>
+
+    <span class="kw">def</span> switch_on():
+        self.on = <span class="kw">True</span>
+
+Lamp().switch_on()</code></pre><ul class="pc-opciones"><li>TypeError: switch_on() receives the object but has no self parameter</li><li>It switches on without any problem</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> TypeError: switch_on() receives the object but has no self parameter</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/metodos-clase">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../clases/"><small>Previous lesson</small>Classes and objects</a><a class="pc-sig" href="../herencia/"><small>Next lesson</small>Inheritance</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

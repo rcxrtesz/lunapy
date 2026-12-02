@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tuplas en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Ya has usado tuplas sin saberlo: al devolver dos valores y al recorrer items(). Hoy les pones nombre y aprendes sus trucos. Crear tuplas y explicar en qué se diferencian de las listas · Desempaquetar una tupla en varias variables (e intercambiar dos valores)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/tuplas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/tuplas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/tuplas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/tuplas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/tuplas/" />
+  <meta property="og:title" content="Tuplas en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Ya has usado tuplas sin saberlo: al devolver dos valores y al recorrer items(). Hoy les pones nombre y aprendes sus trucos. Crear tuplas y explicar en qué se diferencian de las listas · Desempaquetar una tupla en varias variables (e intercambiar dos valores)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Tuplas"}]},{"@type":"LearningResource","name":"Tuplas en Python","description":"Ya has usado tuplas sin saberlo: al devolver dos valores y al recorrer items(). Hoy les pones nombre y aprendes sus trucos. Crear tuplas y explicar en qué se diferencian de las listas · Desempaquetar una tupla en varias variables (e intercambiar dos valores)","url":"https://moonix.lunadev.es/curso-python/tuplas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Crear tuplas y explicar en qué se diferencian de las listas","Desempaquetar una tupla en varias variables (e intercambiar dos valores)","Reconocer las tuplas en return a, b y en dic.items()","Emparejar dos listas con zip","Ordenar una lista de tuplas por el elemento que quieras"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/tuplas/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/tuplas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Tuplas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 10 · Diccionarios y tuplas</p>
+        <h1>Tuplas en Python</h1>
+        <p class="pc-entradilla">Ya has usado tuplas sin saberlo: al devolver dos valores y al recorrer items(). Hoy les pones nombre y aprendes sus trucos.</p>
+        <p class="pc-meta">10.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear tuplas y explicar en qué se diferencian de las listas</li><li>Desempaquetar una tupla en varias variables (e intercambiar dos valores)</li><li>Reconocer las tuplas en return a, b y en dic.items()</li><li>Emparejar dos listas con zip</li><li>Ordenar una lista de tuplas por el elemento que quieras</li></ul></section>
+      <section class="pc-paso"><h2>Una lista que no cambia</h2><p>Una <strong>tupla</strong> es una secuencia como una lista, pero <strong>inmutable</strong>: una vez creada, no se puede cambiar. Se escribe con paréntesis (o solo con comas).</p><pre class="pc-codigo"><code class="language-python">punto = (<span class="nm">3</span>, <span class="nm">4</span>)
+fecha = <span class="nm">29</span>, <span class="nm">10</span>, <span class="nm">2026</span>   <span class="cm"># los paréntesis son opcionales</span>
+print(punto[<span class="nm">0</span>], fecha[-<span class="nm">1</span>], len(fecha))
+print(type(fecha))
+solo = (<span class="nm">5</span>,)            <span class="cm"># con un elemento, hace falta la coma</span>
+print(type(solo))</code></pre><dl class="pc-cinco"><div><dt>Lista</dt><dd>Para colecciones que crecen o cambian: la cesta de la compra.</dd></div><div><dt>Tupla</dt><dd>Para datos que van <strong>juntos</strong> y no cambian: unas coordenadas, una fecha, un nombre con su nota.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">color = (<span class="nm">255</span>, <span class="nm">128</span>, <span class="nm">0</span>)
+color[<span class="nm">0</span>] = <span class="nm">200</span></code></pre><ul class="pc-opciones"><li>TypeError: las tuplas no se pueden modificar</li><li>color pasa a ser (200, 128, 0)</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TypeError: las tuplas no se pueden modificar</p></details></div></section><section class="pc-paso"><h2>Desempaquetar</h2><p>Puedes repartir los elementos de una tupla entre varias variables en una sola línea. Así funcionaban <code>return a, b</code> y <code>x, y = funcion()</code> del Módulo 6.</p><pre class="pc-codigo"><code class="language-python">punto = (<span class="nm">3</span>, <span class="nm">4</span>)
+x, y = punto
+print(x, y)
+
+a, b = <span class="nm">1</span>, <span class="nm">2</span>
+a, b = b, a          <span class="cm"># intercambio en una línea</span>
+print(a, b)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">x, y, z = <span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>
+x, y, z = z, x, y
+print(x, y, z)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3 1 2</p><p>Primero se evalúa la derecha (3, 1, 2) y después se reparte: x = 3, y = 1, z = 2.</p></details></div></section><section class="pc-paso"><h2>Tuplas por todas partes</h2><p><code>dic.items()</code> da tuplas (clave, valor), y <code>enumerate</code> da tuplas (posición, elemento). Por eso puedes desempaquetarlas en el for:</p><pre class="pc-codigo"><code class="language-python">notas = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">8</span>, <span class="st">&quot;Luis&quot;</span>: <span class="nm">6</span>}
+print(list(notas.items()))
+<span class="kw">for</span> nombre, nota <span class="kw">in</span> notas.items():
+    print(nombre, nota)</code></pre><p>Las tuplas pueden ser <strong>claves</strong> de un diccionario (las listas no, porque cambian):</p><pre class="pc-codigo"><code class="language-python">ciudades = {(<span class="nm">40.4</span>, -<span class="nm">3.7</span>): <span class="st">&quot;Madrid&quot;</span>, (<span class="nm">41.4</span>, <span class="nm">2.2</span>): <span class="st">&quot;Barcelona&quot;</span>}
+print(ciudades[(<span class="nm">40.4</span>, -<span class="nm">3.7</span>)])</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">d = {<span class="st">&quot;a&quot;</span>: <span class="nm">1</span>, <span class="st">&quot;b&quot;</span>: <span class="nm">2</span>}
+print(list(d.items())[<span class="nm">1</span>])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> (&#x27;b&#x27;, 2)</p><p>items() da las parejas (clave, valor) en orden; la de la posición 1 es (&quot;b&quot;, 2).</p></details></div></section><section class="pc-paso"><h2>Emparejar con zip</h2><p><code>zip</code> empareja dos (o más) listas elemento a elemento y da tuplas. Se detiene cuando se acaba la más corta.</p><pre class="pc-codigo"><code class="language-python">nombres = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;Eva&quot;</span>]
+notas = [<span class="nm">8</span>, <span class="nm">6.5</span>, <span class="nm">9</span>]
+<span class="kw">for</span> nombre, nota <span class="kw">in</span> zip(nombres, notas):
+    print(f<span class="st">&quot;{nombre}: {nota}&quot;</span>)
+
+print(dict(zip(nombres, notas)))   <span class="cm"># un diccionario en una línea</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(list(zip([<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>], <span class="st">&quot;ab&quot;</span>)))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [(1, &#x27;a&#x27;), (2, &#x27;b&#x27;)]</p><p>zip se detiene en la más corta: &quot;ab&quot; tiene dos caracteres.</p></details></div></section><section class="pc-paso"><h2>Ordenar tuplas</h2><p>Una lista de tuplas se ordena por el <strong>primer</strong> elemento (y, si empatan, por el segundo…). Para ordenar por otro elemento, pasa a <code>sorted</code> una <strong>función clave</strong> que diga qué mirar:</p><pre class="pc-codigo"><code class="language-python">alumnas = [(<span class="st">&quot;Eva&quot;</span>, <span class="nm">9</span>), (<span class="st">&quot;Ana&quot;</span>, <span class="nm">8</span>), (<span class="st">&quot;Luis&quot;</span>, <span class="nm">6.5</span>)]
+print(sorted(alumnas))                 <span class="cm"># por nombre</span>
+
+<span class="kw">def</span> nota(par):
+    <span class="kw">return</span> par[<span class="nm">1</span>]
+
+print(sorted(alumnas, key=nota))        <span class="cm"># por nota</span>
+print(sorted(alumnas, key=nota, reverse=<span class="kw">True</span>)[<span class="nm">0</span>])  <span class="cm"># la mejor</span></code></pre><aside class="pc-aviso pc-info"><strong>key recibe una función</strong><p>Se escribe el nombre de la función <strong>sin paréntesis</strong>: <code>key=nota</code>. sorted la llama con cada elemento para saber por qué ordenar. También funciona con max y min: <code>max(alumnas, key=nota)</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> segundo(t):
+    <span class="kw">return</span> t[<span class="nm">1</span>]
+
+print(min([(<span class="st">&quot;a&quot;</span>, <span class="nm">3</span>), (<span class="st">&quot;b&quot;</span>, <span class="nm">1</span>), (<span class="st">&quot;c&quot;</span>, <span class="nm">2</span>)], key=segundo))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> (&#x27;b&#x27;, 1)</p><p>min compara por el segundo elemento: el menor es 1.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/tuplas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../diccionarios/"><small>Lección anterior</small>Diccionarios</a><a class="pc-sig" href="../proyecto-texto/"><small>Lección siguiente</small>Proyecto: análisis de texto</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

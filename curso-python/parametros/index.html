@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Parámetros y variables locales en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Tus funciones van a recibir datos y devolver resultados. Con eso ya puedes construir herramientas reutilizables de verdad. Pasar datos a una función con parámetros y argumentos · Devolver un resultado con return y usarlo en otras expresiones" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/parametros/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/parametros/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/parametros/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/parametros/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/parametros/" />
+  <meta property="og:title" content="Parámetros y variables locales en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Tus funciones van a recibir datos y devolver resultados. Con eso ya puedes construir herramientas reutilizables de verdad. Pasar datos a una función con parámetros y argumentos · Devolver un resultado con return y usarlo en otras expresiones" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Parámetros y variables locales"}]},{"@type":"LearningResource","name":"Parámetros y variables locales en Python","description":"Tus funciones van a recibir datos y devolver resultados. Con eso ya puedes construir herramientas reutilizables de verdad. Pasar datos a una función con parámetros y argumentos · Devolver un resultado con return y usarlo en otras expresiones","url":"https://moonix.lunadev.es/curso-python/parametros/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Pasar datos a una función con parámetros y argumentos","Devolver un resultado con return y usarlo en otras expresiones","Distinguir entre devolver y mostrar dentro de una función","Explicar por qué las variables de una función son locales"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/parametros/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/parametros">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Parámetros y variables locales</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Funciones, parámetros y argumentos</p>
+        <h1>Parámetros y variables locales en Python</h1>
+        <p class="pc-entradilla">Tus funciones van a recibir datos y devolver resultados. Con eso ya puedes construir herramientas reutilizables de verdad.</p>
+        <p class="pc-meta">3.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Pasar datos a una función con parámetros y argumentos</li><li>Devolver un resultado con return y usarlo en otras expresiones</li><li>Distinguir entre devolver y mostrar dentro de una función</li><li>Explicar por qué las variables de una función son locales</li></ul></section>
+      <section class="pc-paso"><h2>Dar datos a una función</h2><p>Una función sin datos hace siempre lo mismo. Con <strong>parámetros</strong> puede trabajar con valores distintos en cada llamada:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> saludar(nombre):
+    print(f<span class="st">&quot;Hola, {nombre}&quot;</span>)
+
+saludar(<span class="st">&quot;Lucía&quot;</span>)
+saludar(<span class="st">&quot;Marco&quot;</span>)</code></pre><dl class="pc-cinco"><div><dt>Parámetro</dt><dd>El nombre entre los paréntesis del <code>def</code>: <code>nombre</code>. Es como una variable que espera un valor.</dd></div><div><dt>Argumento</dt><dd>El valor que pasas al llamar: <code>&quot;Lucía&quot;</code>.</dd></div><div><dt>Al llamar</dt><dd>Python hace <code>nombre = &quot;Lucía&quot;</code> y ejecuta el cuerpo con ese valor.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> presentar(nombre, edad):
+    print(nombre, <span class="st">&quot;tiene&quot;</span>, edad, <span class="st">&quot;años&quot;</span>)
+
+presentar(<span class="st">&quot;Eva&quot;</span>, <span class="nm">20</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Eva tiene 20 años</p><p>El primer argumento va al primer parámetro (nombre = &quot;Eva&quot;) y el segundo al segundo (edad = 20).</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> presentar(nombre, edad):
+    print(nombre, <span class="st">&quot;tiene&quot;</span>, edad, <span class="st">&quot;años&quot;</span>)
+
+presentar(<span class="nm">20</span>, <span class="st">&quot;Eva&quot;</span>)</code></pre><ul class="pc-opciones"><li>20 tiene Eva años</li><li>Eva tiene 20 años</li><li>Un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 20 tiene Eva años</p></details></div></section><section class="pc-paso"><h2>El número de argumentos importa</h2><p>Si la función tiene dos parámetros, cada llamada debe dar <strong>dos</strong> argumentos. Con uno de más o de menos, Python se detiene con un TypeError que dice exactamente qué falta:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> presentar(nombre, edad):
+    print(nombre, <span class="st">&quot;tiene&quot;</span>, edad, <span class="st">&quot;años&quot;</span>)
+
+presentar(<span class="st">&quot;Eva&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(base, altura):
+    print(base * altura)
+
+area(<span class="nm">5</span>)</code></pre><ul class="pc-opciones"><li>TypeError: falta el argumento altura</li><li>Muestra 5</li><li>Muestra 25</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TypeError: falta el argumento altura</p></details></div></section><section class="pc-paso"><h2>return: devolver un resultado</h2><p>Como viste con <code>round()</code> y <code>len()</code>, las funciones más útiles <strong>devuelven</strong> un valor. En las tuyas se hace con <code>return</code>: la llamada entera pasa a valer lo que devuelves, y puedes guardarlo, operar con él o pasarlo a otra función.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(base, altura):
+    <span class="kw">return</span> base * altura
+
+total = area(<span class="nm">3</span>, <span class="nm">4</span>) + area(<span class="nm">2</span>, <span class="nm">5</span>)
+print(total)
+print(area(<span class="nm">10</span>, <span class="nm">10</span>) / <span class="nm">2</span>)</code></pre><aside class="pc-aviso pc-info"><strong>return termina la función</strong><p>En cuanto Python ejecuta un <code>return</code>, sale de la función con ese valor. Si una función no tiene <code>return</code>, devuelve <code>None</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> triple(x):
+    <span class="kw">return</span> x * <span class="nm">3</span>
+
+print(triple(<span class="nm">2</span>) + <span class="nm">1</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 7</p><p><code>triple(2)</code> vale 6, y 6 + 1 = 7.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">La función muestra en lugar de devolver. ¿Qué pasa?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> doble(x):
+    print(x * <span class="nm">2</span>)
+
+r = doble(<span class="nm">5</span>)
+print(r)</code></pre><ul class="pc-opciones"><li>Muestra 10 y después None</li><li>Muestra 10 dos veces</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Muestra 10 y después None</p><p>Mostrar es para la persona que mira la pantalla; devolver es para que el programa siga usando el resultado.</p></details></div></section><section class="pc-paso"><h2>Variables locales</h2><p>Los parámetros y las variables que creas dentro de una función son <strong>locales</strong>: existen solo mientras la función se ejecuta, en su propio espacio de memoria. Al terminar, desaparecen.</p><p>Avanza paso a paso y observa el marco <code>precio_final()</code> en la memoria: aparece con la llamada y desaparece con el <code>return</code>.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> precio_final(precio, descuento):
+    rebaja = precio * descuento / <span class="nm">100</span>
+    <span class="kw">return</span> precio - rebaja
+
+total = precio_final(<span class="nm">80</span>, <span class="nm">25</span>)
+print(total)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> precio_final(precio, descuento):
+    rebaja = precio * descuento / <span class="nm">100</span>
+    <span class="kw">return</span> precio - rebaja
+
+total = precio_final(<span class="nm">80</span>, <span class="nm">25</span>)
+print(rebaja)</code></pre><ul class="pc-opciones"><li>NameError: rebaja no existe fuera de la función</li><li>Muestra 20.0</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> NameError: rebaja no existe fuera de la función</p></details></div></section><section class="pc-paso"><h2>Mismo nombre, variables distintas</h2><p>Una variable local puede llamarse igual que una de fuera y <strong>no</strong> la toca: son dos variables distintas en espacios distintos.</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">10</span>
+
+<span class="kw">def</span> cambiar():
+    x = <span class="nm">99</span>
+    print(<span class="st">&quot;Dentro:&quot;</span>, x)
+
+cambiar()
+print(<span class="st">&quot;Fuera:&quot;</span>, x)</code></pre><aside class="pc-aviso pc-tip"><strong>La regla para diseñar funciones</strong><p>Los datos <strong>entran</strong> por los parámetros y el resultado <strong>sale</strong> con <code>return</code>. Así cada función es una pieza independiente que puedes probar y reutilizar sin miedo a romper el resto.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">total = <span class="nm">5</span>
+
+<span class="kw">def</span> sumar(a, b):
+    total = a + b
+    <span class="kw">return</span> total
+
+sumar(<span class="nm">2</span>, <span class="nm">3</span>)
+print(total)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5</p><p>El <code>total</code> de dentro es local. Además, el resultado de <code>sumar(2, 3)</code> no se guarda en ningún sitio: el <code>total</code> de fuera sigue valiendo 5.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/parametros">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../definir-funciones/"><small>Lección anterior</small>Definir tus propias funciones</a><a class="pc-sig" href="../encapsular/"><small>Lección siguiente</small>Encapsulación y generalización</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

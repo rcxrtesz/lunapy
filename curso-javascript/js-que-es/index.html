@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Qué es JavaScript y la consola · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="JavaScript es el lenguaje que da vida a las páginas web. Antes de tocar ninguna página, aprenderás a escribir programas que muestran resultados… y a leer sus errores. Explicar qué es JavaScript y dónde se ejecuta · Mostrar resultados con console.log" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-que-es/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-que-es/" />
+  <meta property="og:title" content="Qué es JavaScript y la consola · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="JavaScript es el lenguaje que da vida a las páginas web. Antes de tocar ninguna página, aprenderás a escribir programas que muestran resultados… y a leer sus errores. Explicar qué es JavaScript y dónde se ejecuta · Mostrar resultados con console.log" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Qué es JavaScript y la consola"}]},{"@type":"LearningResource","name":"Qué es JavaScript y la consola","description":"JavaScript es el lenguaje que da vida a las páginas web. Antes de tocar ninguna página, aprenderás a escribir programas que muestran resultados… y a leer sus errores. Explicar qué es JavaScript y dónde se ejecuta · Mostrar resultados con console.log","url":"https://moonix.lunadev.es/curso-javascript/js-que-es/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT20M","teaches":["Explicar qué es JavaScript y dónde se ejecuta","Mostrar resultados con console.log","Escribir comentarios","Leer un error y encontrar la línea que lo provoca"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-que-es">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Qué es JavaScript y la consola</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Primeros pasos</p>
+        <h1>Qué es JavaScript y la consola</h1>
+        <p class="pc-entradilla">JavaScript es el lenguaje que da vida a las páginas web. Antes de tocar ninguna página, aprenderás a escribir programas que muestran resultados… y a leer sus errores.</p>
+        <p class="pc-meta">1.1 · 20 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es JavaScript y dónde se ejecuta</li><li>Mostrar resultados con console.log</li><li>Escribir comentarios</li><li>Leer un error y encontrar la línea que lo provoca</li></ul></section>
+      <section class="pc-paso"><h2>El lenguaje de la web</h2><p>Una página web tiene tres capas: <strong>HTML</strong> dice qué es cada cosa, <strong>CSS</strong> cómo se ve y <strong>JavaScript</strong> qué <strong>hace</strong>: responder a un clic, validar un formulario, cargar datos nuevos sin recargar… Todos los navegadores lo entienden, y hoy también se usa en servidores (Node.js) y apps.</p><p>Empezaremos sin página: tus programas escriben resultados en una <strong>consola</strong> con <code>console.log(…)</code>. Ejecuta este programa y luego cambia los textos.</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;¡Hola, Moonix!&quot;</span>);
+console.log(<span class="nm">2</span> + <span class="nm">3</span>);
+console.log(<span class="st">&quot;2 + 3&quot;</span>);</code></pre><p>Fíjate en las dos últimas líneas: sin comillas, <code>2 + 3</code> es una <strong>operación</strong> y se muestra su resultado; entre comillas es un <strong>texto</strong> y se muestra tal cual.</p><dl class="pc-cinco"><div><dt>Qué es</dt><dd>Un lenguaje de programación que entienden todos los navegadores.</dd></div><div><dt>Para qué sirve</dt><dd>Para que las páginas reaccionen, calculen y cambien sin recargarse.</dd></div><div><dt>Cómo funciona</dt><dd>El navegador ejecuta las instrucciones de arriba abajo, una tras otra.</dd></div><div><dt>Cuándo usarlo</dt><dd>Siempre que una página tenga que hacer algo, no solo mostrarse.</dd></div><div><dt>Errores típicos</dt><dd>Confundirlo con Java (no tienen nada que ver) y olvidar comillas o paréntesis.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿qué mostrará este programa?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;7 * 2&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 7 * 2</p><p>Entre comillas es un texto: se muestra tal cual, sin calcular.</p></details></div></section><section class="pc-paso"><h2>Instrucciones y comentarios</h2><p>Un programa es una lista de <strong>instrucciones</strong> que se ejecutan en orden. Cada una suele ir en su línea y acabar en <code>;</code>. Recórrelo con el paso a paso y mira cómo crece la salida.</p><pre class="pc-codigo"><code class="language-javascript"><span class="cm">// Esto es un comentario: JavaScript lo ignora</span>
+console.log(<span class="st">&quot;Primero&quot;</span>);
+console.log(<span class="st">&quot;Segundo&quot;</span>, <span class="nm">2</span>, <span class="st">&quot;y&quot;</span>, <span class="nm">3</span>);
+/* Comentario
+   de varias líneas */
+console.log(<span class="st">&quot;Último&quot;</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p><code>console.log</code> admite <strong>varios valores</strong> separados por comas: los muestra en una línea, separados por un espacio. Los <strong>comentarios</strong> (<code>// …</code> hasta el final de la línea, o <code>/* … */</code>) son notas para personas.</p><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p><code>console.log</code> hace el papel de <code>print</code>, y los comentarios se escriben con <code>//</code> en lugar de <code>#</code>. El <code>;</code> final es casi siempre opcional, pero ponlo: evita sorpresas.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;uno&quot;</span>);
+<span class="cm">// console.log(&quot;dos&quot;);</span>
+console.log(<span class="st">&quot;tres&quot;</span>); <span class="cm">// fin</span></code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> uno
+tres</p><p>La segunda línea es un comentario entero, y lo que va tras <code>//</code> en la tercera, también.</p></details></div></section><section class="pc-paso"><h2>Leer un error</h2><p>Cuando JavaScript encuentra algo que no puede hacer, se <strong>detiene</strong> y te dice qué ha pasado y en qué línea. Lo que se había ejecutado antes sí se ve. Ejecuta:</p><p class="pc-titulo-codigo">Un nombre mal escrito</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;Antes del error&quot;</span>);
+console.lg(<span class="st">&quot;Esto no se verá&quot;</span>);
+console.log(<span class="st">&quot;Ni esto&quot;</span>);</code></pre><p>Hay errores que ni siquiera dejan empezar: los de <strong>sintaxis</strong> (el código está mal escrito, como una frase sin cerrar). En ese caso no se ejecuta <strong>ninguna</strong> línea:</p><p class="pc-titulo-codigo">Una comilla sin cerrar</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;Primera línea&quot;</span>);
+console.log(&quot;Me falta la comilla);</code></pre><aside class="pc-aviso pc-tip"><strong>Método para cualquier error</strong><p>1) Lee el <strong>título</strong>: qué tipo de problema es. 2) Ve a la <strong>línea</strong> que indica (y mira también la anterior). 3) Arregla <strong>una</strong> cosa y vuelve a ejecutar.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Un programa tiene 5 líneas con <code>console.log</code> y un nombre mal escrito en la línea 3. ¿Qué verás?</p><ul class="pc-opciones"><li>Lo de las líneas 1 y 2, y después el error</li><li>Solo el error, sin nada más</li><li>Las 5 líneas, saltándose la 3</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Lo de las líneas 1 y 2, y después el error</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-que-es">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><span></span><a class="pc-sig" href="../js-variables/"><small>Lección siguiente</small>Variables con let y const</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

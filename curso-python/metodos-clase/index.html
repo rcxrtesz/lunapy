@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Métodos en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Un objeto no solo guarda datos: también sabe hacer cosas con ellos. Hoy les das comportamiento a tus clases. Definir métodos: funciones que pertenecen a una clase · Llamar a un método con objeto.metodo() y entender el papel de self" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/metodos-clase/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos-clase/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos-clase/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos-clase/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/metodos-clase/" />
+  <meta property="og:title" content="Métodos en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Un objeto no solo guarda datos: también sabe hacer cosas con ellos. Hoy les das comportamiento a tus clases. Definir métodos: funciones que pertenecen a una clase · Llamar a un método con objeto.metodo() y entender el papel de self" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Métodos"}]},{"@type":"LearningResource","name":"Métodos en Python","description":"Un objeto no solo guarda datos: también sabe hacer cosas con ellos. Hoy les das comportamiento a tus clases. Definir métodos: funciones que pertenecen a una clase · Llamar a un método con objeto.metodo() y entender el papel de self","url":"https://moonix.lunadev.es/curso-python/metodos-clase/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Definir métodos: funciones que pertenecen a una clase","Llamar a un método con objeto.metodo() y entender el papel de self","Distinguir métodos que consultan (devuelven) de los que modifican el objeto","Controlar cómo se muestra un objeto con __str__","Proteger el estado del objeto validando dentro de los métodos"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/metodos-clase/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/metodos-clase">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Métodos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 12 · Clases, objetos y programación orientada a objetos</p>
+        <h1>Métodos en Python</h1>
+        <p class="pc-entradilla">Un objeto no solo guarda datos: también sabe hacer cosas con ellos. Hoy les das comportamiento a tus clases.</p>
+        <p class="pc-meta">12.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Definir métodos: funciones que pertenecen a una clase</li><li>Llamar a un método con objeto.metodo() y entender el papel de self</li><li>Distinguir métodos que consultan (devuelven) de los que modifican el objeto</li><li>Controlar cómo se muestra un objeto con __str__</li><li>Proteger el estado del objeto validando dentro de los métodos</li></ul></section>
+      <section class="pc-paso"><h2>Funciones dentro de la clase</h2><p>Un <strong>método</strong> es una función definida <strong>dentro</strong> de la clase. Su primer parámetro es siempre <code>self</code>: el objeto con el que se llama. Así, el método puede usar los atributos de ese objeto.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Rectangulo:
+    <span class="kw">def</span> __init__(self, ancho, alto):
+        self.ancho = ancho
+        self.alto = alto
+
+    <span class="kw">def</span> area(self):
+        <span class="kw">return</span> self.ancho * self.alto
+
+    <span class="kw">def</span> es_cuadrado(self):
+        <span class="kw">return</span> self.ancho == self.alto
+
+r = Rectangulo(<span class="nm">3</span>, <span class="nm">4</span>)
+print(r.area(), r.es_cuadrado())
+print(Rectangulo(<span class="nm">5</span>, <span class="nm">5</span>).es_cuadrado())</code></pre><aside class="pc-aviso pc-info"><strong>r.area() es Rectangulo.area(r)</strong><p>Al escribir <code>r.area()</code>, Python llama al método pasando <code>r</code> como self. Por eso no escribes self al llamar: ya va «delante del punto».</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Circulo:
+    <span class="kw">def</span> __init__(self, radio):
+        self.radio = radio
+
+    <span class="kw">def</span> diametro(self):
+        <span class="kw">return</span> self.radio * <span class="nm">2</span>
+
+c = Circulo(<span class="nm">7</span>)
+print(c.diametro())</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 14</p><p>diametro usa el radio del objeto con el que se llama: 7 × 2.</p></details></div></section><section class="pc-paso"><h2>Métodos que modifican el objeto</h2><p>Algunos métodos <strong>consultan</strong> (devuelven algo sin cambiar el objeto) y otros <strong>modifican</strong> su estado. Una cuenta bancaria es el ejemplo clásico:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Cuenta:
+    <span class="kw">def</span> __init__(self, titular):
+        self.titular = titular
+        self.saldo = <span class="nm">0</span>
+
+    <span class="kw">def</span> ingresar(self, cantidad):      <span class="cm"># modifica</span>
+        self.saldo += cantidad
+
+    <span class="kw">def</span> retirar(self, cantidad):       <span class="cm"># modifica</span>
+        self.saldo -= cantidad
+
+    <span class="kw">def</span> en_numeros_rojos(self):        <span class="cm"># consulta</span>
+        <span class="kw">return</span> self.saldo &lt; <span class="nm">0</span>
+
+c = Cuenta(<span class="st">&quot;Ana&quot;</span>)
+c.ingresar(<span class="nm">100</span>)
+c.retirar(<span class="nm">30</span>)
+print(c.saldo, c.en_numeros_rojos())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Contador:
+    <span class="kw">def</span> __init__(self):
+        self.valor = <span class="nm">0</span>
+
+    <span class="kw">def</span> sumar(self):
+        self.valor += <span class="nm">1</span>
+
+c = Contador()
+c.sumar()
+c.sumar()
+d = Contador()
+d.sumar()
+print(c.valor, d.valor)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2 1</p><p>Cada contador lleva su propia cuenta: c suma dos veces y d una.</p></details></div></section><section class="pc-paso"><h2>Presentarse bien: __str__</h2><p>Si haces <code>print(objeto)</code>, Python muestra algo poco útil como <code>&lt;__main__.Cuenta object at 0x…&gt;</code>. El método especial <code>__str__</code> decide qué texto representa al objeto:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Cuenta:
+    <span class="kw">def</span> __init__(self, titular, saldo=<span class="nm">0</span>):
+        self.titular = titular
+        self.saldo = saldo
+
+    <span class="kw">def</span> __str__(self):
+        <span class="kw">return</span> f<span class="st">&quot;Cuenta de {self.titular}: {self.saldo:.2f} €&quot;</span>
+
+c = Cuenta(<span class="st">&quot;Ana&quot;</span>, <span class="nm">75.5</span>)
+print(c)
+print(<span class="st">&quot;Resumen →&quot;</span>, str(c))</code></pre><aside class="pc-aviso pc-tip"><strong>__str__ devuelve, no muestra</strong><p><code>__str__</code> tiene que <strong>devolver</strong> un texto con return. Es print quien lo muestra.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Punto:
+    <span class="kw">def</span> __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    <span class="kw">def</span> __str__(self):
+        <span class="kw">return</span> f<span class="st">&quot;({self.x}, {self.y})&quot;</span>
+
+print(Punto(<span class="nm">2</span>, -<span class="nm">1</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> (2, -1)</p><p>print usa __str__ para saber cómo mostrar el objeto.</p></details></div></section><section class="pc-paso"><h2>Métodos que protegen el estado</h2><p>Una ventaja de los métodos: pueden <strong>comprobar</strong> que el cambio tiene sentido antes de hacerlo. Así el objeto nunca queda en un estado absurdo:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Cuenta:
+    <span class="kw">def</span> __init__(self):
+        self.saldo = <span class="nm">0</span>
+
+    <span class="kw">def</span> retirar(self, cantidad):
+        <span class="kw">if</span> cantidad &lt;= <span class="nm">0</span>:
+            <span class="kw">raise</span> ValueError(<span class="st">&quot;la cantidad debe ser positiva&quot;</span>)
+        <span class="kw">if</span> cantidad &gt; self.saldo:
+            <span class="kw">raise</span> ValueError(<span class="st">&quot;saldo insuficiente&quot;</span>)
+        self.saldo -= cantidad
+
+c = Cuenta()
+c.saldo = <span class="nm">50</span>
+c.retirar(<span class="nm">20</span>)
+print(c.saldo)
+<span class="kw">try</span>:
+    c.retirar(<span class="nm">100</span>)
+<span class="kw">except</span> ValueError <span class="kw">as</span> e:
+    print(<span class="st">&quot;No se pudo:&quot;</span>, e)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Lampara:
+    <span class="kw">def</span> __init__(self):
+        self.encendida = <span class="kw">False</span>
+
+    <span class="kw">def</span> encender():
+        self.encendida = <span class="kw">True</span>
+
+Lampara().encender()</code></pre><ul class="pc-opciones"><li>TypeError: encender() recibe el objeto pero no tiene parámetro self</li><li>Se enciende sin problemas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TypeError: encender() recibe el objeto pero no tiene parámetro self</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/metodos-clase">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../clases/"><small>Lección anterior</small>Clases y objetos</a><a class="pc-sig" href="../herencia/"><small>Lección siguiente</small>Herencia</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Elementos que hacen cosas (sin JavaScript) en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Preguntas frecuentes que se despliegan, una ventanita de ayuda, una barra de progreso… HTML trae elementos interactivos que funcionan solos, y además son accesibles. Hacer desplegables con &lt;details&gt; y &lt;summary&gt; · Mostrar una ventana emergente con popover" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-interactivos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-interactivos/" />
+  <meta property="og:title" content="Elementos que hacen cosas (sin JavaScript) en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Preguntas frecuentes que se despliegan, una ventanita de ayuda, una barra de progreso… HTML trae elementos interactivos que funcionan solos, y además son accesibles. Hacer desplegables con &lt;details&gt; y &lt;summary&gt; · Mostrar una ventana emergente con popover" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Elementos que hacen cosas (sin JavaScript)"}]},{"@type":"LearningResource","name":"Elementos que hacen cosas (sin JavaScript) en HTML","description":"Preguntas frecuentes que se despliegan, una ventanita de ayuda, una barra de progreso… HTML trae elementos interactivos que funcionan solos, y además son accesibles. Hacer desplegables con <details> y <summary> · Mostrar una ventana emergente con popover","url":"https://moonix.lunadev.es/curso-html/html-interactivos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Hacer desplegables con <details> y <summary>","Mostrar una ventana emergente con popover","Conocer <dialog>","Marcar fechas, resaltados y progreso con <time>, <mark>, <progress> y <meter>"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-interactivos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Elementos que hacen cosas (sin JavaScript)</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Estructura semántica y accesibilidad</p>
+        <h1>Elementos que hacen cosas (sin JavaScript) en HTML</h1>
+        <p class="pc-entradilla">Preguntas frecuentes que se despliegan, una ventanita de ayuda, una barra de progreso… HTML trae elementos interactivos que funcionan solos, y además son accesibles.</p>
+        <p class="pc-meta">4.4 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Hacer desplegables con <code>&lt;details&gt;</code> y <code>&lt;summary&gt;</code></li><li>Mostrar una ventana emergente con <code>popover</code></li><li>Conocer <code>&lt;dialog&gt;</code></li><li>Marcar fechas, resaltados y progreso con <code>&lt;time&gt;</code>, <code>&lt;mark&gt;</code>, <code>&lt;progress&gt;</code> y <code>&lt;meter&gt;</code></li></ul></section>
+      <section class="pc-paso"><h2>Desplegables: details y summary</h2><p><code>&lt;details&gt;</code> es un bloque plegable; su <code>&lt;summary&gt;</code> es el título que siempre se ve y que se pulsa para abrirlo. Con el atributo <code>open</code> empieza abierto. Si varios <code>&lt;details&gt;</code> comparten <code>name</code>, al abrir uno se cierran los demás (un <strong>acordeón</strong>).</p><pre class="pc-codigo"><code class="language-html">&lt;h2&gt;Preguntas frecuentes&lt;/h2&gt;
+&lt;details name=&quot;faq&quot; open&gt;
+  &lt;summary&gt;¿Necesito moto propia?&lt;/summary&gt;
+  &lt;p&gt;No: algunas socias comparten la suya.&lt;/p&gt;
+&lt;/details&gt;
+&lt;details name=&quot;faq&quot;&gt;
+  &lt;summary&gt;¿Cuánto cuesta?&lt;/summary&gt;
+  &lt;p&gt;La cuota es de 10 € al año.&lt;/p&gt;
+&lt;/details&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué parte de un <code>&lt;details&gt;</code> se ve cuando está cerrado?</p><ul class="pc-opciones"><li>Solo el <code>&lt;summary&gt;</code></li><li>Nada</li><li>Todo, pero en gris</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Solo el <code>&lt;summary&gt;</code></p></details></div></section><section class="pc-paso"><h2>Ventanas emergentes: popover</h2><p>El atributo <code>popover</code> convierte cualquier elemento en una <strong>ventana emergente</strong>, oculta al principio. Un botón con <code>popovertarget=&quot;id&quot;</code> la abre y la cierra. Se cierra también con <strong>Esc</strong> o pulsando fuera. Sin una línea de JavaScript.</p><pre class="pc-codigo"><code class="language-html">&lt;button popovertarget=&quot;ayuda&quot;&gt;¿Qué es la cuota?&lt;/button&gt;
+
+&lt;div id=&quot;ayuda&quot; popover&gt;
+  &lt;p&gt;Lo que se paga al año para cubrir el seguro de las rutas.&lt;/p&gt;
+&lt;/div&gt;</code></pre><p><code>&lt;dialog&gt;</code> es parecido pero pensado para <strong>cuadros de diálogo</strong> (confirmar, un formulario corto). Se abre con JavaScript (lo verás en el curso de JS), salvo que lleve <code>open</code>, que lo muestra desde el principio.</p></section><section class="pc-paso"><h2>Fechas, resaltados y medidas</h2><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Próxima ruta: &lt;time datetime=&quot;2026-12-12T09:00&quot;&gt;sábado 12 a las 9:00&lt;/time&gt;.&lt;/p&gt;
+&lt;p&gt;Lleva &lt;mark&gt;casco homologado&lt;/mark&gt;: es obligatorio.&lt;/p&gt;
+
+&lt;label for=&quot;subida&quot;&gt;Subiendo fotos:&lt;/label&gt;
+&lt;progress id=&quot;subida&quot; value=&quot;70&quot; max=&quot;100&quot;&gt;70 %&lt;/progress&gt;
+
+&lt;label for=&quot;deposito&quot;&gt;Depósito:&lt;/label&gt;
+&lt;meter id=&quot;deposito&quot; value=&quot;0.2&quot; low=&quot;0.25&quot; high=&quot;0.75&quot; optimum=&quot;1&quot;&gt;20 %&lt;/meter&gt;</code></pre><details class="pc-mas"><summary>Para qué sirve cada uno</summary><ul><li><code>&lt;time datetime=&quot;2026-12-12T09:00&quot;&gt;</code>: una fecha que los programas (calendarios, buscadores) entienden; el texto de dentro es para las personas.</li><li><code>&lt;mark&gt;</code>: texto <strong>resaltado</strong> por relevancia (como un subrayador). No es lo mismo que <code>&lt;strong&gt;</code> (importancia).</li><li><code>&lt;progress&gt;</code>: el avance de una <strong>tarea</strong> (subir un archivo, completar un curso).</li><li><code>&lt;meter&gt;</code>: una <strong>medida</strong> dentro de un rango (batería, depósito, espacio en disco); con <code>low</code>, <code>high</code> y <code>optimum</code> el navegador la pinta en verde, amarillo o rojo.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-interactivos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-accesibilidad/"><small>Lección anterior</small>Accesibilidad: teclado, foco y ARIA</a><a class="pc-sig" href="../html-tablas/"><small>Lección siguiente</small>Filas, celdas y encabezados</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mutabilidad y alias en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="En la lección 2.1 viste que b = a copia el valor. Con listas hay una sorpresa: las dos variables pueden acabar compartiendo la misma lista. Explicar qué es un alias: dos nombres para la misma lista · Copiar una lista cuando necesitas una independiente" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/alias/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/alias/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/alias/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/alias/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/alias/" />
+  <meta property="og:title" content="Mutabilidad y alias en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="En la lección 2.1 viste que b = a copia el valor. Con listas hay una sorpresa: las dos variables pueden acabar compartiendo la misma lista. Explicar qué es un alias: dos nombres para la misma lista · Copiar una lista cuando necesitas una independiente" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Mutabilidad y alias"}]},{"@type":"LearningResource","name":"Mutabilidad y alias en Python","description":"En la lección 2.1 viste que b = a copia el valor. Con listas hay una sorpresa: las dos variables pueden acabar compartiendo la misma lista. Explicar qué es un alias: dos nombres para la misma lista · Copiar una lista cuando necesitas una independiente","url":"https://moonix.lunadev.es/curso-python/alias/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explicar qué es un alias: dos nombres para la misma lista","Copiar una lista cuando necesitas una independiente","Distinguir == (mismo contenido) de is (mismo objeto)","Predecir qué pasa cuando una función recibe una lista","Decidir entre modificar la lista recibida o devolver una nueva"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/alias/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/alias">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Mutabilidad y alias</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 9 · Listas</p>
+        <h1>Mutabilidad y alias en Python</h1>
+        <p class="pc-entradilla">En la lección 2.1 viste que b = a copia el valor. Con listas hay una sorpresa: las dos variables pueden acabar compartiendo la misma lista.</p>
+        <p class="pc-meta">9.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es un alias: dos nombres para la misma lista</li><li>Copiar una lista cuando necesitas una independiente</li><li>Distinguir == (mismo contenido) de is (mismo objeto)</li><li>Predecir qué pasa cuando una función recibe una lista</li><li>Decidir entre modificar la lista recibida o devolver una nueva</li></ul></section>
+      <section class="pc-paso"><h2>Dos nombres, una lista</h2><p>Con números y textos, <code>b = a</code> y después cambiar <code>a</code> no afecta a <code>b</code>. Con listas, <code>b = a</code> <strong>no copia la lista</strong>: hace que <code>b</code> sea <strong>otro nombre</strong> para la misma lista. Es un <strong>alias</strong>.</p><pre class="pc-codigo"><code class="language-python">a = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+b = a          <span class="cm"># alias: la misma lista</span>
+b.append(<span class="nm">4</span>)
+print(a)
+print(b)</code></pre><aside class="pc-aviso pc-info"><strong>¿Por qué con números no pasa?</strong><p>Los números y los textos son inmutables: «cambiarlos» siempre crea un valor nuevo. Las listas se pueden modificar en el sitio, así que todos sus nombres ven el cambio.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">original = [<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>]
+otra = original
+otra[<span class="nm">0</span>] = <span class="st">&quot;z&quot;</span>
+print(original)</code></pre><ul class="pc-opciones"><li>[&#x27;z&#x27;, &#x27;y&#x27;]</li><li>[&#x27;x&#x27;, &#x27;y&#x27;]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [&#x27;z&#x27;, &#x27;y&#x27;]</p><p>otra es un alias de original: modificar un elemento a través de un nombre se ve desde el otro.</p></details></div></section><section class="pc-paso"><h2>Hacer una copia de verdad</h2><p>Si necesitas una lista independiente, cópiala. Hay tres formas equivalentes:</p><pre class="pc-codigo"><code class="language-python">a = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+b = a.copy()      <span class="cm"># o list(a), o a[:]</span>
+b.append(<span class="nm">4</span>)
+print(a)
+print(b)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">a = [<span class="nm">5</span>, <span class="nm">6</span>]
+b = a[:]
+b[<span class="nm">0</span>] = <span class="nm">99</span>
+print(a, b)</code></pre><ul class="pc-opciones"><li>[5, 6] [99, 6]</li><li>[99, 6] [99, 6]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [5, 6] [99, 6]</p></details></div></section><section class="pc-paso"><h2>== frente a is</h2><p><code>==</code> pregunta si dos listas tienen el <strong>mismo contenido</strong>. <code>is</code> pregunta si son <strong>la misma lista</strong> (el mismo objeto en memoria).</p><pre class="pc-codigo"><code class="language-python">a = [<span class="nm">1</span>, <span class="nm">2</span>]
+b = a
+c = [<span class="nm">1</span>, <span class="nm">2</span>]
+print(a == b, a <span class="kw">is</span> b)   <span class="cm"># mismo contenido, misma lista</span>
+print(a == c, a <span class="kw">is</span> c)   <span class="cm"># mismo contenido, listas distintas</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">x = [<span class="nm">0</span>]
+y = x.copy()
+print(x == y, x <span class="kw">is</span> y)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> True False</p><p>La copia tiene el mismo contenido, pero es otra lista.</p></details></div></section><section class="pc-paso"><h2>Listas que entran en funciones</h2><p>Cuando pasas una lista a una función, el parámetro es un <strong>alias</strong> de la lista original. Si la función la modifica, el cambio se ve fuera:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> anadir_iva(precios):
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(precios)):
+        precios[i] = round(precios[i] * <span class="nm">1.21</span>, <span class="nm">2</span>)
+
+cesta = [<span class="nm">10</span>, <span class="nm">20</span>]
+anadir_iva(cesta)
+print(cesta)</code></pre><dl class="pc-cinco"><div><dt>Modificar en el sitio</dt><dd>La función cambia la lista recibida y no devuelve nada (como <code>sort</code>). Útil con listas enormes.</dd></div><div><dt>Devolver una nueva</dt><dd>La función crea otra lista y la devuelve (como <code>sorted</code>). Más segura: no hay efectos inesperados.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>Decide y documenta</strong><p>Si una función modifica la lista que recibe, dilo en el docstring. Si no es necesario modificarla, devuelve una nueva.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> vaciar(lista):
+    lista.clear()
+
+mis_datos = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+vaciar(mis_datos)
+print(mis_datos)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> []</p><p>lista es un alias de mis_datos: clear() vacía la lista original.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/alias">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../recorrer-listas/"><small>Lección anterior</small>Recorrer listas</a><a class="pc-sig" href="../diccionarios/"><small>Lección siguiente</small>Diccionarios</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

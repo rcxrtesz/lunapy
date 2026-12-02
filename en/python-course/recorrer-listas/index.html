@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Looping over lists in Python · Python course · Moonix</title>
+  <meta name="description" content="With a list and a loop you can process a hundred pieces of data just like one. Today you learn the three patterns that solve almost everything. Go through a list with for, by item or by position (enumerate) · Build a new list by transforming each item (mapping)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/recorrer-listas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recorrer-listas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recorrer-listas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recorrer-listas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/recorrer-listas/" />
+  <meta property="og:title" content="Looping over lists in Python · Python course · Moonix" />
+  <meta property="og:description" content="With a list and a loop you can process a hundred pieces of data just like one. Today you learn the three patterns that solve almost everything. Go through a list with for, by item or by position (enumerate) · Build a new list by transforming each item (mapping)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Looping over lists"}]},{"@type":"LearningResource","name":"Looping over lists in Python","description":"With a list and a loop you can process a hundred pieces of data just like one. Today you learn the three patterns that solve almost everything. Go through a list with for, by item or by position (enumerate) · Build a new list by transforming each item (mapping)","url":"https://moonix.lunadev.es/en/python-course/recorrer-listas/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Go through a list with for, by item or by position (enumerate)","Build a new list by transforming each item (mapping)","Keep only the items that meet something (filtering)","Reduce a list to a single value (accumulating)","Write short maps and filters with list comprehensions"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/recorrer-listas/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/recorrer-listas">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Looping over lists</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 9 · Lists</p>
+        <h1>Looping over lists in Python</h1>
+        <p class="pc-entradilla">With a list and a loop you can process a hundred pieces of data just like one. Today you learn the three patterns that solve almost everything.</p>
+        <p class="pc-meta">9.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Go through a list with for, by item or by position (enumerate)</li><li>Build a new list by transforming each item (mapping)</li><li>Keep only the items that meet something (filtering)</li><li>Reduce a list to a single value (accumulating)</li><li>Write short maps and filters with list comprehensions</li></ul></section>
+      <section class="pc-paso"><h2>Going through item by item</h2><p><code>for</code> goes through the items of a list just like the characters of a text. If you also need the position, <code>enumerate</code> gives you both:</p><pre class="pc-codigo"><code class="language-python">guests = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;Eva&quot;</span>]
+<span class="kw">for</span> name <span class="kw">in</span> guests:
+    print(<span class="st">&quot;Hello,&quot;</span>, name)
+
+<span class="kw">for</span> i, name <span class="kw">in</span> enumerate(guests):
+    print(i + <span class="nm">1</span>, name)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict (on one line):</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i, x <span class="kw">in</span> enumerate([<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>]):
+    print(i, x, end=<span class="st">&quot; &quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 0 a 1 b 2 c</p><p>enumerate starts counting at 0 and gives the position and the item on each lap.</p></details></div></section><section class="pc-paso"><h2>Mapping, filtering and accumulating</h2><p>Almost everything you&#x27;ll do with lists fits one of these three patterns. All three start before the loop and finish after it:</p><dl class="pc-cinco"><div><dt>Mapping</dt><dd>An empty new list; on each lap, <code>append</code> the <strong>transformed</strong> item.</dd></div><div><dt>Filtering</dt><dd>An empty new list; <code>append</code> only the items that <strong>meet</strong> a condition.</dd></div><div><dt>Accumulating</dt><dd>A starting value (0, 1, &quot;&quot;…); on each lap, it&#x27;s <strong>combined</strong> with the item.</dd></div></dl><pre class="pc-codigo"><code class="language-python">prices = [<span class="nm">10</span>, <span class="nm">25</span>, <span class="nm">4</span>, <span class="nm">60</span>]
+
+with_vat = []                   <span class="cm"># mapping</span>
+<span class="kw">for</span> p <span class="kw">in</span> prices:
+    with_vat.append(round(p * <span class="nm">1.21</span>, <span class="nm">2</span>))
+
+expensive = []                  <span class="cm"># filtering</span>
+<span class="kw">for</span> p <span class="kw">in</span> prices:
+    <span class="kw">if</span> p &gt; <span class="nm">20</span>:
+        expensive.append(p)
+
+total = <span class="nm">0</span>                       <span class="cm"># accumulating</span>
+<span class="kw">for</span> p <span class="kw">in</span> prices:
+    total += p
+
+print(with_vat, expensive, total)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">evens = []
+<span class="kw">for</span> n <span class="kw">in</span> [<span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">5</span>, <span class="nm">12</span>, <span class="nm">7</span>]:
+    <span class="kw">if</span> n % <span class="nm">2</span> == <span class="nm">0</span>:
+        evens.append(n)
+print(evens)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [8, 12]</p><p>Only the items that meet the condition are added.</p></details></div></section><section class="pc-paso"><h2>Changing the variable doesn&#x27;t change the list</h2><p>A very common mistake: trying to change the list by changing the loop variable. The variable is just a temporary label for each item; reassigning it doesn&#x27;t touch the list.</p><pre class="pc-codigo"><code class="language-python">marks = [<span class="nm">5</span>, <span class="nm">6</span>, <span class="nm">7</span>]
+<span class="kw">for</span> n <span class="kw">in</span> marks:
+    n = n + <span class="nm">1</span>        <span class="cm"># changes n, not the list</span>
+print(marks)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(len(marks)):
+    marks[i] = marks[i] + <span class="nm">1</span>   <span class="cm"># this does</span>
+print(marks)</code></pre><aside class="pc-aviso pc-tip"><strong>Two options</strong><p>Either you change the list by position (<code>list[i] = …</code>), or —usually clearer— you build a new list with the mapping pattern.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python">v = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+<span class="kw">for</span> x <span class="kw">in</span> v:
+    x = x * <span class="nm">10</span>
+print(v)</code></pre><ul class="pc-opciones"><li>[1, 2, 3]</li><li>[10, 20, 30]</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [1, 2, 3]</p></details></div></section><section class="pc-paso"><h2>From text to list and back</h2><p><code>split</code> turns a text into a list and <code>join</code> does the opposite. With a loop in between you can process word by word:</p><pre class="pc-codigo"><code class="language-python">sentence = <span class="st">&quot;the cat eats fish&quot;</span>
+words = sentence.split()
+long_words = []
+<span class="kw">for</span> w <span class="kw">in</span> words:
+    <span class="kw">if</span> len(w) &gt; <span class="nm">3</span>:
+        long_words.append(w.upper())
+print(<span class="st">&quot; &quot;</span>.join(long_words))
+
+print(list(<span class="st">&quot;hello&quot;</span>))   <span class="cm"># a text as a list of characters</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">data = <span class="st">&quot;3,7,2&quot;</span>
+total = <span class="nm">0</span>
+<span class="kw">for</span> piece <span class="kw">in</span> data.split(<span class="st">&quot;,&quot;</span>):
+    total += int(piece)
+print(total)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 12</p><p>split(&quot;,&quot;) gives [&quot;3&quot;, &quot;7&quot;, &quot;2&quot;]; each piece is turned into a number and added.</p></details></div></section><section class="pc-paso"><h2>List comprehensions</h2><p>Mapping and filtering are so common that Python has a short form: the <strong>list comprehension</strong>. It reads almost like English: «double n, for each n in numbers, if n is positive».</p><pre class="pc-codigo"><code class="language-python">numbers = [<span class="nm">4</span>, -<span class="nm">2</span>, <span class="nm">7</span>, <span class="nm">0</span>, -<span class="nm">5</span>]
+doubles = [n * <span class="nm">2</span> <span class="kw">for</span> n <span class="kw">in</span> numbers]
+positives = [n <span class="kw">for</span> n <span class="kw">in</span> numbers <span class="kw">if</span> n &gt; <span class="nm">0</span>]
+positive_squares = [n ** <span class="nm">2</span> <span class="kw">for</span> n <span class="kw">in</span> numbers <span class="kw">if</span> n &gt; <span class="nm">0</span>]
+print(doubles)
+print(positives)
+print(positive_squares)</code></pre><aside class="pc-aviso pc-info"><strong>Use them in moderation</strong><p>They&#x27;re ideal for short transformations. If the logic doesn&#x27;t fit comfortably on one line, the loop with append reads better.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print([len(w) <span class="kw">for</span> w <span class="kw">in</span> [<span class="st">&quot;sun&quot;</span>, <span class="st">&quot;moon&quot;</span>, <span class="st">&quot;sea&quot;</span>]])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [3, 4, 3]</p><p>A list with the length of each word.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/recorrer-listas">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../listas/"><small>Previous lesson</small>Lists and operations</a><a class="pc-sig" href="../alias/"><small>Next lesson</small>Mutability and aliasing</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

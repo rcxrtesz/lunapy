@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Flujo normal y display en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Antes de colocar cajas a tu manera, hay que saber dónde las coloca el navegador solo. Ese orden se llama flujo normal. Explicar el flujo normal · Usar display: none para ocultar" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-flujo/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-flujo/" />
+  <meta property="og:title" content="Flujo normal y display en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Antes de colocar cajas a tu manera, hay que saber dónde las coloca el navegador solo. Ese orden se llama flujo normal. Explicar el flujo normal · Usar display: none para ocultar" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Flujo normal y display"}]},{"@type":"LearningResource","name":"Flujo normal y display en CSS","description":"Antes de colocar cajas a tu manera, hay que saber dónde las coloca el navegador solo. Ese orden se llama flujo normal. Explicar el flujo normal · Usar display: none para ocultar","url":"https://moonix.lunadev.es/curso-css/css-flujo/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT20M","teaches":["Explicar el flujo normal","Usar display: none para ocultar","Saber que existen las técnicas antiguas (float) y por qué hoy se usan Flexbox y Grid"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-flujo">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Flujo normal y display</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Maquetación</p>
+        <h1>Flujo normal y display en CSS</h1>
+        <p class="pc-entradilla">Antes de colocar cajas a tu manera, hay que saber dónde las coloca el navegador solo. Ese orden se llama flujo normal.</p>
+        <p class="pc-meta">6.1 · 20 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar el flujo normal</li><li>Usar <code>display: none</code> para ocultar</li><li>Saber que existen las técnicas antiguas (float) y por qué hoy se usan Flexbox y Grid</li></ul></section>
+      <section class="pc-paso"><h2>El flujo normal</h2><p>Sin CSS de maquetación, el navegador coloca las cajas en el <strong>flujo normal</strong>: las de bloque, una <strong>debajo</strong> de otra, ocupando todo el ancho; las de línea, una <strong>al lado</strong> de otra dentro del texto, saltando de línea cuando no caben. Es el orden del HTML.</p><pre class="pc-codigo"><code class="language-css">.item, .foto {
+  padding: 1rem;
+  background-color: #ddd6fe;
+  border: 1px solid #a78bfa;
+}
+
+/* Sin nada más: los div son de bloque, uno debajo de otro */</code></pre><p>La propiedad <code>display</code> decide cómo se comporta una caja <strong>y cómo coloca a sus hijos</strong>: <code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>none</code> (desaparece: no ocupa sitio ni se lee), y los dos sistemas de maquetación modernos: <code>flex</code> y <code>grid</code>.</p><details class="pc-mas"><summary>¿Y float?</summary><ul><li>Antes de Flexbox y Grid, las columnas se hacían con <code>float: left</code>, pensado en realidad para que el texto rodee una imagen.</li><li>Lo encontrarás en webs antiguas. Para maquetar, hoy se usan Flexbox y Grid; <code>float</code> queda para su uso original.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué pasa con un elemento con <code>display: none</code>?</p><ul class="pc-opciones"><li>Desaparece: no se ve, no ocupa sitio y los lectores de pantalla no lo leen</li><li>Se vuelve transparente pero ocupa su sitio</li><li>Se convierte en una caja en línea</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Desaparece: no se ve, no ocupa sitio y los lectores de pantalla no lo leen</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-flujo">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-listas-enlaces/"><small>Lección anterior</small>Listas y enlaces</a><a class="pc-sig" href="../css-flex/"><small>Lección siguiente</small>Flexbox</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

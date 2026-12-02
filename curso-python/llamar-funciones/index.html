@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Llamar a funciones en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 3: hoy descubres qué pasa realmente cuando escribes print(), round() o len(), y amplías tu caja de herramientas con el módulo math. Reconocer las partes de una llamada: nombre, argumentos y valor devuelto · Distinguir entre devolver un valor y mostrarlo" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/llamar-funciones/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/llamar-funciones/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/llamar-funciones/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/llamar-funciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/llamar-funciones/" />
+  <meta property="og:title" content="Llamar a funciones en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 3: hoy descubres qué pasa realmente cuando escribes print(), round() o len(), y amplías tu caja de herramientas con el módulo math. Reconocer las partes de una llamada: nombre, argumentos y valor devuelto · Distinguir entre devolver un valor y mostrarlo" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Llamar a funciones"}]},{"@type":"LearningResource","name":"Llamar a funciones en Python","description":"Empiezas el Módulo 3: hoy descubres qué pasa realmente cuando escribes print(), round() o len(), y amplías tu caja de herramientas con el módulo math. Reconocer las partes de una llamada: nombre, argumentos y valor devuelto · Distinguir entre devolver un valor y mostrarlo","url":"https://moonix.lunadev.es/curso-python/llamar-funciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Reconocer las partes de una llamada: nombre, argumentos y valor devuelto","Distinguir entre devolver un valor y mostrarlo","Combinar llamadas y predecir en qué orden se evalúan","Importar el módulo math y usar sus funciones","Entender los errores típicos al llamar a una función"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/llamar-funciones/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/llamar-funciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Llamar a funciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Funciones, parámetros y argumentos</p>
+        <h1>Llamar a funciones en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 3: hoy descubres qué pasa realmente cuando escribes print(), round() o len(), y amplías tu caja de herramientas con el módulo math.</p>
+        <p class="pc-meta">3.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Reconocer las partes de una llamada: nombre, argumentos y valor devuelto</li><li>Distinguir entre devolver un valor y mostrarlo</li><li>Combinar llamadas y predecir en qué orden se evalúan</li><li>Importar el módulo math y usar sus funciones</li><li>Entender los errores típicos al llamar a una función</li></ul></section>
+      <section class="pc-paso"><h2>Anatomía de una llamada</h2><p>Ya has usado muchas funciones: <code>print()</code>, <code>round()</code>, <code>input()</code>, <code>int()</code>… Una <strong>función</strong> es un trozo de código con nombre que hace una tarea. <strong>Llamarla</strong> es pedirle que la haga.</p><dl class="pc-cinco"><div><dt>Nombre</dt><dd>Qué función quieres usar: <code>round</code>.</dd></div><div><dt>Argumentos</dt><dd>Los datos que le das, entre paréntesis y separados por comas: <code>round(3.14159, 2)</code>.</dd></div><div><dt>Valor devuelto</dt><dd>El resultado que te entrega: <code>3.14</code>. La llamada entera «vale» ese resultado.</dd></div></dl><p>Tres funciones nuevas muy útiles: <code>len()</code> cuenta los caracteres de un texto, y <code>max()</code> y <code>min()</code> dan el mayor y el menor de sus argumentos.</p><pre class="pc-codigo"><code class="language-python">print(len(<span class="st">&quot;Python&quot;</span>))
+print(max(<span class="nm">4</span>, <span class="nm">9</span>, <span class="nm">2</span>), min(<span class="nm">4</span>, <span class="nm">9</span>, <span class="nm">2</span>))
+print(abs(-<span class="nm">7</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(len(<span class="st">&quot;hola mundo&quot;</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10</p><p><code>len()</code> cuenta todos los caracteres, también el espacio: 4 + 1 + 5 = 10.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(max(<span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">5</span>) - min(<span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">5</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5</p><p>Cada llamada se sustituye por su valor: 8 − 3 = 5.</p></details></div></section><section class="pc-paso"><h2>Devolver no es mostrar</h2><p>Algunas funciones <strong>devuelven</strong> un valor que puedes guardar y seguir usando, como <code>round()</code> o <code>len()</code>. Otras <strong>hacen algo</strong> y no devuelven nada útil, como <code>print()</code>: muestra en la pantalla y devuelve <code>None</code>, el valor especial de Python para «nada».</p><pre class="pc-codigo"><code class="language-python">r = round(<span class="nm">2.567</span>, <span class="nm">1</span>)
+print(r * <span class="nm">2</span>)
+x = print(<span class="st">&quot;hola&quot;</span>)
+print(x)</code></pre><aside class="pc-aviso pc-warn"><strong>Una confusión muy frecuente</strong><p>Que algo aparezca en la pantalla no significa que se haya guardado. <code>round(2.567, 1)</code> sola, sin <code>print</code> ni variable, calcula 2.6… y el resultado se pierde.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará este programa?</p><pre class="pc-codigo"><code class="language-python">x = print(<span class="st">&quot;hola&quot;</span>)
+print(x)</code></pre><ul class="pc-opciones"><li>hola y, en la línea siguiente, None</li><li>hola dos veces</li><li>Solo hola</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> hola y, en la línea siguiente, None</p></details></div></section><section class="pc-paso"><h2>Combinar llamadas</h2><p>Un argumento puede ser cualquier expresión, también otra llamada. Python evalúa <strong>de dentro hacia fuera</strong>: primero la llamada más interna, después la que la contiene.</p><pre class="pc-codigo"><code class="language-python">print(round(abs(-<span class="nm">3.14159</span>), <span class="nm">2</span>))
+print(len(str(<span class="nm">2</span> ** <span class="nm">10</span>)))</code></pre><p class="pc-pie"><code>abs(-3.14159)</code> → 3.14159 → <code>round(3.14159, 2)</code> → 3.14. Y <code>2 ** 10</code> es 1024, que como texto tiene 4 caracteres.</p><p>Mira cómo se evalúa paso a paso, guardando cada resultado intermedio:</p><pre class="pc-codigo"><code class="language-python">numero = -<span class="nm">3.14159</span>
+positivo = abs(numero)
+redondeado = round(positivo, <span class="nm">2</span>)
+print(redondeado)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(len(str(<span class="nm">12345</span>)))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5</p><p><code>str(12345)</code> es el texto &quot;12345&quot;, que tiene 5 caracteres.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(max(len(<span class="st">&quot;sol&quot;</span>), len(<span class="st">&quot;luna&quot;</span>)))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p>Primero las llamadas internas: 3 y 4. Después <code>max(3, 4)</code> → 4.</p></details></div></section><section class="pc-paso"><h2>Módulos: el ejemplo de math</h2><p>Python agrupa funciones relacionadas en <strong>módulos</strong>. Para usar uno, primero lo <strong>importas</strong> con <code>import</code>. Después accedes a lo que contiene con un punto: <code>modulo.funcion()</code>.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> math
+
+print(math.sqrt(<span class="nm">16</span>))   <span class="cm"># raíz cuadrada</span>
+print(math.pi)         <span class="cm"># el número π</span>
+print(math.floor(<span class="nm">3.7</span>)) <span class="cm"># redondea hacia abajo</span>
+print(math.ceil(<span class="nm">3.2</span>))  <span class="cm"># redondea hacia arriba</span></code></pre><aside class="pc-aviso pc-tip"><strong>Importa al principio</strong><p>Los <code>import</code> se escriben en las primeras líneas del programa. Así cualquiera ve de un vistazo qué herramientas usa.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> math
+print(math.ceil(<span class="nm">7</span> / <span class="nm">2</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p>7 / 2 = 3.5 y <code>ceil</code> redondea siempre hacia arriba: 4.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">print(math.sqrt(<span class="nm">9</span>))</code></pre><ul class="pc-opciones"><li>NameError: math no existe</li><li>Muestra 3.0</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> NameError: math no existe</p><p>Antes de usar un módulo hay que importarlo: <code>import math</code>.</p></details></div></section><section class="pc-paso"><h2>Errores al llamar funciones</h2><p>Cada función espera unos argumentos concretos. Si le das más, menos o del tipo equivocado, se queja con un <strong>TypeError</strong>. Ejecuta y lee:</p><p class="pc-titulo-codigo">Argumento de un tipo que no admite</p><pre class="pc-codigo"><code class="language-python">print(len(<span class="nm">2026</span>))</code></pre><p class="pc-titulo-codigo">Demasiados argumentos</p><pre class="pc-codigo"><code class="language-python">print(abs(-<span class="nm">3</span>, -<span class="nm">4</span>))</code></pre><p class="pc-titulo-codigo">Olvidar los paréntesis</p><pre class="pc-codigo"><code class="language-python">print(len)</code></pre><p class="pc-pie">No da error, pero no llama a la función: muestra la función en sí. Sin paréntesis no hay llamada.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">print(len(<span class="nm">42</span>))</code></pre><ul class="pc-opciones"><li>TypeError: un número no tiene longitud</li><li>Muestra 2</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TypeError: un número no tiene longitud</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/llamar-funciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../entrada/"><small>Lección anterior</small>Tipos, conversiones y entrada de datos</a><a class="pc-sig" href="../definir-funciones/"><small>Lección siguiente</small>Definir tus propias funciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

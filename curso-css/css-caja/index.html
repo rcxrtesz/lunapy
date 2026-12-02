@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>El modelo de caja en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Para CSS, todo es una caja: un título, un párrafo, un enlace. Entender cómo se mide una caja es la base de cualquier diseño. Identificar contenido, relleno (padding), borde (border) y margen (margin) · Escribir las abreviaturas de cuatro valores" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-caja/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-caja/" />
+  <meta property="og:title" content="El modelo de caja en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Para CSS, todo es una caja: un título, un párrafo, un enlace. Entender cómo se mide una caja es la base de cualquier diseño. Identificar contenido, relleno (padding), borde (border) y margen (margin) · Escribir las abreviaturas de cuatro valores" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"El modelo de caja"}]},{"@type":"LearningResource","name":"El modelo de caja en CSS","description":"Para CSS, todo es una caja: un título, un párrafo, un enlace. Entender cómo se mide una caja es la base de cualquier diseño. Identificar contenido, relleno (padding), borde (border) y margen (margin) · Escribir las abreviaturas de cuatro valores","url":"https://moonix.lunadev.es/curso-css/css-caja/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Identificar contenido, relleno (padding), borde (border) y margen (margin)","Escribir las abreviaturas de cuatro valores","Calcular el tamaño real de una caja","Usar box-sizing: border-box"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-caja">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">El modelo de caja</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · El modelo de caja y la cascada</p>
+        <h1>El modelo de caja en CSS</h1>
+        <p class="pc-entradilla">Para CSS, todo es una caja: un título, un párrafo, un enlace. Entender cómo se mide una caja es la base de cualquier diseño.</p>
+        <p class="pc-meta">3.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Identificar contenido, relleno (padding), borde (border) y margen (margin)</li><li>Escribir las abreviaturas de cuatro valores</li><li>Calcular el tamaño real de una caja</li><li>Usar <code>box-sizing: border-box</code></li></ul></section>
+      <section class="pc-paso"><h2>Las cuatro capas de una caja</h2><p>Cada elemento es una caja con cuatro capas, de dentro hacia fuera: el <strong>contenido</strong>, el <strong>relleno</strong> (<code>padding</code>, espacio entre el contenido y el borde), el <strong>borde</strong> (<code>border</code>) y el <strong>margen</strong> (<code>margin</code>, espacio exterior que separa la caja de las demás).</p><pre class="pc-codigo"><code class="language-css">┌──────────── margin ────────────┐
+│ ┌────────── border ──────────┐ │
+│ │ ┌──────── padding ───────┐ │ │
+│ │ │       contenido        │ │ │
+│ │ └────────────────────────┘ │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘</code></pre><pre class="pc-codigo"><code class="language-css">.tarjeta {
+  padding: 20px;
+  border: 3px solid rebeccapurple;
+  margin: 30px;
+  background-color: #f3e8ff;
+}</code></pre><p>Fíjate: el <strong>fondo</strong> llega hasta el borde (cubre contenido y relleno), pero no el margen, que siempre es transparente.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Quieres separar el texto del borde de su propia caja, por dentro. ¿Qué propiedad usas?</p><ul class="pc-opciones"><li><code>padding</code></li><li><code>margin</code></li><li><code>border</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>padding</code></p></details></div></section><section class="pc-paso"><h2>Uno, dos o cuatro valores</h2><details class="pc-mas"><summary>Cómo se leen las abreviaturas</summary><ul><li><code>padding: 10px</code> → los cuatro lados.</li><li><code>padding: 10px 20px</code> → arriba y abajo 10, derecha e izquierda 20.</li><li><code>padding: 5px 10px 15px 20px</code> → arriba, derecha, abajo, izquierda (en el sentido de las agujas del reloj).</li><li>También por separado: <code>padding-top</code>, <code>margin-left</code>…</li><li><code>border: 2px solid gray</code> → grosor, estilo (solid, dashed, dotted…) y color.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>margin: 0 auto 40px 10px</code>, ¿cuál es el margen de la izquierda?</p><ul class="pc-opciones"><li>10px</li><li>0</li><li>40px</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10px</p></details></div></section><section class="pc-paso"><h2>¿Cuánto mide de verdad?</h2><p>Sorpresa clásica: con <code>width: 200px</code>, la caja <strong>no</strong> mide 200px. Por defecto (<code>box-sizing: content-box</code>), <code>width</code> es solo el <strong>contenido</strong>: el relleno y el borde se <strong>suman</strong>.</p><pre class="pc-codigo"><code class="language-css">.caja {
+  width: 200px;
+  padding: 20px;
+  border: 5px solid rebeccapurple;
+  margin-bottom: 10px;
+}
+
+.otra {
+  box-sizing: border-box;
+}</code></pre><p>La primera mide 200 + 20 + 20 + 5 + 5 = <strong>250px</strong>. La segunda, con <code>box-sizing: border-box</code>, mide <strong>200px</strong>: el relleno y el borde caben dentro. Por eso muchas hojas de estilo empiezan así:</p><pre class="pc-codigo"><code class="language-css">*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>box-sizing: content-box</code>, <code>width: 100px</code>, <code>padding: 10px</code> y <code>border: 2px solid</code>, ¿cuántos píxeles mide la caja de ancho? (solo el número)</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 124</p><p>100 + 10 + 10 (relleno) + 2 + 2 (borde) = 124. El margen no cuenta: está fuera de la caja.</p></details></div></section><section class="pc-paso"><h2>Cajas de bloque y en línea</h2><p>Recuerda del curso de HTML: unas cajas son de <strong>bloque</strong> (empiezan en línea nueva) y otras <strong>en línea</strong>. A las de línea, <code>width</code>, <code>height</code> y el margen de arriba y abajo <strong>no les afectan</strong>. Con <code>display</code> se cambia el tipo de caja: <code>block</code>, <code>inline</code> o <code>inline-block</code> (en línea, pero respeta el tamaño).</p><pre class="pc-codigo"><code class="language-css">a {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: gold;
+}</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-caja">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-combinadores/"><small>Lección anterior</small>Combinadores y selectores de atributo</a><a class="pc-sig" href="../css-cascada/"><small>Lección siguiente</small>Cascada, especificidad y herencia</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

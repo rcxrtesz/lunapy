@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Processing data in Python · Python course · Moonix</title>
+  <meta name="description" content="Real data usually comes in tables: sales, marks, expenses… Today you learn to read them, summarise them and draw conclusions. Recognise a CSV file: rows and columns separated by commas · Split each row with split and convert each field to its type" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/procesar/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/procesar/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/procesar/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/procesar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/procesar/" />
+  <meta property="og:title" content="Processing data in Python · Python course · Moonix" />
+  <meta property="og:description" content="Real data usually comes in tables: sales, marks, expenses… Today you learn to read them, summarise them and draw conclusions. Recognise a CSV file: rows and columns separated by commas · Split each row with split and convert each field to its type" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Processing data"}]},{"@type":"LearningResource","name":"Processing data in Python","description":"Real data usually comes in tables: sales, marks, expenses… Today you learn to read them, summarise them and draw conclusions. Recognise a CSV file: rows and columns separated by commas · Split each row with split and convert each field to its type","url":"https://moonix.lunadev.es/en/python-course/procesar/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Recognise a CSV file: rows and columns separated by commas","Split each row with split and convert each field to its type","Skip the header row","Group and total by category with a dictionary","Use the csv module and write a report to another file"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/procesar/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/procesar">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Processing data</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 11 · Files and data processing</p>
+        <h1>Processing data in Python</h1>
+        <p class="pc-entradilla">Real data usually comes in tables: sales, marks, expenses… Today you learn to read them, summarise them and draw conclusions.</p>
+        <p class="pc-meta">11.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Recognise a CSV file: rows and columns separated by commas</li><li>Split each row with split and convert each field to its type</li><li>Skip the header row</li><li>Group and total by category with a dictionary</li><li>Use the csv module and write a report to another file</li></ul></section>
+      <section class="pc-paso"><h2>Data in a table: CSV</h2><p>A <strong>CSV</strong> file (*comma-separated values*) is a table in text: each line is a row and the commas separate the columns. The first row is usually the <strong>header</strong> with the column names.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;product,units,price\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;pen,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,2,2.5\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict: how many columns does the row have?</p><pre class="pc-codigo"><code class="language-python">row = <span class="st">&quot;notebook,3,2.5\n&quot;</span>
+print(len(row.strip().split(<span class="st">&quot;,&quot;</span>)))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3</p><p>split(&quot;,&quot;) gives [&quot;notebook&quot;, &quot;3&quot;, &quot;2.5&quot;]: three columns.</p></details></div></section><section class="pc-paso"><h2>Splitting and converting</h2><p>When you split, <strong>everything is text</strong>. To calculate you have to convert each field to its type. And the header is skipped with <code>next(f)</code>, which consumes the first line:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;product,units,price\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;pen,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,2,2.5\n&quot;</span>)
+
+total = <span class="nm">0</span>
+<span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>) <span class="kw">as</span> f:
+    next(f)                      <span class="cm"># skip the header</span>
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        product, units, price = line.strip().split(<span class="st">&quot;,&quot;</span>)
+        amount = int(units) * float(price)
+        print(product, amount)
+        total += amount
+print(<span class="st">&quot;Total:&quot;</span>, total)</code></pre><aside class="pc-aviso pc-warn"><strong>If you forget the header</strong><p>The first «data row» would be <code>product,units,price</code>, and <code>int(&quot;units&quot;)</code> would give a ValueError.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">name, age = <span class="st">&quot;Ana,19&quot;</span>.split(<span class="st">&quot;,&quot;</span>)
+print(int(age) + <span class="nm">1</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 20</p><p>age is the text &quot;19&quot;; int() converts it to a number and you can add 1 to it.</p></details></div></section><section class="pc-paso"><h2>Grouping by category</h2><p>How many units were sold of <strong>each</strong> product? It&#x27;s the counter dictionary pattern, but adding a quantity instead of 1:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;product,units,price\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;pen,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,2,2.5\n&quot;</span>)
+
+by_product = {}
+<span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>) <span class="kw">as</span> f:
+    next(f)
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        product, units, price = line.strip().split(<span class="st">&quot;,&quot;</span>)
+        by_product[product] = by_product.get(product, <span class="nm">0</span>) + int(units)
+print(by_product)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">rows = [<span class="st">&quot;a,5&quot;</span>, <span class="st">&quot;b,2&quot;</span>, <span class="st">&quot;a,1&quot;</span>]
+tot = {}
+<span class="kw">for</span> r <span class="kw">in</span> rows:
+    k, v = r.split(<span class="st">&quot;,&quot;</span>)
+    tot[k] = tot.get(k, <span class="nm">0</span>) + int(v)
+print(tot)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> {&#x27;a&#x27;: 6, &#x27;b&#x27;: 2}</p><p>The two rows for «a» are added: 5 + 1 = 6.</p></details></div></section><section class="pc-paso"><h2>The csv module and writing the report</h2><p>The <code>csv</code> module does the split for you and handles tricky cases (like commas inside a field in quotes). <code>csv.reader</code> gives each row as a list:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> csv
+
+<span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;product,units,price\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;pen,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;notebook,2,2.5\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;sales.csv&quot;</span>) <span class="kw">as</span> f:
+    reader = csv.reader(f)
+    header = next(reader)
+    <span class="kw">for</span> row <span class="kw">in</span> reader:
+        print(row)</code></pre><p>And to save the results, write a new file with the report:</p><pre class="pc-codigo"><code class="language-python">summary = {<span class="st">&quot;notebook&quot;</span>: <span class="nm">5</span>, <span class="st">&quot;pen&quot;</span>: <span class="nm">10</span>}
+<span class="kw">with</span> open(<span class="st">&quot;report.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> product, units <span class="kw">in</span> summary.items():
+        f.write(f<span class="st">&quot;{product}: {units} units\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;report.txt&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What does csv.reader give on each pass of the for?</p><ul class="pc-opciones"><li>A list with the row&#x27;s fields, as texts</li><li>The fields already converted to numbers</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> A list with the row&#x27;s fields, as texts</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/procesar">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../archivos/"><small>Previous lesson</small>Reading and writing files</a><a class="pc-sig" href="../excepciones/"><small>Next lesson</small>Exceptions</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

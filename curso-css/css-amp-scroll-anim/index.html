@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Animaciones ligadas al desplazamiento en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Una barra que se llena según lees, elementos que aparecen al llegar a ellos… Antes hacía falta JavaScript. Ahora, la animación puede avanzar con el desplazamiento en lugar de con el reloj. Cambiar el reloj de una animación por el desplazamiento con animation-timeline · Hacer una barra de progreso de" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-amp-scroll-anim/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-amp-scroll-anim/" />
+  <meta property="og:title" content="Animaciones ligadas al desplazamiento en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Una barra que se llena según lees, elementos que aparecen al llegar a ellos… Antes hacía falta JavaScript. Ahora, la animación puede avanzar con el desplazamiento en lugar de con el reloj. Cambiar el reloj de una animación por el desplazamiento con animation-timeline · Hacer una barra de progreso de" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Animaciones ligadas al desplazamiento"}]},{"@type":"LearningResource","name":"Animaciones ligadas al desplazamiento en CSS","description":"Una barra que se llena según lees, elementos que aparecen al llegar a ellos… Antes hacía falta JavaScript. Ahora, la animación puede avanzar con el desplazamiento en lugar de con el reloj. Cambiar el reloj de una animación por el desplazamiento con animation-timeline · Hacer una barra de progreso de","url":"https://moonix.lunadev.es/curso-css/css-amp-scroll-anim/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT45M","teaches":["Cambiar el reloj de una animación por el desplazamiento con animation-timeline","Hacer una barra de progreso de lectura con scroll()","Revelar elementos al entrar en pantalla con view() y animation-range","Protegerlo con @supports y prefers-reduced-motion"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-amp-scroll-anim">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Animaciones ligadas al desplazamiento</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A1 · Scroll y animaciones avanzadas</p>
+        <h1>Animaciones ligadas al desplazamiento en CSS</h1>
+        <p class="pc-entradilla">Una barra que se llena según lees, elementos que aparecen al llegar a ellos… Antes hacía falta JavaScript. Ahora, la animación puede avanzar con el desplazamiento en lugar de con el reloj.</p>
+        <p class="pc-meta">A1.4 · 45 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Cambiar el reloj de una animación por el desplazamiento con <code>animation-timeline</code></li><li>Hacer una barra de progreso de lectura con <code>scroll()</code></li><li>Revelar elementos al entrar en pantalla con <code>view()</code> y <code>animation-range</code></li><li>Protegerlo con <code>@supports</code> y <code>prefers-reduced-motion</code></li></ul></section>
+      <section class="pc-paso"><h2>scroll(): el progreso de la página</h2><p>Una animación normal avanza con el <strong>tiempo</strong>. Con <code>animation-timeline: scroll()</code>, avanza con el <strong>desplazamiento</strong>: arriba del todo es el <code>0%</code> y abajo del todo, el <code>100%</code>. La duración ya no importa (se pone <code>auto</code> o cualquier valor), pero <code>animation-timeline</code> debe ir <strong>después</strong> del atajo <code>animation</code>, porque el atajo la reinicia.</p><pre class="pc-codigo"><code class="language-css">@keyframes llenar {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+.progreso {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-color: #db2777;
+  transform-origin: left;
+  animation: llenar linear both;
+  animation-timeline: scroll(root);
+}
+
+.capitulo {
+  min-height: 60vh;
+}</code></pre><p>Desplázate por la vista previa: la barra rosa se llena. <code>scale: 0 1</code> es «ancho a 0, alto normal», y <code>transform-origin: left</code> hace que crezca desde la izquierda. <code>scroll(root)</code> = el desplazamiento de la página; <code>scroll()</code> a secas usa el contenedor desplazable más cercano.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Escribes <code>animation-timeline: scroll();</code> y <strong>después</strong> <code>animation: llenar linear both;</code>. La barra se anima con el tiempo, no con el desplazamiento. ¿Por qué?</p><ul class="pc-opciones"><li>El atajo <code>animation</code> reinicia <code>animation-timeline</code> a su valor por defecto (el tiempo)</li><li>Porque falta la duración</li><li>Porque <code>scroll()</code> necesita <code>root</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> El atajo <code>animation</code> reinicia <code>animation-timeline</code> a su valor por defecto (el tiempo)</p></details></div></section><section class="pc-paso"><h2>view(): al entrar en pantalla</h2><p><code>animation-timeline: view()</code> ata la animación a la <strong>visibilidad del propio elemento</strong>: avanza mientras el elemento atraviesa la pantalla. Con <code>animation-range</code> eliges qué tramo: <code>entry 0% entry 100%</code> es «desde que empieza a asomar hasta que ha entrado del todo».</p><pre class="pc-codigo"><code class="language-css">@keyframes aparecer {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+  }
+}
+
+.capitulo {
+  min-height: 60vh;
+}
+
+@supports (animation-timeline: view()) {
+  .capitulo h2 {
+    animation: aparecer linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}</code></pre><p>Fíjate en <code>@supports</code>: aplica las reglas <strong>solo si el navegador entiende</strong> <code>animation-timeline</code>. Así, en un navegador que no lo soporte, los títulos se ven normales en lugar de quedarse invisibles (con <code>opacity: 0</code>) para siempre. Es la <strong>mejora progresiva</strong>.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué pasaría sin <code>@supports</code> en un navegador que no entiende <code>animation-timeline</code>?</p><ul class="pc-opciones"><li>La animación correría con el tiempo nada más cargar (con duración automática, un instante), y no al desplazarse</li><li>Funcionaría igual</li><li>La página daría un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> La animación correría con el tiempo nada más cargar (con duración automática, un instante), y no al desplazarse</p></details></div><aside class="pc-aviso pc-warn"><strong>Menos movimiento</strong><p>Estas animaciones mueven mucho la página. Desactívalas con <code>@media (prefers-reduced-motion: reduce) { … { animation: none; } }</code>.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-amp-scroll-anim">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-amp-anim/"><small>Lección anterior</small>Animaciones avanzadas</a><a class="pc-sig" href="../css-amp-container/"><small>Lección siguiente</small>Container queries</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diseño adaptable y media queries en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Más de la mitad de las visitas llegan desde un móvil. Una página adaptable se reorganiza sola según el ancho de la pantalla. Recordar las bases: viewport, anchos fluidos e imágenes flexibles · Escribir media queries con min-width" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-adaptable/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-adaptable/" />
+  <meta property="og:title" content="Diseño adaptable y media queries en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Más de la mitad de las visitas llegan desde un móvil. Una página adaptable se reorganiza sola según el ancho de la pantalla. Recordar las bases: viewport, anchos fluidos e imágenes flexibles · Escribir media queries con min-width" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Diseño adaptable y media queries"}]},{"@type":"LearningResource","name":"Diseño adaptable y media queries en CSS","description":"Más de la mitad de las visitas llegan desde un móvil. Una página adaptable se reorganiza sola según el ancho de la pantalla. Recordar las bases: viewport, anchos fluidos e imágenes flexibles · Escribir media queries con min-width","url":"https://moonix.lunadev.es/curso-css/css-adaptable/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Recordar las bases: viewport, anchos fluidos e imágenes flexibles","Escribir media queries con min-width","Diseñar primero para el móvil (mobile first)"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-adaptable">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Diseño adaptable y media queries</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 9 · Adaptable, CSS moderno y proyecto final</p>
+        <h1>Diseño adaptable y media queries en CSS</h1>
+        <p class="pc-entradilla">Más de la mitad de las visitas llegan desde un móvil. Una página adaptable se reorganiza sola según el ancho de la pantalla.</p>
+        <p class="pc-meta">9.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Recordar las bases: viewport, anchos fluidos e imágenes flexibles</li><li>Escribir media queries con <code>min-width</code></li><li>Diseñar primero para el móvil (*mobile first*)</li></ul></section>
+      <section class="pc-paso"><h2>Las bases que ya tienes</h2><p>Ya conoces casi todo lo necesario: el <code>&lt;meta name=&quot;viewport&quot;&gt;</code> del curso de HTML (sin él, el móvil muestra la página encogida), <code>max-width</code> en lugar de anchos fijos, <code>img { max-width: 100%; }</code>, unidades relativas y rejillas con <code>auto-fit</code>. Lo que falta: <strong>cambiar reglas según el ancho</strong>.</p></section><section class="pc-paso"><h2>Media queries</h2><p>Una <strong>media query</strong> aplica reglas solo si se cumple una condición sobre la pantalla. La más usada: <code>@media (min-width: 700px) { … }</code>, que significa «a partir de 700px de ancho».</p><p><strong>Primero el móvil</strong>: escribe los estilos base para pantallas pequeñas (una columna, que es lo más sencillo) y <strong>añade</strong> cambios para pantallas grandes con <code>min-width</code>. Usa el botón <strong>📱 Móvil</strong> de la vista previa para comparar.</p><pre class="pc-codigo"><code class="language-css">.tarjeta {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  background-color: #ede9fe;
+}
+
+/* A partir de 700px: tres columnas */
+@media (min-width: 700px) {
+  .tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+
+  .tarjeta {
+    margin-bottom: 0;
+  }
+}</code></pre><aside class="pc-aviso pc-tip"><strong>¿Dónde pongo el corte?</strong><p>No pienses en «móvil, tablet, ordenador» (hay miles de tamaños). Estira la vista previa y pon el corte <strong>donde tu diseño empiece a verse mal</strong>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En una pantalla de 375px, ¿se aplican las reglas de <code>@media (min-width: 700px)</code>?</p><ul class="pc-opciones"><li>No: solo a partir de 700px</li><li>Sí, siempre</li><li>Solo hasta 700px</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> No: solo a partir de 700px</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-adaptable">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-imagenes/"><small>Lección anterior</small>Imágenes que encajan</a><a class="pc-sig" href="../css-moderno/"><small>Lección siguiente</small>CSS moderno: modo oscuro, :has() y anidamiento</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

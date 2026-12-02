@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Composition and boolean functions in Python · Python course · Moonix</title>
+  <meta name="description" content="With small functions that already work you can build bigger ones as if they were building blocks. Build new functions by calling others that already work · Simplify boolean functions that use if to return True or False" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/composicion/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/composicion/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/composicion/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/composicion/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/composicion/" />
+  <meta property="og:title" content="Composition and boolean functions in Python · Python course · Moonix" />
+  <meta property="og:description" content="With small functions that already work you can build bigger ones as if they were building blocks. Build new functions by calling others that already work · Simplify boolean functions that use if to return True or False" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Composition and boolean functions"}]},{"@type":"LearningResource","name":"Composition and boolean functions in Python","description":"With small functions that already work you can build bigger ones as if they were building blocks. Build new functions by calling others that already work · Simplify boolean functions that use if to return True or False","url":"https://moonix.lunadev.es/en/python-course/composicion/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Build new functions by calling others that already work","Simplify boolean functions that use if to return True or False","Use boolean functions as conditions","Protect a function from invalid data with isinstance","Combine recursion and composition (Fibonacci)"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/composicion/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/composicion">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Composition and boolean functions</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 6 · Return values and composition</p>
+        <h1>Composition and boolean functions in Python</h1>
+        <p class="pc-entradilla">With small functions that already work you can build bigger ones as if they were building blocks.</p>
+        <p class="pc-meta">6.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Build new functions by calling others that already work</li><li>Simplify boolean functions that use if to return True or False</li><li>Use boolean functions as conditions</li><li>Protect a function from invalid data with isinstance</li><li>Combine recursion and composition (Fibonacci)</li></ul></section>
+      <section class="pc-paso"><h2>Composition: functions made of functions</h2><p><strong>Composing</strong> is using functions that already work to build new ones. For example, the area of a circle given its centre and a point on the edge: the radius is the distance between the two points.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> math
+
+<span class="kw">def</span> distance(x1, y1, x2, y2):
+    <span class="kw">return</span> math.sqrt((x2 - x1) ** <span class="nm">2</span> + (y2 - y1) ** <span class="nm">2</span>)
+
+<span class="kw">def</span> area(radius):
+    <span class="kw">return</span> math.pi * radius ** <span class="nm">2</span>
+
+<span class="kw">def</span> circle_area(xc, yc, xp, yp):
+    <span class="kw">return</span> area(distance(xc, yc, xp, yp))
+
+print(round(circle_area(<span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">3</span>, <span class="nm">4</span>), <span class="nm">2</span>))</code></pre><p class="pc-pie">circle_area doesn&#x27;t repeat any formula: it trusts distance and area, which are already tested.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> double(x):
+    <span class="kw">return</span> x * <span class="nm">2</span>
+
+<span class="kw">def</span> plus_one(x):
+    <span class="kw">return</span> x + <span class="nm">1</span>
+
+print(double(plus_one(<span class="nm">4</span>)), plus_one(double(<span class="nm">4</span>)))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 10 9</p><p>From the inside out: double(5) = 10 and plus_one(8) = 9. The order of composition matters.</p></details></div></section><section class="pc-paso"><h2>Clean boolean functions</h2><p>It&#x27;s very common to see boolean functions written like this:</p><p class="pc-titulo-codigo">It works, but there&#x27;s code to spare</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_divisible(x, y):
+    <span class="kw">if</span> x % y == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="kw">True</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="kw">False</span></code></pre><p>The comparison <code>x % y == 0</code> <strong>already is</strong> True or False. Just return it:</p><p class="pc-titulo-codigo">Better</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_divisible(x, y):
+    <span class="kw">return</span> x % y == <span class="nm">0</span>
+
+print(is_divisible(<span class="nm">10</span>, <span class="nm">5</span>), is_divisible(<span class="nm">10</span>, <span class="nm">3</span>))</code></pre><p>And when you use it in a condition, there&#x27;s no need to compare it with True: the call already reads like a question.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_divisible(x, y):
+    <span class="kw">return</span> x % y == <span class="nm">0</span>
+
+<span class="kw">if</span> is_divisible(<span class="nm">2026</span>, <span class="nm">2</span>):
+    print(<span class="st">&quot;2026 is even&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What&#x27;s the clearest way to write the body of <code>is_adult(age)</code>?</p><ul class="pc-opciones"><li>return age &gt;= 18</li><li>if age &gt;= 18: return True / else: return False</li><li>return age &gt;= 18 == True</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> return age &gt;= 18</p></details></div></section><section class="pc-paso"><h2>Protecting a function from strange data</h2><p>What does <code>factorial(1.5)</code> or <code>factorial(-1)</code> do? The base case <code>n == 0</code> is never reached: infinite recursion. A robust function checks its data at the start and leaves early if it isn&#x27;t valid.</p><p><code>isinstance(value, int)</code> returns True if the value is of that type:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> factorial(n):
+    <span class="kw">if</span> <span class="kw">not</span> isinstance(n, int) <span class="kw">or</span> n &lt; <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="kw">None</span>   <span class="cm"># invalid data</span>
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="nm">1</span>
+    <span class="kw">return</span> n * factorial(n - <span class="nm">1</span>)
+
+print(factorial(<span class="nm">5</span>))
+print(factorial(<span class="nm">1.5</span>))
+print(factorial(-<span class="nm">2</span>))</code></pre><aside class="pc-aviso pc-info"><strong>Guard clauses</strong><p>Those opening <code>if</code>s that leave early with invalid data are called <strong>guard clauses</strong>. They keep the rest of the function clean: there you already know the data is correct.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(isinstance(<span class="nm">3</span>, int), isinstance(<span class="nm">3.0</span>, int), isinstance(<span class="st">&quot;3&quot;</span>, str))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> True False True</p><p>3 is an int; 3.0 is a float, even though it&#x27;s worth the same; &quot;3&quot; is a text.</p></details></div></section><section class="pc-paso"><h2>Fibonacci: recursion with two calls</h2><p>In the <strong>Fibonacci</strong> sequence, each number is the sum of the two before it: 0, 1, 1, 2, 3, 5, 8, 13… It&#x27;s naturally defined with recursion: two base cases and <strong>two</strong> recursive calls.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> fibonacci(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">if</span> n == <span class="nm">1</span>:
+        <span class="kw">return</span> <span class="nm">1</span>
+    <span class="kw">return</span> fibonacci(n - <span class="nm">1</span>) + fibonacci(n - <span class="nm">2</span>)
+
+print(fibonacci(<span class="nm">6</span>))
+print(fibonacci(<span class="nm">10</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>Elegant, but slow</strong><p>fibonacci(30) makes more than a million calls, because it repeats the same calculations again and again. When you know loops and dictionaries you&#x27;ll see much faster ways.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> fibonacci(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">if</span> n == <span class="nm">1</span>:
+        <span class="kw">return</span> <span class="nm">1</span>
+    <span class="kw">return</span> fibonacci(n - <span class="nm">1</span>) + fibonacci(n - <span class="nm">2</span>)
+
+print(fibonacci(<span class="nm">7</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 13</p><p>0, 1, 1, 2, 3, 5, 8, 13: the one in position 7 is 13.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/composicion">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../incremental/"><small>Previous lesson</small>Incremental development</a><a class="pc-sig" href="../bucle-for/"><small>Next lesson</small>for loops</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

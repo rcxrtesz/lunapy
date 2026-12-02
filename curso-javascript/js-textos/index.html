@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Textos y plantillas en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Casi todo lo que ve una persona en una app es texto: nombres, mensajes, avisos. Hoy aprenderás a crearlos, unirlos y montarlos con plantillas. Escribir textos con comillas simples, dobles e invertidas · Unir textos con +" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-textos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-textos/" />
+  <meta property="og:title" content="Textos y plantillas en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Casi todo lo que ve una persona en una app es texto: nombres, mensajes, avisos. Hoy aprenderás a crearlos, unirlos y montarlos con plantillas. Escribir textos con comillas simples, dobles e invertidas · Unir textos con +" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Textos y plantillas"}]},{"@type":"LearningResource","name":"Textos y plantillas en JavaScript","description":"Casi todo lo que ve una persona en una app es texto: nombres, mensajes, avisos. Hoy aprenderás a crearlos, unirlos y montarlos con plantillas. Escribir textos con comillas simples, dobles e invertidas · Unir textos con +","url":"https://moonix.lunadev.es/curso-javascript/js-textos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Escribir textos con comillas simples, dobles e invertidas","Unir textos con +","Montar frases con plantillas ${}","Saber la longitud de un texto y leer un carácter"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-textos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Textos y plantillas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Textos y tipos</p>
+        <h1>Textos y plantillas en JavaScript</h1>
+        <p class="pc-entradilla">Casi todo lo que ve una persona en una app es texto: nombres, mensajes, avisos. Hoy aprenderás a crearlos, unirlos y montarlos con plantillas.</p>
+        <p class="pc-meta">2.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir textos con comillas simples, dobles e invertidas</li><li>Unir textos con +</li><li>Montar frases con plantillas <code>${}</code></li><li>Saber la longitud de un texto y leer un carácter</li></ul></section>
+      <section class="pc-paso"><h2>Tres tipos de comillas</h2><p>Un texto (en inglés, *string*, «cadena») se escribe entre comillas <strong>dobles</strong> <code>&quot;…&quot;</code>, <strong>simples</strong> <code>&#x27;…&#x27;</code> o <strong>invertidas</strong> `<code> </code>…<code> </code>`. Las dos primeras son equivalentes; las invertidas tienen superpoderes que verás enseguida.</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;Comillas dobles&quot;</span>);
+console.log(<span class="st">&#x27;Comillas simples&#x27;</span>);
+console.log(<span class="st">&#x27;Ella dijo: &quot;¡Hola!&quot;&#x27;</span>);
+console.log(<span class="st">&quot;It&#x27;s JavaScript&quot;</span>);
+console.log(<span class="st">&quot;Una línea\nOtra línea&quot;</span>);</code></pre><p>Para poner comillas dentro de un texto, usa el <strong>otro</strong> tipo por fuera… o «escápalas» con una barra: <code>&quot;Dijo \&quot;hola\&quot;&quot;</code>. La barra también sirve para caracteres especiales: <code>\n</code> es un salto de línea.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál de estas líneas da error?</p><ul class="pc-opciones"><li><code>console.log(&quot;Dijo &quot;adiós&quot; y se fue&quot;);</code></li><li><code>console.log(&#x27;Dijo &quot;adiós&quot; y se fue&#x27;);</code></li><li><code>console.log(&quot;Dijo \&quot;adiós\&quot; y se fue&quot;);</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>console.log(&quot;Dijo &quot;adiós&quot; y se fue&quot;);</code></p></details></div></section><section class="pc-paso"><h2>Unir textos</h2><p>Con <code>+</code> se <strong>unen</strong> (concatenan) textos. Si uno de los dos lados es un número, se convierte en texto. Ojo a los <strong>espacios</strong>: no se ponen solos.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombre = <span class="st">&quot;Luna&quot;</span>;
+<span class="kw">const</span> saludo = <span class="st">&quot;Hola, &quot;</span> + nombre + <span class="st">&quot;!&quot;</span>;
+console.log(saludo);
+console.log(<span class="st">&quot;Tienes &quot;</span> + <span class="nm">3</span> + <span class="st">&quot; mensajes&quot;</span>);
+console.log(<span class="st">&quot;Total: &quot;</span> + <span class="nm">2</span> + <span class="nm">3</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-warn"><strong>&quot;Total: &quot; + 2 + 3</strong><p>Se evalúa de izquierda a derecha: <code>&quot;Total: &quot; + 2</code> ya es un texto, y al añadirle 3 se pega: <code>&quot;Total: 23&quot;</code>. Para sumar primero, paréntesis: <code>&quot;Total: &quot; + (2 + 3)</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="nm">1</span> + <span class="nm">2</span> + <span class="st">&quot;3&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 33</p><p>De izquierda a derecha: 1 + 2 = 3 (números), y 3 + &quot;3&quot; = &quot;33&quot; (texto).</p></details></div></section><section class="pc-paso"><h2>Plantillas de texto</h2><p>Con comillas <strong>invertidas</strong> creas una <strong>plantilla</strong>: dentro, <code>${…}</code> se sustituye por el valor de lo que pongas, sea una variable o una operación. Es la forma más cómoda (y la más usada hoy) de montar frases.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombre = <span class="st">&quot;Kuromi&quot;</span>;
+<span class="kw">const</span> lazos = <span class="nm">3</span>;
+console.log(<span class="st">`${nombre} tiene ${lazos} lazos`</span>);
+console.log(<span class="st">`El doble serían ${lazos * 2}`</span>);
+console.log(<span class="st">`Las plantillas
+pueden tener varias líneas`</span>);</code></pre><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p>Es lo mismo que una f-string: <code>f&quot;{nombre} tiene {lazos}&quot;</code> en Python se escribe `<code> </code>${nombre} tiene ${lazos}<code> </code>` en JavaScript.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> a = <span class="nm">4</span>;
+console.log(<span class="st">`${a} + ${a} = ${a + a}`</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4 + 4 = 8</p><p>Cada <code>${…}</code> se sustituye por su valor: <code>a</code>, <code>a</code> y <code>a + a</code>.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Escribes <code>console.log(&quot;Hola, ${nombre}&quot;)</code> y sale literalmente <code>Hola, ${nombre}</code>. ¿Por qué?</p><ul class="pc-opciones"><li>Porque las plantillas necesitan comillas invertidas</li><li>Porque <code>nombre</code> no está declarada</li><li>Porque falta un <code>+</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque las plantillas necesitan comillas invertidas</p></details></div></section><section class="pc-paso"><h2>Longitud y caracteres</h2><p><code>texto.length</code> dice cuántos caracteres tiene. Cada carácter tiene una <strong>posición</strong> (índice) que empieza en <strong>0</strong>: <code>texto[0]</code> es el primero y <code>texto.at(-1)</code>, el último.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> palabra = <span class="st">&quot;Moonix&quot;</span>;
+console.log(palabra.length);
+console.log(palabra[<span class="nm">0</span>], palabra[<span class="nm">1</span>]);
+console.log(palabra[palabra.length - <span class="nm">1</span>]);
+console.log(palabra.at(-<span class="nm">1</span>));
+console.log(palabra[<span class="nm">20</span>]);</code></pre><p>Si pides una posición que no existe, no hay error: sale <code>undefined</code> («sin definir»).</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> s = <span class="st">&quot;gato&quot;</span>;
+console.log(s.length, s[<span class="nm">1</span>]);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4 a</p><p>Cuatro caracteres; la posición 1 es el <strong>segundo</strong> (la primera es la 0).</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-textos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-numeros/"><small>Lección anterior</small>Números y operadores</a><a class="pc-sig" href="../js-metodos-texto/"><small>Lección siguiente</small>Métodos de texto</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

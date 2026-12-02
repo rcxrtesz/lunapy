@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proyecto final: la lista de tareas en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Ha llegado el momento de juntarlo todo en una app de verdad: carga datos de una API, los muestra, reacciona a clics y formularios y se mantiene al día. Planificar una app antes de programarla · Guardar el estado en un array y pintarlo con una función" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-proyecto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-proyecto/" />
+  <meta property="og:title" content="Proyecto final: la lista de tareas en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Ha llegado el momento de juntarlo todo en una app de verdad: carga datos de una API, los muestra, reacciona a clics y formularios y se mantiene al día. Planificar una app antes de programarla · Guardar el estado en un array y pintarlo con una función" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Proyecto final: la lista de tareas"}]},{"@type":"LearningResource","name":"Proyecto final: la lista de tareas en JavaScript","description":"Ha llegado el momento de juntarlo todo en una app de verdad: carga datos de una API, los muestra, reacciona a clics y formularios y se mantiene al día. Planificar una app antes de programarla · Guardar el estado en un array y pintarlo con una función","url":"https://moonix.lunadev.es/curso-javascript/js-proyecto/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT50M","teaches":["Planificar una app antes de programarla","Guardar el estado en un array y pintarlo con una función","Cargar los datos iniciales con fetch","Responder a formularios y clics manteniendo la página al día"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-proyecto">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Proyecto final: la lista de tareas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Asincronía, errores y proyecto final</p>
+        <h1>Proyecto final: la lista de tareas en JavaScript</h1>
+        <p class="pc-entradilla">Ha llegado el momento de juntarlo todo en una app de verdad: carga datos de una API, los muestra, reacciona a clics y formularios y se mantiene al día.</p>
+        <p class="pc-meta">8.4 · 50 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Planificar una app antes de programarla</li><li>Guardar el estado en un array y pintarlo con una función</li><li>Cargar los datos iniciales con fetch</li><li>Responder a formularios y clics manteniendo la página al día</li></ul></section>
+      <section class="pc-paso"><h2>Planificar</h2><p>Antes de escribir código, piensa <strong>qué</strong> tiene que hacer la app. Esta es la lista de requisitos (la página ya está hecha, arriba):</p><details class="pc-mas"><summary>Requisitos de la lista de tareas</summary><ul><li>1. Al empezar, <strong>carga</strong> las tareas de <code>https://api.moonix.test/tareas</code> (cada una tiene <code>titulo</code> y <code>hecha</code>) y cambia <code>#estado</code> a «Tareas cargadas».</li><li>2. <strong>Pinta</strong> un <code>li</code> por tarea dentro de <code>#lista</code>, con su título; las hechas llevan la clase <code>hecha</code>.</li><li>3. <code>#contador</code> dice siempre cuántas quedan: «Pendientes: 2».</li><li>4. El formulario <strong>añade</strong> una tarea pendiente al final (si el texto no está vacío) y vacía el campo.</li><li>5. Al <strong>pulsar</strong> una tarea, cambia entre hecha y pendiente.</li></ul></details><aside class="pc-aviso pc-tip"><strong>La idea clave: estado y pintar</strong><p>Guarda los datos en un <strong>array</strong> (el *estado*) y escribe <strong>una</strong> función <code>pintar()</code> que vacía la lista y la vuelve a construir desde el array, y actualiza el contador. Cada vez que algo cambia (cargar, añadir, pulsar), cambias el array y llamas a <code>pintar()</code>. Así la página nunca se desincroniza.</p></aside></section><section class="pc-paso"><h2>El patrón, en pequeño</h2><p>Este ejemplo usa el mismo patrón con una lista de la compra: estado, <code>pintar()</code> y eventos que cambian el estado. Ejecútalo, añade productos y pulsa sobre ellos.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> compra = [{ nombre: <span class="st">&quot;pan&quot;</span>, cogido: <span class="kw">false</span> }];
+<span class="kw">const</span> lista = document.querySelector(<span class="st">&quot;#l&quot;</span>);
+
+<span class="kw">function</span> pintar() {
+  lista.replaceChildren();
+  compra.forEach((p, i) =&gt; {
+    <span class="kw">const</span> li = document.createElement(<span class="st">&quot;li&quot;</span>);
+    li.textContent = p.nombre;
+    <span class="kw">if</span> (p.cogido) li.classList.add(<span class="st">&quot;hecha&quot;</span>);
+    li.addEventListener(<span class="st">&quot;click&quot;</span>, () =&gt; {
+      compra[i].cogido = !compra[i].cogido;
+      pintar();
+    });
+    lista.append(li);
+  });
+  document.querySelector(<span class="st">&quot;#n&quot;</span>).textContent = <span class="st">`Faltan: ${compra.filter((p) =&gt; !p.cogido).length}`</span>;
+}
+
+document.querySelector(<span class="st">&quot;#f&quot;</span>).addEventListener(<span class="st">&quot;submit&quot;</span>, (e) =&gt; {
+  e.preventDefault();
+  <span class="kw">const</span> campo = document.querySelector(<span class="st">&quot;#c&quot;</span>);
+  <span class="kw">if</span> (campo.value.trim()) compra.push({ nombre: campo.value.trim(), cogido: <span class="kw">false</span> });
+  campo.value = <span class="st">&quot;&quot;</span>;
+  pintar();
+});
+
+pintar();</code></pre><p>Para el proyecto solo te falta un ingrediente: los datos iniciales llegan con <code>fetch</code>, así que el arranque va en una función <code>async</code> que espera los datos, los guarda en el estado y llama a <code>pintar()</code>.</p></section><section class="pc-paso"><h2>¿Y ahora qué?</h2><p>Has recorrido todo el JavaScript que necesita una web: variables, decisiones, bucles, funciones, arrays, objetos, JSON, DOM, eventos, asincronía y fetch. A partir de aquí:</p><details class="pc-mas"><summary>Caminos para seguir aprendiendo</summary><ul><li><strong>Practica con proyectos propios</strong>: una calculadora, un juego de memoria, un cuestionario, un conversor de monedas…</li><li><strong>Guarda datos</strong> en el navegador con <code>localStorage</code> y aprende <strong>clases</strong> y <strong>módulos</strong> (javascript.info, parte 1).</li><li><strong>MDN Web Docs</strong> es la referencia: cada método que has usado tiene su página con ejemplos.</li><li><strong>The Odin Project</strong> (theodinproject.com) tiene un itinerario completo y gratuito con proyectos guiados.</li><li>Más adelante: <strong>frameworks</strong> como React o Vue, que organizan este mismo patrón (estado → pintar) para apps grandes.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-proyecto">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-depurar/"><small>Lección anterior</small>Errores y depuración</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

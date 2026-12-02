@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Refactoring in Python · Python course · Moonix</title>
+  <meta name="description" content="A program that works isn&#x27;t always well written. Today you learn to improve it without breaking it. Explain what refactoring is and when it&#x27;s worth doing · Remove duplicated code by extracting a function" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/refactorizar/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/refactorizar/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/refactorizar/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/refactorizar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/refactorizar/" />
+  <meta property="og:title" content="Refactoring in Python · Python course · Moonix" />
+  <meta property="og:description" content="A program that works isn&#x27;t always well written. Today you learn to improve it without breaking it. Explain what refactoring is and when it&#x27;s worth doing · Remove duplicated code by extracting a function" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Refactoring"}]},{"@type":"LearningResource","name":"Refactoring in Python","description":"A program that works isn't always well written. Today you learn to improve it without breaking it. Explain what refactoring is and when it's worth doing · Remove duplicated code by extracting a function","url":"https://moonix.lunadev.es/en/python-course/refactorizar/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explain what refactoring is and when it's worth doing","Remove duplicated code by extracting a function","Improve names and replace magic numbers with constants","Follow an incremental development plan","Check that a refactoring doesn't change the result"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/refactorizar/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/refactorizar">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Refactoring</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 4 · Functions, interfaces and organising programs</p>
+        <h1>Refactoring in Python</h1>
+        <p class="pc-entradilla">A program that works isn&#x27;t always well written. Today you learn to improve it without breaking it.</p>
+        <p class="pc-meta">4.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Explain what refactoring is and when it&#x27;s worth doing</li><li>Remove duplicated code by extracting a function</li><li>Improve names and replace magic numbers with constants</li><li>Follow an incremental development plan</li><li>Check that a refactoring doesn&#x27;t change the result</li></ul></section>
+      <section class="pc-paso"><h2>What is refactoring?</h2><p><strong>Refactoring</strong> is changing how a program is written <strong>without changing what it does</strong>. The aim is for it to be easier to read, reuse and change.</p><dl class="pc-cinco"><div><dt>Repeated code</dt><dd>The same lines in several places: extract a function.</dd></div><div><dt>Names that say nothing</dt><dd><code>x</code>, <code>f2</code>, <code>data</code>: change them for names that explain.</dd></div><div><dt>Magic numbers</dt><dd>A stray <code>0.21</code>: what is it? Give it a name with a constant.</dd></div><div><dt>Functions that do too much</dt><dd>If it&#x27;s hard to name, split it into smaller functions.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">After refactoring a program, its output…</p><ul class="pc-opciones"><li>Must be exactly the same</li><li>Must be better</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Must be exactly the same</p></details></div></section><section class="pc-paso"><h2>Extracting a function</h2><p>Look at this program: the same three lines are repeated with different data.</p><p class="pc-titulo-codigo">Before</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Product:&quot;</span>, <span class="st">&quot;Pencil&quot;</span>)
+print(<span class="st">&quot;Total:&quot;</span>, <span class="nm">4</span> * <span class="nm">1.5</span>)
+print(<span class="st">&quot;-&quot;</span> * <span class="nm">15</span>)
+print(<span class="st">&quot;Product:&quot;</span>, <span class="st">&quot;Rubber&quot;</span>)
+print(<span class="st">&quot;Total:&quot;</span>, <span class="nm">2</span> * <span class="nm">0.75</span>)
+print(<span class="st">&quot;-&quot;</span> * <span class="nm">15</span>)</code></pre><p>What changes between repetitions becomes <strong>parameters</strong>; what&#x27;s repeated becomes the <strong>body</strong> of the function:</p><p class="pc-titulo-codigo">After</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> show_line(product, units, price):
+    print(<span class="st">&quot;Product:&quot;</span>, product)
+    print(<span class="st">&quot;Total:&quot;</span>, units * price)
+    print(<span class="st">&quot;-&quot;</span> * <span class="nm">15</span>)
+
+show_line(<span class="st">&quot;Pencil&quot;</span>, <span class="nm">4</span>, <span class="nm">1.5</span>)
+show_line(<span class="st">&quot;Rubber&quot;</span>, <span class="nm">2</span>, <span class="nm">0.75</span>)</code></pre><p class="pc-pie">The output is identical. But now, to change the separator, you touch a single line.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">When extracting a function from repeated code, what becomes parameters?</p><ul class="pc-opciones"><li>The data that changes from one repetition to another</li><li>Everything that appears in the repeated lines</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> The data that changes from one repetition to another</p></details></div></section><section class="pc-paso"><h2>Clear names and constants</h2><p>Compare these two versions. They do exactly the same thing:</p><p class="pc-titulo-codigo">Before</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> f(x):
+    <span class="kw">return</span> x + x * <span class="nm">0.21</span></code></pre><p class="pc-titulo-codigo">After</p><pre class="pc-codigo"><code class="language-python">VAT = <span class="nm">0.21</span>
+
+<span class="kw">def</span> price_with_vat(price):
+    <span class="kw">return</span> price + price * VAT
+
+print(price_with_vat(<span class="nm">100</span>))</code></pre><aside class="pc-aviso pc-info"><strong>Constants in CAPITALS</strong><p>By convention, a value that shouldn&#x27;t change during the program is written in capitals at the start: <code>VAT = 0.21</code>. If VAT changes, you change it in one place.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What improves this code most? <code>total = hours * 12.5</code></p><ul class="pc-opciones"><li>HOURLY_RATE = 12.5 and total = hours * HOURLY_RATE</li><li>Writing 12.50 instead of 12.5</li><li>Changing total to t</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> HOURLY_RATE = 12.5 and total = hours * HOURLY_RATE</p></details></div></section><section class="pc-paso"><h2>An incremental development plan</h2><p>Experienced programmers don&#x27;t write a hundred lines and then run them. They move forward in <strong>small steps</strong>, checking each one:</p><dl class="pc-cinco"><div><dt>1 · Start small</dt><dd>Write a few lines that solve one part, without functions if you like.</dd></div><div><dt>2 · Run and check</dt><dd>With data whose result you know. If it fails, the error is in the last thing you added.</dd></div><div><dt>3 · Encapsulate and generalise</dt><dd>When it works, turn it into a function with parameters.</dd></div><div><dt>4 · Repeat and refactor</dt><dd>Add the next part and, now and then, improve what already works.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>Temporary prints</strong><p>While you&#x27;re developing, a <code>print</code> that shows an in-between value tells you if you&#x27;re on track. When the function works, remove it: it&#x27;s scaffolding, not part of the building.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">You&#x27;ve added three new functions and the program gives an error you don&#x27;t understand. What would have helped most?</p><ul class="pc-opciones"><li>Running it after adding each function</li><li>Writing the three functions faster</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Running it after adding each function</p></details></div></section><section class="pc-paso"><h2>Refactoring without breaking anything</h2><p>The risk of refactoring is changing the behaviour by accident. The most typical mistake when extracting a function: still using a variable <strong>from outside</strong> instead of the parameter.</p><pre class="pc-codigo"><code class="language-python">price = <span class="nm">80</span>
+
+<span class="kw">def</span> with_discount(base_price, percentage):
+    <span class="kw">return</span> price - price * percentage / <span class="nm">100</span>   <span class="cm"># uses price, not base_price</span>
+
+print(with_discount(<span class="nm">80</span>, <span class="nm">25</span>))   <span class="cm"># 60.0: it seems to work</span>
+print(with_discount(<span class="nm">40</span>, <span class="nm">50</span>))   <span class="cm"># 40.0: it should be 20.0!</span></code></pre><p class="pc-pie">With the first example it matches by chance. That&#x27;s why you have to check with several pieces of data.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">5</span>
+
+<span class="kw">def</span> double(x):
+    <span class="kw">return</span> n * <span class="nm">2</span>
+
+print(double(<span class="nm">10</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 10</p><p>The function ignores its parameter x and uses the n from outside (5): 5 × 2 = 10, not 20.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/refactorizar">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../interfaces/"><small>Previous lesson</small>Interface design</a><a class="pc-sig" href="../booleanas/"><small>Next lesson</small>Boolean expressions</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Posicionamiento en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Una insignia en la esquina de una tarjeta, una cabecera que se queda pegada al desplazarte… Para esos casos concretos está position. Usar position: relative y absolute juntos · Fijar elementos con sticky y fixed" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-posicion/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-posicion/" />
+  <meta property="og:title" content="Posicionamiento en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Una insignia en la esquina de una tarjeta, una cabecera que se queda pegada al desplazarte… Para esos casos concretos está position. Usar position: relative y absolute juntos · Fijar elementos con sticky y fixed" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Posicionamiento"}]},{"@type":"LearningResource","name":"Posicionamiento en CSS","description":"Una insignia en la esquina de una tarjeta, una cabecera que se queda pegada al desplazarte… Para esos casos concretos está position. Usar position: relative y absolute juntos · Fijar elementos con sticky y fixed","url":"https://moonix.lunadev.es/curso-css/css-posicion/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Usar position: relative y absolute juntos","Fijar elementos con sticky y fixed","Ordenar capas con z-index"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-posicion">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Posicionamiento</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Maquetación</p>
+        <h1>Posicionamiento en CSS</h1>
+        <p class="pc-entradilla">Una insignia en la esquina de una tarjeta, una cabecera que se queda pegada al desplazarte… Para esos casos concretos está <code>position</code>.</p>
+        <p class="pc-meta">6.4 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar <code>position: relative</code> y <code>absolute</code> juntos</li><li>Fijar elementos con <code>sticky</code> y <code>fixed</code></li><li>Ordenar capas con <code>z-index</code></li></ul></section>
+      <section class="pc-paso"><h2>relative + absolute</h2><p><code>position: absolute</code> saca un elemento del flujo y lo coloca con <code>top</code>, <code>right</code>, <code>bottom</code> y <code>left</code>, medidos desde su <strong>antepasado posicionado</strong> más cercano. Por eso se combina con <code>position: relative</code> en el contenedor: así la referencia es él, no la página.</p><pre class="pc-codigo"><code class="language-css">.tarjeta {
+  position: relative;
+  max-width: 300px;
+  padding: 1rem;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+}
+
+.insignia {
+  position: absolute;
+  top: -10px;
+  right: 10px;
+  padding: 0.2rem 0.6rem;
+  background-color: #db2777;
+  color: white;
+  border-radius: 999px;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Quitas <code>position: relative</code> de la tarjeta. ¿Dónde va la insignia?</p><ul class="pc-opciones"><li>A la esquina de la página (su referencia pasa a ser el documento)</li><li>Se queda en la tarjeta</li><li>Vuelve al flujo normal</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> A la esquina de la página (su referencia pasa a ser el documento)</p></details></div></section><section class="pc-paso"><h2>sticky, fixed y z-index</h2><p><code>position: sticky; top: 0</code> hace que un elemento se quede <strong>pegado</strong> arriba al desplazarte (dentro de su contenedor). <code>fixed</code> lo fija a la <strong>ventana</strong> siempre. Cuando se solapan cajas posicionadas, <code>z-index</code> decide cuál va delante (más alto = más delante).</p><pre class="pc-codigo"><code class="language-css">.barra {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background-color: #4c1d95;
+  color: white;
+  z-index: 10;
+}</code></pre><aside class="pc-aviso pc-warn"><strong>Úsalo con moderación</strong><p>Un elemento <code>fixed</code> tapa contenido, sobre todo en el móvil. Y maquetar una página entera con <code>absolute</code> la hace frágil: para colocar en general, Flexbox y Grid.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-posicion">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-grid/"><small>Lección anterior</small>Grid</a><a class="pc-sig" href="../css-variables/"><small>Lección siguiente</small>Variables CSS</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

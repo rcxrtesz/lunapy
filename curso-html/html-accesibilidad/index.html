@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Accesibilidad: teclado, foco y ARIA en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Mucha gente navega sin ratón: con el teclado, con un lector de pantalla, con la voz. Si tu HTML es bueno, casi todo funciona solo. Hoy verás qué lo rompe y cómo arreglarlo. Elegir entre enlace y botón · Respetar el orden del teclado (y saber qué hace tabindex)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-accesibilidad/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-accesibilidad/" />
+  <meta property="og:title" content="Accesibilidad: teclado, foco y ARIA en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Mucha gente navega sin ratón: con el teclado, con un lector de pantalla, con la voz. Si tu HTML es bueno, casi todo funciona solo. Hoy verás qué lo rompe y cómo arreglarlo. Elegir entre enlace y botón · Respetar el orden del teclado (y saber qué hace tabindex)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Accesibilidad: teclado, foco y ARIA"}]},{"@type":"LearningResource","name":"Accesibilidad: teclado, foco y ARIA en HTML","description":"Mucha gente navega sin ratón: con el teclado, con un lector de pantalla, con la voz. Si tu HTML es bueno, casi todo funciona solo. Hoy verás qué lo rompe y cómo arreglarlo. Elegir entre enlace y botón · Respetar el orden del teclado (y saber qué hace tabindex)","url":"https://moonix.lunadev.es/curso-html/html-accesibilidad/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Elegir entre enlace y botón","Respetar el orden del teclado (y saber qué hace tabindex)","Añadir un enlace para saltar al contenido","Usar lo básico de ARIA: aria-label, aria-hidden y aria-current"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-accesibilidad">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Accesibilidad: teclado, foco y ARIA</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Estructura semántica y accesibilidad</p>
+        <h1>Accesibilidad: teclado, foco y ARIA en HTML</h1>
+        <p class="pc-entradilla">Mucha gente navega sin ratón: con el teclado, con un lector de pantalla, con la voz. Si tu HTML es bueno, casi todo funciona solo. Hoy verás qué lo rompe y cómo arreglarlo.</p>
+        <p class="pc-meta">4.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Elegir entre enlace y botón</li><li>Respetar el orden del teclado (y saber qué hace <code>tabindex</code>)</li><li>Añadir un enlace para saltar al contenido</li><li>Usar lo básico de ARIA: <code>aria-label</code>, <code>aria-hidden</code> y <code>aria-current</code></li></ul></section>
+      <section class="pc-paso"><h2>El teclado</h2><p>Con la tecla <strong>Tab</strong> se salta de un elemento interactivo al siguiente; con <strong>Intro</strong> o <strong>Espacio</strong> se activa. Solo reciben el foco los elementos interactivos de verdad: enlaces con <code>href</code>, botones y campos de formulario. Y el orden es <strong>el del HTML</strong>.</p><pre class="pc-codigo"><code class="language-html">&lt;a href=&quot;#&quot;&gt;Un enlace&lt;/a&gt;
+&lt;button&gt;Un botón&lt;/button&gt;
+&lt;input type=&quot;text&quot; placeholder=&quot;Un campo&quot;&gt;
+
+&lt;!-- Esto parece un botón, pero el teclado no llega --&gt;
+&lt;div class=&quot;boton&quot;&gt;Falso botón&lt;/div&gt;</code></pre><p>Haz clic en la vista previa y pulsa Tab varias veces: el foco salta del enlace al botón y al campo, pero <strong>nunca</strong> llega al <code>div</code>. Para quien usa el teclado, ese «botón» no existe.</p><details class="pc-mas"><summary>¿Enlace o botón?</summary><ul><li><strong>Enlace</strong> (<code>&lt;a href&gt;</code>): te <strong>lleva</strong> a otro sitio (otra página, otra parte de esta).</li><li><strong>Botón</strong> (<code>&lt;button&gt;</code>): <strong>hace algo</strong> aquí (enviar, abrir un menú, reproducir).</li><li>Nunca un <code>div</code> o un <code>span</code> con aspecto de botón: no reciben foco, no se activan con el teclado y el lector de pantalla no los anuncia como botón.</li></ul></details><details class="pc-mas"><summary>¿Y tabindex?</summary><ul><li><code>tabindex=&quot;0&quot;</code>: añade al orden del teclado un elemento que no lo estaba (casi nunca hace falta si usas el elemento correcto).</li><li><code>tabindex=&quot;-1&quot;</code>: se puede enfocar por código, pero Tab se lo salta.</li><li><code>tabindex=&quot;1&quot;</code> o más: <strong>nunca</strong>. Rompe el orden natural de toda la página.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">«Mostrar contraseña», que cambia el campo para ver lo escrito, ¿qué elemento es?</p><ul class="pc-opciones"><li><code>&lt;button type=&quot;button&quot;&gt;</code></li><li><code>&lt;a href=&quot;#&quot;&gt;</code></li><li><code>&lt;span&gt;</code> con estilo de botón</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>&lt;button type=&quot;button&quot;&gt;</code></p></details></div></section><section class="pc-paso"><h2>Saltar al contenido</h2><p>Imagina pulsar Tab 25 veces en cada página para atravesar el menú. Por eso las webs accesibles empiezan con un enlace <strong>«Saltar al contenido»</strong> que lleva al <code>main</code> (con un <code>id</code>). Suele estar oculto con CSS hasta que recibe el foco.</p><pre class="pc-codigo"><code class="language-html">&lt;body&gt;
+  &lt;a href=&quot;#contenido&quot; class=&quot;saltar&quot;&gt;Saltar al contenido&lt;/a&gt;
+  &lt;header&gt;…&lt;/header&gt;
+  &lt;nav&gt;… 25 enlaces …&lt;/nav&gt;
+  &lt;main id=&quot;contenido&quot;&gt;
+    &lt;h1&gt;La página&lt;/h1&gt;
+  &lt;/main&gt;
+&lt;/body&gt;</code></pre></section><section class="pc-paso"><h2>Lo básico de ARIA</h2><p><strong>ARIA</strong> son atributos que añaden información para las tecnologías de apoyo, sin cambiar nada de lo que se ve. Su <strong>primera regla</strong>: si existe un elemento HTML que ya hace lo que necesitas, úsalo en lugar de ARIA. Con eso dicho, tres atributos que usarás a menudo:</p><pre class="pc-codigo"><code class="language-html">&lt;!-- Un botón que solo tiene un icono: ¿qué hace? --&gt;
+&lt;button aria-label=&quot;Cerrar&quot;&gt;✕&lt;/button&gt;
+
+&lt;!-- Un emoji decorativo que el lector leería en voz alta --&gt;
+&lt;p&gt;&lt;span aria-hidden=&quot;true&quot;&gt;🏍️&lt;/span&gt; Rutas del sábado&lt;/p&gt;
+
+&lt;!-- Dos menús: se distinguen por su nombre; y la página actual, marcada --&gt;
+&lt;nav aria-label=&quot;Principal&quot;&gt;
+  &lt;a href=&quot;/&quot; aria-current=&quot;page&quot;&gt;Inicio&lt;/a&gt;
+  &lt;a href=&quot;/rutas&quot;&gt;Rutas&lt;/a&gt;
+&lt;/nav&gt;</code></pre><details class="pc-mas"><summary>Qué hace cada uno</summary><ul><li><code>aria-label</code>: el <strong>nombre</strong> de un elemento cuando no tiene texto visible (botones de icono). El lector dice «Cerrar, botón» en vez de «equis, botón».</li><li><code>aria-hidden=&quot;true&quot;</code>: <strong>esconde</strong> algo al lector de pantalla (iconos, emojis decorativos). Nunca en algo que se pueda enfocar.</li><li><code>aria-current=&quot;page&quot;</code>: marca en un menú el enlace de la página en la que estás.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-accesibilidad">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-div-span/"><small>Lección anterior</small>div y span: cuándo sí y cuándo no</a><a class="pc-sig" href="../html-interactivos/"><small>Lección siguiente</small>Elementos que hacen cosas (sin JavaScript)</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

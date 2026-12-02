@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Etiquetas, elementos y anidamiento en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Una página web es texto con «etiquetas» que le dicen al navegador qué es cada cosa. Hoy aprenderás la pieza básica de todo HTML: el elemento. Explicar qué hace HTML (y qué no hace) · Distinguir etiqueta de apertura, de cierre y elemento" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-etiquetas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-etiquetas/" />
+  <meta property="og:title" content="Etiquetas, elementos y anidamiento en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Una página web es texto con «etiquetas» que le dicen al navegador qué es cada cosa. Hoy aprenderás la pieza básica de todo HTML: el elemento. Explicar qué hace HTML (y qué no hace) · Distinguir etiqueta de apertura, de cierre y elemento" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Etiquetas, elementos y anidamiento"}]},{"@type":"LearningResource","name":"Etiquetas, elementos y anidamiento en HTML","description":"Una página web es texto con «etiquetas» que le dicen al navegador qué es cada cosa. Hoy aprenderás la pieza básica de todo HTML: el elemento. Explicar qué hace HTML (y qué no hace) · Distinguir etiqueta de apertura, de cierre y elemento","url":"https://moonix.lunadev.es/curso-html/html-etiquetas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Explicar qué hace HTML (y qué no hace)","Distinguir etiqueta de apertura, de cierre y elemento","Anidar elementos sin cruzarlos","Predecir cómo trata el navegador los espacios y los saltos de línea"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-etiquetas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Etiquetas, elementos y anidamiento</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Fundamentos: elementos, atributos y documento</p>
+        <h1>Etiquetas, elementos y anidamiento en HTML</h1>
+        <p class="pc-entradilla">Una página web es texto con «etiquetas» que le dicen al navegador qué es cada cosa. Hoy aprenderás la pieza básica de todo HTML: el elemento.</p>
+        <p class="pc-meta">1.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué hace HTML (y qué no hace)</li><li>Distinguir etiqueta de apertura, de cierre y elemento</li><li>Anidar elementos sin cruzarlos</li><li>Predecir cómo trata el navegador los espacios y los saltos de línea</li></ul></section>
+      <section class="pc-paso"><h2>¿Qué es HTML?</h2><p>Cuando abres una web, el navegador recibe un archivo de <strong>texto</strong>. Ese texto lleva unas marcas, las <strong>etiquetas</strong>, que le dicen qué es cada trozo: «esto es un título», «esto es un párrafo», «esto es importante».</p><p>Por eso HTML es un lenguaje de <strong>marcado</strong>, no de programación: no calcula ni toma decisiones. Su trabajo es dar <strong>estructura y significado</strong> al contenido. Del aspecto se encarga CSS y del comportamiento, JavaScript.</p><pre class="pc-codigo"><code class="language-html">&lt;h1&gt;Mi primera página&lt;/h1&gt;
+&lt;p&gt;Hola, estoy aprendiendo HTML.&lt;/p&gt;</code></pre><dl class="pc-cinco"><div><dt>Qué es</dt><dd>Un lenguaje para marcar qué es cada parte del contenido.</dd></div><div><dt>Para qué sirve</dt><dd>Para que el navegador, los buscadores y los lectores de pantalla entiendan la página.</dd></div><div><dt>Cómo funciona</dt><dd>Rodeas el contenido con una etiqueta de apertura y otra de cierre.</dd></div><div><dt>Cuándo usarlo</dt><dd>Siempre que hay una página web: es su esqueleto.</dd></div><div><dt>Errores típicos</dt><dd>Olvidar cerrar una etiqueta o cerrarlas en el orden equivocado.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Quieres que un título se vea <strong>en color morado</strong>. ¿De qué se encarga HTML?</p><ul class="pc-opciones"><li>De decir que ese texto es un título</li><li>De pintarlo de morado</li><li>De las dos cosas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> De decir que ese texto es un título</p></details></div></section><section class="pc-paso"><h2>Etiqueta y elemento</h2><p>Casi todas las etiquetas van por parejas: la de <strong>apertura</strong> <code>&lt;p&gt;</code> y la de <strong>cierre</strong> <code>&lt;/p&gt;</code>, que lleva una barra. Todo junto (apertura + contenido + cierre) forma un <strong>elemento</strong>.</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Me gusta el chocolate.&lt;/p&gt;</code></pre><p class="pc-pie">&lt;p&gt; abre · «Me gusta el chocolate.» es el contenido · &lt;/p&gt; cierra</p><p>Algunos elementos no tienen contenido: se llaman <strong>elementos vacíos</strong> y no se cierran. Por ejemplo, <code>&lt;br&gt;</code> hace un salto de línea.</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Calle de la Luna, 3&lt;br&gt;Madrid&lt;/p&gt;</code></pre><aside class="pc-aviso pc-info"><strong>Mayúsculas</strong><p>Al navegador le da igual <code>&lt;P&gt;</code> que <code>&lt;p&gt;</code>, pero la costumbre (y lo que verás en todas partes) es escribir las etiquetas <strong>en minúscula</strong>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>&lt;p&gt;Hola&lt;/p&gt;</code>, ¿qué es el elemento?</p><ul class="pc-opciones"><li>Todo: la apertura, el contenido y el cierre</li><li>Solo <code>&lt;p&gt;</code></li><li>Solo «Hola»</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Todo: la apertura, el contenido y el cierre</p></details></div></section><section class="pc-paso"><h2>Anidar: cajas dentro de cajas</h2><p>Un elemento puede ir <strong>dentro</strong> de otro. Aquí, <code>&lt;strong&gt;</code> (texto importante) va dentro del párrafo:</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;No olvides la &lt;strong&gt;llave&lt;/strong&gt; al salir.&lt;/p&gt;</code></pre><p>La regla es la de las muñecas rusas: <strong>la última que abres es la primera que cierras</strong>. Si las cajas se cruzan, el código está mal anidado.</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Esto es &lt;strong&gt;muy&lt;/strong&gt; importante&lt;/p&gt;   ✓
+&lt;p&gt;Esto es &lt;strong&gt;muy&lt;/p&gt; importante&lt;/strong&gt;   ✗</code></pre><p>Pulsa <strong>Siguiente</strong> para ver cómo el navegador va construyendo la página, caja a caja. A ese árbol de cajas se le llama <strong>DOM</strong>.</p><pre class="pc-codigo"><code class="language-html">&lt;h1&gt;Recetas&lt;/h1&gt;
+&lt;p&gt;Hoy toca &lt;strong&gt;tortilla&lt;/strong&gt;.&lt;/p&gt;</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-tip"><strong>El navegador perdona… pero no adivina</strong><p>Si te equivocas, el navegador intenta arreglarlo a su manera y la página puede verse distinta de lo que esperas. La <strong>Vista previa</strong> de Moonix te avisa de las etiquetas sin cerrar.</p></aside><p class="pc-titulo-codigo">Ejecuta y lee el aviso</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Este párrafo tiene &lt;strong&gt;negrita sin cerrar&lt;/p&gt;
+&lt;p&gt;¿Y este otro también sale en negrita?&lt;/p&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál está bien anidado?</p><ul class="pc-opciones"><li><code>&lt;p&gt;&lt;strong&gt;Hola&lt;/strong&gt;&lt;/p&gt;</code></li><li><code>&lt;p&gt;&lt;strong&gt;Hola&lt;/p&gt;&lt;/strong&gt;</code></li><li><code>&lt;strong&gt;&lt;p&gt;Hola&lt;/strong&gt;&lt;/p&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>&lt;p&gt;&lt;strong&gt;Hola&lt;/strong&gt;&lt;/p&gt;</code></p></details></div></section><section class="pc-paso"><h2>Espacios, saltos de línea y comentarios</h2><p>Una sorpresa habitual: el navegador <strong>junta todos los espacios y saltos de línea</strong> seguidos en un único espacio. Pulsar Intro en el código no hace un salto de línea en la página.</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Hola,
+
+      ¿qué      tal?&lt;/p&gt;</code></pre><p>Por eso las líneas y la sangría del código son para <strong>ti</strong>: te ayudan a leer qué está dentro de qué. Para separar cosas en la página se usan elementos: varios párrafos, <code>&lt;br&gt;</code>…</p><p>Los <strong>comentarios</strong> son notas para quien lee el código; el navegador los ignora. Se escriben entre <code>&lt;!--</code> y <code>--&gt;</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;!-- Esto no se ve en la página --&gt;
+&lt;p&gt;Esto sí se ve.&lt;/p&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cómo se verá <code>&lt;p&gt;uno      dos&lt;/p&gt;</code>?</p><ul class="pc-opciones"><li>«uno dos», con un solo espacio</li><li>«uno      dos», con todos los espacios</li><li>«unodos», sin espacio</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> «uno dos», con un solo espacio</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-etiquetas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><span></span><a class="pc-sig" href="../html-atributos/"><small>Lección siguiente</small>Atributos: información extra para un elemento</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

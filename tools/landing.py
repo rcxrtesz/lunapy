@@ -16,6 +16,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paginas_cursos  # noqa: E402  (páginas de cada curso y lección)
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 # Dirección pública. Si Moonix cambia de dominio, basta con cambiarla aquí y regenerar.
 BASE = "https://moonix.lunadev.es/"
@@ -35,6 +38,9 @@ CURSOS = [
      "es": ("Páginas que responden", "Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa."),
      "en": ("Pages that respond", "Logic, functions, arrays, objects, JSON, the DOM, events, async and fetch. You finish with a complete app.")},
 ]
+# Las lecciones se cuentan del contenido real de cada curso; los ejercicios, a mano (arriba).
+for _c in CURSOS:
+    _c["lecciones"] = paginas_cursos.num_lecciones(_c["id"])
 LECCIONES = sum(c["lecciones"] for c in CURSOS)
 EJERCICIOS = sum(c["ejercicios"] for c in CURSOS)
 
@@ -99,7 +105,7 @@ T = {
         "cursos_eyebrow": "Cursos",
         "cursos_h2": "Un mismo método para cada lenguaje.",
         "cursos_sub": "Empieza por el que quieras. Tu nivel, tu experiencia y tu racha se comparten entre todos.",
-        "lecciones": "lecciones", "ejercicios": "ejercicios", "empezar_curso": "Empezar",
+        "lecciones": "lecciones", "ejercicios": "ejercicios", "empezar_curso": "Empezar", "ver_curso": "Ver el curso",
         "pronto": ("Más lenguajes en camino", "Moonix sigue creciendo: pronto habrá nuevos cursos con el mismo método."),
         "metodo_eyebrow": "El método",
         "metodo_h2": "Pensamiento computacional, de verdad.",
@@ -118,7 +124,7 @@ T = {
             ("¿Funciona sin conexión?", "Sí. Una vez abierta, Moonix guarda todo lo necesario en tu dispositivo y sigue funcionando sin internet."),
             ("¿Para qué sirve crear una cuenta?", "Para guardar tu progreso en la nube y seguir en otro dispositivo, y para tener perfil en la comunidad. Sin cuenta, el progreso se guarda en tu navegador."),
             ("¿Por qué lenguaje empiezo?", "Si nunca has programado, por Python: es el más fácil de leer. Si te interesa la web, empieza por HTML y sigue con CSS y JavaScript."),
-            ("¿Está en inglés?", "Sí. Toda la app y todos los cursos están en español y en inglés."),
+            ("¿Está en inglés?", "La app está en español y en inglés, y el curso de Python también. Los cursos de HTML, CSS y JavaScript, de momento, solo en español."),
         ],
         "final_h2": "¿Arrancamos?",
         "final_sub": "Sin registro y sin instalar nada. Abre Moonix y escribe tu primera línea.",
@@ -179,7 +185,7 @@ T = {
         "cursos_eyebrow": "Courses",
         "cursos_h2": "One method for every language.",
         "cursos_sub": "Start with whichever you like. Your level, experience and streak are shared across all of them.",
-        "lecciones": "lessons", "ejercicios": "exercises", "empezar_curso": "Start",
+        "lecciones": "lessons", "ejercicios": "exercises", "empezar_curso": "Start", "ver_curso": "See the course",
         "pronto": ("More languages on the way", "Moonix keeps growing: new courses with the same method are coming soon."),
         "metodo_eyebrow": "The method",
         "metodo_h2": "Computational thinking, for real.",
@@ -198,7 +204,7 @@ T = {
             ("Does it work offline?", "Yes. Once opened, Moonix saves everything it needs on your device and keeps working without internet."),
             ("Why create an account?", "To keep your progress in the cloud and carry on from another device, and to have a community profile. Without an account, progress is saved in your browser."),
             ("Which language should I start with?", "If you've never programmed, Python: it's the easiest to read. If you're into the web, start with HTML and carry on with CSS and JavaScript."),
-            ("Is it in Spanish too?", "Yes. The whole app and every course are available in English and Spanish."),
+            ("Is it in Spanish too?", "The app is in English and Spanish, and so is the Python course. The HTML, CSS and JavaScript courses are in Spanish only for now."),
         ],
         "final_h2": "Ready to ride?",
         "final_sub": "No sign-up and nothing to install. Open Moonix and write your first line.",
@@ -288,12 +294,17 @@ def pagina(t):
         f'<h3>{e(h)}</h3><p>{e(txt)}</p></article>'
         for k, tono, h, txt in t["feats"])
     puntos = "".join(f"<li data-revela>{icono('check')}<span>{e(x)}</span></li>" for x in t["movil_puntos"])
+    def destino(c):
+        carpeta = paginas_cursos.RUTAS[c["id"]][L]
+        if carpeta:
+            return (p + carpeta + "/", t["ver_curso"])
+        return (f'{app}?curso={c["id"]}', t["empezar_curso"] + (" (ES)" if L == "en" else ""))
     cursos = "".join(
-        f'<a class="card curso" href="{app}?curso={c["id"]}" style="--c:{c["color"]}" data-revela>'
+        f'<a class="card curso" href="{destino(c)[0]}" style="--c:{c["color"]}" data-revela>'
         f'<span class="curso-chip">{c["chip"]}</span><h3>{c["nombre"]}<small>{e(c[L][0])}</small></h3>'
         f'<p>{e(c[L][1])}</p>'
         f'<div class="curso-pie"><span><b>{c["lecciones"]}</b> {t["lecciones"]}</span><span><b>{c["ejercicios"]}</b> {t["ejercicios"]}</span>'
-        f'<span class="curso-ir">{e(t["empezar_curso"])}</span></div></a>'
+        f'<span class="curso-ir">{e(destino(c)[1])}</span></div></a>'
         for c in CURSOS)
     pronto = (f'<div class="curso-pronto" data-revela><span class="stat-icono tono-lila">{icono("chispa")}</span>'
               f'<div><h3>{e(t["pronto"][0])}</h3><p>{e(t["pronto"][1])}</p></div></div>')
@@ -516,12 +527,11 @@ def pagina(t):
 
 def sitemap():
     filas = []
-    for url in (BASE, BASE + "en/"):
-        filas.append(
-            f"  <url>\n    <loc>{url}</loc>\n"
-            f'    <xhtml:link rel="alternate" hreflang="es" href="{BASE}"/>\n'
-            f'    <xhtml:link rel="alternate" hreflang="en" href="{BASE}en/"/>\n'
-            f'    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}"/>\n  </url>')
+    portada = [("es", BASE), ("en", BASE + "en/"), ("x-default", BASE)]
+    for url, alternos in [(BASE, portada), (BASE + "en/", portada)] + paginas_cursos.generar()[1]:
+        filas.append(f"  <url>\n    <loc>{url}</loc>\n"
+                     + "".join(f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>\n' for h, u in alternos)
+                     + "  </url>")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
             + "\n".join(filas) + "\n</urlset>\n")
@@ -532,6 +542,8 @@ SALIDAS = {
     "en/index.html": lambda: pagina(T["en"]),
     "sitemap.xml": sitemap,
 }
+for _ruta, _html in paginas_cursos.generar()[0].items():
+    SALIDAS[_ruta] = (lambda h=_html: h)
 
 
 def imagenes_og():

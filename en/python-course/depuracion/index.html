@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Debugging strategies in Python · Python course · Moonix</title>
+  <meta name="description" content="Last module: you&#x27;ve spent the whole course fixing errors. Today you organise them into a method you can use with any program. Identify whether an error is a syntax, runtime or logic error, and what to do in each case · Read a traceback with several calls down to the guilty line" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/depuracion/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/depuracion/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/depuracion/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/depuracion/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/depuracion/" />
+  <meta property="og:title" content="Debugging strategies in Python · Python course · Moonix" />
+  <meta property="og:description" content="Last module: you&#x27;ve spent the whole course fixing errors. Today you organise them into a method you can use with any program. Identify whether an error is a syntax, runtime or logic error, and what to do in each case · Read a traceback with several calls down to the guilty line" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Debugging strategies"}]},{"@type":"LearningResource","name":"Debugging strategies in Python","description":"Last module: you've spent the whole course fixing errors. Today you organise them into a method you can use with any program. Identify whether an error is a syntax, runtime or logic error, and what to do in each case · Read a traceback with several calls down to the guilty line","url":"https://moonix.lunadev.es/en/python-course/depuracion/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Identify whether an error is a syntax, runtime or logic error, and what to do in each case","Read a traceback with several calls down to the guilty line","Debug methodically: observe, form a hypothesis and test it","Check functions automatically with assert","Test the edge cases"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/depuracion/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/depuracion">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Debugging strategies</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 13 · Debugging, good practices and projects</p>
+        <h1>Debugging strategies in Python</h1>
+        <p class="pc-entradilla">Last module: you&#x27;ve spent the whole course fixing errors. Today you organise them into a method you can use with any program.</p>
+        <p class="pc-meta">13.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Identify whether an error is a syntax, runtime or logic error, and what to do in each case</li><li>Read a traceback with several calls down to the guilty line</li><li>Debug methodically: observe, form a hypothesis and test it</li><li>Check functions automatically with assert</li><li>Test the edge cases</li></ul></section>
+      <section class="pc-paso"><h2>Three families of errors</h2><dl class="pc-cinco"><div><dt>Syntax</dt><dd>Python doesn&#x27;t understand how it&#x27;s written and doesn&#x27;t start running. Look at the line shown… and the one before (unclosed brackets or quotes).</dd></div><div><dt>Runtime</dt><dd>The program stops halfway (NameError, TypeError, IndexError…). Read the type, the message and the line.</dd></div><div><dt>Logic</dt><dd>There&#x27;s no error message, but the result is wrong. It&#x27;s the hardest: you have to investigate.</dd></div></dl></section><section class="pc-paso"><h2>Reading an error with several calls</h2><p>When the error happens inside a function called from another, Python shows the <strong>chain of calls</strong> (the *traceback*). The most important clue is <strong>at the end</strong>: the type of error and the line where it happened.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> average(marks):
+    <span class="kw">return</span> sum(marks) / len(marks)
+
+<span class="kw">def</span> report(student, marks):
+    <span class="kw">return</span> f<span class="st">&quot;{student}: {average(marks):.2f}&quot;</span>
+
+print(report(<span class="st">&quot;Ana&quot;</span>, [<span class="nm">7</span>, <span class="nm">8</span>]))
+print(report(<span class="st">&quot;Leo&quot;</span>, []))</code></pre><aside class="pc-aviso pc-tip"><strong>From the bottom up</strong><p>The error goes off in average (dividing by zero), but the cause is whoever called it with an empty list. First read where it happens and then ask yourself where that data comes from.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">In that example, what&#x27;s the best fix?</p><ul class="pc-opciones"><li>Have average check whether the list is empty and deal with it (for example, returning None)</li><li>Delete Leo&#x27;s line</li><li>Change / to //</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Have average check whether the list is empty and deal with it (for example, returning None)</p></details></div></section><section class="pc-paso"><h2>Debugging methodically</h2><p>With logic errors, changing things at random almost never works. What works is thinking like a scientist:</p><dl class="pc-cinco"><div><dt>1 · Observe</dt><dd>What comes out and what should come out? Look for the smallest case that fails.</dd></div><div><dt>2 · Hypothesis</dt><dd>«I think the total is reset on each pass».</dd></div><div><dt>3 · Experiment</dt><dd>A print of an intermediate value, the step-by-step viewer or an assert.</dd></div><div><dt>4 · Conclusion</dt><dd>If the hypothesis was right, fix it; if not, form another one.</dd></div></dl><aside class="pc-aviso pc-info"><strong>The rubber duck</strong><p>Explaining the code line by line out loud (to someone, or to a rubber duck) forces you to notice what it really does, not what you think it does. It&#x27;s surprising how often the error turns up halfway through the explanation.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">A 30-line function gives a wrong result. What do you do first?</p><ul class="pc-opciones"><li>Look for the smallest example that fails and show intermediate values</li><li>Rewrite it completely in another way</li><li>Change lines until it comes out right</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Look for the smallest example that fails and show intermediate values</p></details></div></section><section class="pc-paso"><h2>Checking with assert</h2><p><code>assert condition</code> does nothing if the condition is true, and stops the program with an <strong>AssertionError</strong> if it&#x27;s false. It&#x27;s perfect for writing <strong>tests</strong> for your functions that run by themselves:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_even(n):
+    <span class="kw">return</span> n % <span class="nm">2</span> == <span class="nm">0</span>
+
+assert is_even(<span class="nm">4</span>)
+assert <span class="kw">not</span> is_even(<span class="nm">7</span>)
+assert is_even(<span class="nm">0</span>)
+print(<span class="st">&quot;All the tests pass&quot;</span>)</code></pre><p>If a test fails, you know straight away which case doesn&#x27;t work. Add a message to make it even clearer:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> double(x):
+    <span class="kw">return</span> x * <span class="nm">3</span>        <span class="cm"># logic error</span>
+
+assert double(<span class="nm">2</span>) == <span class="nm">4</span>, <span class="st">&quot;double(2) should be 4&quot;</span>
+print(<span class="st">&quot;ok&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(a, b):
+    <span class="kw">return</span> a * b
+
+assert area(<span class="nm">2</span>, <span class="nm">3</span>) == <span class="nm">6</span>
+assert area(<span class="nm">0</span>, <span class="nm">5</span>) == <span class="nm">0</span>
+print(<span class="st">&quot;Tests passed&quot;</span>)</code></pre><ul class="pc-opciones"><li>It shows «Tests passed»</li><li>AssertionError</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> It shows «Tests passed»</p></details></div></section><section class="pc-paso"><h2>Edge cases</h2><p>Many errors only appear with «odd» data. Before calling a function good, test it with:</p><dl class="pc-cinco"><div><dt>Empty</dt><dd>Empty list, empty text, empty dictionary.</dd></div><div><dt>Just one</dt><dd>A list with one item.</dd></div><div><dt>Zero and negatives</dt><dd>0, −1, very large numbers.</dd></div><div><dt>Right on the limit</dt><dd>If the rule is «≥ 5», test with 5 and with 4.99.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">You&#x27;re testing <code>passes(marks)</code>, which counts the marks of 5 or more. Which list best detects a <code>&gt;</code> where <code>&gt;=</code> should have been?</p><ul class="pc-opciones"><li>[5]</li><li>[9, 8]</li><li>[2, 3]</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [5]</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/depuracion">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../herencia/"><small>Previous lesson</small>Inheritance</a><a class="pc-sig" href="../estilo/"><small>Next lesson</small>Style and good practice</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

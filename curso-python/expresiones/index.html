@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Expresiones y operadores aritméticos en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Hoy aprendes a leer una expresión como lo hace Python: en qué orden calcula, qué tipo obtiene y cómo modificar variables con atajos. Distinguir una expresión (produce un valor) de una sentencia (hace algo) · Predecir cómo evalúa Python una expresión: prioridad y dirección" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/expresiones/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/expresiones/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/expresiones/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/expresiones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/expresiones/" />
+  <meta property="og:title" content="Expresiones y operadores aritméticos en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Hoy aprendes a leer una expresión como lo hace Python: en qué orden calcula, qué tipo obtiene y cómo modificar variables con atajos. Distinguir una expresión (produce un valor) de una sentencia (hace algo) · Predecir cómo evalúa Python una expresión: prioridad y dirección" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Expresiones y operadores aritméticos"}]},{"@type":"LearningResource","name":"Expresiones y operadores aritméticos en Python","description":"Hoy aprendes a leer una expresión como lo hace Python: en qué orden calcula, qué tipo obtiene y cómo modificar variables con atajos. Distinguir una expresión (produce un valor) de una sentencia (hace algo) · Predecir cómo evalúa Python una expresión: prioridad y dirección","url":"https://moonix.lunadev.es/curso-python/expresiones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Distinguir una expresión (produce un valor) de una sentencia (hace algo)","Predecir cómo evalúa Python una expresión: prioridad y dirección","Saber de qué tipo será el resultado de una operación","Modificar variables con += , -= , = y compañía","Usar // y % para separar unidades y cifras"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/expresiones/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/expresiones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Expresiones y operadores aritméticos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Variables, tipos de datos, expresiones y operadores</p>
+        <h1>Expresiones y operadores aritméticos en Python</h1>
+        <p class="pc-entradilla">Hoy aprendes a leer una expresión como lo hace Python: en qué orden calcula, qué tipo obtiene y cómo modificar variables con atajos.</p>
+        <p class="pc-meta">2.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Distinguir una expresión (produce un valor) de una sentencia (hace algo)</li><li>Predecir cómo evalúa Python una expresión: prioridad y dirección</li><li>Saber de qué tipo será el resultado de una operación</li><li>Modificar variables con += , -= , *= y compañía</li><li>Usar // y % para separar unidades y cifras</li></ul></section>
+      <section class="pc-paso"><h2>Expresiones y sentencias</h2><p>Una <strong>expresión</strong> es una combinación de valores, variables y operadores que Python puede <strong>calcular</strong>: el resultado es un valor. <code>ancho * alto</code>, <code>precio + 2</code> o incluso <code>edad</code> (una variable sola) son expresiones.</p><p>Una <strong>sentencia</strong> es una instrucción que <strong>hace algo</strong>: guardar un valor, mostrarlo… <code>area = ancho * alto</code> es una sentencia de asignación; su parte derecha es una expresión.</p><pre class="pc-codigo"><code class="language-python">ancho = <span class="nm">4</span>
+alto = <span class="nm">3</span>
+area = ancho * alto
+print(area)
+print(ancho * alto + <span class="nm">2</span>)</code></pre><p class="pc-pie">Para calcular una expresión, Python sustituye cada variable por su valor: <code>ancho * alto</code> → <code>4 * 3</code> → <code>12</code>.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">a = <span class="nm">3</span>
+b = a * <span class="nm">2</span> + <span class="nm">1</span>
+print(b - a)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p><code>b</code> vale 3 × 2 + 1 = 7, y <code>b - a</code> es 7 − 3 = 4.</p></details></div></section><section class="pc-paso"><h2>En qué orden calcula Python</h2><p>En la lección 1.2 viste que la multiplicación va antes que la suma. Esta es la tabla completa, de <strong>más</strong> a <strong>menos</strong> prioridad:</p><dl class="pc-cinco"><div><dt>1 · Paréntesis</dt><dd><code>( )</code>: lo de dentro se calcula primero.</dd></div><div><dt>2 · Potencia</dt><dd><code>**</code></dd></div><div><dt>3 · Signo</dt><dd><code>-x</code>: el signo menos delante de un valor.</dd></div><div><dt>4 · Multiplicar y dividir</dt><dd><code>*</code>  <code>/</code>  <code>//</code>  <code>%</code></dd></div><div><dt>5 · Sumar y restar</dt><dd><code>+</code>  <code>-</code></dd></div></dl><p>Si dos operadores tienen la <strong>misma prioridad</strong>, Python calcula de <strong>izquierda a derecha</strong>. La excepción es <code>**</code>, que va de derecha a izquierda.</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">8</span> / <span class="nm">2</span> * <span class="nm">4</span>)    <span class="cm"># (8 / 2) * 4</span>
+print(<span class="nm">2</span> ** <span class="nm">3</span> ** <span class="nm">2</span>)  <span class="cm"># 2 ** (3 ** 2)</span>
+print(-<span class="nm">3</span> ** <span class="nm">2</span>)      <span class="cm"># -(3 ** 2)</span>
+print((-<span class="nm">3</span>) ** <span class="nm">2</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Ante la duda, paréntesis</strong><p>No hace falta memorizar la tabla entera. Si una expresión te hace dudar, añade paréntesis: no cambian nada si sobran y hacen el código más fácil de leer.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">12</span> / <span class="nm">2</span> * <span class="nm">3</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 18.0</p><p><code>/</code> y <code>*</code> tienen la misma prioridad: de izquierda a derecha. 12 / 2 = 6.0 y 6.0 × 3 = 18.0.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">print(-<span class="nm">2</span> ** <span class="nm">2</span>)</code></pre><ul class="pc-opciones"><li>-4</li><li>4</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> -4</p></details></div></section><section class="pc-paso"><h2>¿De qué tipo es el resultado?</h2><p>El tipo del resultado depende de los tipos que operas. Tres reglas lo cubren casi todo:</p><dl class="pc-cinco"><div><dt>Entero con entero</dt><dd>Da un <code>int</code>… salvo con <code>/</code>, que siempre da <code>float</code>.</dd></div><div><dt>Si hay un decimal</dt><dd>En cuanto uno de los dos es <code>float</code>, el resultado es <code>float</code>.</dd></div><div><dt>// y % con decimales</dt><dd>También dan <code>float</code>: <code>7.5 // 2</code> es <code>3.0</code>.</dd></div></dl><pre class="pc-codigo"><code class="language-python">print(<span class="nm">6</span> * <span class="nm">2</span>, type(<span class="nm">6</span> * <span class="nm">2</span>))
+print(<span class="nm">6</span> * <span class="nm">2.0</span>, type(<span class="nm">6</span> * <span class="nm">2.0</span>))
+print(<span class="nm">6</span> / <span class="nm">2</span>, type(<span class="nm">6</span> / <span class="nm">2</span>))
+print(<span class="nm">7.5</span> // <span class="nm">2</span>, type(<span class="nm">7.5</span> // <span class="nm">2</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">precio = <span class="nm">4</span>
+unidades = <span class="nm">2.5</span>
+print(precio * unidades)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10.0</p><p>Uno de los dos es <code>float</code> (2.5), así que el resultado también lo es: 10.0.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">9.0</span> // <span class="nm">2</span>)</code></pre><ul class="pc-opciones"><li>4.0</li><li>4</li><li>4.5</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4.0</p></details></div></section><section class="pc-paso"><h2>Atajos: +=, -=, *= y compañía</h2><p>Modificar una variable a partir de su propio valor es tan habitual que Python tiene un <strong>atajo</strong>: <code>puntos += 10</code> significa exactamente lo mismo que <code>puntos = puntos + 10</code>.</p><dl class="pc-cinco"><div><dt>x += 3</dt><dd>x = x + 3</dd></div><div><dt>x -= 3</dt><dd>x = x - 3</dd></div><div><dt>x *= 3</dt><dd>x = x * 3</dd></div><div><dt>x /= 3</dt><dd>x = x / 3</dd></div><div><dt>x //= 3 · x %= 3 · x **= 3</dt><dd>Igual con //, % y **</dd></div></dl><p>Avanza línea a línea y observa cómo cambia <code>saldo</code> en la memoria:</p><pre class="pc-codigo"><code class="language-python">saldo = <span class="nm">100</span>
+saldo -= <span class="nm">30</span>
+saldo *= <span class="nm">2</span>
+saldo += <span class="nm">5</span>
+print(saldo)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-info"><strong>Lo usarás muchísimo</strong><p>Sumar puntos, acumular un total o contar cuántas veces pasa algo: <code>contador += 1</code> será uno de tus mejores amigos cuando lleguen los bucles.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">10</span>
+x //= <span class="nm">3</span>
+x **= <span class="nm">2</span>
+print(x)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 9</p><p>10 // 3 = 3 y después 3 ** 2 = 9.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre al ejecutar este programa?</p><pre class="pc-codigo"><code class="language-python">total += <span class="nm">5</span>
+print(total)</code></pre><ul class="pc-opciones"><li>NameError: total no existe</li><li>Muestra 5</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> NameError: total no existe</p><p>Antes de usar <code>+=</code>, la variable tiene que existir: <code>total = 0</code> y después <code>total += 5</code>.</p></details></div></section><section class="pc-paso"><h2>Expresiones con texto</h2><p>Con textos solo funcionan dos operadores: <code>+</code> <strong>une</strong> dos textos y <code>*</code> <strong>repite</strong> un texto un número entero de veces. Los atajos también sirven: <code>mensaje += &quot;!&quot;</code>.</p><pre class="pc-codigo"><code class="language-python">nombre = <span class="st">&quot;Ana&quot;</span>
+linea = <span class="st">&quot;=&quot;</span> * <span class="nm">20</span>
+saludo = <span class="st">&quot;Hola, &quot;</span> + nombre
+saludo += <span class="st">&quot;!&quot;</span>
+print(linea)
+print(saludo)
+print(linea)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">risa = <span class="st">&quot;ja&quot;</span> * <span class="nm">2</span>
+print(risa + <span class="st">&quot;!&quot;</span> * <span class="nm">3</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> jaja!!!</p><p><code>&quot;ja&quot; * 2</code> es &quot;jaja&quot; y <code>&quot;!&quot; * 3</code> es &quot;!!!&quot;. Recuerda: <code>*</code> va antes que <code>+</code>.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;10&quot;</span> - <span class="st">&quot;3&quot;</span>)</code></pre><ul class="pc-opciones"><li>TypeError: no se pueden restar textos</li><li>Muestra 7</li><li>Muestra 1</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TypeError: no se pueden restar textos</p></details></div></section><section class="pc-paso"><h2>Trucos con // y %</h2><p><code>//</code> y <code>%</code> parecen poca cosa, pero resuelven muchos problemas reales. Estos patrones aparecen una y otra vez:</p><dl class="pc-cinco"><div><dt>Separar unidades</dt><dd><code>dias // 7</code> semanas completas y <code>dias % 7</code> días sueltos.</dd></div><div><dt>¿Par o impar?</dt><dd><code>n % 2</code> vale 0 si n es par y 1 si es impar.</dd></div><div><dt>Última cifra</dt><dd><code>n % 10</code>: 4827 % 10 → 7.</dd></div><div><dt>Quitar la última cifra</dt><dd><code>n // 10</code>: 4827 // 10 → 482.</dd></div></dl><pre class="pc-codigo"><code class="language-python">n = <span class="nm">4827</span>
+print(n % <span class="nm">10</span>)       <span class="cm"># última cifra</span>
+print(n // <span class="nm">10</span>)      <span class="cm"># sin la última cifra</span>
+print(n // <span class="nm">10</span> % <span class="nm">10</span>) <span class="cm"># penúltima cifra</span>
+print(n % <span class="nm">2</span>)        <span class="cm"># 1: es impar</span></code></pre><p class="pc-pie">Cambia el número y vuelve a ejecutar. ¿Cómo obtendrías la primera cifra?</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿cuántas semanas y días sueltos tiene un año?</p><pre class="pc-codigo"><code class="language-python">dias = <span class="nm">365</span>
+print(dias // <span class="nm">7</span>, dias % <span class="nm">7</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 52 1</p><p>7 cabe 52 veces en 365 (364 días) y sobra 1.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">593</span>
+print(n // <span class="nm">10</span> % <span class="nm">10</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 9</p><p>593 // 10 = 59 y 59 % 10 = 9: la cifra de las decenas.</p></details></div></section><section class="pc-paso"><h2>Cuando la expresión falla (o calcula mal)</h2><p>Dos errores avisan: dividir entre cero y mezclar tipos. El tercero no avisa, y por eso es el más peligroso.</p><p class="pc-titulo-codigo">Dividir entre cero</p><pre class="pc-codigo"><code class="language-python">personas = <span class="nm">0</span>
+print(<span class="nm">100</span> / personas)</code></pre><p class="pc-titulo-codigo">Mezclar texto y número</p><pre class="pc-codigo"><code class="language-python">edad = <span class="st">&quot;17&quot;</span>
+print(edad + <span class="nm">1</span>)</code></pre><p class="pc-titulo-codigo">Error de lógica: la media mal calculada</p><pre class="pc-codigo"><code class="language-python">a = <span class="nm">6</span>
+b = <span class="nm">8</span>
+media = a + b / <span class="nm">2</span>
+print(media)</code></pre><p class="pc-pie">No hay mensaje de error, pero la media de 6 y 8 es 7, no 10.0. Python ha dividido solo <code>b</code> entre 2.</p><aside class="pc-aviso pc-warn"><strong>Comprueba con un ejemplo que sepas resolver</strong><p>Contra los errores de lógica, la mejor defensa es probar con datos cuyo resultado conoces de antemano. Si no coincide, revisa la prioridad de los operadores.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué expresión calcula bien la media de <code>a</code> y <code>b</code>?</p><ul class="pc-opciones"><li><code>(a + b) / 2</code></li><li><code>a + b / 2</code></li><li><code>a + b // 2</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>(a + b) / 2</code></p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/expresiones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../variables/"><small>Lección anterior</small>Variables: dar nombre a los datos</a><a class="pc-sig" href="../entrada/"><small>Lección siguiente</small>Tipos, conversiones y entrada de datos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

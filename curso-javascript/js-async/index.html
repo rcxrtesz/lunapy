@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Promesas y async/await en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Pedir datos a un servidor tarda. Si el programa se quedara parado esperando, la página se congelaría. Por eso JavaScript sabe esperar sin bloquearse: es la asincronía. Entender qué es el código asíncrono · Programar algo para más tarde con setTimeout" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-async/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-async/" />
+  <meta property="og:title" content="Promesas y async/await en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Pedir datos a un servidor tarda. Si el programa se quedara parado esperando, la página se congelaría. Por eso JavaScript sabe esperar sin bloquearse: es la asincronía. Entender qué es el código asíncrono · Programar algo para más tarde con setTimeout" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Promesas y async/await"}]},{"@type":"LearningResource","name":"Promesas y async/await en JavaScript","description":"Pedir datos a un servidor tarda. Si el programa se quedara parado esperando, la página se congelaría. Por eso JavaScript sabe esperar sin bloquearse: es la asincronía. Entender qué es el código asíncrono · Programar algo para más tarde con setTimeout","url":"https://moonix.lunadev.es/curso-javascript/js-async/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Entender qué es el código asíncrono","Programar algo para más tarde con setTimeout","Usar promesas con then y catch","Escribir funciones async y esperar con await"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-async">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Promesas y async/await</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Asincronía, errores y proyecto final</p>
+        <h1>Promesas y async/await en JavaScript</h1>
+        <p class="pc-entradilla">Pedir datos a un servidor tarda. Si el programa se quedara parado esperando, la página se congelaría. Por eso JavaScript sabe esperar sin bloquearse: es la asincronía.</p>
+        <p class="pc-meta">8.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Entender qué es el código asíncrono</li><li>Programar algo para más tarde con setTimeout</li><li>Usar promesas con then y catch</li><li>Escribir funciones async y esperar con await</li></ul></section>
+      <section class="pc-paso"><h2>Esperar sin bloquear</h2><p><code>setTimeout(callback, ms)</code> ejecuta el callback <strong>dentro de</strong> unos milisegundos. Mientras tanto, el programa <strong>sigue</strong>: no se queda parado. Ese es el comportamiento <strong>asíncrono</strong>.</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;Pongo el arroz a hervir&quot;</span>);
+setTimeout(() =&gt; {
+  console.log(<span class="st">&quot;¡El arroz está listo!&quot;</span>);
+}, <span class="nm">500</span>);
+console.log(<span class="st">&quot;Mientras, corto la verdura&quot;</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Fíjate en el orden de la salida: la última línea sale <strong>antes</strong> que el arroz. JavaScript no espera al temporizador: deja el callback apuntado y sigue con lo siguiente, igual que hacen los eventos de un clic.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">setTimeout(() =&gt; console.log(<span class="st">&quot;1&quot;</span>), <span class="nm">100</span>);
+setTimeout(() =&gt; console.log(<span class="st">&quot;2&quot;</span>), <span class="nm">0</span>);
+console.log(<span class="st">&quot;3&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3
+2
+1</p><p>Primero lo normal («3»); después, los temporizadores por orden de tiempo: 0 ms y 100 ms.</p></details></div></section><section class="pc-paso"><h2>Promesas</h2><p>Una <strong>promesa</strong> representa un resultado que <strong>todavía no está</strong>: un pedido en la cocina. Más tarde se <strong>cumple</strong> (con un valor) o se <strong>rechaza</strong> (con un error). Con <code>.then(f)</code> dices qué hacer con el valor y con <code>.catch(f)</code>, qué hacer si falla.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> pedirPizza(sabor) {
+  <span class="kw">return</span> <span class="kw">new</span> Promise((resolve, reject) =&gt; {
+    setTimeout(() =&gt; {
+      <span class="kw">if</span> (sabor === <span class="st">&quot;piña&quot;</span>) reject(<span class="kw">new</span> Error(<span class="st">&quot;No hacemos pizza de piña&quot;</span>));
+      <span class="kw">else</span> resolve(<span class="st">`Pizza de ${sabor} 🍕`</span>);
+    }, <span class="nm">300</span>);
+  });
+}
+
+pedirPizza(<span class="st">&quot;queso&quot;</span>)
+  .then((pizza) =&gt; console.log(<span class="st">&quot;Llega:&quot;</span>, pizza))
+  .<span class="kw">catch</span>((e) =&gt; console.log(<span class="st">&quot;Problema:&quot;</span>, e.message));
+pedirPizza(<span class="st">&quot;piña&quot;</span>)
+  .then((pizza) =&gt; console.log(<span class="st">&quot;Llega:&quot;</span>, pizza))
+  .<span class="kw">catch</span>((e) =&gt; console.log(<span class="st">&quot;Problema:&quot;</span>, e.message));
+console.log(<span class="st">&quot;Pedidos hechos&quot;</span>);</code></pre><details class="pc-mas"><summary>Crear una promesa</summary><ul><li><code>new Promise((resolve, reject) =&gt; { … })</code> crea una promesa. Dentro, llamas a <code>resolve(valor)</code> cuando hay resultado o a <code>reject(error)</code> si algo falla.</li><li>Casi nunca tendrás que crearlas: <code>fetch</code> y muchas funciones del navegador ya <strong>devuelven</strong> promesas. Lo habitual es <strong>usarlas</strong>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">Promise.resolve(<span class="nm">5</span>)
+  .then((n) =&gt; n * <span class="nm">2</span>)
+  .then((n) =&gt; console.log(n));
+console.log(<span class="st">&quot;primero&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> primero
+10</p><p>Los <code>then</code> se ejecutan después del código normal, aunque la promesa ya esté cumplida. Cada <code>then</code> recibe lo que devolvió el anterior.</p></details></div></section><section class="pc-paso"><h2>async y await</h2><p>Encadenar <code>then</code> se vuelve difícil de leer. Con <code>async</code>/<code>await</code> el código asíncrono se escribe <strong>como si fuera normal</strong>: dentro de una función <code>async</code>, <code>await promesa</code> espera su resultado. Los errores se capturan con <code>try</code>/<code>catch</code> (lo verás a fondo en la lección 8.3).</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> esperar = (ms) =&gt; <span class="kw">new</span> Promise((resolve) =&gt; setTimeout(resolve, ms));
+
+<span class="kw">async</span> <span class="kw">function</span> receta() {
+  console.log(<span class="st">&quot;Batir los huevos&quot;</span>);
+  <span class="kw">await</span> esperar(<span class="nm">300</span>);
+  console.log(<span class="st">&quot;Calentar la sartén&quot;</span>);
+  <span class="kw">await</span> esperar(<span class="nm">300</span>);
+  console.log(<span class="st">&quot;¡Tortilla lista!&quot;</span>);
+}
+
+receta();
+console.log(<span class="st">&quot;(mientras, pongo la mesa)&quot;</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Si varias tareas no dependen unas de otras, <code>Promise.all([…])</code> las lanza <strong>a la vez</strong> y espera a que acaben todas: más rápido que esperarlas de una en una.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> tarda = (valor, ms) =&gt; <span class="kw">new</span> Promise((resolve) =&gt; setTimeout(() =&gt; resolve(valor), ms));
+
+<span class="kw">async</span> <span class="kw">function</span> todo() {
+  <span class="kw">const</span> [a, b, c] = <span class="kw">await</span> Promise.all([tarda(<span class="st">&quot;🍞&quot;</span>, <span class="nm">300</span>), tarda(<span class="st">&quot;🧀&quot;</span>, <span class="nm">200</span>), tarda(<span class="st">&quot;🍅&quot;</span>, <span class="nm">100</span>)]);
+  console.log(<span class="st">&quot;Bocadillo:&quot;</span>, a, b, c);
+}
+todo();</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Dónde se puede usar <code>await</code>?</p><ul class="pc-opciones"><li>Dentro de una función declarada con <code>async</code></li><li>En cualquier función</li><li>Solo dentro de un <code>.then</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Dentro de una función declarada con <code>async</code></p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-async">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-eventos/"><small>Lección anterior</small>Eventos</a><a class="pc-sig" href="../js-fetch/"><small>Lección siguiente</small>Pedir datos con fetch</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

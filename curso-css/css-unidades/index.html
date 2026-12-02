@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Valores y unidades en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="¿16px, 1em, 1rem o 5%? Cada unidad se calcula de una forma distinta, y elegir bien hace que tu diseño se adapte mejor. Distinguir unidades absolutas (px) y relativas (%, em, rem, vw) · Calcular cuánto vale un em y un rem" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-unidades/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-unidades/" />
+  <meta property="og:title" content="Valores y unidades en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="¿16px, 1em, 1rem o 5%? Cada unidad se calcula de una forma distinta, y elegir bien hace que tu diseño se adapte mejor. Distinguir unidades absolutas (px) y relativas (%, em, rem, vw) · Calcular cuánto vale un em y un rem" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Valores y unidades"}]},{"@type":"LearningResource","name":"Valores y unidades en CSS","description":"¿16px, 1em, 1rem o 5%? Cada unidad se calcula de una forma distinta, y elegir bien hace que tu diseño se adapte mejor. Distinguir unidades absolutas (px) y relativas (%, em, rem, vw) · Calcular cuánto vale un em y un rem","url":"https://moonix.lunadev.es/curso-css/css-unidades/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Distinguir unidades absolutas (px) y relativas (%, em, rem, vw)","Calcular cuánto vale un em y un rem","Escribir colores con transparencia"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-unidades">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Valores y unidades</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Valores, tamaños y decoración</p>
+        <h1>Valores y unidades en CSS</h1>
+        <p class="pc-entradilla">¿16px, 1em, 1rem o 5%? Cada unidad se calcula de una forma distinta, y elegir bien hace que tu diseño se adapte mejor.</p>
+        <p class="pc-meta">4.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Distinguir unidades absolutas (px) y relativas (%, em, rem, vw)</li><li>Calcular cuánto vale un em y un rem</li><li>Escribir colores con transparencia</li></ul></section>
+      <section class="pc-paso"><h2>Absolutas y relativas</h2><p><code>px</code> (píxeles) es una unidad <strong>absoluta</strong>: siempre mide lo mismo. Las <strong>relativas</strong> dependen de otra cosa: <code>%</code> del tamaño del padre, <code>em</code> del tamaño de letra del propio elemento (o del padre, en <code>font-size</code>), <code>rem</code> del tamaño de letra de la <strong>raíz</strong> (<code>html</code>, normalmente 16px), y <code>vw</code>/<code>vh</code> del 1 % del ancho/alto de la ventana.</p><pre class="pc-codigo"><code class="language-css">.caja {
+  font-size: 20px;
+}
+
+.em {
+  font-size: 1.5em;   /* 1,5 × 20px (el padre) = 30px */
+}
+
+.rem {
+  font-size: 1.5rem;  /* 1,5 × 16px (la raíz) = 24px */
+}</code></pre><aside class="pc-aviso pc-tip"><strong>¿Cuál uso?</strong><p><code>rem</code> para tamaños de letra (respetan la letra que la persona haya elegido en su navegador y no se acumulan). <code>%</code> o <code>max-width</code> para anchos. <code>px</code> para cosas finas como bordes.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Un <code>div</code> tiene <code>font-size: 10px</code>. Un párrafo dentro tiene <code>font-size: 2em</code>. ¿Cuántos píxeles mide su letra? (solo el número)</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 20</p><p>En <code>font-size</code>, <code>em</code> se calcula respecto a la letra del padre: 2 × 10 = 20.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué <code>rem</code> no «se acumula» al anidar elementos y <code>em</code> sí?</p><ul class="pc-opciones"><li>Porque <code>rem</code> siempre se calcula respecto a la raíz (<code>html</code>), no al padre</li><li>Porque <code>rem</code> es una unidad absoluta</li><li>Porque <code>em</code> solo funciona en títulos</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque <code>rem</code> siempre se calcula respecto a la raíz (<code>html</code>), no al padre</p></details></div></section><section class="pc-paso"><h2>Más sobre colores</h2><p>Además de nombre, hexadecimal y <code>rgb()</code>, existe <code>hsl()</code>: tono (0–360, la rueda de color), saturación y luminosidad. Con un cuarto valor se añade <strong>transparencia</strong> (de 0, invisible, a 1, opaco): <code>rgb(0 0 0 / 0.5)</code> o <code>#00000080</code>.</p><pre class="pc-codigo"><code class="language-css">body {
+  background-color: hsl(270 60% 92%);
+}
+
+.panel {
+  background-color: rgb(255 255 255 / 0.6);
+  padding: 1rem;
+}</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-unidades">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-cascada/"><small>Lección anterior</small>Cascada, especificidad y herencia</a><a class="pc-sig" href="../css-tamanos/"><small>Lección siguiente</small>Tamaños</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

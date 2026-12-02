@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Excepciones en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="En la lección 2.3 te prometimos una forma de que el programa no se rompa cuando alguien escribe «doce» en vez de 12. Hoy la cumplimos. Capturar errores con try y except para que el programa no se detenga · Capturar excepciones concretas y evitar el except sin tipo" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/excepciones/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/excepciones/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/excepciones/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/excepciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/excepciones/" />
+  <meta property="og:title" content="Excepciones en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="En la lección 2.3 te prometimos una forma de que el programa no se rompa cuando alguien escribe «doce» en vez de 12. Hoy la cumplimos. Capturar errores con try y except para que el programa no se detenga · Capturar excepciones concretas y evitar el except sin tipo" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Excepciones"}]},{"@type":"LearningResource","name":"Excepciones en Python","description":"En la lección 2.3 te prometimos una forma de que el programa no se rompa cuando alguien escribe «doce» en vez de 12. Hoy la cumplimos. Capturar errores con try y except para que el programa no se detenga · Capturar excepciones concretas y evitar el except sin tipo","url":"https://moonix.lunadev.es/curso-python/excepciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Capturar errores con try y except para que el programa no se detenga","Capturar excepciones concretas y evitar el except sin tipo","Repetir una pregunta hasta que el dato sea válido","Lanzar tus propias excepciones con raise","Manejar un archivo que no existe"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/excepciones/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/excepciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Excepciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 11 · Archivos y tratamiento de datos</p>
+        <h1>Excepciones en Python</h1>
+        <p class="pc-entradilla">En la lección 2.3 te prometimos una forma de que el programa no se rompa cuando alguien escribe «doce» en vez de 12. Hoy la cumplimos.</p>
+        <p class="pc-meta">11.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Capturar errores con try y except para que el programa no se detenga</li><li>Capturar excepciones concretas y evitar el except sin tipo</li><li>Repetir una pregunta hasta que el dato sea válido</li><li>Lanzar tus propias excepciones con raise</li><li>Manejar un archivo que no existe</li></ul></section>
+      <section class="pc-paso"><h2>try y except</h2><p>Una <strong>excepción</strong> es un error durante la ejecución (ValueError, KeyError…). Si nadie la captura, el programa se detiene. Con <code>try</code>/<code>except</code> puedes <strong>capturarla</strong> y decidir qué hacer:</p><pre class="pc-codigo"><code class="language-python">texto = input(<span class="st">&quot;Escribe un número: &quot;</span>)
+<span class="kw">try</span>:
+    numero = int(texto)
+    print(<span class="st">&quot;El doble es&quot;</span>, numero * <span class="nm">2</span>)
+<span class="kw">except</span> ValueError:
+    print(<span class="st">&quot;Eso no es un número entero.&quot;</span>)
+print(<span class="st">&quot;El programa sigue.&quot;</span>)</code></pre><p class="pc-pie">Prueba con 21 y después con «hola».</p><dl class="pc-cinco"><div><dt>try</dt><dd>El código que puede fallar.</dd></div><div><dt>except Tipo</dt><dd>Lo que se hace si ocurre ese tipo de error. Si no hay error, se salta.</dd></div><div><dt>Después</dt><dd>El programa continúa con normalidad.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">try</span>:
+    print(<span class="st">&quot;A&quot;</span>)
+    x = int(<span class="st">&quot;tres&quot;</span>)
+    print(<span class="st">&quot;B&quot;</span>)
+<span class="kw">except</span> ValueError:
+    print(<span class="st">&quot;C&quot;</span>)
+print(<span class="st">&quot;D&quot;</span>)</code></pre><ul class="pc-opciones"><li>A, C, D</li><li>A, B, C, D</li><li>A y un ValueError</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> A, C, D</p></details></div></section><section class="pc-paso"><h2>Captura solo lo que esperas</h2><p>Puedes tener varios except, uno por tipo de error. Lo que <strong>no</strong> conviene es un <code>except:</code> sin tipo: captura también errores que no esperabas, como una variable mal escrita, y los esconde.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> dividir(a, b):
+    <span class="kw">try</span>:
+        <span class="kw">return</span> a / b
+    <span class="kw">except</span> ZeroDivisionError:
+        print(<span class="st">&quot;No se puede dividir entre cero&quot;</span>)
+    <span class="kw">except</span> TypeError:
+        print(<span class="st">&quot;Los dos datos tienen que ser números&quot;</span>)
+
+print(dividir(<span class="nm">10</span>, <span class="nm">2</span>))
+dividir(<span class="nm">5</span>, <span class="nm">0</span>)
+dividir(<span class="st">&quot;5&quot;</span>, <span class="nm">2</span>)</code></pre><p class="pc-titulo-codigo">Un except sin tipo esconde el error de verdad</p><pre class="pc-codigo"><code class="language-python"><span class="kw">try</span>:
+    numero = int(<span class="st">&quot;42&quot;</span>)
+    print(numro * <span class="nm">2</span>)    <span class="cm"># errata: numro</span>
+<span class="kw">except</span>:
+    print(<span class="st">&quot;Dato no válido&quot;</span>)   <span class="cm"># ¡pero el dato era válido!</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué except necesitas para <code>edades[&quot;Leo&quot;]</code> si &quot;Leo&quot; puede no estar en el diccionario?</p><ul class="pc-opciones"><li>except KeyError:</li><li>except ValueError:</li><li>except:</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> except KeyError:</p></details></div></section><section class="pc-paso"><h2>Repetir hasta que sea válido</h2><p>Combinando while y try puedes pedir un dato <strong>hasta que sea correcto</strong>, sin que el programa se rompa nunca:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">while</span> <span class="kw">True</span>:
+    <span class="kw">try</span>:
+        edad = int(input(<span class="st">&quot;Edad: &quot;</span>))
+        <span class="kw">break</span>               <span class="cm"># solo se llega aquí si int() funcionó</span>
+    <span class="kw">except</span> ValueError:
+        print(<span class="st">&quot;Escribe la edad en números, por favor.&quot;</span>)
+print(<span class="st">&quot;Edad guardada:&quot;</span>, edad)</code></pre><p class="pc-pie">Escribe «doce» o «12.5» antes de una edad correcta.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En ese programa, ¿por qué el break está dentro del try y después del int()?</p><ul class="pc-opciones"><li>Para salir del bucle solo si la conversión ha funcionado</li><li>Porque es obligatorio poner break en un try</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Para salir del bucle solo si la conversión ha funcionado</p></details></div></section><section class="pc-paso"><h2>Lanzar tus propias excepciones</h2><p>Una función también puede <strong>avisar</strong> de que ha recibido un dato que no tiene sentido. Con <code>raise</code> lanza una excepción con un mensaje; quien la llama decide si la captura:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> precio_con_descuento(precio, porcentaje):
+    <span class="kw">if</span> <span class="kw">not</span> <span class="nm">0</span> &lt;= porcentaje &lt;= <span class="nm">100</span>:
+        <span class="kw">raise</span> ValueError(<span class="st">&quot;el porcentaje debe estar entre 0 y 100&quot;</span>)
+    <span class="kw">return</span> precio * (<span class="nm">1</span> - porcentaje / <span class="nm">100</span>)
+
+print(precio_con_descuento(<span class="nm">80</span>, <span class="nm">25</span>))
+<span class="kw">try</span>:
+    precio_con_descuento(<span class="nm">80</span>, <span class="nm">150</span>)
+<span class="kw">except</span> ValueError <span class="kw">as</span> error:
+    print(<span class="st">&quot;Error:&quot;</span>, error)</code></pre><details class="pc-mas"><summary>else y finally</summary><ul><li><code>else:</code> va después de los except y se ejecuta solo si <strong>no</strong> hubo excepción.</li><li><code>finally:</code> se ejecuta <strong>siempre</strong>, haya error o no. Útil para cerrar recursos (aunque con <code>with</code> casi nunca hace falta).</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> raiz(x):
+    <span class="kw">if</span> x &lt; <span class="nm">0</span>:
+        <span class="kw">raise</span> ValueError(<span class="st">&quot;negativo&quot;</span>)
+    <span class="kw">return</span> x ** <span class="nm">0.5</span>
+
+<span class="kw">try</span>:
+    print(raiz(<span class="nm">16</span>))
+    print(raiz(-<span class="nm">4</span>))
+<span class="kw">except</span> ValueError <span class="kw">as</span> e:
+    print(<span class="st">&quot;Error:&quot;</span>, e)</code></pre><ul class="pc-opciones"><li>4.0 y después «Error: negativo»</li><li>Solo «Error: negativo»</li><li>4.0 y un ValueError que detiene el programa</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4.0 y después «Error: negativo»</p><p>raiz(16) da 4.0; raiz(-4) lanza la excepción, que el except captura y muestra.</p></details></div></section><section class="pc-paso"><h2>Archivos que no existen</h2><p>Abrir un archivo que no existe produce un <strong>FileNotFoundError</strong>. Capturarlo permite dar un mensaje claro o usar un valor por defecto:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> leer_notas(nombre):
+    <span class="kw">try</span>:
+        <span class="kw">with</span> open(nombre) <span class="kw">as</span> f:
+            <span class="kw">return</span> f.read()
+    <span class="kw">except</span> FileNotFoundError:
+        <span class="kw">return</span> <span class="st">&quot;&quot;</span>
+
+print(repr(leer_notas(<span class="st">&quot;no_existe.txt&quot;</span>)))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué excepción produce <code>open(&quot;faltan.txt&quot;)</code> si el archivo no existe?</p><ul class="pc-opciones"><li>FileNotFoundError</li><li>KeyError</li><li>ValueError</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> FileNotFoundError</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/excepciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../procesar/"><small>Lección anterior</small>Procesar datos</a><a class="pc-sig" href="../clases/"><small>Lección siguiente</small>Clases y objetos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

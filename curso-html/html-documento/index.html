@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>La estructura de un documento en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Hasta ahora has escrito trozos de página. Una página completa tiene siempre el mismo esqueleto: hoy lo montarás pieza a pieza. Escribir la estructura mínima de un documento HTML · Distinguir lo que va en &lt;head&gt; de lo que va en &lt;body&gt;" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-documento/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-documento/" />
+  <meta property="og:title" content="La estructura de un documento en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Hasta ahora has escrito trozos de página. Una página completa tiene siempre el mismo esqueleto: hoy lo montarás pieza a pieza. Escribir la estructura mínima de un documento HTML · Distinguir lo que va en &lt;head&gt; de lo que va en &lt;body&gt;" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"La estructura de un documento"}]},{"@type":"LearningResource","name":"La estructura de un documento en HTML","description":"Hasta ahora has escrito trozos de página. Una página completa tiene siempre el mismo esqueleto: hoy lo montarás pieza a pieza. Escribir la estructura mínima de un documento HTML · Distinguir lo que va en <head> de lo que va en <body>","url":"https://moonix.lunadev.es/curso-html/html-documento/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Escribir la estructura mínima de un documento HTML","Distinguir lo que va en <head> de lo que va en <body>","Explicar para qué sirven DOCTYPE, lang, charset, title y viewport"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-documento">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">La estructura de un documento</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Fundamentos: elementos, atributos y documento</p>
+        <h1>La estructura de un documento en HTML</h1>
+        <p class="pc-entradilla">Hasta ahora has escrito trozos de página. Una página completa tiene siempre el mismo esqueleto: hoy lo montarás pieza a pieza.</p>
+        <p class="pc-meta">1.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir la estructura mínima de un documento HTML</li><li>Distinguir lo que va en <code>&lt;head&gt;</code> de lo que va en <code>&lt;body&gt;</code></li><li>Explicar para qué sirven DOCTYPE, lang, charset, title y viewport</li></ul></section>
+      <section class="pc-paso"><h2>El esqueleto</h2><p>Todas las páginas comparten esta estructura. <code>&lt;head&gt;</code> guarda información <strong>sobre</strong> la página y <code>&lt;body&gt;</code> contiene <strong>lo que se ve</strong>.</p><pre class="pc-codigo"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bienvenida&lt;/h1&gt;
+    &lt;p&gt;Esto sí se ve.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><p>Recórrelo paso a paso: fíjate en que <code>&lt;title&gt;</code> está dentro de <code>&lt;head&gt;</code> y no aparece en la vista previa.</p><pre class="pc-codigo"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;title&gt;Mi página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Bienvenida&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Dónde va el texto que quieres que se vea en la página?</p><ul class="pc-opciones"><li>Dentro de <code>&lt;body&gt;</code></li><li>Dentro de <code>&lt;head&gt;</code></li><li>Dentro de <code>&lt;title&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Dentro de <code>&lt;body&gt;</code></p></details></div></section><section class="pc-paso"><h2>Para qué sirve cada pieza</h2><details class="pc-mas"><summary>Las piezas, una a una</summary><ul><li><code>&lt;!DOCTYPE html&gt;</code>: avisa al navegador de que es HTML moderno. Sin él, entra en un «modo de compatibilidad» antiguo y algunas cosas se ven raras.</li><li><code>&lt;html lang=&quot;es&quot;&gt;</code>: la raíz del documento. <code>lang</code> dice el idioma: los lectores de pantalla lo usan para pronunciar bien y los traductores, para saber de qué idioma partir.</li><li><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code>: la codificación de caracteres. Sin ella, las tildes y la ñ pueden salir como símbolos raros.</li><li><code>&lt;title&gt;</code>: el texto de la pestaña, de los favoritos y de los resultados de los buscadores.</li><li><code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</code>: hace que la página se adapte al ancho del móvil en lugar de verse diminuta.</li></ul></details><aside class="pc-aviso pc-tip"><strong>No hace falta memorizarlo hoy</strong><p>Lo escribirás tantas veces que te saldrá solo. Lo importante ahora es entender <strong>por qué</strong> está cada pieza.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Tu página muestra «AdiÃ³s» en lugar de «Adiós». ¿Qué falta casi seguro?</p><ul class="pc-opciones"><li><code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></li><li><code>lang=&quot;es&quot;</code></li><li><code>&lt;!DOCTYPE html&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code></p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-documento">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-atributos/"><small>Lección anterior</small>Atributos: información extra para un elemento</a><a class="pc-sig" href="../html-titulos/"><small>Lección siguiente</small>Títulos y párrafos: la jerarquía</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

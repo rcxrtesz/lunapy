@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Combinadores y selectores de atributo en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="«Los enlaces que están dentro del menú», «el párrafo que va justo después de un título»… Los combinadores eligen elementos por su lugar en el árbol. Usar el combinador descendiente (espacio) y el de hijo (&gt;) · Usar los combinadores de hermanos (+ y ~)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-combinadores/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-combinadores/" />
+  <meta property="og:title" content="Combinadores y selectores de atributo en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="«Los enlaces que están dentro del menú», «el párrafo que va justo después de un título»… Los combinadores eligen elementos por su lugar en el árbol. Usar el combinador descendiente (espacio) y el de hijo (&gt;) · Usar los combinadores de hermanos (+ y ~)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Combinadores y selectores de atributo"}]},{"@type":"LearningResource","name":"Combinadores y selectores de atributo en CSS","description":"«Los enlaces que están dentro del menú», «el párrafo que va justo después de un título»… Los combinadores eligen elementos por su lugar en el árbol. Usar el combinador descendiente (espacio) y el de hijo (>) · Usar los combinadores de hermanos (+ y ~)","url":"https://moonix.lunadev.es/curso-css/css-combinadores/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Usar el combinador descendiente (espacio) y el de hijo (>)","Usar los combinadores de hermanos (+ y ~)","Elegir por atributo: [type=\"email\"], [href^=\"https\"]"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-combinadores">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Combinadores y selectores de atributo</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Más selectores</p>
+        <h1>Combinadores y selectores de atributo en CSS</h1>
+        <p class="pc-entradilla">«Los enlaces que están dentro del menú», «el párrafo que va justo después de un título»… Los combinadores eligen elementos por su lugar en el árbol.</p>
+        <p class="pc-meta">2.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar el combinador descendiente (espacio) y el de hijo (<code>&gt;</code>)</li><li>Usar los combinadores de hermanos (<code>+</code> y <code>~</code>)</li><li>Elegir por atributo: <code>[type=&quot;email&quot;]</code>, <code>[href^=&quot;https&quot;]</code></li></ul></section>
+      <section class="pc-paso"><h2>Descendiente e hijo</h2><p>Un <strong>espacio</strong> entre dos selectores significa «<strong>dentro de</strong>», a cualquier profundidad: <code>article p</code> elige los párrafos que están en un <code>article</code>. El signo <code>&gt;</code> significa «<strong>hijo directo</strong>»: <code>nav &gt; ul &gt; li</code> solo elige los <code>li</code> de primer nivel.</p><pre class="pc-codigo"><code class="language-css">article p {
+  color: navy;
+}</code></pre><p>Compara el descendiente con el hijo en este menú con una sublista. Recórrelo paso a paso:</p><pre class="pc-codigo"><code class="language-css">nav li {
+  color: gray;
+}
+
+nav &gt; ul &gt; li {
+  font-weight: bold;
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En el menú anterior, ¿qué <code>li</code> elige <code>nav &gt; ul &gt; li</code>?</p><ul class="pc-opciones"><li>Solo «Inicio» y «Cursos»</li><li>Los cuatro</li><li>Solo «HTML» y «CSS»</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Solo «Inicio» y «Cursos»</p></details></div></section><section class="pc-paso"><h2>Hermanos</h2><p><code>h2 + p</code> elige el párrafo que va <strong>justo después</strong> de un <code>h2</code> (hermano adyacente). <code>h2 ~ p</code> elige <strong>todos</strong> los párrafos hermanos que vienen después.</p><pre class="pc-codigo"><code class="language-css">h2 + p {
+  font-size: 1.2em;
+  font-weight: bold;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué <code>h2 + p</code> no elige el segundo párrafo del artículo?</p><ul class="pc-opciones"><li>Porque no va justo después del <code>h2</code>: entre medias está el primer párrafo</li><li>Porque <code>+</code> solo funciona con clases</li><li>Porque está fuera del artículo</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque no va justo después del <code>h2</code>: entre medias está el primer párrafo</p></details></div></section><section class="pc-paso"><h2>Selectores de atributo</h2><p>Entre corchetes se elige por <strong>atributo</strong>: <code>[type=&quot;email&quot;]</code> (valor exacto), <code>[href^=&quot;https&quot;]</code> (empieza por), <code>[href$=&quot;.pdf&quot;]</code> (termina en). Muy útil para formularios y enlaces.</p><pre class="pc-codigo"><code class="language-css">input[type=&quot;email&quot;] {
+  border: 2px solid rebeccapurple;
+}
+
+a[href^=&quot;https&quot;]::after {
+  content: &quot; ↗&quot;;
+}</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-combinadores">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-pseudo/"><small>Lección anterior</small>Pseudoclases y pseudoelementos</a><a class="pc-sig" href="../css-caja/"><small>Lección siguiente</small>El modelo de caja</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

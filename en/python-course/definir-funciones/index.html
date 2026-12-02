@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Defining your own functions in Python · Python course · Moonix</title>
+  <meta name="description" content="Until now you used functions that other people had written. Today you create your own: you name them, decide what they do and reuse them. Explain what creating your own functions is for · Define a function with def, a colon and indentation" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/definir-funciones/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/definir-funciones/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/definir-funciones/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/definir-funciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/definir-funciones/" />
+  <meta property="og:title" content="Defining your own functions in Python · Python course · Moonix" />
+  <meta property="og:description" content="Until now you used functions that other people had written. Today you create your own: you name them, decide what they do and reuse them. Explain what creating your own functions is for · Define a function with def, a colon and indentation" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Defining your own functions"}]},{"@type":"LearningResource","name":"Defining your own functions in Python","description":"Until now you used functions that other people had written. Today you create your own: you name them, decide what they do and reuse them. Explain what creating your own functions is for · Define a function with def, a colon and indentation","url":"https://moonix.lunadev.es/en/python-course/definir-funciones/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explain what creating your own functions is for","Define a function with def, a colon and indentation","Tell defining a function apart from calling it","Follow the flow of execution when functions call other functions","Fix the typical errors: indentation, colon and names"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/definir-funciones/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/definir-funciones">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Defining your own functions</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 3 · Functions, parameters and arguments</p>
+        <h1>Defining your own functions in Python</h1>
+        <p class="pc-entradilla">Until now you used functions that other people had written. Today you create your own: you name them, decide what they do and reuse them.</p>
+        <p class="pc-meta">3.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Explain what creating your own functions is for</li><li>Define a function with def, a colon and indentation</li><li>Tell defining a function apart from calling it</li><li>Follow the flow of execution when functions call other functions</li><li>Fix the typical errors: indentation, colon and names</li></ul></section>
+      <section class="pc-paso"><h2>Why create functions?</h2><p>Imagine your program shows the same header in three places. Copy and paste works… until you want to change it and have to do it three times (and forget one).</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;  Moonix&quot;</span>)
+print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;Lesson 1&quot;</span>)
+print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;  Moonix&quot;</span>)
+print(<span class="st">&quot;==========&quot;</span>)
+print(<span class="st">&quot;Lesson 2&quot;</span>)</code></pre><p>A <strong>function of your own</strong> groups those lines under a name. After that, just writing the name runs them all:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> header():
+    print(<span class="st">&quot;==========&quot;</span>)
+    print(<span class="st">&quot;  Moonix&quot;</span>)
+    print(<span class="st">&quot;==========&quot;</span>)
+
+header()
+print(<span class="st">&quot;Lesson 1&quot;</span>)
+header()
+print(<span class="st">&quot;Lesson 2&quot;</span>)</code></pre><dl class="pc-cinco"><div><dt>Reuse</dt><dd>You write the code once and use it as many times as you like.</dd></div><div><dt>Give it a name</dt><dd><code>header()</code> explains what it does better than three <code>print</code> lines in a row.</dd></div><div><dt>Change in one place</dt><dd>If you change the function, it changes everywhere you call it.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">You want to change the header text. How many changes do you make in the version with a function?</p><ul class="pc-opciones"><li>One: inside the function</li><li>Two: one for each time I call it</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> One: inside the function</p></details></div></section><section class="pc-paso"><h2>Defining and calling</h2><p>A <strong>definition</strong> has a header and a body:</p><dl class="pc-cinco"><div><dt>def</dt><dd>The word that says «I&#x27;m going to define a function».</dd></div><div><dt>Name and ()</dt><dd>Same rules as variables: <code>header</code>, <code>show_menu</code>…</dd></div><div><dt>Colon</dt><dd>At the end of the header: <code>def header():</code></dd></div><div><dt>Indented body</dt><dd>The lines of the function, moved 4 spaces to the right.</dd></div></dl><aside class="pc-aviso pc-warn"><strong>Defining isn&#x27;t running</strong><p>When it reads <code>def</code>, Python only <strong>learns</strong> the function: it doesn&#x27;t run its body. The body runs every time you <strong>call</strong> it by writing its name with brackets.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> hello():
+    print(<span class="st">&quot;Hello&quot;</span>)
+
+print(<span class="st">&quot;End&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> End</p><p>The function is defined, but nobody calls it: its <code>print</code> never runs.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> echo():
+    print(<span class="st">&quot;Hello!&quot;</span>)
+
+echo()
+echo()</code></pre><ul class="pc-opciones"><li>Hello! twice, one per line</li><li>Hello! once</li><li>Hello! three times</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Hello! twice, one per line</p></details></div></section><section class="pc-paso"><h2>Indentation marks the body</h2><p>In Python, <strong>indentation</strong> (the spaces on the left) isn&#x27;t decoration: it decides which lines are part of the function. As soon as a line goes back to the margin, the function has ended.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu():
+    print(<span class="st">&quot;1. Play&quot;</span>)
+    print(<span class="st">&quot;2. Options&quot;</span>)
+print(<span class="st">&quot;Welcome&quot;</span>)   <span class="cm"># outside the function</span>
+menu()</code></pre><p class="pc-titulo-codigo">No indentation</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu():
+print(<span class="st">&quot;1. Play&quot;</span>)</code></pre><p class="pc-titulo-codigo">No colon</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu()
+    print(<span class="st">&quot;1. Play&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Four spaces</strong><p>Always use 4 spaces (the editor adds them when you press Tab). Mixing 2 and 4 spaces in the same body produces an IndentationError.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> menu():
+    print(<span class="st">&quot;1. Play&quot;</span>)
+print(<span class="st">&quot;2. Quit&quot;</span>)
+menu()</code></pre><ul class="pc-opciones"><li>«2. Quit» and then «1. Play»</li><li>«1. Play» and then «2. Quit»</li><li>Only «1. Play»</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> «2. Quit» and then «1. Play»</p></details></div></section><section class="pc-paso"><h2>Functions that call functions</h2><p>A function can call another one. When it does, Python <strong>jumps</strong> into the body of the called function, runs all of it and <strong>comes back</strong> exactly where it was. It&#x27;s like a detour that always returns to the road.</p><p>Move forward step by step and watch the <strong>Memory</strong> panel: each call opens its own frame, which disappears when it finishes.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line():
+    print(<span class="st">&quot;----------&quot;</span>)
+
+<span class="kw">def</span> title():
+    line()
+    print(<span class="st">&quot;  Moonix&quot;</span>)
+    line()
+
+print(<span class="st">&quot;Start&quot;</span>)
+title()
+print(<span class="st">&quot;End&quot;</span>)</code></pre><p class="pc-pie">In Moonix you can run this code step by step and watch every variable change.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> a():
+    print(<span class="st">&quot;A&quot;</span>)
+
+<span class="kw">def</span> b():
+    print(<span class="st">&quot;B&quot;</span>)
+    a()
+
+b()
+a()</code></pre><ul class="pc-opciones"><li>B, A, A (one per line)</li><li>A, B, A</li><li>B, A</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> B, A, A (one per line)</p></details></div></section><section class="pc-paso"><h2>Define first, call afterwards</h2><p>Python reads the program from top to bottom. If you call a function before its <code>def</code> has run, it doesn&#x27;t know it yet:</p><pre class="pc-codigo"><code class="language-python">greet()
+
+<span class="kw">def</span> greet():
+    print(<span class="st">&quot;Hello&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>A structure that always works</strong><p>Put all the definitions at the top and the main program (the calls) at the bottom. Inside a function you can call another one defined further down, as long as the call happens when both already exist.</p></aside><details class="pc-mas"><summary>Tips for naming functions</summary><ul><li>Use verbs that describe the action: <code>show_menu</code>, <code>draw_line</code>, <code>greet</code>.</li><li>Don&#x27;t reuse the name of a variable or of a Python function like <code>print</code> or <code>len</code>: you&#x27;d hide it.</li><li>Python is case-sensitive: <code>Greet()</code> and <code>greet()</code> are different names.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python">say_goodbye()
+
+<span class="kw">def</span> say_goodbye():
+    print(<span class="st">&quot;Goodbye&quot;</span>)</code></pre><ul class="pc-opciones"><li>NameError: say_goodbye doesn&#x27;t exist yet</li><li>It shows Goodbye</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> NameError: say_goodbye doesn&#x27;t exist yet</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/definir-funciones">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../llamar-funciones/"><small>Previous lesson</small>Calling functions</a><a class="pc-sig" href="../parametros/"><small>Next lesson</small>Parameters and local variables</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

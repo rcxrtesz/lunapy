@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Las zonas de una página en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Casi todas las webs tienen la misma forma: cabecera, menú, contenido principal, barra lateral y pie. HTML tiene un elemento para cada zona. Reconocer las zonas típicas de una página · Usar header, nav, main, aside y footer" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-zonas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-zonas/" />
+  <meta property="og:title" content="Las zonas de una página en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Casi todas las webs tienen la misma forma: cabecera, menú, contenido principal, barra lateral y pie. HTML tiene un elemento para cada zona. Reconocer las zonas típicas de una página · Usar header, nav, main, aside y footer" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Las zonas de una página"}]},{"@type":"LearningResource","name":"Las zonas de una página en HTML","description":"Casi todas las webs tienen la misma forma: cabecera, menú, contenido principal, barra lateral y pie. HTML tiene un elemento para cada zona. Reconocer las zonas típicas de una página · Usar header, nav, main, aside y footer","url":"https://moonix.lunadev.es/curso-html/html-zonas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Reconocer las zonas típicas de una página","Usar header, nav, main, aside y footer","Distinguir article de section"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-zonas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Las zonas de una página</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Estructura semántica y accesibilidad</p>
+        <h1>Las zonas de una página en HTML</h1>
+        <p class="pc-entradilla">Casi todas las webs tienen la misma forma: cabecera, menú, contenido principal, barra lateral y pie. HTML tiene un elemento para cada zona.</p>
+        <p class="pc-meta">4.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Reconocer las zonas típicas de una página</li><li>Usar <code>header</code>, <code>nav</code>, <code>main</code>, <code>aside</code> y <code>footer</code></li><li>Distinguir <code>article</code> de <code>section</code></li></ul></section>
+      <section class="pc-paso"><h2>Una página, cinco zonas</h2><p>Fíjate en cualquier web: arriba, la <strong>cabecera</strong> con el logo; un <strong>menú</strong> de navegación; el <strong>contenido principal</strong>; a veces una <strong>barra lateral</strong>; y abajo, el <strong>pie</strong> con datos de contacto o legales.</p><pre class="pc-codigo"><code class="language-html">&lt;header&gt;  logo y título
+&lt;nav&gt;     menú de navegación
+&lt;main&gt;    contenido principal (uno por página)
+&lt;aside&gt;   contenido complementario
+&lt;footer&gt;  pie</code></pre><pre class="pc-codigo"><code class="language-html">&lt;header&gt;
+  &lt;h1&gt;Recetas de Luna&lt;/h1&gt;
+&lt;/header&gt;
+&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href=&quot;#&quot;&gt;Postres&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+&lt;main&gt;
+  &lt;h2&gt;Flan de huevo&lt;/h2&gt;
+  &lt;p&gt;El postre de la abuela.&lt;/p&gt;
+&lt;/main&gt;
+&lt;aside&gt;
+  &lt;p&gt;¿Sabías que el flan viene de la antigua Roma?&lt;/p&gt;
+&lt;/aside&gt;
+&lt;footer&gt;
+  &lt;p&gt;© 2026 Recetas de Luna&lt;/p&gt;
+&lt;/footer&gt;</code></pre><p>¿Ves que no cambia <strong>nada</strong> en la vista previa? Estos elementos no tienen aspecto propio: el diseño se hará con CSS. Lo que aportan es <strong>significado</strong>.</p><aside class="pc-aviso pc-info"><strong>¿Para quién es ese significado?</strong><p>Un lector de pantalla anuncia las zonas («navegación», «principal») y permite <strong>saltar directamente</strong> al contenido principal sin escuchar el menú en cada página. Los buscadores también saben qué parte es lo importante.</p></aside></section><section class="pc-paso"><h2>Reglas de uso</h2><details class="pc-mas"><summary>Las reglas importantes</summary><ul><li><code>&lt;main&gt;</code>: <strong>uno solo</strong> por página, con lo que es único de esa página (no el menú ni el pie, que se repiten).</li><li><code>&lt;nav&gt;</code>: para los <strong>bloques principales</strong> de navegación, no para cada enlace suelto.</li><li><code>&lt;header&gt;</code> y <code>&lt;footer&gt;</code> pueden ser de la página entera o de un <code>article</code> (la cabecera de una noticia, con su fecha).</li><li><code>&lt;aside&gt;</code>: contenido relacionado pero prescindible: una nota, enlaces relacionados, publicidad.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Dónde va el menú que se repite en todas las páginas de la web?</p><ul class="pc-opciones"><li>En <code>&lt;nav&gt;</code>, fuera de <code>&lt;main&gt;</code></li><li>Dentro de <code>&lt;main&gt;</code></li><li>En <code>&lt;aside&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> En <code>&lt;nav&gt;</code>, fuera de <code>&lt;main&gt;</code></p></details></div></section><section class="pc-paso"><h2>`article` y `section`</h2><p><code>&lt;article&gt;</code> es un contenido <strong>independiente</strong>: tendría sentido solo, fuera de la página (una noticia, una entrada de blog, un comentario, una receta). <code>&lt;section&gt;</code> agrupa una <strong>parte temática</strong> de algo más grande, normalmente con su título.</p><pre class="pc-codigo"><code class="language-html">&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Ruta por los Picos de Europa&lt;/h2&gt;
+    &lt;section&gt;
+      &lt;h3&gt;Cómo llegar&lt;/h3&gt;
+      &lt;p&gt;En coche hasta Fuente Dé.&lt;/p&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h3&gt;Qué llevar&lt;/h3&gt;
+      &lt;p&gt;Agua, gorra y calzado de montaña.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre><p>Truco: si podrías publicarlo <strong>tal cual en otra web</strong> (o compartirlo por WhatsApp), es un <code>article</code>. Si es un capítulo de algo, <code>section</code>.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-zonas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-incrustar/"><small>Lección anterior</small>Incrustar mapas y vídeos</a><a class="pc-sig" href="../html-div-span/"><small>Lección siguiente</small>div y span: cuándo sí y cuándo no</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

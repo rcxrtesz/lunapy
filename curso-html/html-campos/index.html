@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tipos de campo y validación en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Un campo de correo que te avisa si falta la @, un selector de fecha, un teclado numérico en el móvil… todo eso lo da HTML sin una línea de JavaScript. Elegir el type de cada input · Usar casillas, botones de opción, listas y áreas de texto" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-campos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-campos/" />
+  <meta property="og:title" content="Tipos de campo y validación en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Un campo de correo que te avisa si falta la @, un selector de fecha, un teclado numérico en el móvil… todo eso lo da HTML sin una línea de JavaScript. Elegir el type de cada input · Usar casillas, botones de opción, listas y áreas de texto" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Tipos de campo y validación"}]},{"@type":"LearningResource","name":"Tipos de campo y validación en HTML","description":"Un campo de correo que te avisa si falta la @, un selector de fecha, un teclado numérico en el móvil… todo eso lo da HTML sin una línea de JavaScript. Elegir el type de cada input · Usar casillas, botones de opción, listas y áreas de texto","url":"https://moonix.lunadev.es/curso-html/html-campos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Elegir el type de cada input","Usar casillas, botones de opción, listas y áreas de texto","Validar con required, min, max y minlength"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-campos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Tipos de campo y validación</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Formularios</p>
+        <h1>Tipos de campo y validación en HTML</h1>
+        <p class="pc-entradilla">Un campo de correo que te avisa si falta la @, un selector de fecha, un teclado numérico en el móvil… todo eso lo da HTML sin una línea de JavaScript.</p>
+        <p class="pc-meta">6.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Elegir el <code>type</code> de cada <code>input</code></li><li>Usar casillas, botones de opción, listas y áreas de texto</li><li>Validar con <code>required</code>, <code>min</code>, <code>max</code> y <code>minlength</code></li></ul></section>
+      <section class="pc-paso"><h2>El tipo adecuado para cada dato</h2><p>El atributo <code>type</code> cambia el campo: <code>email</code> comprueba que haya @, <code>number</code> solo admite números (y en el móvil saca el teclado numérico), <code>date</code> muestra un calendario, <code>password</code> oculta lo que escribes.</p><pre class="pc-codigo"><code class="language-html">&lt;form&gt;
+  &lt;p&gt;&lt;label for=&quot;c&quot;&gt;Correo&lt;/label&gt; &lt;input type=&quot;email&quot; id=&quot;c&quot; name=&quot;correo&quot;&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;e&quot;&gt;Edad&lt;/label&gt; &lt;input type=&quot;number&quot; id=&quot;e&quot; name=&quot;edad&quot; min=&quot;12&quot; max=&quot;99&quot;&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;f&quot;&gt;Fecha&lt;/label&gt; &lt;input type=&quot;date&quot; id=&quot;f&quot; name=&quot;fecha&quot;&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;p&quot;&gt;Contraseña&lt;/label&gt; &lt;input type=&quot;password&quot; id=&quot;p&quot; name=&quot;clave&quot;&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre></section><section class="pc-paso"><h2>Elegir entre opciones</h2><p><strong>Casillas</strong> (<code>checkbox</code>): se pueden marcar varias. <strong>Botones de opción</strong> (<code>radio</code>): solo una del grupo, y el grupo se forma dándoles <strong>el mismo <code>name</code></strong>. Para varias opciones se agrupan con <code>&lt;fieldset&gt;</code> y su título <code>&lt;legend&gt;</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;form&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Talla&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;talla&quot; value=&quot;s&quot;&gt; S&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;talla&quot; value=&quot;m&quot;&gt; M&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;talla&quot; value=&quot;l&quot;&gt; L&lt;/label&gt;
+  &lt;/fieldset&gt;
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;noticias&quot;&gt; Quiero recibir noticias&lt;/label&gt;
+&lt;/form&gt;</code></pre><p>Para una lista desplegable, <code>&lt;select&gt;</code> con sus <code>&lt;option&gt;</code>. Para un texto largo, <code>&lt;textarea&gt;</code> (que sí se cierra).</p><pre class="pc-codigo"><code class="language-html">&lt;form&gt;
+  &lt;p&gt;&lt;label for=&quot;cur&quot;&gt;Curso&lt;/label&gt;
+    &lt;select id=&quot;cur&quot; name=&quot;curso&quot;&gt;
+      &lt;option value=&quot;html&quot;&gt;HTML&lt;/option&gt;
+      &lt;option value=&quot;css&quot;&gt;CSS&lt;/option&gt;
+    &lt;/select&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label for=&quot;com&quot;&gt;Comentario&lt;/label&gt;&lt;br&gt;
+    &lt;textarea id=&quot;com&quot; name=&quot;comentario&quot; rows=&quot;3&quot;&gt;&lt;/textarea&gt;&lt;/p&gt;
+&lt;/form&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Tus botones de opción dejan marcar varios a la vez. ¿Qué pasa casi seguro?</p><ul class="pc-opciones"><li>No tienen el mismo <code>name</code></li><li>Les falta <code>value</code></li><li>Deberían ser <code>checkbox</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> No tienen el mismo <code>name</code></p></details></div></section><section class="pc-paso"><h2>Validar sin JavaScript</h2><p>Con atributos, el navegador <strong>no deja enviar</strong> el formulario hasta que los datos son válidos, y explica qué falta: <code>required</code> (obligatorio), <code>min</code>/<code>max</code> (números y fechas), <code>minlength</code>/<code>maxlength</code> (longitud del texto).</p><pre class="pc-codigo"><code class="language-html">&lt;input type=&quot;email&quot; id=&quot;c&quot; name=&quot;correo&quot; required&gt;
+&lt;input type=&quot;password&quot; id=&quot;p&quot; name=&quot;clave&quot; minlength=&quot;8&quot; required&gt;</code></pre><aside class="pc-aviso pc-warn"><strong>Validar en el navegador no basta</strong><p>Es una ayuda para quien rellena el formulario, pero cualquiera puede saltársela. El servidor <strong>siempre</strong> tiene que volver a comprobar los datos.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-campos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-formularios/"><small>Lección anterior</small>Campos y etiquetas</a><a class="pc-sig" href="../html-form-pro/"><small>Lección siguiente</small>Formularios cómodos y bien validados</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

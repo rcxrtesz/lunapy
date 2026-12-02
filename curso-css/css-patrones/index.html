@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Patrones que verás en todas las webs en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Centrar algo, que el pie se quede abajo aunque haya poco texto, que los botones de las tarjetas queden alineados… Son problemas de siempre, y tienen soluciones de pocas líneas. Centrar en los dos ejes · Dejar el pie abajo en páginas cortas" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-patrones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-patrones/" />
+  <meta property="og:title" content="Patrones que verás en todas las webs en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Centrar algo, que el pie se quede abajo aunque haya poco texto, que los botones de las tarjetas queden alineados… Son problemas de siempre, y tienen soluciones de pocas líneas. Centrar en los dos ejes · Dejar el pie abajo en páginas cortas" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Patrones que verás en todas las webs"}]},{"@type":"LearningResource","name":"Patrones que verás en todas las webs en CSS","description":"Centrar algo, que el pie se quede abajo aunque haya poco texto, que los botones de las tarjetas queden alineados… Son problemas de siempre, y tienen soluciones de pocas líneas. Centrar en los dos ejes · Dejar el pie abajo en páginas cortas","url":"https://moonix.lunadev.es/curso-css/css-patrones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT40M","teaches":["Centrar en los dos ejes","Dejar el pie abajo en páginas cortas","Igualar tarjetas y alinear sus botones","Hacer menús que bajan de línea si no caben"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-patrones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Patrones que verás en todas las webs</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Patrones de maquetación</p>
+        <h1>Patrones que verás en todas las webs en CSS</h1>
+        <p class="pc-entradilla">Centrar algo, que el pie se quede abajo aunque haya poco texto, que los botones de las tarjetas queden alineados… Son problemas de siempre, y tienen soluciones de pocas líneas.</p>
+        <p class="pc-meta">8.2 · 40 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Centrar en los dos ejes</li><li>Dejar el pie abajo en páginas cortas</li><li>Igualar tarjetas y alinear sus botones</li><li>Hacer menús que bajan de línea si no caben</li></ul></section>
+      <section class="pc-paso"><h2>Centrar (por fin)</h2><p>Centrar en horizontal <strong>y</strong> en vertical fue durante años una broma entre quienes hacían webs. Hoy son dos líneas: un contenedor <code>grid</code> con <code>place-items: center</code> (o <code>flex</code> con <code>justify-content</code> y <code>align-items</code> a <code>center</code>). El contenedor necesita <strong>altura</strong> para que se note el centrado vertical.</p><pre class="pc-codigo"><code class="language-css">.escena {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  background-color: #1f1235;
+}
+
+.mensaje {
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  background-color: #f5f3ff;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Pones <code>display: grid; place-items: center;</code> en un contenedor <strong>sin altura</strong>. ¿Qué ves?</p><ul class="pc-opciones"><li>Centrado en horizontal, pero no se nota en vertical: el contenedor mide lo mismo que su contenido</li><li>Centrado en la mitad de la ventana</li><li>Nada cambia</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Centrado en horizontal, pero no se nota en vertical: el contenedor mide lo mismo que su contenido</p></details></div></section><section class="pc-paso"><h2>El pie, siempre abajo</h2><p>En una página con poco contenido, el pie sube y se queda a media pantalla. La receta: que el <code>body</code> mida <strong>al menos toda la ventana</strong> (<code>min-height: 100vh</code>, o mejor <code>100dvh</code>, que en el móvil descuenta las barras del navegador) y que el contenido principal <strong>se estire</strong>: con Grid, filas <code>auto 1fr auto</code>.</p><pre class="pc-codigo"><code class="language-css">body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.cabecera, .pie {
+  padding: 1rem;
+  background-color: #4c1d95;
+  color: white;
+}
+
+.principal {
+  padding: 1rem;
+}</code></pre><p><code>auto</code> = lo que mida la cabecera; <code>1fr</code> = <strong>todo lo que sobra</strong> para el contenido; <code>auto</code> = lo que mida el pie. Ojo al <code>margin: 0</code>: con el margen de 8px del <code>body</code>, la página mediría 100vh + 16px y aparecería una barra de desplazamiento.</p></section><section class="pc-paso"><h2>Tarjetas iguales, botones alineados</h2><p>En una fila de tarjetas con textos de distinta longitud, Grid (o Flexbox) ya las hace <strong>igual de altas</strong>. Pero los botones quedan a distintas alturas. Solución: cada tarjeta es un contenedor flex en <strong>columna</strong>, y el botón lleva <code>margin-top: auto</code>, que se come todo el espacio libre de encima y lo empuja al fondo.</p><pre class="pc-codigo"><code class="language-css">.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+}
+
+.boton {
+  margin-top: auto;
+  padding: 0.5rem;
+  text-align: center;
+  background-color: #7c3aed;
+  color: white;
+}</code></pre><p>Borra <code>margin-top: auto</code> y ejecuta: los botones se quedan pegados a su texto, cada uno a una altura.</p></section><section class="pc-paso"><h2>Menús que se adaptan solos</h2><p>Un menú en fila con <code>flex-wrap: wrap</code> y <code>gap</code> baja a una segunda línea cuando no cabe, en lugar de salirse de la pantalla. Y la rejilla <code>repeat(auto-fit, minmax(200px, 1fr))</code> que ya conoces pone tantas tarjetas por fila como quepan. Dos patrones que funcionan en el móvil <strong>sin media queries</strong>.</p><pre class="pc-codigo"><code class="language-css">.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.menu a {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: #ede9fe;
+}</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-patrones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-areas/"><small>Lección anterior</small>Grid con áreas: el esqueleto de la página</a><a class="pc-sig" href="../css-imagenes/"><small>Lección siguiente</small>Imágenes que encajan</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Funciones, parámetros y return en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Una función es un trozo de código con nombre que puedes usar tantas veces como quieras. Es la herramienta más importante para organizar un programa. Definir una función y llamarla · Pasarle datos con parámetros" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-funciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-funciones/" />
+  <meta property="og:title" content="Funciones, parámetros y return en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Una función es un trozo de código con nombre que puedes usar tantas veces como quieras. Es la herramienta más importante para organizar un programa. Definir una función y llamarla · Pasarle datos con parámetros" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Funciones, parámetros y return"}]},{"@type":"LearningResource","name":"Funciones, parámetros y return en JavaScript","description":"Una función es un trozo de código con nombre que puedes usar tantas veces como quieras. Es la herramienta más importante para organizar un programa. Definir una función y llamarla · Pasarle datos con parámetros","url":"https://moonix.lunadev.es/curso-javascript/js-funciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Definir una función y llamarla","Pasarle datos con parámetros","Devolver un resultado con return","Distinguir return de console.log"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-funciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Funciones, parámetros y return</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones</p>
+        <h1>Funciones, parámetros y return en JavaScript</h1>
+        <p class="pc-entradilla">Una función es un trozo de código con nombre que puedes usar tantas veces como quieras. Es la herramienta más importante para organizar un programa.</p>
+        <p class="pc-meta">4.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Definir una función y llamarla</li><li>Pasarle datos con parámetros</li><li>Devolver un resultado con return</li><li>Distinguir return de console.log</li></ul></section>
+      <section class="pc-paso"><h2>Definir y llamar</h2><p>Ya has usado funciones: <code>console.log</code>, <code>prompt</code>, <code>Math.round</code>… Ahora crearás las tuyas. Se <strong>definen</strong> una vez con <code>function nombre() { … }</code> y se <strong>llaman</strong> (se ejecutan) escribiendo su nombre con paréntesis.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> saludar() {
+  console.log(<span class="st">&quot;¡Hola!&quot;</span>);
+  console.log(<span class="st">&quot;Bienvenida a Moonix&quot;</span>);
+}
+
+saludar();
+saludar();</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Fíjate en el paso a paso: al definirla no pasa nada; el código de dentro se ejecuta <strong>cada vez</strong> que se llama.</p><dl class="pc-cinco"><div><dt>Qué es</dt><dd>Un bloque de código con nombre que se ejecuta cuando se llama.</dd></div><div><dt>Para qué sirve</dt><dd>Para no repetir código y para dividir un problema grande en partes pequeñas.</dd></div><div><dt>Cómo funciona</dt><dd>Se define con function, se llama con nombre(…) y puede devolver un valor.</dd></div><div><dt>Cuándo usarlo</dt><dd>Cuando un trozo de código se repite o hace una tarea con sentido propio.</dd></div><div><dt>Errores típicos</dt><dd>Olvidar los paréntesis al llamarla o usar console.log donde hace falta return.</dd></div></dl></section><section class="pc-paso"><h2>Parámetros</h2><p>Los <strong>parámetros</strong> son variables que la función recibe entre paréntesis. Al llamarla, le pasas los valores (<strong>argumentos</strong>) en el mismo orden.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> presentar(nombre, edad) {
+  console.log(<span class="st">`${nombre} tiene ${edad} años`</span>);
+}
+
+presentar(<span class="st">&quot;Ada&quot;</span>, <span class="nm">36</span>);
+presentar(<span class="st">&quot;Alan&quot;</span>, <span class="nm">41</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><details class="pc-mas"><summary>Valores por defecto</summary><ul><li>Un parámetro puede tener un valor por defecto: <code>function saludar(nombre = &quot;amiga&quot;) { … }</code>. Si al llamarla no se pasa, vale <code>&quot;amiga&quot;</code>.</li><li>Si falta un argumento sin valor por defecto, el parámetro vale <code>undefined</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> resta(a, b) {
+  console.log(a - b);
+}
+resta(<span class="nm">2</span>, <span class="nm">10</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> -8</p><p>El orden importa: <code>a</code> vale 2 y <code>b</code> vale 10.</p></details></div></section><section class="pc-paso"><h2>Devolver con return</h2><p><code>return valor</code> hace que la función <strong>devuelva</strong> un resultado a quien la llamó, que puede guardarlo, mostrarlo u operar con él. Además, <strong>termina</strong> la función en el acto.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> doble(n) {
+  <span class="kw">return</span> n * <span class="nm">2</span>;
+}
+
+<span class="kw">const</span> a = doble(<span class="nm">5</span>);
+<span class="kw">const</span> b = doble(a) + <span class="nm">1</span>;
+console.log(a, b);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-warn"><strong>return no es console.log</strong><p><code>console.log</code> <strong>muestra</strong> algo en la consola, pero la función no devuelve nada (devuelve <code>undefined</code>). Si quieres <strong>usar</strong> el resultado, necesitas <code>return</code>. Regla práctica: las funciones que calculan, devuelven; quien las llama decide si lo muestra.</p></aside><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> mal(n) {
+  console.log(n * <span class="nm">2</span>);
+}
+<span class="kw">function</span> bien(n) {
+  <span class="kw">return</span> n * <span class="nm">2</span>;
+}
+console.log(<span class="st">&quot;mal:&quot;</span>, mal(<span class="nm">5</span>) + <span class="nm">1</span>);
+console.log(<span class="st">&quot;bien:&quot;</span>, bien(<span class="nm">5</span>) + <span class="nm">1</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> f(x) {
+  <span class="kw">return</span> x + <span class="nm">1</span>;
+  console.log(<span class="st">&quot;hola&quot;</span>);
+}
+console.log(f(<span class="nm">1</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2</p><p><code>return</code> termina la función: la línea de después nunca se ejecuta.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-funciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-bucles/"><small>Lección anterior</small>Bucles for y while</a><a class="pc-sig" href="../js-flecha/"><small>Lección siguiente</small>Funciones flecha y ámbito</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

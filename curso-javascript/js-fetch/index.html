@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Pedir datos con fetch en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="El tiempo que hace, los mensajes nuevos, el catálogo de una tienda… Las webs piden datos a servidores sin recargar. La herramienta para hacerlo es fetch. Pedir datos a una API con fetch · Leer la respuesta como JSON" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-fetch/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-fetch/" />
+  <meta property="og:title" content="Pedir datos con fetch en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="El tiempo que hace, los mensajes nuevos, el catálogo de una tienda… Las webs piden datos a servidores sin recargar. La herramienta para hacerlo es fetch. Pedir datos a una API con fetch · Leer la respuesta como JSON" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Pedir datos con fetch"}]},{"@type":"LearningResource","name":"Pedir datos con fetch en JavaScript","description":"El tiempo que hace, los mensajes nuevos, el catálogo de una tienda… Las webs piden datos a servidores sin recargar. La herramienta para hacerlo es fetch. Pedir datos a una API con fetch · Leer la respuesta como JSON","url":"https://moonix.lunadev.es/curso-javascript/js-fetch/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Pedir datos a una API con fetch","Leer la respuesta como JSON","Comprobar si ha ido bien con response.ok","Mostrar los datos recibidos en la página"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-fetch">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Pedir datos con fetch</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Asincronía, errores y proyecto final</p>
+        <h1>Pedir datos con fetch en JavaScript</h1>
+        <p class="pc-entradilla">El tiempo que hace, los mensajes nuevos, el catálogo de una tienda… Las webs piden datos a servidores sin recargar. La herramienta para hacerlo es fetch.</p>
+        <p class="pc-meta">8.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Pedir datos a una API con fetch</li><li>Leer la respuesta como JSON</li><li>Comprobar si ha ido bien con response.ok</li><li>Mostrar los datos recibidos en la página</li></ul></section>
+      <section class="pc-paso"><h2>Una petición</h2><p><code>fetch(url)</code> pide algo a un servidor y devuelve una <strong>promesa</strong> con la respuesta. La respuesta trae el cuerpo como texto, y <code>await respuesta.json()</code> lo convierte de JSON a datos de JavaScript.</p><aside class="pc-aviso pc-tip"><strong>La API de práctica de Moonix</strong><p>En este curso, <code>fetch</code> usa una API de práctica que vive dentro de Moonix (<code>https://api.moonix.test</code>), así funciona sin conexión y responde siempre igual. Tiene <code>/gatos</code>, <code>/gatos/1</code> (2 y 3), <code>/tiempo/madrid</code> (oslo, lima), <code>/frases</code> y <code>/tareas</code>. En una web real, la dirección sería la de un servidor de verdad y el código, el mismo.</p></aside><pre class="pc-codigo"><code class="language-javascript"><span class="kw">async</span> <span class="kw">function</span> verGatos() {
+  <span class="kw">const</span> respuesta = <span class="kw">await</span> fetch(<span class="st">&quot;https://api.moonix.test/gatos&quot;</span>);
+  <span class="kw">const</span> gatos = <span class="kw">await</span> respuesta.json();
+  console.log(<span class="st">&quot;Hay&quot;</span>, gatos.length, <span class="st">&quot;gatos&quot;</span>);
+  <span class="kw">for</span> (<span class="kw">const</span> g <span class="kw">of</span> gatos) {
+    console.log(<span class="st">`${g.nombre} (${g.edad} años, ${g.color})`</span>);
+  }
+}
+verGatos();</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué hacen falta <strong>dos</strong> <code>await</code> (uno para fetch y otro para <code>json()</code>)?</p><ul class="pc-opciones"><li>Porque llegan por separado: primero la respuesta y después todo su contenido</li><li>Por costumbre: con uno bastaría</li><li>Porque fetch se ejecuta dos veces</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque llegan por separado: primero la respuesta y después todo su contenido</p></details></div></section><section class="pc-paso"><h2>Cuando algo va mal</h2><p>Una petición puede fallar de dos formas: el servidor responde que <strong>no</strong> (por ejemplo, 404 «no encontrado»: <code>respuesta.ok</code> es false y <code>respuesta.status</code> dice el código) o la petición ni siquiera llega (sin conexión: <code>fetch</code> lanza un error). Comprueba las dos.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">async</span> <span class="kw">function</span> verGato(id) {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> r = <span class="kw">await</span> fetch(<span class="st">`https://api.moonix.test/gatos/${id}`</span>);
+    <span class="kw">if</span> (!r.ok) {
+      console.log(<span class="st">`Gato ${id}: error ${r.status}`</span>);
+      <span class="kw">return</span>;
+    }
+    <span class="kw">const</span> gato = <span class="kw">await</span> r.json();
+    console.log(<span class="st">`Gato ${id}: ${gato.nombre}`</span>);
+  } <span class="kw">catch</span> (e) {
+    console.log(<span class="st">&quot;Sin conexión:&quot;</span>, e.message);
+  }
+}
+verGato(<span class="nm">1</span>);
+verGato(<span class="nm">99</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Pides una dirección que no existe y el servidor responde 404. ¿Qué pasa con <code>await fetch(url)</code>?</p><ul class="pc-opciones"><li>Devuelve una respuesta con <code>ok</code> a false y <code>status</code> 404</li><li>Lanza un error que hay que capturar con catch</li><li>Devuelve undefined</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Devuelve una respuesta con <code>ok</code> a false y <code>status</code> 404</p></details></div></section><section class="pc-paso"><h2>Datos en la página</h2><p>Juntando todo: al pulsar un botón, se piden los datos, se avisa de que se está cargando y se pintan en la página.</p><p class="pc-titulo-codigo">Ejecuta y pulsa «Cargar gatos»</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> estado = document.querySelector(<span class="st">&quot;#estado&quot;</span>);
+<span class="kw">const</span> lista = document.querySelector(<span class="st">&quot;#gatos&quot;</span>);
+
+document.querySelector(<span class="st">&quot;#cargar&quot;</span>).addEventListener(<span class="st">&quot;click&quot;</span>, <span class="kw">async</span> () =&gt; {
+  estado.textContent = <span class="st">&quot;Cargando…&quot;</span>;
+  <span class="kw">const</span> r = <span class="kw">await</span> fetch(<span class="st">&quot;https://api.moonix.test/gatos&quot;</span>);
+  <span class="kw">const</span> gatos = <span class="kw">await</span> r.json();
+  lista.replaceChildren();
+  <span class="kw">for</span> (<span class="kw">const</span> g <span class="kw">of</span> gatos) {
+    <span class="kw">const</span> li = document.createElement(<span class="st">&quot;li&quot;</span>);
+    li.textContent = <span class="st">`${g.nombre} (${g.edad} años)`</span>;
+    lista.append(li);
+  }
+  estado.textContent = <span class="st">`${gatos.length} gatos`</span>;
+});</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-fetch">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-async/"><small>Lección anterior</small>Promesas y async/await</a><a class="pc-sig" href="../js-depurar/"><small>Lección siguiente</small>Errores y depuración</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

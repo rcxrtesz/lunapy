@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Animaciones con @keyframes en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Una transición va de A a B cuando algo cambia. Una animación puede tener muchos pasos, repetirse y empezar sola. Describir los pasos de una animación con @keyframes · Aplicarla con animation (nombre, duración, repeticiones)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-animaciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-animaciones/" />
+  <meta property="og:title" content="Animaciones con @keyframes en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Una transición va de A a B cuando algo cambia. Una animación puede tener muchos pasos, repetirse y empezar sola. Describir los pasos de una animación con @keyframes · Aplicarla con animation (nombre, duración, repeticiones)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Animaciones con @keyframes"}]},{"@type":"LearningResource","name":"Animaciones con @keyframes en CSS","description":"Una transición va de A a B cuando algo cambia. Una animación puede tener muchos pasos, repetirse y empezar sola. Describir los pasos de una animación con @keyframes · Aplicarla con animation (nombre, duración, repeticiones)","url":"https://moonix.lunadev.es/curso-css/css-animaciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Describir los pasos de una animación con @keyframes","Aplicarla con animation (nombre, duración, repeticiones)","Respetar a quien prefiere menos movimiento"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-animaciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Animaciones con @keyframes</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Variables, funciones y efectos</p>
+        <h1>Animaciones con @keyframes en CSS</h1>
+        <p class="pc-entradilla">Una transición va de A a B cuando algo cambia. Una animación puede tener muchos pasos, repetirse y empezar sola.</p>
+        <p class="pc-meta">7.4 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Describir los pasos de una animación con <code>@keyframes</code></li><li>Aplicarla con <code>animation</code> (nombre, duración, repeticiones)</li><li>Respetar a quien prefiere menos movimiento</li></ul></section>
+      <section class="pc-paso"><h2>@keyframes y animation</h2><p>Una animación tiene dos partes. <code>@keyframes nombre { … }</code> describe <strong>los pasos</strong> (<code>from</code> y <code>to</code>, o porcentajes: <code>0%</code>, <code>50%</code>, <code>100%</code>). La propiedad <code>animation</code> la <strong>aplica</strong> a un elemento: nombre, duración y, si quieres, cuántas veces (<code>infinite</code>, para siempre) y en qué dirección (<code>alternate</code>, ida y vuelta).</p><pre class="pc-codigo"><code class="language-css">@keyframes latido {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aviso {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background-color: #fef3c7;
+  animation: latido 0.6s ease-in-out infinite alternate;
+}
+
+.cargando {
+  width: 32px;
+  height: 32px;
+  margin-top: 1rem;
+  border: 4px solid #ddd6fe;
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+}</code></pre><p>El segundo es el típico <strong>indicador de carga</strong>: un círculo con un borde de otro color, girando sin parar con velocidad constante (<code>linear</code>).</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué diferencia hay entre <code>transition</code> y <code>animation</code>?</p><ul class="pc-opciones"><li><code>transition</code> anima un cambio de estado; <code>animation</code> puede empezar sola, tener varios pasos y repetirse</li><li>Ninguna, son sinónimos</li><li><code>animation</code> solo sirve para girar</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>transition</code> anima un cambio de estado; <code>animation</code> puede empezar sola, tener varios pasos y repetirse</p></details></div></section><section class="pc-paso"><h2>Menos movimiento</h2><p>A algunas personas el movimiento en pantalla les produce mareo. El sistema operativo tiene una opción para pedir <strong>menos movimiento</strong>, y CSS la puede leer con <code>@media (prefers-reduced-motion: reduce)</code>.</p><pre class="pc-codigo"><code class="language-css">@keyframes latido {
+  to {
+    transform: scale(1.08);
+  }
+}
+
+.aviso {
+  display: inline-block;
+  animation: latido 0.6s infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso {
+    animation: none;
+  }
+}</code></pre><aside class="pc-aviso pc-warn"><strong>Con moderación</strong><p>Una animación que no para distrae. Úsalas para <strong>llamar la atención una vez</strong> o para indicar que algo está pasando (cargando), no como decoración permanente.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-animaciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-transiciones/"><small>Lección anterior</small>Transformaciones y transiciones</a><a class="pc-sig" href="../css-areas/"><small>Lección siguiente</small>Grid con áreas: el esqueleto de la página</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

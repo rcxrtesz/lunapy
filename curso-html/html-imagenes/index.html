@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Imágenes y texto alternativo en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Una imagen vale más que mil palabras… salvo para quien no puede verla. Hoy aprenderás a insertar imágenes y a describirlas bien. Insertar imágenes con &lt;img src alt&gt; · Escribir un buen texto alternativo (y saber cuándo dejarlo vacío)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-imagenes/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-imagenes/" />
+  <meta property="og:title" content="Imágenes y texto alternativo en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Una imagen vale más que mil palabras… salvo para quien no puede verla. Hoy aprenderás a insertar imágenes y a describirlas bien. Insertar imágenes con &lt;img src alt&gt; · Escribir un buen texto alternativo (y saber cuándo dejarlo vacío)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Imágenes y texto alternativo"}]},{"@type":"LearningResource","name":"Imágenes y texto alternativo en HTML","description":"Una imagen vale más que mil palabras… salvo para quien no puede verla. Hoy aprenderás a insertar imágenes y a describirlas bien. Insertar imágenes con <img src alt> · Escribir un buen texto alternativo (y saber cuándo dejarlo vacío)","url":"https://moonix.lunadev.es/curso-html/html-imagenes/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Insertar imágenes con <img src alt>","Escribir un buen texto alternativo (y saber cuándo dejarlo vacío)","Indicar el tamaño con width y height","Agrupar imagen y pie con <figure>"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-imagenes">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Imágenes y texto alternativo</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Enlaces, imágenes y multimedia</p>
+        <h1>Imágenes y texto alternativo en HTML</h1>
+        <p class="pc-entradilla">Una imagen vale más que mil palabras… salvo para quien no puede verla. Hoy aprenderás a insertar imágenes y a describirlas bien.</p>
+        <p class="pc-meta">3.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Insertar imágenes con <code>&lt;img src alt&gt;</code></li><li>Escribir un buen texto alternativo (y saber cuándo dejarlo vacío)</li><li>Indicar el tamaño con <code>width</code> y <code>height</code></li><li>Agrupar imagen y pie con <code>&lt;figure&gt;</code></li></ul></section>
+      <section class="pc-paso"><h2>El elemento `&lt;img&gt;`</h2><p><code>&lt;img&gt;</code> es un elemento <strong>vacío</strong> (no se cierra). Necesita dos atributos: <code>src</code>, la ruta de la imagen (absoluta o relativa, como en los enlaces), y <code>alt</code>, el texto alternativo.</p><pre class="pc-codigo"><code class="language-html">&lt;img src=&quot;gato.jpg&quot; alt=&quot;Un gato naranja durmiendo al sol en una ventana&quot;&gt;
+&lt;p&gt;(Esta imagen no existe aquí: por eso ves su texto alternativo.)&lt;/p&gt;</code></pre><p>El <code>alt</code> se usa cuando la imagen no se puede ver: lo leen los <strong>lectores de pantalla</strong>, aparece si la imagen <strong>no carga</strong> y lo usan los <strong>buscadores</strong>.</p><details class="pc-mas"><summary>width y height</summary><ul><li><code>width=&quot;300&quot; height=&quot;200&quot;</code> (en píxeles, sin «px») indica el tamaño de la imagen.</li><li>Aunque luego cambies el tamaño con CSS, ponlos: el navegador reserva el hueco y la página no «salta» mientras la imagen carga.</li></ul></details></section><section class="pc-paso"><h2>Escribir un buen `alt`</h2><p>Pregúntate: <strong>¿qué información da esta imagen aquí?</strong> El <code>alt</code> debe transmitir eso, no describir cada píxel. No empieces por «imagen de»: el lector de pantalla ya dice que es una imagen.</p><p>Si la imagen es <strong>decorativa</strong> (un adorno que no aporta información), escribe <code>alt=&quot;&quot;</code> vacío: así el lector de pantalla la salta. Pero no quites el atributo: sin <code>alt</code>, algunos lectores leen el nombre del archivo.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una línea de estrellitas que solo adorna el título. ¿Qué <code>alt</code>?</p><ul class="pc-opciones"><li><code>alt=&quot;&quot;</code> (vacío)</li><li>Ninguno: se quita el atributo</li><li><code>alt=&quot;estrellitas decorativas&quot;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>alt=&quot;&quot;</code> (vacío)</p></details></div></section><section class="pc-paso"><h2>Imagen con pie de foto</h2><p><code>&lt;figure&gt;</code> agrupa una imagen (o un gráfico, un trozo de código…) con su pie, <code>&lt;figcaption&gt;</code>. El pie se ve debajo y queda asociado a la imagen.</p><pre class="pc-codigo"><code class="language-html">&lt;figure&gt;
+  &lt;img src=&quot;faro.jpg&quot; alt=&quot;Faro blanco sobre un acantilado&quot; width=&quot;300&quot; height=&quot;200&quot;&gt;
+  &lt;figcaption&gt;Faro de Cabo de Peñas, Asturias.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre><aside class="pc-aviso pc-info"><strong>alt y figcaption no son lo mismo</strong><p>El <code>alt</code> <strong>sustituye</strong> a la imagen cuando no se ve; el pie la <strong>acompaña</strong> siempre. No copies uno en el otro.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-imagenes">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-enlaces/"><small>Lección anterior</small>Enlaces y rutas</a><a class="pc-sig" href="../html-multimedia/"><small>Lección siguiente</small>Audio y vídeo</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

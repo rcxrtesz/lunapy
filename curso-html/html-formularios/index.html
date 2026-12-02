@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Campos y etiquetas en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Iniciar sesión, buscar, apuntarse a una actividad… Los formularios son la forma en que una web te escucha. Crear un formulario con form, input y button · Asociar cada campo a su label" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-formularios/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-formularios/" />
+  <meta property="og:title" content="Campos y etiquetas en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Iniciar sesión, buscar, apuntarse a una actividad… Los formularios son la forma en que una web te escucha. Crear un formulario con form, input y button · Asociar cada campo a su label" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Campos y etiquetas"}]},{"@type":"LearningResource","name":"Campos y etiquetas en HTML","description":"Iniciar sesión, buscar, apuntarse a una actividad… Los formularios son la forma en que una web te escucha. Crear un formulario con form, input y button · Asociar cada campo a su label","url":"https://moonix.lunadev.es/curso-html/html-formularios/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Crear un formulario con form, input y button","Asociar cada campo a su label","Saber para qué sirven name, action y method"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-formularios">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Campos y etiquetas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Formularios</p>
+        <h1>Campos y etiquetas en HTML</h1>
+        <p class="pc-entradilla">Iniciar sesión, buscar, apuntarse a una actividad… Los formularios son la forma en que una web te escucha.</p>
+        <p class="pc-meta">6.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear un formulario con <code>form</code>, <code>input</code> y <code>button</code></li><li>Asociar cada campo a su <code>label</code></li><li>Saber para qué sirven <code>name</code>, <code>action</code> y <code>method</code></li></ul></section>
+      <section class="pc-paso"><h2>Las piezas de un formulario</h2><p><code>&lt;form&gt;</code> agrupa los campos. <code>&lt;input&gt;</code> es un campo (elemento <strong>vacío</strong>). <code>&lt;button&gt;</code> envía el formulario. Y <code>&lt;label&gt;</code> es el texto que explica qué va en cada campo.</p><pre class="pc-codigo"><code class="language-html">&lt;form&gt;
+  &lt;label for=&quot;nombre&quot;&gt;Nombre&lt;/label&gt;
+  &lt;input id=&quot;nombre&quot; name=&quot;nombre&quot;&gt;
+  &lt;button&gt;Enviar&lt;/button&gt;
+&lt;/form&gt;</code></pre><p>El <code>for</code> del <code>label</code> coincide con el <code>id</code> del campo: así quedan <strong>asociados</strong>. Haz clic en la palabra «Nombre» en la vista previa: el cursor salta al campo.</p><aside class="pc-aviso pc-info"><strong>Por qué el label es imprescindible</strong><p>Sin <code>label</code>, un lector de pantalla anuncia solo «campo de texto», sin decir de qué. Además, la etiqueta asociada agranda la zona en la que se puede pulsar, algo que se agradece en el móvil.</p></aside><details class="pc-mas"><summary>Otra forma de asociar: el campo dentro del label</summary><ul><li><code>&lt;label&gt;Nombre &lt;input name=&quot;nombre&quot;&gt;&lt;/label&gt;</code> también asocia la etiqueta sin necesidad de <code>for</code> e <code>id</code>.</li><li>Las dos formas son válidas; con <code>for</code>/<code>id</code> tienes más libertad para colocarlos.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué asocia <code>&lt;label for=&quot;correo&quot;&gt;</code> con su campo?</p><ul class="pc-opciones"><li>Que el campo tenga <code>id=&quot;correo&quot;</code></li><li>Que el campo tenga <code>name=&quot;correo&quot;</code></li><li>Que el label esté justo encima</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Que el campo tenga <code>id=&quot;correo&quot;</code></p></details></div></section><section class="pc-paso"><h2>A dónde van los datos</h2><details class="pc-mas"><summary>name, action y method</summary><ul><li><code>name</code>: el nombre con el que se envía el dato. Sin <code>name</code>, ese campo <strong>no se envía</strong>.</li><li><code>action</code>: la dirección del servidor que recibe los datos.</li><li><code>method=&quot;get&quot;</code>: los datos viajan en la dirección (útil para búsquedas). <code>method=&quot;post&quot;</code>: viajan aparte (para datos privados o que cambian algo, como un registro).</li></ul></details><pre class="pc-codigo"><code class="language-html">&lt;form action=&quot;/buscar&quot; method=&quot;get&quot;&gt;
+  &lt;label for=&quot;q&quot;&gt;Buscar&lt;/label&gt;
+  &lt;input id=&quot;q&quot; name=&quot;q&quot;&gt;
+  &lt;button&gt;Buscar&lt;/button&gt;
+&lt;/form&gt;</code></pre><p class="pc-pie">Al enviar con «motos», el navegador va a /buscar?q=motos</p><p>Qué hace el servidor con los datos ya no es HTML: es programación en el servidor (como la API de Moonix, en PHP).</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-formularios">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-tablas-a11y/"><small>Lección anterior</small>Tablas accesibles</a><a class="pc-sig" href="../html-campos/"><small>Lección siguiente</small>Tipos de campo y validación</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

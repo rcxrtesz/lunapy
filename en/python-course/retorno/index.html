@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>return in depth in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 6: you already use return, but today you learn to get the most out of it: early exits, dead code and functions that return more than one value. Use several returns in a function and leave as soon as the answer is known · Recognise the dead code after a return" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/retorno/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/retorno/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/retorno/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/retorno/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/retorno/" />
+  <meta property="og:title" content="return in depth in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 6: you already use return, but today you learn to get the most out of it: early exits, dead code and functions that return more than one value. Use several returns in a function and leave as soon as the answer is known · Recognise the dead code after a return" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"return in depth"}]},{"@type":"LearningResource","name":"return in depth in Python","description":"You're starting Module 6: you already use return, but today you learn to get the most out of it: early exits, dead code and functions that return more than one value. Use several returns in a function and leave as soon as the answer is known · Recognise the dead code after a return","url":"https://moonix.lunadev.es/en/python-course/retorno/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Use several returns in a function and leave as soon as the answer is known","Recognise the dead code after a return","Check that every path returns a value of the same type","Return two values at once and collect them in two variables"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/retorno/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/retorno">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">return in depth</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 6 · Return values and composition</p>
+        <h1>return in depth in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 6: you already use return, but today you learn to get the most out of it: early exits, dead code and functions that return more than one value.</p>
+        <p class="pc-meta">6.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Use several returns in a function and leave as soon as the answer is known</li><li>Recognise the dead code after a return</li><li>Check that every path returns a value of the same type</li><li>Return two values at once and collect them in two variables</li></ul></section>
+      <section class="pc-paso"><h2>Several returns in a function</h2><p>A function can have several <code>return</code>s, one on each path. As soon as one runs, the function <strong>ends</strong>: nothing else in it runs.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> absolute_value(x):
+    <span class="kw">if</span> x &lt; <span class="nm">0</span>:
+        <span class="kw">return</span> -x
+    <span class="kw">return</span> x
+
+print(absolute_value(-<span class="nm">7</span>), absolute_value(<span class="nm">3</span>))</code></pre><p class="pc-pie">There&#x27;s no need for <code>else</code>: if x &lt; 0, the first return has already left the function.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> larger(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> a
+    <span class="kw">return</span> b
+
+print(larger(<span class="nm">3</span>, <span class="nm">9</span>), larger(<span class="nm">5</span>, <span class="nm">2</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 9 5</p><p>larger(3, 9): 3 &gt; 9 is False, the if is skipped and it returns b (9). larger(5, 2): it returns a (5) and ends.</p></details></div></section><section class="pc-paso"><h2>Dead code</h2><p>The lines <strong>after</strong> a <code>return</code> in the same block never run: it&#x27;s <strong>dead code</strong>. Python doesn&#x27;t warn you, so it&#x27;s a silent mistake.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(base, height):
+    <span class="kw">return</span> base * height
+    print(<span class="st">&quot;Area calculated&quot;</span>)   <span class="cm"># dead code</span>
+
+print(area(<span class="nm">3</span>, <span class="nm">4</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> f(x):
+    result = x * <span class="nm">2</span>
+    <span class="kw">return</span> result
+    result = result + <span class="nm">100</span>
+
+print(f(<span class="nm">5</span>))</code></pre><ul class="pc-opciones"><li>10</li><li>110</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 10</p></details></div></section><section class="pc-paso"><h2>Every path, the same type</h2><p>You already know that if a path doesn&#x27;t reach a <code>return</code> the function returns <code>None</code>. There&#x27;s a second thing to watch: that every path returns <strong>the same type</strong> of value. If some return a number and others a text, whoever uses the function won&#x27;t know what to expect.</p><p class="pc-titulo-codigo">Mixes types</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> price(age):
+    <span class="kw">if</span> age &lt; <span class="nm">12</span>:
+        <span class="kw">return</span> <span class="st">&quot;Free&quot;</span>
+    <span class="kw">return</span> <span class="nm">10</span>
+
+total = price(<span class="nm">30</span>) + price(<span class="nm">8</span>)   <span class="cm"># TypeError!</span></code></pre><p class="pc-titulo-codigo">Always a number</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> price(age):
+    <span class="kw">if</span> age &lt; <span class="nm">12</span>:
+        <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">return</span> <span class="nm">10</span>
+
+print(price(<span class="nm">30</span>) + price(<span class="nm">8</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">A function <code>find_mark(name)</code> returns a student&#x27;s mark. What should it return if the student doesn&#x27;t exist?</p><ul class="pc-opciones"><li>None, and say so in the docstring</li><li>The text &quot;Doesn&#x27;t exist&quot;</li><li>0</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> None, and say so in the docstring</p></details></div></section><section class="pc-paso"><h2>Returning two values</h2><p>Sometimes a function works out two related results. You can return both by separating them with a comma and collect them in two variables:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> division(a, b):
+    <span class="kw">return</span> a // b, a % b
+
+quotient, remainder = division(<span class="nm">17</span>, <span class="nm">5</span>)
+print(<span class="st">&quot;Quotient:&quot;</span>, quotient)
+print(<span class="st">&quot;Remainder:&quot;</span>, remainder)</code></pre><aside class="pc-aviso pc-info"><strong>It&#x27;s actually a tuple</strong><p>Python groups the two values into a <strong>tuple</strong>, which you&#x27;ll meet in Module 10. For now it&#x27;s enough to know they&#x27;re collected in the same order: the first into the first variable.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> min_max(a, b):
+    <span class="kw">if</span> a &lt; b:
+        <span class="kw">return</span> a, b
+    <span class="kw">return</span> b, a
+
+smallest, largest = min_max(<span class="nm">8</span>, <span class="nm">3</span>)
+print(smallest, largest)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3 8</p><p>8 &lt; 3 is False: it returns (b, a) = (3, 8). smallest gets 3 and largest gets 8.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/retorno">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../recursion/"><small>Previous lesson</small>Recursion</a><a class="pc-sig" href="../incremental/"><small>Next lesson</small>Incremental development</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

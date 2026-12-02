@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Subgrid: alinear por dentro en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Tres tarjetas en fila, con títulos de distinta longitud: los párrafos empiezan cada uno a una altura. Subgrid hace que las piezas de dentro compartan las filas de la rejilla de fuera. Hacer que un elemento ocupe varias filas de la rejilla · Heredar esas filas con grid-template-rows: subgrid" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-amp-subgrid/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-amp-subgrid/" />
+  <meta property="og:title" content="Subgrid: alinear por dentro en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Tres tarjetas en fila, con títulos de distinta longitud: los párrafos empiezan cada uno a una altura. Subgrid hace que las piezas de dentro compartan las filas de la rejilla de fuera. Hacer que un elemento ocupe varias filas de la rejilla · Heredar esas filas con grid-template-rows: subgrid" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Subgrid: alinear por dentro"}]},{"@type":"LearningResource","name":"Subgrid: alinear por dentro en CSS","description":"Tres tarjetas en fila, con títulos de distinta longitud: los párrafos empiezan cada uno a una altura. Subgrid hace que las piezas de dentro compartan las filas de la rejilla de fuera. Hacer que un elemento ocupe varias filas de la rejilla · Heredar esas filas con grid-template-rows: subgrid","url":"https://moonix.lunadev.es/curso-css/css-amp-subgrid/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Hacer que un elemento ocupe varias filas de la rejilla","Heredar esas filas con grid-template-rows: subgrid","Saber cuándo merece la pena"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-amp-subgrid">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Subgrid: alinear por dentro</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A2 · Componentes y arquitectura</p>
+        <h1>Subgrid: alinear por dentro en CSS</h1>
+        <p class="pc-entradilla">Tres tarjetas en fila, con títulos de distinta longitud: los párrafos empiezan cada uno a una altura. Subgrid hace que las piezas de dentro compartan las filas de la rejilla de fuera.</p>
+        <p class="pc-meta">A2.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Hacer que un elemento ocupe varias filas de la rejilla</li><li>Heredar esas filas con <code>grid-template-rows: subgrid</code></li><li>Saber cuándo merece la pena</li></ul></section>
+      <section class="pc-paso"><h2>Filas compartidas</h2><p>Cada tarjeta tiene tres piezas (título, texto y enlace). La idea: que cada tarjeta <strong>ocupe tres filas</strong> de la rejilla de fuera (<code>grid-row: span 3</code>) y que, en lugar de inventarse sus propias filas, <strong>use esas</strong> (<code>grid-template-rows: subgrid</code>). Así, la fila de los títulos mide lo que el título más largo, en todas las tarjetas.</p><pre class="pc-codigo"><code class="language-css">.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.tarjeta {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+}
+
+.tarjeta h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.tarjeta p {
+  margin: 0;
+}</code></pre><p>Fíjate: los tres párrafos empiezan a la misma altura y los tres enlaces también. Quita <code>grid-template-rows: subgrid</code> y verás cómo se desalinean.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué pasa si quitas <code>grid-row: span 3</code> pero dejas <code>grid-template-rows: subgrid</code>?</p><ul class="pc-opciones"><li>La tarjeta ocupa una sola fila de fuera, así que su subgrid tiene una fila y las piezas se amontonan</li><li>Nada, sigue igual</li><li>La tarjeta desaparece</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> La tarjeta ocupa una sola fila de fuera, así que su subgrid tiene una fila y las piezas se amontonan</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-amp-subgrid">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-amp-container/"><small>Lección anterior</small>Container queries</a><a class="pc-sig" href="../css-amp-capas/"><small>Lección siguiente</small>Capas de cascada: @layer, :is() y :where()</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

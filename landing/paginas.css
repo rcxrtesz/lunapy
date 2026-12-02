@@ -1,0 +1,64 @@
+/* Páginas de cada curso y lección (generadas por tools/paginas_cursos.py). Se cargan después
+   de landing.css y usan sus variables, tarjetas y botones: el mismo aspecto que la app. */
+.pc { padding: 20px 0 80px; }
+.pc-migas ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0 18px; font-size: .86rem; color: var(--muted); }
+.pc-migas li + li::before { content: '›'; margin-right: 6px; color: var(--faint); }
+.pc-migas a { color: var(--muted); text-decoration: none; }
+.pc-migas a:hover { color: var(--accent); }
+
+/* Cabecera del curso: la tarjeta morada */
+.pc-hero { padding: clamp(30px, 5vw, 56px); }
+.pc-hero h1 { font-size: clamp(2.2rem, 5.6vw, 4rem); letter-spacing: -.045em; margin: 10px 0 0; }
+.pc-hero-eyebrow { margin: 0; font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #e2cbfb; }
+.pc-modulos { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; margin-top: 22px; }
+.pc-modulo { padding: 22px; }
+.pc-modulo h2 { font-size: 1.15rem; letter-spacing: -.02em; margin-bottom: 10px; }
+.pc-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.pc-lista a { display: flex; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 10px; text-decoration: none; color: var(--text); font-size: .95rem; transition: background .15s; }
+.pc-lista a:hover { background: var(--surface-2); color: var(--accent); }
+.pc-num { font: 600 .78rem var(--mono); color: var(--accent); min-width: 2.6em; }
+.pc-otros { margin-top: 26px; color: var(--muted); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pc-chip { text-decoration: none; font-weight: 700; font-size: .88rem; padding: 6px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); }
+
+/* Lección: texto cómodo de leer */
+.pc-leccion article { max-width: 780px; margin: 0 auto; }
+.pc-cabecera h1 { font-size: clamp(2rem, 5vw, 3.2rem); letter-spacing: -.04em; }
+.pc-entradilla { font-size: 1.15rem; color: var(--muted); margin: 14px 0 0; }
+.pc-meta { font: 500 .82rem var(--mono); color: var(--faint); margin: 10px 0 0; }
+.pc-objetivos { padding: 20px 24px; margin: 26px 0 8px; }
+.pc-objetivos h2 { font-size: 1rem; margin-bottom: 8px; }
+.pc-objetivos ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.pc-paso { margin-top: 38px; }
+.pc-paso h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); letter-spacing: -.025em; margin-bottom: 12px; }
+.pc-paso p, .pc-paso li, .pc-paso dd { font-size: 1.04rem; line-height: 1.7; }
+.pc-leccion code { font: .92em var(--mono); background: var(--accent-soft); color: var(--accent-ink); padding: 1px 6px; border-radius: 6px; }
+@media (prefers-color-scheme: dark) { .pc-leccion code { color: var(--accent); } }
+.pc-codigo { margin: 14px 0; padding: 16px 18px; border-radius: 14px; background: #141118; color: #ece8f2; overflow-x: auto; font: .9rem/1.7 var(--mono); border: 1px solid #2c2634; }
+.pc-codigo code { background: none; color: inherit; padding: 0; font: inherit; }
+.pc-codigo .kw { color: #c792ea; } .pc-codigo .st { color: #a5e07a; } .pc-codigo .nm { color: #f9a95b; } .pc-codigo .cm { color: #8f86a8; font-style: italic; }
+.pc-titulo-codigo { margin: 18px 0 -6px; font-weight: 700; font-size: .92rem; }
+.pc-pie { margin: -4px 0 14px; font-size: .88rem !important; color: var(--muted); }
+.pc-aviso { margin: 16px 0; padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); border-left: 4px solid var(--t-azul); }
+.pc-aviso.pc-warn { border-left-color: #e8960c; } .pc-aviso.pc-tip { border-left-color: var(--t-verde); }
+.pc-aviso p { margin: 4px 0 0; }
+.pc-cinco { display: grid; gap: 10px; margin: 16px 0; }
+.pc-cinco div { padding: 12px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); }
+.pc-cinco dt { font-weight: 700; } .pc-cinco dd { margin: 2px 0 0; color: var(--muted); }
+.pc-mas { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: var(--surface-2); }
+.pc-mas summary { cursor: pointer; font-weight: 700; }
+.pc-pregunta { margin: 20px 0; padding: 18px 20px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.pc-etiqueta { margin: 0; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.pc-enunciado { margin: 6px 0 0; font-weight: 600; }
+.pc-opciones { margin: 10px 0 0; padding-left: 20px; }
+.pc-respuesta { margin-top: 12px; }
+.pc-respuesta summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+.pc-respuesta p { margin: 8px 0 0; }
+.pc-practica { display: flex; align-items: center; gap: 20px; justify-content: space-between; flex-wrap: wrap; padding: 26px 28px; margin: 46px 0 22px; }
+.pc-practica h2 { font-size: 1.4rem; color: #fff; }
+.pc-practica p { margin: 6px 0 0; color: rgba(255, 255, 255, .86); max-width: 46ch; }
+.pc-navegacion { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pc-navegacion a { display: block; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); text-decoration: none; color: var(--text); font-weight: 600; }
+.pc-navegacion a:hover { border-color: var(--border-strong); color: var(--accent); }
+.pc-navegacion small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; }
+.pc-navegacion .pc-sig { text-align: right; grid-column: 2; }
+@media (max-width: 560px) { .pc-navegacion { grid-template-columns: 1fr; } .pc-navegacion .pc-sig { grid-column: 1; } }

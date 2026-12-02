@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Incremental development in Python · Python course · Moonix</title>
+  <meta name="description" content="Long functions are scary if you write them all at once. Today you learn to build them step by step, without ever getting lost. Start a function with its interface and a provisional result · Move forward in small steps, running after each one" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/incremental/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/incremental/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/incremental/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/incremental/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/incremental/" />
+  <meta property="og:title" content="Incremental development in Python · Python course · Moonix" />
+  <meta property="og:description" content="Long functions are scary if you write them all at once. Today you learn to build them step by step, without ever getting lost. Start a function with its interface and a provisional result · Move forward in small steps, running after each one" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Incremental development"}]},{"@type":"LearningResource","name":"Incremental development in Python","description":"Long functions are scary if you write them all at once. Today you learn to build them step by step, without ever getting lost. Start a function with its interface and a provisional result · Move forward in small steps, running after each one","url":"https://moonix.lunadev.es/en/python-course/incremental/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Start a function with its interface and a provisional result","Move forward in small steps, running after each one","Use temporary prints (scaffolding) to see in-between values","Remove the scaffolding once the function works"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/incremental/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/incremental">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Incremental development</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 6 · Return values and composition</p>
+        <h1>Incremental development in Python</h1>
+        <p class="pc-entradilla">Long functions are scary if you write them all at once. Today you learn to build them step by step, without ever getting lost.</p>
+        <p class="pc-meta">6.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Start a function with its interface and a provisional result</li><li>Move forward in small steps, running after each one</li><li>Use temporary prints (scaffolding) to see in-between values</li><li>Remove the scaffolding once the function works</li></ul></section>
+      <section class="pc-paso"><h2>The problem: the distance between two points</h2><p>We want a function that works out the distance between two points on the plane, (x1, y1) and (x2, y2). The formula is:</p><p><strong>distance = √((x2 − x1)² + (y2 − y1)²)</strong></p><p>Writing it all at once is risky: if it fails, you won&#x27;t know which part is wrong. Instead, we&#x27;ll go <strong>step by step</strong>, running after each one.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Which parameters does the function need?</p><ul class="pc-opciones"><li>Four: x1, y1, x2 and y2</li><li>One: the distance</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Four: x1, y1, x2 and y2</p></details></div></section><section class="pc-paso"><h2>Step 1: the interface and a provisional result</h2><p>Start with the <strong>header</strong> and return a provisional value. The function doesn&#x27;t calculate anything yet, but you can already call it and check there are no typing errors:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> distance(x1, y1, x2, y2):
+    <span class="kw">return</span> <span class="nm">0.0</span>
+
+print(distance(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">4</span>, <span class="nm">6</span>))</code></pre><aside class="pc-aviso pc-tip"><strong>Choose an example you can solve</strong><p>From (1, 2) to (4, 6): the differences are 3 and 4, so the distance is 5 (a 3-4-5 triangle). That way you can check each step.</p></aside></section><section class="pc-paso"><h2>Step 2: the differences, with scaffolding</h2><p>Work out the first part and <strong>show it</strong> with a temporary print. That print is <strong>scaffolding</strong>: it&#x27;s for checking while you build.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> distance(x1, y1, x2, y2):
+    dx = x2 - x1
+    dy = y2 - y1
+    print(<span class="st">&quot;dx =&quot;</span>, dx, <span class="st">&quot;dy =&quot;</span>, dy)   <span class="cm"># scaffolding</span>
+    <span class="kw">return</span> <span class="nm">0.0</span>
+
+print(distance(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">4</span>, <span class="nm">6</span>))</code></pre><p class="pc-pie">It should show dx = 3 and dy = 4. If not, the error is in these two lines: there&#x27;s no need to look anywhere else.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">With distance(2, 5, 7, 1), what value will dy have?</p><pre class="pc-codigo"><code class="language-python">x1, y1, x2, y2 = <span class="nm">2</span>, <span class="nm">5</span>, <span class="nm">7</span>, <span class="nm">1</span>
+print(y2 - y1)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> -4</p><p>dy = y2 − y1 = 1 − 5 = −4. When it&#x27;s squared the sign won&#x27;t matter.</p></details></div></section><section class="pc-paso"><h2>Steps 3 and 4: finish and remove the scaffolding</h2><p>With the differences checked, add the sum of squares (and check it: it should be 25), then the square root… and finally <strong>remove the temporary print</strong>:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> math
+
+<span class="kw">def</span> distance(x1, y1, x2, y2):
+    dx = x2 - x1
+    dy = y2 - y1
+    sum_of_squares = dx ** <span class="nm">2</span> + dy ** <span class="nm">2</span>
+    <span class="kw">return</span> math.sqrt(sum_of_squares)
+
+print(distance(<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">4</span>, <span class="nm">6</span>))
+print(distance(<span class="nm">0</span>, <span class="nm">0</span>, <span class="nm">1</span>, <span class="nm">1</span>))</code></pre><dl class="pc-cinco"><div><dt>1 · Interface</dt><dd>Header and a provisional return.</dd></div><div><dt>2 · One piece</dt><dd>Add one or two lines and show the in-between result.</dd></div><div><dt>3 · Check</dt><dd>With an example you can solve by hand.</dd></div><div><dt>4 · Clean up</dt><dd>When it works, remove the scaffolding prints.</dd></div></dl><aside class="pc-aviso pc-warn"><strong>Don&#x27;t forget to remove the scaffolding</strong><p>A forgotten print inside a function that returns a value messes up the output of any program that uses it.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will this program show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> double(x):
+    print(<span class="st">&quot;x is&quot;</span>, x)
+    <span class="kw">return</span> x * <span class="nm">2</span>
+
+print(double(<span class="nm">4</span>) + <span class="nm">1</span>)</code></pre><ul class="pc-opciones"><li>«x is 4» and then 9</li><li>Just 9</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> «x is 4» and then 9</p><p>That&#x27;s why the scaffolding has to be removed once the function works.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/incremental">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../retorno/"><small>Previous lesson</small>return in depth</a><a class="pc-sig" href="../composicion/"><small>Next lesson</small>Composition and boolean functions</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

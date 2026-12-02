@@ -280,5 +280,6 @@
       if (e.isIntersecting) enlaces.forEach((a) => a.classList.toggle('activo', a.getAttribute('href') === `#${e.target.id}`));
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  enlaces.map((a) => $(a.getAttribute('href'))).filter(Boolean).forEach((s) => activo.observe(s));
+  // Solo los enlaces a secciones de esta misma página (en las de cursos apuntan a la portada)
+  enlaces.map((a) => a.getAttribute('href')).filter((h) => /^#[\w-]+$/.test(h)).map((h) => $(h)).filter(Boolean).forEach((s) => activo.observe(s));
 })();

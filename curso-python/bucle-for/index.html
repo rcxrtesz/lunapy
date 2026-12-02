@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bucles for en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 7: con un bucle, una sola línea puede repetir algo diez, mil o un millón de veces. Repetir un bloque un número fijo de veces con for y range() · Usar range con inicio, fin y paso, y evitar el error del «uno de más»" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/bucle-for/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-for/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-for/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-for/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/bucle-for/" />
+  <meta property="og:title" content="Bucles for en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 7: con un bucle, una sola línea puede repetir algo diez, mil o un millón de veces. Repetir un bloque un número fijo de veces con for y range() · Usar range con inicio, fin y paso, y evitar el error del «uno de más»" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Bucles for"}]},{"@type":"LearningResource","name":"Bucles for en Python","description":"Empiezas el Módulo 7: con un bucle, una sola línea puede repetir algo diez, mil o un millón de veces. Repetir un bloque un número fijo de veces con for y range() · Usar range con inicio, fin y paso, y evitar el error del «uno de más»","url":"https://moonix.lunadev.es/curso-python/bucle-for/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Repetir un bloque un número fijo de veces con for y range()","Usar range con inicio, fin y paso, y evitar el error del «uno de más»","Acumular resultados (sumas, productos) y contar dentro de un bucle","Recorrer los caracteres de un texto"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/bucle-for/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/bucle-for">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Bucles for</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Bucles, iteración y búsqueda</p>
+        <h1>Bucles for en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 7: con un bucle, una sola línea puede repetir algo diez, mil o un millón de veces.</p>
+        <p class="pc-meta">7.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Repetir un bloque un número fijo de veces con for y range()</li><li>Usar range con inicio, fin y paso, y evitar el error del «uno de más»</li><li>Acumular resultados (sumas, productos) y contar dentro de un bucle</li><li>Recorrer los caracteres de un texto</li></ul></section>
+      <section class="pc-paso"><h2>Repetir sin copiar</h2><p>Con la recursión ya sabías repetir, pero hay una forma más directa: el <strong>bucle for</strong>. Ejecuta su bloque una vez por cada valor de una secuencia.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">3</span>):
+    print(<span class="st">&quot;Vuelta&quot;</span>, i)
+print(<span class="st">&quot;Fin&quot;</span>)</code></pre><dl class="pc-cinco"><div><dt>for i in</dt><dd>En cada vuelta, la variable <code>i</code> toma el siguiente valor.</dd></div><div><dt>range(3)</dt><dd>La secuencia 0, 1, 2: <strong>3 valores, empezando en 0</strong>.</dd></div><div><dt>Bloque sangrado</dt><dd>Lo que se repite. La línea sin sangría se ejecuta una vez, al terminar.</dd></div></dl><p>Avanza paso a paso y observa cómo cambia <code>i</code>:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">3</span>):
+    cuadrado = i * i
+    print(i, cuadrado)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">4</span>):
+    print(i, end=<span class="st">&quot; &quot;</span>)</code></pre><ul class="pc-opciones"><li>0 1 2 3</li><li>1 2 3 4</li><li>0 1 2 3 4</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 0 1 2 3</p></details></div></section><section class="pc-paso"><h2>range a fondo</h2><p><code>range</code> admite hasta tres argumentos: <strong>inicio</strong> (incluido), <strong>fin</strong> (excluido) y <strong>paso</strong>.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">6</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)
+print()
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">0</span>, <span class="nm">20</span>, <span class="nm">5</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)
+print()
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">10</span>, <span class="nm">0</span>, -<span class="nm">3</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)</code></pre><aside class="pc-aviso pc-warn"><strong>El error del «uno de más»</strong><p>Para contar del 1 al 10 hace falta <code>range(1, 11)</code>: el fin nunca se incluye. Confundirse en uno es tan frecuente que tiene nombre en inglés: *off-by-one*.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice (en una línea):</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">2</span>, <span class="nm">11</span>, <span class="nm">3</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2 5 8</p><p>Empieza en 2 y suma 3: 2, 5, 8. El siguiente sería 11, que ya no se incluye.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué range da los números del 1 al 100, ambos incluidos?</p><ul class="pc-opciones"><li>range(1, 101)</li><li>range(1, 100)</li><li>range(100)</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> range(1, 101)</p></details></div></section><section class="pc-paso"><h2>Acumular y contar</h2><p>El patrón más útil con bucles es el <strong>acumulador</strong>: una variable que empieza en un valor neutro <strong>antes</strong> del bucle y se actualiza <strong>en cada vuelta</strong>.</p><pre class="pc-codigo"><code class="language-python">total = <span class="nm">0</span>                 <span class="cm"># 1. antes del bucle</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">11</span>):
+    total += n            <span class="cm"># 2. en cada vuelta</span>
+print(<span class="st">&quot;Suma del 1 al 10:&quot;</span>, total)   <span class="cm"># 3. después</span></code></pre><p>Un <strong>contador</strong> es un acumulador que suma 1 cuando se cumple algo:</p><pre class="pc-codigo"><code class="language-python">multiplos = <span class="nm">0</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">31</span>):
+    <span class="kw">if</span> n % <span class="nm">7</span> == <span class="nm">0</span>:
+        multiplos += <span class="nm">1</span>
+print(<span class="st">&quot;Múltiplos de 7 hasta 30:&quot;</span>, multiplos)</code></pre><aside class="pc-aviso pc-warn"><strong>Inicializa fuera del bucle</strong><p>Si escribes <code>total = 0</code> <strong>dentro</strong> del bucle, se pone a cero en cada vuelta y al final solo quedará el último valor.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">producto = <span class="nm">1</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">5</span>):
+    producto *= n
+print(producto)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 24</p><p>1 × 1 × 2 × 3 × 4 = 24. Para multiplicar, el valor neutro inicial es 1, no 0.</p></details></div></section><section class="pc-paso"><h2>Recorrer un texto</h2><p><code>for</code> también recorre los caracteres de un texto, uno por vuelta:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> letra <span class="kw">in</span> <span class="st">&quot;Luna&quot;</span>:
+    print(letra)
+
+espacios = <span class="nm">0</span>
+<span class="kw">for</span> caracter <span class="kw">in</span> <span class="st">&quot;Hola mundo de Python&quot;</span>:
+    <span class="kw">if</span> caracter == <span class="st">&quot; &quot;</span>:
+        espacios += <span class="nm">1</span>
+print(<span class="st">&quot;Espacios:&quot;</span>, espacios)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">cuenta = <span class="nm">0</span>
+<span class="kw">for</span> c <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>:
+    <span class="kw">if</span> c == <span class="st">&quot;a&quot;</span>:
+        cuenta += <span class="nm">1</span>
+print(cuenta)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p>Hay tres letras «a» en «banana».</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/bucle-for">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../composicion/"><small>Lección anterior</small>Composición y funciones booleanas</a><a class="pc-sig" href="../bucle-while/"><small>Lección siguiente</small>Bucles while</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proyecto final: gestor de gastos en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Proyecto final: vas a construir un gestor de gastos personal que lee un archivo, lo resume y genera un informe. Todo lo que has aprendido, en un solo programa. Planificar un programa completo antes de escribirlo · Modelar los datos con una clase" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/proyecto-final/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-final/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-final/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-final/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/proyecto-final/" />
+  <meta property="og:title" content="Proyecto final: gestor de gastos en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Proyecto final: vas a construir un gestor de gastos personal que lee un archivo, lo resume y genera un informe. Todo lo que has aprendido, en un solo programa. Planificar un programa completo antes de escribirlo · Modelar los datos con una clase" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Proyecto final: gestor de gastos"}]},{"@type":"LearningResource","name":"Proyecto final: gestor de gastos en Python","description":"Proyecto final: vas a construir un gestor de gastos personal que lee un archivo, lo resume y genera un informe. Todo lo que has aprendido, en un solo programa. Planificar un programa completo antes de escribirlo · Modelar los datos con una clase","url":"https://moonix.lunadev.es/curso-python/proyecto-final/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT50M","teaches":["Planificar un programa completo antes de escribirlo","Modelar los datos con una clase","Cargar datos de un archivo CSV tolerando líneas erróneas","Resumir por categorías con un diccionario","Presentar un informe ordenado con un gráfico de texto"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/proyecto-final/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/proyecto-final">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Proyecto final: gestor de gastos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 13 · Depuración, buenas prácticas y proyectos</p>
+        <h1>Proyecto final: gestor de gastos en Python</h1>
+        <p class="pc-entradilla">Proyecto final: vas a construir un gestor de gastos personal que lee un archivo, lo resume y genera un informe. Todo lo que has aprendido, en un solo programa.</p>
+        <p class="pc-meta">13.3 · 50 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Planificar un programa completo antes de escribirlo</li><li>Modelar los datos con una clase</li><li>Cargar datos de un archivo CSV tolerando líneas erróneas</li><li>Resumir por categorías con un diccionario</li><li>Presentar un informe ordenado con un gráfico de texto</li></ul></section>
+      <section class="pc-paso"><h2>El plan del proyecto</h2><p>Queremos un programa que lea los gastos de un archivo, diga cuánto se ha gastado en cada categoría y lo muestre en un informe claro. Antes de escribir una línea, <strong>diseñamos</strong>:</p><dl class="pc-cinco"><div><dt>Datos</dt><dd>Una clase <code>Gasto</code> con fecha, categoría, importe y concepto.</dd></div><div><dt>Entrada</dt><dd><code>cargar(archivo)</code> → lista de Gasto, saltando las líneas con errores.</dd></div><div><dt>Proceso</dt><dd><code>por_categoria(gastos)</code> → diccionario categoría → total.</dd></div><div><dt>Salida</dt><dd><code>informe(totales)</code> → líneas ordenadas de más a menos, con barras de texto.</dd></div><div><dt>Programa</dt><dd><code>main()</code> une las piezas.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>Una pieza cada vez</strong><p>Cada actividad de esta lección construye una pieza, y el código inicial trae ya las anteriores. Así puedes probar cada una por separado, como en el desarrollo incremental.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué conviene una clase Gasto en lugar de tuplas (fecha, categoria, importe, concepto)?</p><ul class="pc-opciones"><li>Porque gasto.importe se entiende mejor que gasto[2] y se le puede añadir un __str__</li><li>Porque las tuplas no pueden guardar números</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque gasto.importe se entiende mejor que gasto[2] y se le puede añadir un __str__</p></details></div></section><section class="pc-paso"><h2>Los datos y el archivo</h2><p>El archivo de gastos es un CSV. Fíjate en la cuarta fila: alguien escribió «abc» en el importe. El programa no debe romperse por eso.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;gastos.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;fecha,categoria,importe,concepto\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-10-02,comida,23.5,mercado\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-10-05,ocio,12,cine\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-10-09,comida,abc,error de tecleo\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-11-01,transporte,40,abono\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-11-03,comida,18.25,cena\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;gastos.csv&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><p>Y así se ve un Gasto con su <code>__str__</code>:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Gasto:
+    <span class="kw">def</span> __init__(self, fecha, categoria, importe, concepto):
+        self.fecha = fecha
+        self.categoria = categoria
+        self.importe = importe
+        self.concepto = concepto
+
+    <span class="kw">def</span> __str__(self):
+        <span class="kw">return</span> f<span class="st">&quot;{self.fecha} {self.categoria}: {self.importe:.2f} € ({self.concepto})&quot;</span>
+
+print(Gasto(<span class="st">&quot;2026-10-02&quot;</span>, <span class="st">&quot;comida&quot;</span>, <span class="nm">23.5</span>, <span class="st">&quot;mercado&quot;</span>))</code></pre></section><section class="pc-paso"><h2>Cómo encajan las piezas</h2><p>Cuando tengas las tres funciones, main() solo tiene que encadenarlas. Este es el aspecto final del programa (con las funciones resumidas):</p><p class="pc-titulo-codigo">Estructura final</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> main():
+    gastos = cargar(<span class="st">&quot;gastos.csv&quot;</span>)
+    totales = por_categoria(gastos)
+    informe(totales)
+
+<span class="kw">if</span> __name__ == <span class="st">&quot;__main__&quot;</span>:
+    main()</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿En qué orden hay que llamar a las funciones dentro de main()?</p><ul class="pc-opciones"><li>cargar → por_categoria → informe</li><li>informe → cargar → por_categoria</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> cargar → por_categoria → informe</p></details></div><details class="pc-mas"><summary>Ideas para seguir ampliándolo</summary><ul><li>Un resumen por mes: la clave sería <code>gasto.fecha[:7]</code> («2026-10»).</li><li>Un presupuesto por categoría que avise cuando se supera.</li><li>Pedir gastos nuevos con input (validando con try) y añadirlos al archivo con el modo &quot;a&quot;.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/proyecto-final">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../estilo/"><small>Lección anterior</small>Estilo y buenas prácticas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>
