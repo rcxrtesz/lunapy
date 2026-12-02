@@ -78,7 +78,7 @@ const L_QUE_ES = {
       id: 'errores', title: 'Cuando algo está mal escrito', concepts: ['sql-select'],
       blocks: [
         { type: 'p', text: 'Si la base de datos no entiende la consulta, responde con un **error** y no devuelve nada. Moonix te explica qué significa. Ejecuta esta consulta, lee el error y corrígela:' },
-        { type: 'code', run: true, code: 'SELECT * FROM cliente;', pagina: 'tienda' },
+        { type: 'code', run: true, code: 'SELECT * FROM cliente;', pagina: 'tienda', error: true },
         { type: 'p', text: 'La tabla se llama `clientes`, en plural. Los nombres tienen que coincidir **exactamente** (salvo las mayúsculas, que en SQLite dan igual).' },
         {
           type: 'check', id: 'sql-q-error', concept: 'sql-select', mode: 'choice',

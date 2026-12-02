@@ -24,10 +24,11 @@ import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
 import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
+import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5 };
 
 export const MODULES = [
   {
@@ -75,15 +76,26 @@ export const MODULES = [
       { title: 'Reto del módulo: el informe de préstamos', challenge: 'sql-reto-prestamos' },
     ],
   },
+  {
+    id: 'sql-m5', num: 5, title: 'Agrupar y resumir', book: ['W3Schools · MIN and MAX · COUNT · SUM · AVG · GROUP BY · HAVING'], cisco: '',
+    objectives: ['Resumir datos con COUNT, SUM, AVG, MIN y MAX', 'Agrupar filas y resumir cada grupo', 'Filtrar grupos con HAVING', 'Conocer el orden completo de ejecución de una consulta'],
+    prerequisites: ['Módulo 4'],
+    lessons: [
+      { id: 'sql-agregados', title: 'Contar, sumar y hacer medias' },
+      { id: 'sql-group-by', title: 'Agrupar con GROUP BY' },
+      { id: 'sql-having', title: 'Filtrar grupos con HAVING' },
+      { title: 'Reto del módulo: el informe por categorías', challenge: 'sql-reto-categorias' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: módulos 1 a 4 de 8.',
+  estado: 'En preparación: módulos 1 a 5 de 8.',
 };
 
 export const LAB = {
@@ -93,7 +105,7 @@ export const LAB = {
     { name: 'Precios con IVA', code: 'SELECT nombre, precio, precio * 1.21 AS precio_con_iva\nFROM productos;\n', pagina: 'tienda' },
     { name: 'Libros y autores', code: 'SELECT libros.titulo, autores.nombre AS autor\nFROM libros\nJOIN autores ON autores.id = libros.autor_id;\n', pagina: 'biblioteca' },
     { name: 'Motos por marca', code: 'SELECT marca, COUNT(*) AS motos, AVG(cc) AS cc_media\nFROM motos\nGROUP BY marca\nORDER BY motos DESC;\n', pagina: 'motos' },
-    { name: 'Provoca un error', code: '-- Ejecuta y lee cómo se explica el error.\nSELECT nombre, precio, FROM productos;\n', pagina: 'tienda' },
+    { name: 'Provoca un error', code: '-- Ejecuta y lee cómo se explica el error.\nSELECT nombre, precio, FROM productos;\n', pagina: 'tienda', error: true },
   ],
   chuleta: [
     ['SELECT a, b FROM t;', 'columnas a y b de la tabla t'],
