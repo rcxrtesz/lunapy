@@ -21,10 +21,12 @@
 // comparando el resultado con el de una consulta de referencia, también con otros datos
 // (engine/sql.js).
 import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
+import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
+import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3 };
 
 export const MODULES = [
   {
@@ -38,15 +40,37 @@ export const MODULES = [
       { title: 'Reto del módulo: el catálogo con IVA', challenge: 'sql-reto-catalogo' },
     ],
   },
+  {
+    id: 'sql-m2', num: 2, title: 'Filtrar con WHERE', book: ['W3Schools · WHERE · AND · OR · NOT · Operators · IN · BETWEEN · LIKE · Wildcards · NULL Values'], cisco: '',
+    objectives: ['Quedarse solo con las filas que cumplen una condición', 'Combinar condiciones con AND, OR y NOT', 'Usar IN, BETWEEN y LIKE', 'Tratar bien los valores vacíos (NULL)'],
+    prerequisites: ['Módulo 1'],
+    lessons: [
+      { id: 'sql-where', title: 'Elegir filas con WHERE' },
+      { id: 'sql-logica', title: 'Varias condiciones: AND, OR y NOT' },
+      { id: 'sql-patrones', title: 'Listas, rangos y patrones: IN, BETWEEN y LIKE' },
+      { id: 'sql-null', title: 'Datos vacíos: NULL' },
+      { title: 'Reto del módulo: la campaña de correo', challenge: 'sql-reto-campana' },
+    ],
+  },
+  {
+    id: 'sql-m3', num: 3, title: 'Ordenar y limitar', book: ['W3Schools · ORDER BY · SELECT TOP / LIMIT / FETCH FIRST'], cisco: '',
+    objectives: ['Ordenar el resultado por una o varias columnas', 'Quedarse con los N primeros y paginar', 'Entender en qué orden se ejecuta cada parte de una consulta'],
+    prerequisites: ['Módulo 2'],
+    lessons: [
+      { id: 'sql-order', title: 'Ordenar con ORDER BY' },
+      { id: 'sql-limit', title: 'Los primeros: LIMIT y OFFSET' },
+      { title: 'Reto del módulo: el escaparate tecnológico', challenge: 'sql-reto-escaparate' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1];
-export const ACTIVITIES = { ...ACTIVITIES_M1 };
-export const REVIEW_ITEMS = [...REVIEW_M1];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: módulo 1 de 8.',
+  estado: 'En preparación: módulos 1 a 3 de 8.',
 };
 
 export const LAB = {
