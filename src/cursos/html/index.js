@@ -126,7 +126,6 @@ export const LAB = {
     ['<ul> / <ol> + <li>', 'listas sin orden y ordenadas'],
     ['<a href="…">', 'enlace'],
     ['<img src="…" alt="…">', 'imagen (no se cierra)'],
-    ['&lt; · &amp; · &nbsp;', '< · & · espacio que no se corta'],
     ['<button> · <a href>', 'hace algo · te lleva'],
     ['<details><summary>', 'desplegable'],
     ['<link rel="stylesheet" href="…">', 'enlaza el CSS'],
