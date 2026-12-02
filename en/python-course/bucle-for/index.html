@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>for loops in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 7: with a loop, a single line can repeat something ten, a thousand or a million times. Repeat a block a fixed number of times with for and range() · Use range with start, stop and step, and avoid the «off-by-one» error" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/bucle-for/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-for/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-for/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-for/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/bucle-for/" />
+  <meta property="og:title" content="for loops in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 7: with a loop, a single line can repeat something ten, a thousand or a million times. Repeat a block a fixed number of times with for and range() · Use range with start, stop and step, and avoid the «off-by-one» error" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"for loops"}]},{"@type":"LearningResource","name":"for loops in Python","description":"You're starting Module 7: with a loop, a single line can repeat something ten, a thousand or a million times. Repeat a block a fixed number of times with for and range() · Use range with start, stop and step, and avoid the «off-by-one» error","url":"https://moonix.lunadev.es/en/python-course/bucle-for/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Repeat a block a fixed number of times with for and range()","Use range with start, stop and step, and avoid the «off-by-one» error","Accumulate results (sums, products) and count inside a loop","Loop over the characters of a text"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/bucle-for/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/bucle-for">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">for loops</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 7 · Loops, iteration and search</p>
+        <h1>for loops in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 7: with a loop, a single line can repeat something ten, a thousand or a million times.</p>
+        <p class="pc-meta">7.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Repeat a block a fixed number of times with for and range()</li><li>Use range with start, stop and step, and avoid the «off-by-one» error</li><li>Accumulate results (sums, products) and count inside a loop</li><li>Loop over the characters of a text</li></ul></section>
+      <section class="pc-paso"><h2>Repeating without copying</h2><p>With recursion you already knew how to repeat, but there&#x27;s a more direct way: the <strong>for loop</strong>. It runs its block once for each value in a sequence.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">3</span>):
+    print(<span class="st">&quot;Lap&quot;</span>, i)
+print(<span class="st">&quot;End&quot;</span>)</code></pre><dl class="pc-cinco"><div><dt>for i in</dt><dd>On each lap, the variable <code>i</code> takes the next value.</dd></div><div><dt>range(3)</dt><dd>The sequence 0, 1, 2: <strong>3 values, starting at 0</strong>.</dd></div><div><dt>Indented block</dt><dd>What gets repeated. The line without indentation runs once, at the end.</dd></div></dl><p>Step forward and watch how <code>i</code> changes:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">3</span>):
+    square = i * i
+    print(i, square)</code></pre><p class="pc-pie">In Moonix you can run this code step by step and watch every variable change.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i <span class="kw">in</span> range(<span class="nm">4</span>):
+    print(i, end=<span class="st">&quot; &quot;</span>)</code></pre><ul class="pc-opciones"><li>0 1 2 3</li><li>1 2 3 4</li><li>0 1 2 3 4</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 0 1 2 3</p></details></div></section><section class="pc-paso"><h2>range in depth</h2><p><code>range</code> takes up to three arguments: <strong>start</strong> (included), <strong>stop</strong> (excluded) and <strong>step</strong>.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">6</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)
+print()
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">0</span>, <span class="nm">20</span>, <span class="nm">5</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)
+print()
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">10</span>, <span class="nm">0</span>, -<span class="nm">3</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)</code></pre><aside class="pc-aviso pc-warn"><strong>The «off-by-one» error</strong><p>To count from 1 to 10 you need <code>range(1, 11)</code>: the stop is never included. Being out by one is so common it has a name: *off-by-one*.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict (on one line):</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">2</span>, <span class="nm">11</span>, <span class="nm">3</span>):
+    print(n, end=<span class="st">&quot; &quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 2 5 8</p><p>It starts at 2 and adds 3: 2, 5, 8. The next would be 11, which isn&#x27;t included.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Which range gives the numbers from 1 to 100, both included?</p><ul class="pc-opciones"><li>range(1, 101)</li><li>range(1, 100)</li><li>range(100)</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> range(1, 101)</p></details></div></section><section class="pc-paso"><h2>Accumulating and counting</h2><p>The most useful pattern with loops is the <strong>accumulator</strong>: a variable that starts at a neutral value <strong>before</strong> the loop and is updated <strong>on every lap</strong>.</p><pre class="pc-codigo"><code class="language-python">total = <span class="nm">0</span>                 <span class="cm"># 1. before the loop</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">11</span>):
+    total += n            <span class="cm"># 2. on every lap</span>
+print(<span class="st">&quot;Sum from 1 to 10:&quot;</span>, total)   <span class="cm"># 3. afterwards</span></code></pre><p>A <strong>counter</strong> is an accumulator that adds 1 when something happens:</p><pre class="pc-codigo"><code class="language-python">multiples = <span class="nm">0</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">31</span>):
+    <span class="kw">if</span> n % <span class="nm">7</span> == <span class="nm">0</span>:
+        multiples += <span class="nm">1</span>
+print(<span class="st">&quot;Multiples of 7 up to 30:&quot;</span>, multiples)</code></pre><aside class="pc-aviso pc-warn"><strong>Initialise outside the loop</strong><p>If you write <code>total = 0</code> <strong>inside</strong> the loop, it&#x27;s reset to zero on every lap and only the last value will be left at the end.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">product = <span class="nm">1</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">5</span>):
+    product *= n
+print(product)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 24</p><p>1 × 1 × 2 × 3 × 4 = 24. For multiplying, the neutral starting value is 1, not 0.</p></details></div></section><section class="pc-paso"><h2>Looping over a text</h2><p><code>for</code> also loops over the characters of a text, one per lap:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> letter <span class="kw">in</span> <span class="st">&quot;Luna&quot;</span>:
+    print(letter)
+
+spaces = <span class="nm">0</span>
+<span class="kw">for</span> character <span class="kw">in</span> <span class="st">&quot;Hello world from Python&quot;</span>:
+    <span class="kw">if</span> character == <span class="st">&quot; &quot;</span>:
+        spaces += <span class="nm">1</span>
+print(<span class="st">&quot;Spaces:&quot;</span>, spaces)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">count = <span class="nm">0</span>
+<span class="kw">for</span> c <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>:
+    <span class="kw">if</span> c == <span class="st">&quot;a&quot;</span>:
+        count += <span class="nm">1</span>
+print(count)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3</p><p>There are three letters «a» in «banana».</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/bucle-for">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../composicion/"><small>Previous lesson</small>Composition and boolean functions</a><a class="pc-sig" href="../bucle-while/"><small>Next lesson</small>while loops</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

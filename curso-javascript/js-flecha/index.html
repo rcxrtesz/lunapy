@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Funciones flecha y ámbito en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="En el JavaScript de hoy verás funciones flecha por todas partes: son una forma corta de escribir funciones. Y también aprenderás dónde «vive» cada variable. Guardar una función en una variable · Escribir funciones flecha, cortas y largas" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-flecha/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-flecha/" />
+  <meta property="og:title" content="Funciones flecha y ámbito en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="En el JavaScript de hoy verás funciones flecha por todas partes: son una forma corta de escribir funciones. Y también aprenderás dónde «vive» cada variable. Guardar una función en una variable · Escribir funciones flecha, cortas y largas" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Funciones flecha y ámbito"}]},{"@type":"LearningResource","name":"Funciones flecha y ámbito en JavaScript","description":"En el JavaScript de hoy verás funciones flecha por todas partes: son una forma corta de escribir funciones. Y también aprenderás dónde «vive» cada variable. Guardar una función en una variable · Escribir funciones flecha, cortas y largas","url":"https://moonix.lunadev.es/curso-javascript/js-flecha/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Guardar una función en una variable","Escribir funciones flecha, cortas y largas","Entender el ámbito de bloque y de función","Evitar usar una variable antes de declararla"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-flecha">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Funciones flecha y ámbito</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones</p>
+        <h1>Funciones flecha y ámbito en JavaScript</h1>
+        <p class="pc-entradilla">En el JavaScript de hoy verás funciones flecha por todas partes: son una forma corta de escribir funciones. Y también aprenderás dónde «vive» cada variable.</p>
+        <p class="pc-meta">4.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Guardar una función en una variable</li><li>Escribir funciones flecha, cortas y largas</li><li>Entender el ámbito de bloque y de función</li><li>Evitar usar una variable antes de declararla</li></ul></section>
+      <section class="pc-paso"><h2>Una función es un valor</h2><p>En JavaScript una función es un <strong>valor</strong>, como un número o un texto: se puede guardar en una variable. Las <strong>funciones flecha</strong> son la forma corta de escribirlas.</p><pre class="pc-codigo"><code class="language-javascript"><span class="cm">// Las tres hacen lo mismo</span>
+<span class="kw">function</span> doble1(n) {
+  <span class="kw">return</span> n * <span class="nm">2</span>;
+}
+<span class="kw">const</span> doble2 = <span class="kw">function</span> (n) {
+  <span class="kw">return</span> n * <span class="nm">2</span>;
+};
+<span class="kw">const</span> doble3 = (n) =&gt; n * <span class="nm">2</span>;
+
+console.log(doble1(<span class="nm">4</span>), doble2(<span class="nm">4</span>), doble3(<span class="nm">4</span>));</code></pre><p>Con flecha: los parámetros, <code>=&gt;</code> y el resultado. Si el cuerpo es una sola expresión, se devuelve sola (<strong>return implícito</strong>). Si necesitas varias líneas, usa llaves… y entonces sí hace falta <code>return</code>.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> saludo = (nombre) =&gt; <span class="st">`Hola, ${nombre}`</span>;
+<span class="kw">const</span> area = (base, altura) =&gt; base * altura / <span class="nm">2</span>;
+<span class="kw">const</span> dado = () =&gt; Math.floor(Math.random() * <span class="nm">6</span>) + <span class="nm">1</span>;
+<span class="kw">const</span> clasificar = (nota) =&gt; {
+  <span class="kw">if</span> (nota &gt;= <span class="nm">5</span>) <span class="kw">return</span> <span class="st">&quot;aprobado&quot;</span>;
+  <span class="kw">return</span> <span class="st">&quot;suspenso&quot;</span>;
+};
+console.log(saludo(<span class="st">&quot;Luna&quot;</span>), area(<span class="nm">4</span>, <span class="nm">3</span>), dado(), clasificar(<span class="nm">7</span>));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> f = (n) =&gt; { n * <span class="nm">10</span> };
+console.log(f(<span class="nm">3</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> undefined</p><p>Con llaves, el cuerpo es un bloque y hace falta <code>return</code>. Sin él, la función devuelve undefined.</p></details></div></section><section class="pc-paso"><h2>Ámbito: dónde vive cada variable</h2><p>Una variable declarada con <code>let</code> o <code>const</code> solo existe <strong>dentro del bloque</strong> <code>{ }</code> donde se declara (y en los bloques que hay dentro). Las de una función son <strong>locales</strong>: se crean al llamarla y desaparecen al terminar.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> iva = <span class="nm">21</span>;
+<span class="kw">function</span> conIva(precio) {
+  <span class="kw">const</span> extra = precio * iva / <span class="nm">100</span>;
+  <span class="kw">return</span> precio + extra;
+}
+console.log(conIva(<span class="nm">100</span>));
+console.log(<span class="kw">typeof</span> extra);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>La función puede <strong>leer</strong> <code>iva</code>, que está fuera (global), pero desde fuera no se puede usar <code>extra</code>. Si dentro declaras una variable con el mismo nombre que una de fuera, la de dentro la <strong>tapa</strong> sin modificarla.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> x = <span class="nm">1</span>;
+<span class="kw">function</span> cambiar() {
+  <span class="kw">let</span> x = <span class="nm">99</span>;
+  console.log(<span class="st">&quot;dentro:&quot;</span>, x);
+}
+cambiar();
+console.log(<span class="st">&quot;fuera:&quot;</span>, x);</code></pre><aside class="pc-aviso pc-tip"><strong>Buena práctica</strong><p>Que cada función trabaje con sus <strong>parámetros</strong> y devuelva un <strong>resultado</strong>, sin depender de variables globales ni cambiarlas. Así es fácil de probar y de reutilizar.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> total = <span class="nm">10</span>;
+<span class="kw">function</span> sumar(n) {
+  <span class="kw">let</span> total = <span class="nm">0</span>;
+  total += n;
+  <span class="kw">return</span> total;
+}
+console.log(sumar(<span class="nm">5</span>), total);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5 10</p><p>La <code>total</code> de la función es otra variable, que empieza en 0; la de fuera sigue valiendo 10.</p></details></div></section><section class="pc-paso"><h2>Antes de declarar</h2><p>Las funciones declaradas con <code>function</code> se pueden llamar <strong>antes</strong> de su definición en el código (JavaScript las prepara al empezar). Las guardadas en <code>const</code>, no: hay que declararlas primero.</p><pre class="pc-codigo"><code class="language-javascript">console.log(cuadrado(<span class="nm">3</span>));
+<span class="kw">function</span> cuadrado(n) {
+  <span class="kw">return</span> n * n;
+}
+
+console.log(cubo(<span class="nm">3</span>));
+<span class="kw">const</span> cubo = (n) =&gt; n ** <span class="nm">3</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué falla la última parte del ejemplo?</p><ul class="pc-opciones"><li>Porque <code>cubo</code> se usa antes de la línea donde se crea con const</li><li>Porque las funciones flecha no pueden usar <code>**</code></li><li>Porque <code>cubo</code> no tiene return</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque <code>cubo</code> se usa antes de la línea donde se crea con const</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-flecha">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-funciones/"><small>Lección anterior</small>Funciones, parámetros y return</a><a class="pc-sig" href="../js-callbacks/"><small>Lección siguiente</small>Funciones como valores</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

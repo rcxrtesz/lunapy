@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Filas, celdas y encabezados en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Un horario, una clasificación, una tabla de precios… Cuando los datos tienen filas y columnas, HTML tiene un elemento para ellos. Saber cuándo usar una tabla (y cuándo no) · Construir una tabla con table, tr, td y th" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-tablas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-tablas/" />
+  <meta property="og:title" content="Filas, celdas y encabezados en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Un horario, una clasificación, una tabla de precios… Cuando los datos tienen filas y columnas, HTML tiene un elemento para ellos. Saber cuándo usar una tabla (y cuándo no) · Construir una tabla con table, tr, td y th" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Filas, celdas y encabezados"}]},{"@type":"LearningResource","name":"Filas, celdas y encabezados en HTML","description":"Un horario, una clasificación, una tabla de precios… Cuando los datos tienen filas y columnas, HTML tiene un elemento para ellos. Saber cuándo usar una tabla (y cuándo no) · Construir una tabla con table, tr, td y th","url":"https://moonix.lunadev.es/curso-html/html-tablas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Saber cuándo usar una tabla (y cuándo no)","Construir una tabla con table, tr, td y th","Combinar celdas con colspan y rowspan"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-tablas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Filas, celdas y encabezados</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Tablas</p>
+        <h1>Filas, celdas y encabezados en HTML</h1>
+        <p class="pc-entradilla">Un horario, una clasificación, una tabla de precios… Cuando los datos tienen filas y columnas, HTML tiene un elemento para ellos.</p>
+        <p class="pc-meta">5.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Saber cuándo usar una tabla (y cuándo no)</li><li>Construir una tabla con <code>table</code>, <code>tr</code>, <code>td</code> y <code>th</code></li><li>Combinar celdas con <code>colspan</code> y <code>rowspan</code></li></ul></section>
+      <section class="pc-paso"><h2>¿Cuándo es una tabla?</h2><p>Una tabla sirve para <strong>datos tabulares</strong>: información que se lee cruzando una fila con una columna («¿qué toca el martes a segunda hora?»).</p><aside class="pc-aviso pc-warn"><strong>Nunca para maquetar</strong><p>Hace años se usaban tablas para colocar cosas en la página (menú a la izquierda, contenido a la derecha…). Hoy eso se hace con CSS. Una tabla de maquetación confunde a los lectores de pantalla, que la leen celda a celda como si fueran datos.</p></aside></section><section class="pc-paso"><h2>Fila a fila</h2><p>Una tabla se escribe <strong>fila a fila</strong>: <code>&lt;table&gt;</code> contiene filas <code>&lt;tr&gt;</code> (*table row*) y cada fila contiene celdas <code>&lt;td&gt;</code> (*table data*). Las celdas de encabezado se escriben con <code>&lt;th&gt;</code> (*table header*) y por defecto salen en negrita y centradas.</p><pre class="pc-codigo"><code class="language-html">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Día&lt;/th&gt;
+    &lt;th&gt;Actividad&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Lunes&lt;/td&gt;
+    &lt;td&gt;Natación&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Martes&lt;/td&gt;
+    &lt;td&gt;Ajedrez&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre><p>Recórrela paso a paso: fíjate en que el navegador añade por su cuenta un <code>&lt;tbody&gt;</code> (lo verás en la lección siguiente).</p><pre class="pc-codigo"><code class="language-html">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Día&lt;/th&gt;
+    &lt;th&gt;Actividad&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Lunes&lt;/td&gt;
+    &lt;td&gt;Natación&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-tip"><strong>Sin bordes</strong><p>Sin CSS, la tabla no tiene líneas: es normal. Los bordes se ponen con CSS.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una tabla de 3 filas y 4 columnas, ¿cuántos <code>&lt;tr&gt;</code> tiene?</p><ul class="pc-opciones"><li>3</li><li>4</li><li>12</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p></details></div></section><section class="pc-paso"><h2>Celdas que ocupan más de una</h2><p><code>colspan=&quot;2&quot;</code> hace que una celda ocupe <strong>dos columnas</strong>; <code>rowspan=&quot;2&quot;</code>, <strong>dos filas</strong>. Las celdas que «tapa» no se escriben.</p><pre class="pc-codigo"><code class="language-html">&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Hora&lt;/th&gt;
+    &lt;th&gt;Lunes&lt;/th&gt;
+    &lt;th&gt;Martes&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;9:00&lt;/td&gt;
+    &lt;td colspan=&quot;2&quot;&gt;Excursión (dos días)&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;10:00&lt;/td&gt;
+    &lt;td&gt;Mates&lt;/td&gt;
+    &lt;td&gt;Lengua&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En una tabla de 3 columnas, una fila tiene una celda con <code>colspan=&quot;2&quot;</code>. ¿Cuántas celdas más escribes en esa fila?</p><ul class="pc-opciones"><li>1</li><li>2</li><li>0</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 1</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-tablas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-interactivos/"><small>Lección anterior</small>Elementos que hacen cosas (sin JavaScript)</a><a class="pc-sig" href="../html-tablas-a11y/"><small>Lección siguiente</small>Tablas accesibles</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

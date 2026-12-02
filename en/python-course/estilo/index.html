@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Style and good practice in Python · Python course · Moonix</title>
+  <meta name="description" content="Code is read many more times than it&#x27;s written. Today you learn the habits that make your code understandable, even a year from now. Follow the PEP 8 naming conventions · Write readable code: spaces, short lines and useful comments" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/estilo/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/estilo/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/estilo/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/estilo/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/estilo/" />
+  <meta property="og:title" content="Style and good practice in Python · Python course · Moonix" />
+  <meta property="og:description" content="Code is read many more times than it&#x27;s written. Today you learn the habits that make your code understandable, even a year from now. Follow the PEP 8 naming conventions · Write readable code: spaces, short lines and useful comments" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Style and good practice"}]},{"@type":"LearningResource","name":"Style and good practice in Python","description":"Code is read many more times than it's written. Today you learn the habits that make your code understandable, even a year from now. Follow the PEP 8 naming conventions · Write readable code: spaces, short lines and useful comments","url":"https://moonix.lunadev.es/en/python-course/estilo/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Follow the PEP 8 naming conventions","Write readable code: spaces, short lines and useful comments","Avoid changing global variables from functions","Organise a program with a main() function","Refactor a messy script into clear functions"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/estilo/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/estilo">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Style and good practice</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 13 · Debugging, good practices and projects</p>
+        <h1>Style and good practice in Python</h1>
+        <p class="pc-entradilla">Code is read many more times than it&#x27;s written. Today you learn the habits that make your code understandable, even a year from now.</p>
+        <p class="pc-meta">13.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Follow the PEP 8 naming conventions</li><li>Write readable code: spaces, short lines and useful comments</li><li>Avoid changing global variables from functions</li><li>Organise a program with a main() function</li><li>Refactor a messy script into clear functions</li></ul></section>
+      <section class="pc-paso"><h2>Python-style names</h2><p><strong>PEP 8</strong> is Python&#x27;s official style guide. Its naming conventions are the ones you&#x27;ve seen throughout the course:</p><dl class="pc-cinco"><div><dt>variables and functions</dt><dd>lower_case_with_underscores: <code>final_price</code>, <code>work_out_average</code>.</dd></div><div><dt>Classes</dt><dd>CapitalisedWords: <code>SavingsAccount</code>, <code>Rectangle</code>.</dd></div><div><dt>CONSTANTS</dt><dd>CAPITALS_WITH_UNDERSCORES: <code>VAT</code>, <code>MAX_ATTEMPTS</code>.</dd></div><div><dt>Names that explain</dt><dd><code>passed_marks</code> is better than <code>l2</code>. Functions, with verbs: <code>save</code>, <code>is_valid</code>.</dd></div></dl></section><section class="pc-paso"><h2>Code that reads well</h2><p>Python does the same with both versions, but a person doesn&#x27;t read them the same way:</p><p class="pc-titulo-codigo">Cramped</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> f(a,b):
+    x=a*b/<span class="nm">100</span>
+    <span class="kw">return</span> a-x</code></pre><p class="pc-titulo-codigo">Readable</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> discounted_price(price, percentage):
+    <span class="st">&quot;&quot;</span><span class="st">&quot;Return the price after applying the given discount.&quot;</span><span class="st">&quot;&quot;</span>
+    discount = price * percentage / <span class="nm">100</span>
+    <span class="kw">return</span> price - discount
+
+print(discounted_price(<span class="nm">80</span>, <span class="nm">25</span>))</code></pre><dl class="pc-cinco"><div><dt>Spaces</dt><dd>Around <code>=</code> and the operators, and after commas.</dd></div><div><dt>Short lines</dt><dd>Under about 80 characters; if a line is long, split it into named steps.</dd></div><div><dt>Comments</dt><dd>They explain the <strong>why</strong>, they don&#x27;t repeat the code.</dd></div><div><dt>Short functions</dt><dd>One task each, with a name that describes it.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Which comment adds most to <code>price = price * 1.21</code>?</p><ul class="pc-opciones"><li># Add 21 % VAT because the price in the database is before tax</li><li># Multiply price by 1.21</li><li># Price</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> # Add 21 % VAT because the price in the database is before tax</p></details></div></section><section class="pc-paso"><h2>Don&#x27;t change global variables</h2><p>A function that changes variables outside it is hard to understand and to test: its result depends on something you can&#x27;t see in its header. What&#x27;s more, Python doesn&#x27;t let you do it directly:</p><pre class="pc-codigo"><code class="language-python">total = <span class="nm">0</span>
+
+<span class="kw">def</span> add(amount):
+    total += amount     <span class="cm"># UnboundLocalError</span>
+
+add(<span class="nm">10</span>)</code></pre><p>The clean solution is the usual rule: <strong>data comes in through parameters and goes out with return</strong>.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> add(total, amount):
+    <span class="kw">return</span> total + amount
+
+total = <span class="nm">0</span>
+total = add(total, <span class="nm">10</span>)
+total = add(total, <span class="nm">5</span>)
+print(total)</code></pre><details class="pc-mas"><summary>What about the word global?</summary><ul><li>There&#x27;s <code>global total</code>, which lets you change the outside variable. It works, but it makes functions depend on each other in invisible ways. In real programs it&#x27;s almost always avoided.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python">counter = <span class="nm">0</span>
+
+<span class="kw">def</span> add_one():
+    counter += <span class="nm">1</span>
+
+add_one()</code></pre><ul class="pc-opciones"><li>UnboundLocalError: counter is used before it&#x27;s given a value inside the function</li><li>counter becomes 1</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> UnboundLocalError: counter is used before it&#x27;s given a value inside the function</p></details></div></section><section class="pc-paso"><h2>Organising the program with main()</h2><p>A clear structure for any program: imports and constants at the top, then the functions, and the main program inside a <code>main()</code> function that&#x27;s called at the end:</p><pre class="pc-codigo"><code class="language-python">VAT = <span class="nm">0.21</span>
+
+<span class="kw">def</span> with_vat(price):
+    <span class="kw">return</span> round(price * (<span class="nm">1</span> + VAT), <span class="nm">2</span>)
+
+<span class="kw">def</span> main():
+    <span class="kw">for</span> price <span class="kw">in</span> [<span class="nm">10</span>, <span class="nm">25.5</span>]:
+        print(price, <span class="st">&quot;→&quot;</span>, with_vat(price))
+
+<span class="kw">if</span> __name__ == <span class="st">&quot;__main__&quot;</span>:
+    main()</code></pre><aside class="pc-aviso pc-info"><strong>if __name__ == &quot;__main__&quot;</strong><p>This line makes main() run when you launch the file, but not if another program <strong>imports</strong> it to reuse its functions. It&#x27;s a very widespread habit in Python.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What&#x27;s the advantage of putting the main program in main()?</p><ul class="pc-opciones"><li>It&#x27;s clear where the program starts and its variables aren&#x27;t global</li><li>The program runs faster</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> It&#x27;s clear where the program starts and its variables aren&#x27;t global</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/estilo">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../depuracion/"><small>Previous lesson</small>Debugging strategies</a><a class="pc-sig" href="../proyecto-final/"><small>Next lesson</small>Final project: expense manager</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

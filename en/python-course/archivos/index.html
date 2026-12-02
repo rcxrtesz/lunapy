@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Reading and writing files in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 11: until now, when the program ended, everything was forgotten. With files, your data survives. Explain why programs store data in files · Write text to a file with open, write and with" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/archivos/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/archivos/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/archivos/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/archivos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/archivos/" />
+  <meta property="og:title" content="Reading and writing files in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 11: until now, when the program ended, everything was forgotten. With files, your data survives. Explain why programs store data in files · Write text to a file with open, write and with" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Reading and writing files"}]},{"@type":"LearningResource","name":"Reading and writing files in Python","description":"You're starting Module 11: until now, when the program ended, everything was forgotten. With files, your data survives. Explain why programs store data in files · Write text to a file with open, write and with","url":"https://moonix.lunadev.es/en/python-course/archivos/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Explain why programs store data in files","Write text to a file with open, write and with","Read a whole file or line by line","Remove the trailing newline with strip","Choose the right mode: \"r\", \"w\" or \"a\""],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/archivos/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/archivos">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Reading and writing files</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 11 · Files and data processing</p>
+        <h1>Reading and writing files in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 11: until now, when the program ended, everything was forgotten. With files, your data survives.</p>
+        <p class="pc-meta">11.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Explain why programs store data in files</li><li>Write text to a file with open, write and with</li><li>Read a whole file or line by line</li><li>Remove the trailing newline with strip</li><li>Choose the right mode: &quot;r&quot;, &quot;w&quot; or &quot;a&quot;</li></ul></section>
+      <section class="pc-paso"><h2>Data that survives</h2><p>Variables live in memory and disappear when the program ends. A <strong>file</strong> stores data on the disk: another program (or the same one, tomorrow) can read it. This is called <strong>persistence</strong>.</p><aside class="pc-aviso pc-info"><strong>Files in Moonix</strong><p>Moonix runs Python inside the browser, with its own virtual disk. The files you create last while the page is open; when you reload it, they disappear. That&#x27;s why each example first creates the files it&#x27;s going to read.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens to the value of a variable when the program ends?</p><ul class="pc-opciones"><li>It&#x27;s lost: to keep it you have to save it, for example in a file</li><li>It stays saved for next time</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> It&#x27;s lost: to keep it you have to save it, for example in a file</p></details></div></section><section class="pc-paso"><h2>Writing to a file</h2><p><code>open(name, &quot;w&quot;)</code> opens a file for <strong>writing</strong> (if it exists, it empties it). With <code>with</code>, the file <strong>closes by itself</strong> at the end of the block, even if there&#x27;s an error.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;greeting.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;Hello\n&quot;</span>)
+    f.write(<span class="st">&quot;from Moonix\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;greeting.txt&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><aside class="pc-aviso pc-warn"><strong>write doesn&#x27;t add newlines</strong><p>Unlike print, <code>write</code> writes exactly what you give it. If you want one line per piece of data, add <code>&quot;\n&quot;</code> at the end of each one.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What does the file contain?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;a.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;one&quot;</span>)
+    f.write(<span class="st">&quot;two&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;a.txt&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><ul class="pc-opciones"><li>onetwo, on a single line</li><li>one and two on two lines</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> onetwo, on a single line</p></details></div></section><section class="pc-paso"><h2>Reading a file</h2><p>Without a second argument, <code>open</code> opens for <strong>reading</strong>. You can read it whole with <code>read()</code> or, more usually, go through it <strong>line by line</strong> with for:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;shopping.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;bread\nmilk\neggs\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;shopping.txt&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        print(repr(line))      <span class="cm"># repr shows the \n</span>
+
+<span class="kw">with</span> open(<span class="st">&quot;shopping.txt&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        print(<span class="st">&quot;-&quot;</span>, line.strip())</code></pre><aside class="pc-aviso pc-tip"><strong>strip() when reading</strong><p>Each line read ends in <code>&quot;\n&quot;</code>. It&#x27;s almost always a good idea to remove it with <code>strip()</code> before comparing or converting it.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;n.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;Ana\nLuis\n&quot;</span>)
+
+count = <span class="nm">0</span>
+<span class="kw">with</span> open(<span class="st">&quot;n.txt&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> line <span class="kw">in</span> f:
+        <span class="kw">if</span> line == <span class="st">&quot;Ana&quot;</span>:
+            count += <span class="nm">1</span>
+print(count)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 0</p><p>The line read is &quot;Ana\n&quot;, not &quot;Ana&quot;: the comparison fails. With <code>line.strip() == &quot;Ana&quot;</code> it would give 1.</p></details></div></section><section class="pc-paso"><h2>Modes and errors</h2><dl class="pc-cinco"><div><dt>&quot;r&quot; (default)</dt><dd>Read. Error if the file doesn&#x27;t exist.</dd></div><div><dt>&quot;w&quot;</dt><dd>Write from scratch. <strong>Deletes</strong> the previous content.</dd></div><div><dt>&quot;a&quot;</dt><dd>Append at the end, keeping what was there.</dd></div></dl><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;diary.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;Monday\n&quot;</span>)
+<span class="kw">with</span> open(<span class="st">&quot;diary.txt&quot;</span>, <span class="st">&quot;a&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;Tuesday\n&quot;</span>)
+<span class="kw">with</span> open(<span class="st">&quot;diary.txt&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())
+
+open(<span class="st">&quot;does_not_exist.txt&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">You want to write a new line in a diary every day without losing the earlier ones. Which mode do you use?</p><ul class="pc-opciones"><li>&quot;a&quot;</li><li>&quot;w&quot;</li><li>&quot;r&quot;</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> &quot;a&quot;</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/archivos">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../proyecto-texto/"><small>Previous lesson</small>Project: text analysis</a><a class="pc-sig" href="../procesar/"><small>Next lesson</small>Processing data</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

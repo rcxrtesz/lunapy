@@ -122,19 +122,45 @@ export function useRunner({ onRun, pagina } = {}) {
   return { ...st, run, submit, clear };
 }
 
-/** HTML y CSS: la «salida» es la página renderizada, en un iframe sin scripts. */
+/** HTML y CSS: la «salida» es la página renderizada, en un iframe sin scripts.
+ *  JavaScript con página: el iframe ejecuta el programa (aislado, sin acceso a la app) y su
+ *  consola llega en vivo por postMessage, también la de los clics que hagas en la página. */
+const JS_PAGINA = CURSO.motor === 'js';
 function VistaPrevia({ runner }) {
   const avisos = runner.segs.filter(([k]) => k === 'err').map(([, s]) => s).join('');
   const [movil, setMovil] = useState(false); // ver la página con el ancho de un móvil (375px)
+  const marco = useRef(null);
+  const [consola, setConsola] = useState([]);
+  useEffect(() => {
+    if (!JS_PAGINA) return undefined;
+    setConsola([]);
+    const oir = (e) => {
+      if (!marco.current || e.source !== marco.current.contentWindow || !e.data || !e.data.__moonix) return;
+      if (e.data.tipo === 'log') setConsola((c) => [...c, [e.data.clase, e.data.texto]].slice(-200));
+      if (e.data.tipo === 'error') setConsola((c) => [...c, ['error', e.data.error]]);
+    };
+    window.addEventListener('message', oir);
+    return () => window.removeEventListener('message', oir);
+  }, [runner.preview]);
   return html`<div class="vista-previa">
     <div class="vista-previa-head"><${Icon} name="eye" size=${14} /> ${t('Vista previa', 'Preview')}
       <button class=${`vista-previa-modo ${movil ? 'on' : ''}`} onClick=${() => setMovil(!movil)} aria-pressed=${movil} title=${t('Ver con el ancho de un móvil', 'View at phone width')}>📱 ${t('Móvil', 'Phone')}</button>
       <span class="spacer" />
       ${avisos ? html`<span style="color:#ffcf5c">⚠ ${t('Revisa los avisos', 'Check the warnings')}</span>` : html`<span style="color:#3ccf8e">✓ ${t('Página mostrada', 'Page shown')}</span>`}</div>
-    <iframe class=${`vista-previa-marco ${movil ? 'movil' : ''}`} sandbox="" title=${t('Vista previa de tu página', 'Preview of your page')} srcdoc=${runner.preview} />
+    <iframe ref=${marco} class=${`vista-previa-marco ${movil ? 'movil' : ''}`} sandbox=${JS_PAGINA ? 'allow-scripts allow-forms' : ''} title=${t('Vista previa de tu página', 'Preview of your page')} srcdoc=${runner.preview} />
     ${avisos && html`<pre class="vista-previa-avisos">${avisos}</pre>`}
+    ${JS_PAGINA && html`<div class="vista-previa-consola" aria-live="polite">
+      <div class="tiny muted"><${Icon} name="terminal" size=${12} /> ${t('Consola (también lo que pase al usar la página)', 'Console (including what happens as you use the page)')}</div>
+      ${consola.length ? consola.map(([k, x]) => (k === 'error' ? html`<${ErrorCard} error=${explicar(x)} compact=${true} />` : html`<span class=${`seg-${k}`}>${x}</span>`))
+        : html`<span class="placeholder">${t('(Sin mensajes todavía.)', '(No messages yet.)')}</span>`}
+    </div>`}
   </div>`;
 }
+
+// Explica un error de la página con las mismas reglas que el motor de JavaScript (carga perezosa).
+let explicarErrorJS = null;
+if (JS_PAGINA) import('../engine/js.js').then((m) => { explicarErrorJS = m.explicarErrorJS; });
+const explicar = (e) => (explicarErrorJS ? explicarErrorJS(e, '') : { title: e.name, explanation: e.message, kind: 'ejecucion', line: e.line });
 
 export function Console(props) {
   return props.runner.preview != null ? html`<${VistaPrevia} runner=${props.runner} />` : html`<${ConsolaTexto} ...${props} />`;
@@ -196,7 +222,7 @@ export function ErrorCard({ error, compact = false }) {
 export function PaginaFija({ pagina, abierta = false }) {
   if (!pagina) return null;
   return html`<details class="more pagina-fija" open=${abierta}>
-    <summary><span class="chev"><${Icon} name="chevRight" size=${14} /></span> ${t('La página HTML a la que se aplica tu CSS', 'The HTML page your CSS applies to')} <span class="tiny muted">· index.html · ${t('solo lectura', 'read-only')}</span></summary>
+    <summary><span class="chev"><${Icon} name="chevRight" size=${14} /></span> ${JS_PAGINA ? t('La página HTML que maneja tu programa', 'The HTML page your program works with') : t('La página HTML a la que se aplica tu CSS', 'The HTML page your CSS applies to')} <span class="tiny muted">· index.html · ${t('solo lectura', 'read-only')}</span></summary>
     <div class="code-block" style="margin-top:8px"><${CodeView} code=${pagina} lang="html" /></div>
   </details>`;
 }

@@ -1,0 +1,6 @@
+# Moonix: se indexa la landing (/ y /en/). La app (/app/) lleva noindex y la API no es contenido.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://moonix.lunadev.es/sitemap.xml

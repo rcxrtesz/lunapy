@@ -25,7 +25,7 @@ return [
     // 'dominios_fiables' => ['gmail.com', 'outlook.com', 'hotmail.com', 'tu-universidad.es'],
 
     // Dirección pública de la app, para los enlaces de los correos.
-    'url_app' => 'https://moonix.lunadev.es/',
+    'url_app' => 'https://moonix.lunadev.es/app/',
 
     // Correos (verificación, bienvenida y recuperación de contraseña).
     // Crea el buzón en el panel de Dinahosting (Correo → Buzones) y pon aquí sus datos.

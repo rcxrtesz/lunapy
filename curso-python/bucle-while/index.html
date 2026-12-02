@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bucles while en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="A veces no sabes cuántas vueltas hacen falta: «sigue pidiendo hasta que la respuesta sea válida». Para eso está while. Repetir mientras se cumpla una condición con while · Asegurarte de que el bucle termina y reconocer un bucle infinito" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/bucle-while/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-while/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-while/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-while/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/bucle-while/" />
+  <meta property="og:title" content="Bucles while en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="A veces no sabes cuántas vueltas hacen falta: «sigue pidiendo hasta que la respuesta sea válida». Para eso está while. Repetir mientras se cumpla una condición con while · Asegurarte de que el bucle termina y reconocer un bucle infinito" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Bucles while"}]},{"@type":"LearningResource","name":"Bucles while en Python","description":"A veces no sabes cuántas vueltas hacen falta: «sigue pidiendo hasta que la respuesta sea válida». Para eso está while. Repetir mientras se cumpla una condición con while · Asegurarte de que el bucle termina y reconocer un bucle infinito","url":"https://moonix.lunadev.es/curso-python/bucle-while/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Repetir mientras se cumpla una condición con while","Asegurarte de que el bucle termina y reconocer un bucle infinito","Elegir entre for (número de vueltas conocido) y while (desconocido)","Validar la entrada del usuario repitiendo la pregunta","Salir de un bucle con break"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/bucle-while/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/bucle-while">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Bucles while</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Bucles, iteración y búsqueda</p>
+        <h1>Bucles while en Python</h1>
+        <p class="pc-entradilla">A veces no sabes cuántas vueltas hacen falta: «sigue pidiendo hasta que la respuesta sea válida». Para eso está while.</p>
+        <p class="pc-meta">7.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Repetir mientras se cumpla una condición con while</li><li>Asegurarte de que el bucle termina y reconocer un bucle infinito</li><li>Elegir entre for (número de vueltas conocido) y while (desconocido)</li><li>Validar la entrada del usuario repitiendo la pregunta</li><li>Salir de un bucle con break</li></ul></section>
+      <section class="pc-paso"><h2>Repetir mientras…</h2><p><code>while condicion:</code> repite su bloque <strong>mientras</strong> la condición sea verdadera. Antes de cada vuelta, Python vuelve a comprobarla.</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">3</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    print(n)
+    n -= <span class="nm">1</span>
+print(<span class="st">&quot;¡Despegue!&quot;</span>)</code></pre><pre class="pc-codigo"><code class="language-python">n = <span class="nm">3</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    print(n)
+    n -= <span class="nm">1</span>
+print(<span class="st">&quot;¡Despegue!&quot;</span>)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">1</span>
+<span class="kw">while</span> x &lt; <span class="nm">50</span>:
+    x *= <span class="nm">3</span>
+print(x)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 81</p><p>1 → 3 → 9 → 27 → 81. Con 81 la condición x &lt; 50 ya es falsa y el bucle termina.</p></details></div></section><section class="pc-paso"><h2>Que el bucle termine</h2><p>Algo dentro del bloque tiene que acercar la condición a ser <strong>falsa</strong>. Si no, el bucle no termina nunca: un <strong>bucle infinito</strong>.</p><p class="pc-titulo-codigo">Bucle infinito (no lo ejecutes)</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">3</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    print(n)
+<span class="cm"># falta n -= 1: n siempre vale 3</span></code></pre><aside class="pc-aviso pc-info"><strong>Si te pasa en Moonix</strong><p>Moonix detiene el programa tras unos segundos y te avisa. Revisa qué variable debería cambiar en cada vuelta y si de verdad se acerca a hacer falsa la condición.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál de estos bucles termina?</p><ul class="pc-opciones"><li>i = 0 / while i &lt; 5: / i += 1</li><li>i = 0 / while i &lt; 5: / i -= 1</li><li>i = 0 / while i != 5: / i += 2</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> i = 0 / while i &lt; 5: / i += 1</p></details></div></section><section class="pc-paso"><h2>¿for o while?</h2><dl class="pc-cinco"><div><dt>for</dt><dd>Cuando sabes <strong>cuántas</strong> vueltas o qué recorrer: del 1 al 10, cada letra de un texto.</dd></div><div><dt>while</dt><dd>Cuando depende de una <strong>condición</strong> que no sabes cuándo se cumplirá: hasta que el ahorro llegue a 1000 €, hasta que el dato sea válido.</dd></div></dl><pre class="pc-codigo"><code class="language-python"><span class="cm"># ¿Cuántos años tarda en duplicarse un ahorro al 5 % anual?</span>
+ahorro = <span class="nm">1000</span>
+anios = <span class="nm">0</span>
+<span class="kw">while</span> ahorro &lt; <span class="nm">2000</span>:
+    ahorro *= <span class="nm">1.05</span>
+    anios += <span class="nm">1</span>
+print(anios, <span class="st">&quot;años:&quot;</span>, round(ahorro, <span class="nm">2</span>), <span class="st">&quot;€&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿cuántas cifras tiene 2026?</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">2026</span>
+cifras = <span class="nm">0</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    n //= <span class="nm">10</span>
+    cifras += <span class="nm">1</span>
+print(cifras)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p>Cada vuelta quita la última cifra: 2026 → 202 → 20 → 2 → 0. Cuatro vueltas.</p></details></div></section><section class="pc-paso"><h2>Validar la entrada</h2><p>Un uso clásico de while: <strong>volver a preguntar</strong> mientras el dato no sea válido.</p><pre class="pc-codigo"><code class="language-python">edad = int(input(<span class="st">&quot;Edad: &quot;</span>))
+<span class="kw">while</span> edad &lt; <span class="nm">0</span> <span class="kw">or</span> edad &gt; <span class="nm">120</span>:
+    print(<span class="st">&quot;Esa edad no es válida.&quot;</span>)
+    edad = int(input(<span class="st">&quot;Edad: &quot;</span>))
+print(<span class="st">&quot;Edad guardada:&quot;</span>, edad)</code></pre><p class="pc-pie">Prueba a escribir -5 o 200 antes de una edad correcta.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Si el usuario escribe 150 y después 30, ¿cuántas veces se muestra «Esa edad no es válida.»?</p><ul class="pc-opciones"><li>Una vez</li><li>Ninguna</li><li>Dos veces</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Una vez</p></details></div></section><section class="pc-paso"><h2>Salir con break</h2><p><code>break</code> sale del bucle <strong>inmediatamente</strong>, aunque la condición siga siendo verdadera. Se usa a menudo con <code>while True:</code> cuando la condición de salida se conoce dentro del bucle:</p><pre class="pc-codigo"><code class="language-python">total = <span class="nm">0</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    dato = input(<span class="st">&quot;Número (o «fin»): &quot;</span>)
+    <span class="kw">if</span> dato == <span class="st">&quot;fin&quot;</span>:
+        <span class="kw">break</span>
+    total += float(dato)
+print(<span class="st">&quot;Total:&quot;</span>, total)</code></pre><p class="pc-pie">Escribe algunos números y después «fin».</p><aside class="pc-aviso pc-tip"><strong>Con moderación</strong><p><code>while True</code> con <code>break</code> es útil cuando hay que leer antes de decidir. Si la condición se puede escribir arriba, el while normal se lee mejor.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">0</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    n += <span class="nm">7</span>
+    <span class="kw">if</span> n &gt; <span class="nm">30</span>:
+        <span class="kw">break</span>
+print(n)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 35</p><p>7, 14, 21, 28, 35: con 35 se cumple n &gt; 30 y break sale del bucle.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/bucle-while">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../bucle-for/"><small>Lección anterior</small>Bucles for</a><a class="pc-sig" href="../busqueda/"><small>Lección siguiente</small>Patrones de búsqueda</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

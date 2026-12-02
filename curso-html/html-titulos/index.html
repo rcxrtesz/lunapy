@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Títulos y párrafos: la jerarquía en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Un buen texto se puede «escanear»: con mirar los títulos sabes de qué va. En HTML esa estructura no es decoración: es información. Usar &lt;h1&gt;…&lt;h6&gt; según su nivel, no según su tamaño · Construir una jerarquía sin saltarse niveles" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-titulos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-titulos/" />
+  <meta property="og:title" content="Títulos y párrafos: la jerarquía en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Un buen texto se puede «escanear»: con mirar los títulos sabes de qué va. En HTML esa estructura no es decoración: es información. Usar &lt;h1&gt;…&lt;h6&gt; según su nivel, no según su tamaño · Construir una jerarquía sin saltarse niveles" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Títulos y párrafos: la jerarquía"}]},{"@type":"LearningResource","name":"Títulos y párrafos: la jerarquía en HTML","description":"Un buen texto se puede «escanear»: con mirar los títulos sabes de qué va. En HTML esa estructura no es decoración: es información. Usar <h1>…<h6> según su nivel, no según su tamaño · Construir una jerarquía sin saltarse niveles","url":"https://moonix.lunadev.es/curso-html/html-titulos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT20M","teaches":["Usar <h1>…<h6> según su nivel, no según su tamaño","Construir una jerarquía sin saltarse niveles","Elegir entre título y párrafo"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-titulos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Títulos y párrafos: la jerarquía</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Texto con significado</p>
+        <h1>Títulos y párrafos: la jerarquía en HTML</h1>
+        <p class="pc-entradilla">Un buen texto se puede «escanear»: con mirar los títulos sabes de qué va. En HTML esa estructura no es decoración: es información.</p>
+        <p class="pc-meta">2.1 · 20 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar <code>&lt;h1&gt;</code>…<code>&lt;h6&gt;</code> según su nivel, no según su tamaño</li><li>Construir una jerarquía sin saltarse niveles</li><li>Elegir entre título y párrafo</li></ul></section>
+      <section class="pc-paso"><h2>Seis niveles de título</h2><p>HTML tiene seis niveles de título: <code>&lt;h1&gt;</code> es el más importante y <code>&lt;h6&gt;</code>, el menos. Funcionan como el índice de un libro: capítulo, apartado, subapartado…</p><pre class="pc-codigo"><code class="language-html">&lt;h1&gt;Guía de motos&lt;/h1&gt;
+&lt;h2&gt;Scooters&lt;/h2&gt;
+&lt;p&gt;Ligeras y fáciles de llevar.&lt;/p&gt;
+&lt;h3&gt;Vespa&lt;/h3&gt;
+&lt;p&gt;El clásico italiano.&lt;/p&gt;
+&lt;h2&gt;Deportivas&lt;/h2&gt;
+&lt;p&gt;Más potencia y más peso.&lt;/p&gt;</code></pre><p>Recórrelo paso a paso y fíjate en el árbol: todos los títulos son hermanos dentro de <code>&lt;body&gt;</code>. La jerarquía la marca el <strong>número</strong>, no el anidamiento.</p><pre class="pc-codigo"><code class="language-html">&lt;h1&gt;Guía de motos&lt;/h1&gt;
+&lt;h2&gt;Scooters&lt;/h2&gt;
+&lt;p&gt;Ligeras.&lt;/p&gt;
+&lt;h3&gt;Vespa&lt;/h3&gt;</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuántos <code>&lt;h1&gt;</code> conviene que tenga una página?</p><ul class="pc-opciones"><li>Uno: el título principal de la página</li><li>Uno por cada apartado</li><li>Los que quieras: solo cambia el tamaño</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Uno: el título principal de la página</p></details></div></section><section class="pc-paso"><h2>Nivel, no tamaño</h2><p>Error clásico: usar <code>&lt;h3&gt;</code> porque «se ve más pequeño». El tamaño se cambia con CSS. El nivel dice <strong>qué es</strong> ese texto.</p><aside class="pc-aviso pc-info"><strong>¿A quién le importa?</strong><p>Las personas que usan <strong>lector de pantalla</strong> saltan de título en título para orientarse, igual que tú echas un vistazo. Los <strong>buscadores</strong> también usan los títulos para entender de qué trata la página.</p></aside><p>Otra regla: <strong>no te saltes niveles</strong>. Después de un <code>&lt;h2&gt;</code> puede venir otro <code>&lt;h2&gt;</code> o un <code>&lt;h3&gt;</code>, pero no un <code>&lt;h4&gt;</code>: sería como tener el apartado 2.1.1.1 sin un 2.1.1.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-titulos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-documento/"><small>Lección anterior</small>La estructura de un documento</a><a class="pc-sig" href="../html-enfasis/"><small>Lección siguiente</small>Énfasis e importancia</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

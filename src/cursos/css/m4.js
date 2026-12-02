@@ -91,6 +91,7 @@ const L_TAMANOS = {
       ],
     },
     { id: 'a1', activity: 'css-tam-build' },
+    { id: 'a2', activity: 'css-tam-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -133,6 +134,7 @@ const L_DECORACION = {
       ],
     },
     { id: 'a1', activity: 'css-deco-build' },
+    { id: 'a2', activity: 'css-deco-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -160,6 +162,7 @@ const L_OVERFLOW = {
       ],
     },
     { id: 'a1', activity: 'css-over-fix' },
+    { id: 'a2', activity: 'css-over-build' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -306,6 +309,56 @@ export const ACTIVITIES_M4 = conPaginas({
       { level: 'Ayuda técnica', text: '`background: linear-gradient(135deg, #7c3aed, #db2777);`' },
     ],
     solution: { code: '.panel {\n  max-width: 360px;\n  box-sizing: border-box;\n  margin: 0 auto;\n  padding: 1.5rem;\n  background: linear-gradient(135deg, #7c3aed, #db2777);\n  color: white;\n  border-radius: 16px;\n  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);\n}\n\n.panel h2 {\n  font-size: 1.5rem;\n  margin-top: 0;\n}\n\n.panel p {\n  font-size: 1rem;\n  line-height: 1.5;\n}', explanation: 'Todo el módulo junto: unidades relativas, límite de ancho centrado y decoración.' },
+  },
+  'css-tam-predict': {
+    id: 'css-tam-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: '¿Cuánto mide de verdad?', difficulty: 2, xp: 10, concepts: ['css-tamanos', 'css-caja'],
+    prompt: 'Sin `box-sizing`, ¿cuántos píxeles de ancho ocupa la caja en la página?',
+    pagina: P_PANEL,
+    code: '.panel {\n  width: 300px;\n  padding: 20px;\n  border: 5px solid #7c3aed;\n  margin: 10px;\n}',
+    options: [
+      { text: '350px', correct: true },
+      { text: '300px', concept: 'css-tamanos', why: 'Sin `box-sizing: border-box`, `width` es solo el contenido: se suman relleno y borde.' },
+      { text: '370px', concept: 'css-tamanos', why: 'El margen es espacio **fuera** de la caja: no forma parte de su ancho.' },
+    ],
+    explain: ['Contenido: 300px.', 'Relleno: 20 + 20 = 40px. Borde: 5 + 5 = 10px.', 'Total: 350px (el margen queda fuera).'],
+  },
+
+  'css-deco-predict': {
+    id: 'css-deco-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: 'La sombra', difficulty: 2, xp: 10, concepts: ['css-decoracion'],
+    prompt: '¿Hacia dónde cae la sombra del panel?',
+    pagina: P_PANEL,
+    code: '.panel {\n  padding: 1rem;\n  background-color: white;\n  box-shadow: -6px 10px 12px rgb(0 0 0 / 0.3);\n}',
+    options: [
+      { text: 'Hacia la izquierda y hacia abajo, difuminada', correct: true },
+      { text: 'Hacia la derecha y hacia arriba', concept: 'css-decoracion', why: 'El primer valor negativo la lleva a la **izquierda**; el segundo, positivo, **abajo**.' },
+      { text: 'Alrededor, igual por todos los lados', concept: 'css-decoracion', why: 'Eso sería con los dos desplazamientos a 0.' },
+    ],
+    explain: ['`box-shadow: x y desenfoque color`.', 'x = -6px → izquierda; y = 10px → abajo; 12px de desenfoque.'],
+  },
+
+  'css-over-build': {
+    id: 'css-over-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: T,
+    title: 'La ventana del chat', difficulty: 2, xp: 25, concepts: ['css-overflow', 'css-tamanos'],
+    statement: 'El chat crece sin parar. Haz que mida **150px de alto** (con `box-sizing: border-box`), con borde `1px solid #c4b5fd`, relleno `0.5rem` y una barra de desplazamiento **vertical solo si hace falta**.',
+    pagina: P_SCROLL,
+    starter: '',
+    spec: {
+      dom: [
+        { label: '150px de alto', selector: '.chat', alto: 150, msg: 'El chat debe medir 150px de alto (borde incluido): `height: 150px` y `box-sizing: border-box`.' },
+        { label: 'Desplazamiento vertical', selector: '.chat', style: { 'overflow-y': 'auto' }, msg: '`overflow-y: auto`: barra solo si hace falta.' },
+        { label: 'Borde y relleno', selector: '.chat', style: { 'border-top-color': '#c4b5fd', 'padding-top': '8px' }, msg: 'Borde `1px solid #c4b5fd` y `padding: 0.5rem`.' },
+      ],
+    },
+    hints: [
+      { level: 'Orientación', text: 'Todo es una regla: `.chat`.' },
+      { level: 'Razonamiento', text: 'Si fijas la altura, lo que no cabe se sale: `overflow` decide qué hacer con ello.' },
+      { level: 'Pseudocódigo', text: '.chat { border-box; height 150px; borde; relleno; overflow-y auto }', pre: true },
+      { level: 'Ayuda técnica', text: '`auto` muestra la barra solo cuando hace falta; `scroll`, siempre.' },
+    ],
+    solution: { code: '.chat {\n  box-sizing: border-box;\n  height: 150px;\n  padding: 0.5rem;\n  border: 1px solid #c4b5fd;\n  overflow-y: auto;\n}', explanation: 'Altura fija y desplazamiento vertical: el contenido que no cabe se lee desplazándose.' },
+    wrongs: [{ code: '.chat {\n  box-sizing: border-box;\n  height: 150px;\n  padding: 0.5rem;\n  border: 1px solid #c4b5fd;\n}', category: 'logica' }],
   },
 });
 

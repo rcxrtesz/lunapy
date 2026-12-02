@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Project: text analysis in Python · Python course · Moonix</title>
+  <meta name="description" content="Module project: you&#x27;re going to build a text analyser that counts words, finds the most used ones and produces a report. All with what you already know. Break a medium-sized problem down into small functions · Clean a text: lower case and no punctuation marks" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/proyecto-texto/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-texto/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-texto/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-texto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/proyecto-texto/" />
+  <meta property="og:title" content="Project: text analysis in Python · Python course · Moonix" />
+  <meta property="og:description" content="Module project: you&#x27;re going to build a text analyser that counts words, finds the most used ones and produces a report. All with what you already know. Break a medium-sized problem down into small functions · Clean a text: lower case and no punctuation marks" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Project: text analysis"}]},{"@type":"LearningResource","name":"Project: text analysis in Python","description":"Module project: you're going to build a text analyser that counts words, finds the most used ones and produces a report. All with what you already know. Break a medium-sized problem down into small functions · Clean a text: lower case and no punctuation marks","url":"https://moonix.lunadev.es/en/python-course/proyecto-texto/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT40M","teaches":["Break a medium-sized problem down into small functions","Clean a text: lower case and no punctuation marks","Count how often each word appears with a dictionary","Get the most common words by sorting by frequency","Put all the pieces together in a report"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/proyecto-texto/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/proyecto-texto">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Project: text analysis</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 10 · Dictionaries and tuples</p>
+        <h1>Project: text analysis in Python</h1>
+        <p class="pc-entradilla">Module project: you&#x27;re going to build a text analyser that counts words, finds the most used ones and produces a report. All with what you already know.</p>
+        <p class="pc-meta">10.3 · 40 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Break a medium-sized problem down into small functions</li><li>Clean a text: lower case and no punctuation marks</li><li>Count how often each word appears with a dictionary</li><li>Get the most common words by sorting by frequency</li><li>Put all the pieces together in a report</li></ul></section>
+      <section class="pc-paso"><h2>The plan</h2><p>We want the program, given a text, to say how many words it has, how many are different and which ones are repeated most. Before programming, we <strong>break it down</strong>:</p><dl class="pc-cinco"><div><dt>1 · clean(text)</dt><dd>Change to lower case and remove the punctuation marks.</dd></div><div><dt>2 · count(words)</dt><dd>Dictionary word → number of times.</dd></div><div><dt>3 · most_common(counts, n)</dt><dd>The n words that appear most.</dd></div><div><dt>4 · report(text)</dt><dd>Use the three previous ones and show the result.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>One piece at a time</strong><p>Write and test each function separately, as in incremental development. When all three work, the report will be almost immediate.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Why do you need to clean the text before counting?</p><ul class="pc-opciones"><li>So that «Sun», «sun» and «sun,» count as the same word</li><li>So that the program runs faster</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> So that «Sun», «sun» and «sun,» count as the same word</p></details></div></section><section class="pc-paso"><h2>Step 1: clean</h2><p>Lower case with <code>lower()</code> and, for each punctuation mark, a <code>replace</code> that removes it:</p><pre class="pc-codigo"><code class="language-python">PUNCTUATION = <span class="st">&quot;.,;:!?\&quot;()&quot;</span>
+
+<span class="kw">def</span> clean(text):
+    text = text.lower()
+    <span class="kw">for</span> mark <span class="kw">in</span> PUNCTUATION:
+        text = text.replace(mark, <span class="st">&quot;&quot;</span>)
+    <span class="kw">return</span> text
+
+print(clean(<span class="st">&quot;Hello, World! How are you?&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">With that function, how many words does clean(&quot;Sun, sun. SUN&quot;).split() give?</p><pre class="pc-codigo"><code class="language-python">PUNCTUATION = <span class="st">&quot;.,;:!?\&quot;()&quot;</span>
+
+<span class="kw">def</span> clean(text):
+    text = text.lower()
+    <span class="kw">for</span> mark <span class="kw">in</span> PUNCTUATION:
+        text = text.replace(mark, <span class="st">&quot;&quot;</span>)
+    <span class="kw">return</span> text
+
+print(len(clean(<span class="st">&quot;Sun, sun. SUN&quot;</span>).split()))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3</p><p>Three words, and after cleaning all three are exactly «sun».</p></details></div></section><section class="pc-paso"><h2>Step 2: count</h2><p>The counter dictionary pattern, applied to words:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> count(words):
+    counts = {}
+    <span class="kw">for</span> w <span class="kw">in</span> words:
+        counts[w] = counts.get(w, <span class="nm">0</span>) + <span class="nm">1</span>
+    <span class="kw">return</span> counts
+
+print(count(<span class="st">&quot;the sun and the sea and the sky&quot;</span>.split()))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict: how many different words are there?</p><pre class="pc-codigo"><code class="language-python">counts = {}
+<span class="kw">for</span> w <span class="kw">in</span> <span class="st">&quot;a b a c b a&quot;</span>.split():
+    counts[w] = counts.get(w, <span class="nm">0</span>) + <span class="nm">1</span>
+print(len(counts))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3</p><p>The dictionary has one key per different word: a, b and c.</p></details></div></section><section class="pc-paso"><h2>Step 3: the most common</h2><p><code>counts.items()</code> gives (word, times) tuples. Sorting them by the second item, from highest to lowest, the first ones are the most common:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> times(pair):
+    <span class="kw">return</span> pair[<span class="nm">1</span>]
+
+<span class="kw">def</span> most_common(counts, n):
+    ordered = sorted(counts.items(), key=times, reverse=<span class="kw">True</span>)
+    <span class="kw">return</span> ordered[:n]
+
+counts = {<span class="st">&quot;the&quot;</span>: <span class="nm">3</span>, <span class="st">&quot;sun&quot;</span>: <span class="nm">1</span>, <span class="st">&quot;and&quot;</span>: <span class="nm">2</span>, <span class="st">&quot;sea&quot;</span>: <span class="nm">1</span>}
+print(most_common(counts, <span class="nm">2</span>))</code></pre><aside class="pc-aviso pc-info"><strong>Ties</strong><p>sorted is <strong>stable</strong>: if two words appear the same number of times, they keep the order they were in (the order of their first appearance in the text).</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> times(pair):
+    <span class="kw">return</span> pair[<span class="nm">1</span>]
+
+r = {<span class="st">&quot;a&quot;</span>: <span class="nm">1</span>, <span class="st">&quot;b&quot;</span>: <span class="nm">4</span>, <span class="st">&quot;c&quot;</span>: <span class="nm">2</span>}
+print(sorted(r.items(), key=times, reverse=<span class="kw">True</span>)[<span class="nm">0</span>])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> (&#x27;b&#x27;, 4)</p><p>The pair that appears most is (&quot;b&quot;, 4).</p></details></div></section><section class="pc-paso"><h2>Step 4: the report</h2><p>With the three pieces tested, the report only has to combine them:</p><pre class="pc-codigo"><code class="language-python">PUNCTUATION = <span class="st">&quot;.,;:!?\&quot;()&quot;</span>
+
+<span class="kw">def</span> clean(text):
+    text = text.lower()
+    <span class="kw">for</span> mark <span class="kw">in</span> PUNCTUATION:
+        text = text.replace(mark, <span class="st">&quot;&quot;</span>)
+    <span class="kw">return</span> text
+
+<span class="kw">def</span> count(words):
+    counts = {}
+    <span class="kw">for</span> w <span class="kw">in</span> words:
+        counts[w] = counts.get(w, <span class="nm">0</span>) + <span class="nm">1</span>
+    <span class="kw">return</span> counts
+
+<span class="kw">def</span> times(pair):
+    <span class="kw">return</span> pair[<span class="nm">1</span>]
+
+<span class="kw">def</span> most_common(counts, n):
+    <span class="kw">return</span> sorted(counts.items(), key=times, reverse=<span class="kw">True</span>)[:n]
+
+<span class="kw">def</span> report(text):
+    words = clean(text).split()
+    counts = count(words)
+    print(<span class="st">&quot;Words:&quot;</span>, len(words))
+    print(<span class="st">&quot;Different:&quot;</span>, len(counts))
+    <span class="kw">for</span> word, n <span class="kw">in</span> most_common(counts, <span class="nm">3</span>):
+        print(f<span class="st">&quot;  {word}: {n}&quot;</span>)
+
+report(<span class="st">&quot;The sea is blue. The sky is blue. And the sun? The sun is yellow.&quot;</span>)</code></pre><p class="pc-pie">Change the text to one of your own and run it again.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What&#x27;s the advantage of having split the program into functions?</p><ul class="pc-opciones"><li>Each piece can be tested, understood and reused separately</li><li>The program has fewer lines</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Each piece can be tested, understood and reused separately</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/proyecto-texto">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../tuplas/"><small>Previous lesson</small>Tuples</a><a class="pc-sig" href="../archivos/"><small>Next lesson</small>Reading and writing files</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

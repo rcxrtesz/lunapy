@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ordenar, buscar y unir en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Ordenar parece fácil… hasta que JavaScript te ordena 10 antes que 9. Hoy aprenderás a ordenar bien, a copiar arrays y a recortarlos. Ordenar con sort y una función de comparación · Copiar y unir arrays con ..." />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-ordenar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-ordenar/" />
+  <meta property="og:title" content="Ordenar, buscar y unir en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Ordenar parece fácil… hasta que JavaScript te ordena 10 antes que 9. Hoy aprenderás a ordenar bien, a copiar arrays y a recortarlos. Ordenar con sort y una función de comparación · Copiar y unir arrays con ..." />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Ordenar, buscar y unir"}]},{"@type":"LearningResource","name":"Ordenar, buscar y unir en JavaScript","description":"Ordenar parece fácil… hasta que JavaScript te ordena 10 antes que 9. Hoy aprenderás a ordenar bien, a copiar arrays y a recortarlos. Ordenar con sort y una función de comparación · Copiar y unir arrays con ...","url":"https://moonix.lunadev.es/curso-javascript/js-ordenar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Ordenar con sort y una función de comparación","Copiar y unir arrays con ...","Recortar con slice y modificar con splice","Usar Math.max y Math.min con arrays"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-ordenar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Ordenar, buscar y unir</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Arrays</p>
+        <h1>Ordenar, buscar y unir en JavaScript</h1>
+        <p class="pc-entradilla">Ordenar parece fácil… hasta que JavaScript te ordena 10 antes que 9. Hoy aprenderás a ordenar bien, a copiar arrays y a recortarlos.</p>
+        <p class="pc-meta">5.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Ordenar con sort y una función de comparación</li><li>Copiar y unir arrays con ...</li><li>Recortar con slice y modificar con splice</li><li>Usar Math.max y Math.min con arrays</li></ul></section>
+      <section class="pc-paso"><h2>sort: la trampa de los números</h2><p><code>lista.sort()</code> ordena <strong>el propio array</strong> (lo cambia). Sin más, ordena como <strong>textos</strong>, letra a letra: con palabras funciona, pero con números no.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombres = [<span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;ana&quot;</span>, <span class="st">&quot;Eva&quot;</span>];
+nombres.sort();
+console.log(nombres);
+<span class="kw">const</span> nums = [<span class="nm">10</span>, <span class="nm">9</span>, <span class="nm">1</span>, <span class="nm">100</span>];
+nums.sort();
+console.log(nums);</code></pre><p>Para ordenar números, pásale una <strong>función de comparación</strong> <code>(a, b) =&gt; a - b</code>: si da negativo, <code>a</code> va antes; si da positivo, <code>b</code> va antes. Para orden descendente, <code>b - a</code>.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nums = [<span class="nm">10</span>, <span class="nm">9</span>, <span class="nm">1</span>, <span class="nm">100</span>];
+nums.sort((a, b) =&gt; a - b);
+console.log(nums);
+nums.sort((a, b) =&gt; b - a);
+console.log(nums);
+console.log([<span class="st">&quot;pera&quot;</span>, <span class="st">&quot;Uva&quot;</span>, <span class="st">&quot;kiwi&quot;</span>].sort((a, b) =&gt; a.localeCompare(b)));</code></pre><aside class="pc-aviso pc-tip"><strong>Textos con tildes y mayúsculas</strong><p><code>a.localeCompare(b)</code> compara como un diccionario: no pone las mayúsculas delante y respeta las tildes.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log([<span class="nm">3</span>, <span class="nm">20</span>, <span class="nm">100</span>].sort());</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [100, 20, 3]</p><p>Como textos: &quot;1&quot; &lt; &quot;2&quot; &lt; &quot;3&quot;.</p></details></div></section><section class="pc-paso"><h2>Copiar, unir y recortar</h2><p>Si haces <code>const b = a</code>, <strong>no</strong> copias el array: las dos variables apuntan al <strong>mismo</strong>. Para copiarlo usa el operador de propagación <code>[...a]</code>, que también sirve para unir arrays.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> a = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>];
+<span class="kw">const</span> mismo = a;
+<span class="kw">const</span> copia = [...a];
+mismo.push(<span class="nm">4</span>);
+console.log(a, copia);
+<span class="kw">const</span> todo = [...a, ...[<span class="nm">7</span>, <span class="nm">8</span>]];
+console.log(todo);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p><code>slice(inicio, fin)</code> devuelve un <strong>trozo</strong> sin cambiar el original. <code>splice(inicio, cuántos)</code> <strong>quita</strong> elementos del original (y devuelve los quitados).</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> letras = [<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>, <span class="st">&quot;d&quot;</span>, <span class="st">&quot;e&quot;</span>];
+console.log(letras.slice(<span class="nm">1</span>, <span class="nm">3</span>));
+<span class="kw">const</span> quitadas = letras.splice(<span class="nm">1</span>, <span class="nm">2</span>);
+console.log(quitadas, letras);
+<span class="kw">const</span> nums = [<span class="nm">4</span>, <span class="nm">9</span>, <span class="nm">2</span>];
+console.log(Math.max(...nums), Math.min(...nums));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> x = [<span class="nm">1</span>, <span class="nm">2</span>];
+<span class="kw">const</span> y = x;
+y.push(<span class="nm">3</span>);
+console.log(x.length);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p><code>y</code> y <code>x</code> son el mismo array: lo que haces en uno se ve en el otro.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-ordenar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-metodos-array/"><small>Lección anterior</small>map, filter, find y reduce</a><a class="pc-sig" href="../js-objetos/"><small>Lección siguiente</small>Objetos, propiedades y métodos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Enlaces y rutas en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Los enlaces son lo que convierte un montón de páginas en una «web». Hoy aprenderás a escribirlos bien y a decirle al navegador a dónde ir. Escribir enlaces con &lt;a href&gt; · Distinguir rutas absolutas y relativas" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-enlaces/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-enlaces/" />
+  <meta property="og:title" content="Enlaces y rutas en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Los enlaces son lo que convierte un montón de páginas en una «web». Hoy aprenderás a escribirlos bien y a decirle al navegador a dónde ir. Escribir enlaces con &lt;a href&gt; · Distinguir rutas absolutas y relativas" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Enlaces y rutas"}]},{"@type":"LearningResource","name":"Enlaces y rutas en HTML","description":"Los enlaces son lo que convierte un montón de páginas en una «web». Hoy aprenderás a escribirlos bien y a decirle al navegador a dónde ir. Escribir enlaces con <a href> · Distinguir rutas absolutas y relativas","url":"https://moonix.lunadev.es/curso-html/html-enlaces/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Escribir enlaces con <a href>","Distinguir rutas absolutas y relativas","Enlazar a una sección con id y #","Escribir textos de enlace claros"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-enlaces">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Enlaces y rutas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Enlaces, imágenes y multimedia</p>
+        <h1>Enlaces y rutas en HTML</h1>
+        <p class="pc-entradilla">Los enlaces son lo que convierte un montón de páginas en una «web». Hoy aprenderás a escribirlos bien y a decirle al navegador a dónde ir.</p>
+        <p class="pc-meta">3.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir enlaces con <code>&lt;a href&gt;</code></li><li>Distinguir rutas absolutas y relativas</li><li>Enlazar a una sección con <code>id</code> y <code>#</code></li><li>Escribir textos de enlace claros</li></ul></section>
+      <section class="pc-paso"><h2>El elemento `&lt;a&gt;`</h2><p>Un enlace se hace con <code>&lt;a&gt;</code> (de *anchor*, ancla). El atributo <code>href</code> dice <strong>a dónde</strong> lleva y el contenido es el <strong>texto</strong> en el que se hace clic.</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Consulta la &lt;a href=&quot;https://developer.mozilla.org/es/&quot;&gt;documentación de MDN&lt;/a&gt;.&lt;/p&gt;</code></pre><p>Un enlace puede ir dentro de un párrafo, de un elemento de lista, de un título… e incluso rodear una imagen.</p><details class="pc-mas"><summary>Abrir en otra pestaña (y por qué no siempre conviene)</summary><ul><li><code>target=&quot;_blank&quot;</code> abre el enlace en una pestaña nueva.</li><li>Úsalo con moderación: quien navega pierde el botón «Atrás». Para enlaces de la propia web, casi nunca.</li><li>Si lo usas con una web externa, añade <code>rel=&quot;noopener&quot;</code> por seguridad.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>&lt;a href=&quot;contacto.html&quot;&gt;Escríbenos&lt;/a&gt;</code>, ¿qué ve la persona en la página?</p><ul class="pc-opciones"><li>«Escríbenos», y al pulsarlo va a contacto.html</li><li>«contacto.html»</li><li>Las dos cosas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> «Escríbenos», y al pulsarlo va a contacto.html</p></details></div></section><section class="pc-paso"><h2>Rutas absolutas y relativas</h2><p>Una ruta <strong>absoluta</strong> es la dirección completa, con <code>https://</code>: sirve para ir a <strong>otra web</strong>. Una ruta <strong>relativa</strong> se escribe desde el archivo en el que estás: sirve para ir a <strong>otra página de tu web</strong>.</p><pre class="pc-codigo"><code class="language-html">mi-web/
+├── index.html
+├── contacto.html
+└── blog/
+    ├── viaje.html
+    └── fotos/
+        └── playa.jpg</code></pre><p class="pc-pie">Una web pequeña: carpetas y archivos</p><details class="pc-mas"><summary>Las tres rutas relativas que necesitas</summary><ul><li>Mismo nivel: desde <code>index.html</code> a <code>contacto.html</code> → <code>href=&quot;contacto.html&quot;</code>.</li><li>Entrar en una carpeta: desde <code>index.html</code> a <code>viaje.html</code> → <code>href=&quot;blog/viaje.html&quot;</code>.</li><li>Salir de una carpeta: desde <code>blog/viaje.html</code> a <code>index.html</code> → <code>href=&quot;../index.html&quot;</code> (<code>..</code> = «la carpeta de arriba»).</li></ul></details><aside class="pc-aviso pc-tip"><strong>¿Por qué no usar siempre rutas absolutas?</strong><p>Las relativas siguen funcionando si cambias de dominio o pruebas la web en tu ordenador. Además son más cortas.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Estás en <code>blog/viaje.html</code> y quieres enlazar <code>contacto.html</code> (en la carpeta de arriba). ¿Qué <code>href</code>?</p><ul class="pc-opciones"><li><code>../contacto.html</code></li><li><code>contacto.html</code></li><li><code>blog/contacto.html</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>../contacto.html</code></p></details></div></section><section class="pc-paso"><h2>Enlaces dentro de la misma página</h2><p>Para saltar a una parte de la página, dale un <code>id</code> (un nombre único) al elemento de destino y enlázalo con <code>#</code> delante: <code>href=&quot;#nombre&quot;</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;&lt;a href=&quot;#postres&quot;&gt;Ir a los postres&lt;/a&gt;&lt;/p&gt;
+&lt;h2&gt;Primeros&lt;/h2&gt;
+&lt;p&gt;Lentejas, ensalada…&lt;/p&gt;
+&lt;p&gt;(Imagina mucho texto aquí.)&lt;/p&gt;
+&lt;h2 id=&quot;postres&quot;&gt;Postres&lt;/h2&gt;
+&lt;p&gt;Flan, natillas…&lt;/p&gt;</code></pre><aside class="pc-aviso pc-warn"><strong>Un id, un elemento</strong><p>El valor de un <code>id</code> no se puede repetir en la misma página y no lleva espacios.</p></aside></section><section class="pc-paso"><h2>Un buen texto de enlace</h2><p>Mucha gente (y los lectores de pantalla) recorre los enlaces de una página <strong>sin leer lo de alrededor</strong>. Por eso el texto del enlace tiene que tener sentido por sí solo.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-enlaces">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-texto-avanzado/"><small>Lección anterior</small>Citas, código y otros textos</a><a class="pc-sig" href="../html-imagenes/"><small>Lección siguiente</small>Imágenes y texto alternativo</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

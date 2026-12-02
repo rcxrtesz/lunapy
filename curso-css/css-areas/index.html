@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Grid con áreas: el esqueleto de la página en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Cabecera arriba, menú a un lado, contenido en el centro y pie abajo. Con Grid puedes «dibujar» esa forma con palabras. Poner nombre a las zonas con grid-area · Dibujar la rejilla con grid-template-areas" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-areas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-areas/" />
+  <meta property="og:title" content="Grid con áreas: el esqueleto de la página en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Cabecera arriba, menú a un lado, contenido en el centro y pie abajo. Con Grid puedes «dibujar» esa forma con palabras. Poner nombre a las zonas con grid-area · Dibujar la rejilla con grid-template-areas" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Grid con áreas: el esqueleto de la página"}]},{"@type":"LearningResource","name":"Grid con áreas: el esqueleto de la página en CSS","description":"Cabecera arriba, menú a un lado, contenido en el centro y pie abajo. Con Grid puedes «dibujar» esa forma con palabras. Poner nombre a las zonas con grid-area · Dibujar la rejilla con grid-template-areas","url":"https://moonix.lunadev.es/curso-css/css-areas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Poner nombre a las zonas con grid-area","Dibujar la rejilla con grid-template-areas","Cambiar el dibujo en una media query"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-areas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Grid con áreas: el esqueleto de la página</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Patrones de maquetación</p>
+        <h1>Grid con áreas: el esqueleto de la página en CSS</h1>
+        <p class="pc-entradilla">Cabecera arriba, menú a un lado, contenido en el centro y pie abajo. Con Grid puedes «dibujar» esa forma con palabras.</p>
+        <p class="pc-meta">8.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Poner nombre a las zonas con <code>grid-area</code></li><li>Dibujar la rejilla con <code>grid-template-areas</code></li><li>Cambiar el dibujo en una media query</li></ul></section>
+      <section class="pc-paso"><h2>Dibujar la página</h2><p>Primero, cada zona recibe un <strong>nombre</strong> con <code>grid-area</code> (el que quieras). Después, en el contenedor, <code>grid-template-areas</code> <strong>dibuja</strong> la rejilla: cada texto entre comillas es una <strong>fila</strong>, y cada palabra, una <strong>celda</strong>. Si repites un nombre, esa zona ocupa varias celdas.</p><pre class="pc-codigo"><code class="language-css">body {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  grid-template-areas:
+    &quot;cabecera cabecera&quot;
+    &quot;lateral  principal&quot;
+    &quot;pie      pie&quot;;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.cabecera { grid-area: cabecera; }
+.lateral { grid-area: lateral; }
+.principal { grid-area: principal; }
+.pie { grid-area: pie; }
+
+.cabecera, .lateral, .principal, .pie {
+  padding: 1rem;
+  background-color: #ede9fe;
+}</code></pre><p>Lee el dibujo como un mapa: la cabecera ocupa las dos columnas de arriba, debajo el lateral y el contenido, y el pie, toda la fila de abajo. Los espacios de más dentro de las comillas solo sirven para que se lea bien.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>&quot;a a b&quot;</code> como única fila, ¿qué pasa?</p><ul class="pc-opciones"><li>Hay 3 columnas: <code>a</code> ocupa las dos primeras y <code>b</code> la tercera</li><li>Hay 3 filas</li><li>Es un error porque <code>a</code> se repite</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Hay 3 columnas: <code>a</code> ocupa las dos primeras y <code>b</code> la tercera</p></details></div><aside class="pc-aviso pc-warn"><strong>Las áreas deben ser rectángulos</strong><p>Un nombre repetido tiene que formar un rectángulo: <code>&quot;a b&quot; &quot;b a&quot;</code> no vale y el navegador ignora todo el dibujo. Un punto (<code>.</code>) deja una celda vacía.</p></aside></section><section class="pc-paso"><h2>Otro dibujo para el móvil</h2><p>Lo mejor de las áreas: para el móvil solo hay que <strong>cambiar el dibujo</strong>. Primero el móvil (una columna) y, a partir de cierto ancho, el dibujo con lateral.</p><pre class="pc-codigo"><code class="language-css">body {
+  display: grid;
+  grid-template-areas:
+    &quot;cabecera&quot;
+    &quot;lateral&quot;
+    &quot;principal&quot;
+    &quot;pie&quot;;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+@media (min-width: 700px) {
+  body {
+    grid-template-columns: 150px 1fr;
+    grid-template-areas:
+      &quot;cabecera cabecera&quot;
+      &quot;lateral  principal&quot;
+      &quot;pie      pie&quot;;
+  }
+}
+
+.cabecera { grid-area: cabecera; }
+.lateral { grid-area: lateral; }
+.principal { grid-area: principal; }
+.pie { grid-area: pie; }
+
+.cabecera, .lateral, .principal, .pie {
+  padding: 1rem;
+  background-color: #ede9fe;
+}</code></pre><p>Usa el botón <strong>📱 Móvil</strong> para ver las dos versiones. Las reglas <code>grid-area</code> no cambian: solo el dibujo.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-areas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-animaciones/"><small>Lección anterior</small>Animaciones con @keyframes</a><a class="pc-sig" href="../css-patrones/"><small>Lección siguiente</small>Patrones que verás en todas las webs</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

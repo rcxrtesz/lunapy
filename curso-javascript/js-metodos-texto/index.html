@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Métodos de texto en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Pasar a mayúsculas, quitar espacios, buscar una palabra, recortar un trozo… Los textos traen sus propias herramientas: los métodos. Llamar a un método con texto.método() · Cambiar mayúsculas y quitar espacios" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-metodos-texto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-metodos-texto/" />
+  <meta property="og:title" content="Métodos de texto en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Pasar a mayúsculas, quitar espacios, buscar una palabra, recortar un trozo… Los textos traen sus propias herramientas: los métodos. Llamar a un método con texto.método() · Cambiar mayúsculas y quitar espacios" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Métodos de texto"}]},{"@type":"LearningResource","name":"Métodos de texto en JavaScript","description":"Pasar a mayúsculas, quitar espacios, buscar una palabra, recortar un trozo… Los textos traen sus propias herramientas: los métodos. Llamar a un método con texto.método() · Cambiar mayúsculas y quitar espacios","url":"https://moonix.lunadev.es/curso-javascript/js-metodos-texto/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Llamar a un método con texto.método()","Cambiar mayúsculas y quitar espacios","Buscar dentro de un texto","Recortar y reemplazar"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-metodos-texto">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Métodos de texto</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Textos y tipos</p>
+        <h1>Métodos de texto en JavaScript</h1>
+        <p class="pc-entradilla">Pasar a mayúsculas, quitar espacios, buscar una palabra, recortar un trozo… Los textos traen sus propias herramientas: los métodos.</p>
+        <p class="pc-meta">2.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Llamar a un método con texto.método()</li><li>Cambiar mayúsculas y quitar espacios</li><li>Buscar dentro de un texto</li><li>Recortar y reemplazar</li></ul></section>
+      <section class="pc-paso"><h2>Transformar</h2><p>Un <strong>método</strong> es una función que va pegada a un valor: se escribe <code>valor.método(…)</code>. Los métodos de texto <strong>no cambian</strong> el texto original (los textos no se pueden modificar): devuelven uno nuevo.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> original = <span class="st">&quot;  Hola, Mundo  &quot;</span>;
+console.log(original.toUpperCase());
+console.log(original.toLowerCase());
+console.log(original.trim());
+console.log(<span class="st">`[${original}]`</span>);</code></pre><p><code>trim()</code> quita los espacios del principio y del final. Es imprescindible con lo que escribe una persona: <code>&quot; ana &quot;</code> y <code>&quot;ana&quot;</code> no son el mismo texto.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> s = <span class="st">&quot;luna&quot;</span>;
+s.toUpperCase();
+console.log(s);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> luna</p><p><code>toUpperCase()</code> devuelve un texto nuevo, pero no se ha guardado. Haría falta <code>s = s.toUpperCase();</code>.</p></details></div></section><section class="pc-paso"><h2>Buscar</h2><p><code>includes(x)</code> dice si un texto contiene a otro (<code>true</code> o <code>false</code>); <code>startsWith</code> y <code>endsWith</code>, si empieza o acaba por él; <code>indexOf(x)</code> da la <strong>posición</strong> donde aparece por primera vez, o <code>-1</code> si no está.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> email = <span class="st">&quot;ada@moonix.es&quot;</span>;
+console.log(email.includes(<span class="st">&quot;@&quot;</span>));
+console.log(email.endsWith(<span class="st">&quot;.es&quot;</span>));
+console.log(email.indexOf(<span class="st">&quot;@&quot;</span>));
+console.log(email.indexOf(<span class="st">&quot;#&quot;</span>));
+console.log(<span class="st">&quot;Hola&quot;</span>.includes(<span class="st">&quot;hola&quot;</span>));</code></pre><aside class="pc-aviso pc-warn"><strong>Distinguen mayúsculas</strong><p><code>&quot;Hola&quot;.includes(&quot;hola&quot;)</code> es <code>false</code>. Para buscar sin importar mayúsculas, pasa los dos textos a minúsculas antes de comparar.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;banana&quot;</span>.indexOf(<span class="st">&quot;n&quot;</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2</p><p>b (0), a (1), <strong>n (2)</strong>: indexOf da la primera aparición.</p></details></div></section><section class="pc-paso"><h2>Recortar, reemplazar y repetir</h2><p><code>slice(inicio, fin)</code> recorta desde <code>inicio</code> hasta <strong>antes de</strong> <code>fin</code>; sin <code>fin</code>, hasta el final; con números negativos, cuenta desde el final. <code>replace</code> cambia la primera aparición y <code>replaceAll</code>, todas.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> frase = <span class="st">&quot;Aprendo JavaScript&quot;</span>;
+console.log(frase.slice(<span class="nm">0</span>, <span class="nm">7</span>));
+console.log(frase.slice(<span class="nm">8</span>));
+console.log(frase.slice(-<span class="nm">6</span>));
+console.log(<span class="st">&quot;a-b-c&quot;</span>.replace(<span class="st">&quot;-&quot;</span>, <span class="st">&quot;+&quot;</span>));
+console.log(<span class="st">&quot;a-b-c&quot;</span>.replaceAll(<span class="st">&quot;-&quot;</span>, <span class="st">&quot;+&quot;</span>));
+console.log(<span class="st">&quot;ja&quot;</span>.repeat(<span class="nm">3</span>));
+console.log(<span class="st">&quot;7&quot;</span>.padStart(<span class="nm">3</span>, <span class="st">&quot;0&quot;</span>));</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Los métodos se pueden <strong>encadenar</strong>: cada uno trabaja sobre el resultado del anterior.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> entrada = <span class="st">&quot;   KUROMI  &quot;</span>;
+<span class="kw">const</span> limpia = entrada.trim().toLowerCase();
+console.log(limpia);
+console.log(limpia[<span class="nm">0</span>].toUpperCase() + limpia.slice(<span class="nm">1</span>));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;Moonix&quot;</span>.slice(<span class="nm">1</span>, <span class="nm">4</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> oon</p><p>Desde la posición 1 hasta <strong>antes</strong> de la 4: o, o, n.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-metodos-texto">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-textos/"><small>Lección anterior</small>Textos y plantillas</a><a class="pc-sig" href="../js-conversiones/"><small>Lección siguiente</small>Tipos, conversiones y comparaciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Transformaciones y transiciones en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Un botón que crece un poco al pasar el ratón, una tarjeta que se eleva… Pequeños movimientos que hacen que una web se sienta viva. Mover, escalar y girar con transform · Suavizar un cambio de estilo con transition" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-transiciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-transiciones/" />
+  <meta property="og:title" content="Transformaciones y transiciones en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Un botón que crece un poco al pasar el ratón, una tarjeta que se eleva… Pequeños movimientos que hacen que una web se sienta viva. Mover, escalar y girar con transform · Suavizar un cambio de estilo con transition" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Transformaciones y transiciones"}]},{"@type":"LearningResource","name":"Transformaciones y transiciones en CSS","description":"Un botón que crece un poco al pasar el ratón, una tarjeta que se eleva… Pequeños movimientos que hacen que una web se sienta viva. Mover, escalar y girar con transform · Suavizar un cambio de estilo con transition","url":"https://moonix.lunadev.es/curso-css/css-transiciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Mover, escalar y girar con transform","Suavizar un cambio de estilo con transition","Elegir la duración y la curva de la transición"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-transiciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Transformaciones y transiciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Variables, funciones y efectos</p>
+        <h1>Transformaciones y transiciones en CSS</h1>
+        <p class="pc-entradilla">Un botón que crece un poco al pasar el ratón, una tarjeta que se eleva… Pequeños movimientos que hacen que una web se sienta viva.</p>
+        <p class="pc-meta">7.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Mover, escalar y girar con <code>transform</code></li><li>Suavizar un cambio de estilo con <code>transition</code></li><li>Elegir la duración y la curva de la transición</li></ul></section>
+      <section class="pc-paso"><h2>transform</h2><p><code>transform</code> cambia cómo se <strong>dibuja</strong> un elemento sin mover a los demás (el hueco original se queda): <code>translate(x, y)</code> lo desplaza, <code>scale(1.1)</code> lo agranda un 10 %, <code>rotate(5deg)</code> lo gira. Se pueden encadenar: <code>transform: translateY(-4px) scale(1.05);</code>.</p><pre class="pc-codigo"><code class="language-css">.boton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #7c3aed;
+  color: white;
+}
+
+.secundario {
+  transform: rotate(-4deg) translateX(10px);
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Pones <code>transform: translateX(50px)</code> a un botón. ¿Qué pasa con el botón que tiene al lado?</p><ul class="pc-opciones"><li>Nada: sigue en su sitio, y el primero puede taparlo</li><li>Se desplaza también 50px</li><li>Baja a la línea siguiente</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Nada: sigue en su sitio, y el primero puede taparlo</p></details></div></section><section class="pc-paso"><h2>transition</h2><p>Sin transición, un cambio de estilo (por ejemplo al hacer <code>:hover</code>) es <strong>instantáneo</strong>. <code>transition</code> lo convierte en una animación suave: indica <strong>qué</strong> propiedad, <strong>cuánto</strong> dura y, opcionalmente, la <strong>curva</strong> (<code>ease</code>, <code>linear</code>, <code>ease-in-out</code>) y un <strong>retraso</strong>.</p><pre class="pc-codigo"><code class="language-css">.boton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #7c3aed;
+  color: white;
+  transition: transform 0.2s ease, background-color 0.3s;
+}
+
+.boton:hover,
+.boton:focus-visible {
+  transform: translateY(-3px) scale(1.05);
+  background-color: #5b21b6;
+}</code></pre><p>Pasa el ratón por los botones de la vista previa. La transición va en el estado <strong>normal</strong> (<code>.boton</code>), no en <code>:hover</code>: así se anima <strong>al entrar y al salir</strong>.</p><aside class="pc-aviso pc-tip"><strong>Qué animar</strong><p><code>transform</code> y <code>opacity</code> son las propiedades más baratas de animar: el navegador no tiene que recolocar la página. Evita animar <code>width</code>, <code>height</code> o <code>margin</code> si puedes conseguir lo mismo con <code>transform</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Pones <code>transition</code> solo en <code>.boton:hover</code>. ¿Qué pasa?</p><ul class="pc-opciones"><li>Se anima al entrar, pero al salir el cambio es instantáneo</li><li>Se anima igual en los dos sentidos</li><li>No se anima nunca</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Se anima al entrar, pero al salir el cambio es instantáneo</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-transiciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-funciones/"><small>Lección anterior</small>Calcular: calc, min, max y clamp</a><a class="pc-sig" href="../css-animaciones/"><small>Lección siguiente</small>Animaciones con @keyframes</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

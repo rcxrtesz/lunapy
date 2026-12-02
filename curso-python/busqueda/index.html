@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Patrones de búsqueda en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Buscar es una de las tareas más comunes de un programa: ¿está?, ¿dónde?, ¿cuál es el mayor? Hoy aprendes los patrones que lo resuelven. Comprobar si un texto contiene a otro con el operador in · Buscar el primer elemento que cumple una condición y salir en cuanto aparece" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/busqueda/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/busqueda/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/busqueda/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/busqueda/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/busqueda/" />
+  <meta property="og:title" content="Patrones de búsqueda en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Buscar es una de las tareas más comunes de un programa: ¿está?, ¿dónde?, ¿cuál es el mayor? Hoy aprendes los patrones que lo resuelven. Comprobar si un texto contiene a otro con el operador in · Buscar el primer elemento que cumple una condición y salir en cuanto aparece" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Patrones de búsqueda"}]},{"@type":"LearningResource","name":"Patrones de búsqueda en Python","description":"Buscar es una de las tareas más comunes de un programa: ¿está?, ¿dónde?, ¿cuál es el mayor? Hoy aprendes los patrones que lo resuelven. Comprobar si un texto contiene a otro con el operador in · Buscar el primer elemento que cumple una condición y salir en cuanto aparece","url":"https://moonix.lunadev.es/curso-python/busqueda/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Comprobar si un texto contiene a otro con el operador in","Buscar el primer elemento que cumple una condición y salir en cuanto aparece","Decidir «sí o no» recorriendo todos los casos (como en es_primo)","Encontrar el máximo o el mínimo con un bucle","Evitar el error de devolver dentro del else del bucle"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/busqueda/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/busqueda">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Patrones de búsqueda</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Bucles, iteración y búsqueda</p>
+        <h1>Patrones de búsqueda en Python</h1>
+        <p class="pc-entradilla">Buscar es una de las tareas más comunes de un programa: ¿está?, ¿dónde?, ¿cuál es el mayor? Hoy aprendes los patrones que lo resuelven.</p>
+        <p class="pc-meta">7.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Comprobar si un texto contiene a otro con el operador in</li><li>Buscar el primer elemento que cumple una condición y salir en cuanto aparece</li><li>Decidir «sí o no» recorriendo todos los casos (como en es_primo)</li><li>Encontrar el máximo o el mínimo con un bucle</li><li>Evitar el error de devolver dentro del else del bucle</li></ul></section>
+      <section class="pc-paso"><h2>El operador in</h2><p><code>a in b</code> pregunta si el texto <code>a</code> aparece dentro de <code>b</code>. Devuelve True o False:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;a&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)
+print(<span class="st">&quot;nan&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)
+print(<span class="st">&quot;x&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)
+print(<span class="st">&quot;A&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)   <span class="cm"># distingue mayúsculas</span></code></pre><p>Es perfecto para preguntar si una letra pertenece a un grupo:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> es_vocal(letra):
+    <span class="kw">return</span> letra <span class="kw">in</span> <span class="st">&quot;aeiouáéíóú&quot;</span>
+
+print(es_vocal(<span class="st">&quot;e&quot;</span>), es_vocal(<span class="st">&quot;z&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;py&quot;</span> <span class="kw">in</span> <span class="st">&quot;Python&quot;</span>, <span class="st">&quot;Py&quot;</span> <span class="kw">in</span> <span class="st">&quot;Python&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> False True</p><p>&quot;py&quot; en minúsculas no aparece; &quot;Py&quot; sí, al principio.</p></details></div></section><section class="pc-paso"><h2>Buscar el primero y salir</h2><p>Para encontrar el <strong>primer</strong> valor que cumple algo, recorre y <strong>devuelve en cuanto lo encuentres</strong>. Si el bucle termina sin encontrarlo, devuelve un valor que lo indique (como <code>None</code> o <code>-1</code>).</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> primer_divisor(n):
+    <span class="st">&quot;&quot;</span><span class="st">&quot;Devuelve el menor divisor de n mayor que 1.&quot;</span><span class="st">&quot;&quot;</span>
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">2</span>, n + <span class="nm">1</span>):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            <span class="kw">return</span> d      <span class="cm"># encontrado: salimos ya</span>
+    <span class="kw">return</span> <span class="kw">None</span>          <span class="cm"># solo si n &lt; 2</span>
+
+print(primer_divisor(<span class="nm">35</span>), primer_divisor(<span class="nm">13</span>))</code></pre><p>Para saber <strong>dónde</strong> está un carácter en un texto, lleva la cuenta de la posición:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> posicion(texto, buscada):
+    pos = <span class="nm">0</span>
+    <span class="kw">for</span> letra <span class="kw">in</span> texto:
+        <span class="kw">if</span> letra == buscada:
+            <span class="kw">return</span> pos
+        pos += <span class="nm">1</span>
+    <span class="kw">return</span> -<span class="nm">1</span>
+
+print(posicion(<span class="st">&quot;Python&quot;</span>, <span class="st">&quot;h&quot;</span>), posicion(<span class="st">&quot;Python&quot;</span>, <span class="st">&quot;z&quot;</span>))</code></pre><p class="pc-pie">Las posiciones empiezan en 0, igual que range. -1 significa «no está».</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> primer_multiplo(desde, de):
+    n = desde
+    <span class="kw">while</span> n % de != <span class="nm">0</span>:
+        n += <span class="nm">1</span>
+    <span class="kw">return</span> n
+
+print(primer_multiplo(<span class="nm">20</span>, <span class="nm">7</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 21</p><p>20 no es múltiplo de 7; 21 sí: el bucle se detiene ahí.</p></details></div></section><section class="pc-paso"><h2>Comprobar todos los casos</h2><p>Para responder «¿ningún divisor?» hay que mirar <strong>todos</strong> los candidatos. Si alguno falla, puedes devolver False enseguida; pero True solo se puede devolver <strong>después del bucle</strong>, cuando ya has comprobado todos.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> es_primo(n):
+    <span class="kw">if</span> n &lt; <span class="nm">2</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">2</span>, n):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            <span class="kw">return</span> <span class="kw">False</span>   <span class="cm"># un divisor basta para decir que no</span>
+    <span class="kw">return</span> <span class="kw">True</span>            <span class="cm"># ninguno lo era</span>
+
+print(es_primo(<span class="nm">13</span>), es_primo(<span class="nm">15</span>), es_primo(<span class="nm">2</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>El error más típico</strong><p>Poner <code>else: return True</code> <strong>dentro</strong> del bucle hace que la función decida mirando solo el primer candidato. Con 15: 15 % 2 no es 0 → devolvería True, ¡y 15 no es primo!</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué devuelve esta versión con 9?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> es_primo(n):
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">2</span>, n):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            <span class="kw">return</span> <span class="kw">False</span>
+        <span class="kw">else</span>:
+            <span class="kw">return</span> <span class="kw">True</span>
+
+print(es_primo(<span class="nm">9</span>))</code></pre><ul class="pc-opciones"><li>True (¡incorrecto: 9 = 3 × 3!)</li><li>False</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> True (¡incorrecto: 9 = 3 × 3!)</p><p>El return True tiene que ir fuera del bucle, cuando ya se han probado todos los divisores.</p></details></div></section><section class="pc-paso"><h2>El mayor (o el menor)</h2><p>Para encontrar el máximo, guarda el <strong>mejor hasta ahora</strong> y actualízalo cuando aparezca uno mejor:</p><pre class="pc-codigo"><code class="language-python"><span class="cm"># ¿Qué número del 1 al 30 tiene más divisores?</span>
+<span class="kw">def</span> num_divisores(n):
+    cuenta = <span class="nm">0</span>
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">1</span>, n + <span class="nm">1</span>):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            cuenta += <span class="nm">1</span>
+    <span class="kw">return</span> cuenta
+
+mejor = <span class="nm">1</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">31</span>):
+    <span class="kw">if</span> num_divisores(n) &gt; num_divisores(mejor):
+        mejor = n
+print(mejor, <span class="st">&quot;tiene&quot;</span>, num_divisores(mejor), <span class="st">&quot;divisores&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿qué letra del texto va más tarde en el alfabeto?</p><pre class="pc-codigo"><code class="language-python">mayor = <span class="st">&quot;a&quot;</span>
+<span class="kw">for</span> letra <span class="kw">in</span> <span class="st">&quot;python&quot;</span>:
+    <span class="kw">if</span> letra &gt; mayor:
+        mayor = letra
+print(mayor)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> y</p><p>Se compara cada letra con la mayor encontrada hasta el momento: p, después t, después y. Ninguna de las siguientes supera a la y.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/busqueda">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../bucle-while/"><small>Lección anterior</small>Bucles while</a><a class="pc-sig" href="../indices/"><small>Lección siguiente</small>Índices y porciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

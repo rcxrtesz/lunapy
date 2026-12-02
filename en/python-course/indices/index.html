@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Indexes and slices in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 8: a text is a row of numbered characters. Today you learn to pick out exactly the ones you need. Reach a character by its position, from the start or from the end · Avoid IndexError when going past the end of the text" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/indices/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/indices/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/indices/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/indices/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/indices/" />
+  <meta property="og:title" content="Indexes and slices in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 8: a text is a row of numbered characters. Today you learn to pick out exactly the ones you need. Reach a character by its position, from the start or from the end · Avoid IndexError when going past the end of the text" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Indexes and slices"}]},{"@type":"LearningResource","name":"Indexes and slices in Python","description":"You're starting Module 8: a text is a row of numbered characters. Today you learn to pick out exactly the ones you need. Reach a character by its position, from the start or from the end · Avoid IndexError when going past the end of the text","url":"https://moonix.lunadev.es/en/python-course/indices/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Reach a character by its position, from the start or from the end","Avoid IndexError when going past the end of the text","Extract parts of a text with slices [start:stop:step]","Explain why a text can't be changed and how to create a new one","Go through a text by position with range(len(text))"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/indices/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/indices">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Indexes and slices</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 8 · Strings</p>
+        <h1>Indexes and slices in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 8: a text is a row of numbered characters. Today you learn to pick out exactly the ones you need.</p>
+        <p class="pc-meta">8.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Reach a character by its position, from the start or from the end</li><li>Avoid IndexError when going past the end of the text</li><li>Extract parts of a text with slices [start:stop:step]</li><li>Explain why a text can&#x27;t be changed and how to create a new one</li><li>Go through a text by position with range(len(text))</li></ul></section>
+      <section class="pc-paso"><h2>Each character has a position</h2><p>A text is a <strong>sequence</strong> of characters. Each one has an <strong>index</strong> (its position), which starts at <strong>0</strong>. You reach it with square brackets:</p><pre class="pc-codigo"><code class="language-python">word = <span class="st">&quot;Python&quot;</span>
+print(word[<span class="nm">0</span>])    <span class="cm"># first</span>
+print(word[<span class="nm">3</span>])
+print(word[-<span class="nm">1</span>])   <span class="cm"># last</span>
+print(word[-<span class="nm">2</span>])   <span class="cm"># second to last</span>
+print(len(word))</code></pre><dl class="pc-cinco"><div><dt>From the start</dt><dd>P=0, y=1, t=2, h=3, o=4, n=5</dd></div><div><dt>From the end</dt><dd>n=−1, o=−2, h=−3, t=−4, y=−5, P=−6</dd></div><div><dt>The last one</dt><dd>Always <code>text[-1]</code> or <code>text[len(text) - 1]</code>.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;Moonix&quot;</span>
+print(s[<span class="nm">2</span>], s[-<span class="nm">3</span>])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> o n</p><p>M=0, o=1, o=2. From the end: x=−1, i=−2, n=−3.</p></details></div></section><section class="pc-paso"><h2>Going past the end of the text</h2><p>If you ask for a position that doesn&#x27;t exist, Python stops with an <strong>IndexError</strong>. The most common case: using <code>len(text)</code> as an index.</p><pre class="pc-codigo"><code class="language-python">word = <span class="st">&quot;sun&quot;</span>
+print(len(word))
+print(word[len(word)])</code></pre><aside class="pc-aviso pc-warn"><strong>The last index is len − 1</strong><p>&quot;sun&quot; has 3 characters, in positions 0, 1 and 2. Position 3 doesn&#x27;t exist.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python">name = <span class="st">&quot;Ana&quot;</span>
+print(name[<span class="nm">3</span>])</code></pre><ul class="pc-opciones"><li>IndexError: position 3 doesn&#x27;t exist</li><li>It shows a</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> IndexError: position 3 doesn&#x27;t exist</p></details></div></section><section class="pc-paso"><h2>Slices</h2><p>A <strong>slice</strong> extracts a piece: <code>text[start:stop]</code>, from the start <strong>included</strong> to the stop <strong>excluded</strong>, just like range. If you leave out an end, it goes all the way to the edge.</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;Programming&quot;</span>
+print(s[<span class="nm">0</span>:<span class="nm">3</span>])
+print(s[:<span class="nm">7</span>])
+print(s[<span class="nm">7</span>:])
+print(s[-<span class="nm">4</span>:])
+print(s[::<span class="nm">2</span>])    <span class="cm"># 2 at a time</span>
+print(s[::-<span class="nm">1</span>])   <span class="cm"># backwards</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;Barcelona&quot;</span>
+print(s[<span class="nm">3</span>:<span class="nm">6</span>], s[:<span class="nm">3</span>], s[-<span class="nm">4</span>:])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> cel Bar lona</p><p>Positions 3, 4 and 5: «cel». The first three: «Bar». The last four: «lona».</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;stressed&quot;</span>[::-<span class="nm">1</span>])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> desserts</p><p>With step −1 the slice goes through the text from back to front.</p></details></div></section><section class="pc-paso"><h2>Texts can&#x27;t be changed</h2><p>Texts are <strong>immutable</strong>: you can&#x27;t change a character. To «change» one, you build a <strong>new</strong> text with slices and store it:</p><p class="pc-titulo-codigo">This fails</p><pre class="pc-codigo"><code class="language-python">greeting = <span class="st">&quot;hello&quot;</span>
+greeting[<span class="nm">0</span>] = <span class="st">&quot;H&quot;</span></code></pre><p class="pc-titulo-codigo">This works</p><pre class="pc-codigo"><code class="language-python">greeting = <span class="st">&quot;hello&quot;</span>
+greeting = <span class="st">&quot;H&quot;</span> + greeting[<span class="nm">1</span>:]
+print(greeting)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python">word = <span class="st">&quot;cat&quot;</span>
+word[<span class="nm">0</span>] = <span class="st">&quot;b&quot;</span></code></pre><ul class="pc-opciones"><li>TypeError: a text doesn&#x27;t allow changing characters</li><li>word becomes &quot;bat&quot;</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> TypeError: a text doesn&#x27;t allow changing characters</p></details></div></section><section class="pc-paso"><h2>Going through by position</h2><p>With <code>for letter in text</code> you go through the characters. If you also need the <strong>position</strong>, go through the indexes with <code>range(len(text))</code>:</p><pre class="pc-codigo"><code class="language-python">text = <span class="st">&quot;home&quot;</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(text)):
+    print(i, text[i])</code></pre><p>It&#x27;s useful for comparing each character with the one next to it or with the one at the opposite end:</p><pre class="pc-codigo"><code class="language-python">text = <span class="st">&quot;letter&quot;</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(text) - <span class="nm">1</span>):
+    <span class="kw">if</span> text[i] == text[i + <span class="nm">1</span>]:
+        print(<span class="st">&quot;Double letter at position&quot;</span>, i)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict (on one line):</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;hello&quot;</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(s)):
+    print(s[len(s) - <span class="nm">1</span> - i], end=<span class="st">&quot;&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> olleh</p><p>len(s) − 1 − i goes through positions 4, 3, 2, 1 and 0: the text backwards.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/indices">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../busqueda/"><small>Previous lesson</small>Search patterns</a><a class="pc-sig" href="../metodos/"><small>Next lesson</small>String methods</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

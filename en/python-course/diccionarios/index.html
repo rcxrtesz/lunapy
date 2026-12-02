@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dictionaries in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 10: a list finds data by position; a dictionary, by name. Like an address book. Store key → value pairs in a dictionary · Look up, add, change and delete entries" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/diccionarios/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/diccionarios/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/diccionarios/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/diccionarios/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/diccionarios/" />
+  <meta property="og:title" content="Dictionaries in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 10: a list finds data by position; a dictionary, by name. Like an address book. Store key → value pairs in a dictionary · Look up, add, change and delete entries" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Dictionaries"}]},{"@type":"LearningResource","name":"Dictionaries in Python","description":"You're starting Module 10: a list finds data by position; a dictionary, by name. Like an address book. Store key → value pairs in a dictionary · Look up, add, change and delete entries","url":"https://moonix.lunadev.es/en/python-course/diccionarios/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Store key → value pairs in a dictionary","Look up, add, change and delete entries","Avoid KeyError with in and with get","Go through keys, values and pairs","Count occurrences with a dictionary"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/diccionarios/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/diccionarios">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Dictionaries</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 10 · Dictionaries and tuples</p>
+        <h1>Dictionaries in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 10: a list finds data by position; a dictionary, by name. Like an address book.</p>
+        <p class="pc-meta">10.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Store key → value pairs in a dictionary</li><li>Look up, add, change and delete entries</li><li>Avoid KeyError with in and with get</li><li>Go through keys, values and pairs</li><li>Count occurrences with a dictionary</li></ul></section>
+      <section class="pc-paso"><h2>Looking up by name, not by position</h2><p>A <strong>dictionary</strong> stores <strong>key → value</strong> pairs. Instead of <code>list[2]</code>, you reach things with the key: <code>ages[&quot;Ana&quot;]</code>. It&#x27;s written in curly brackets:</p><pre class="pc-codigo"><code class="language-python">ages = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">19</span>, <span class="st">&quot;Luis&quot;</span>: <span class="nm">22</span>, <span class="st">&quot;Eva&quot;</span>: <span class="nm">20</span>}
+print(ages[<span class="st">&quot;Luis&quot;</span>])
+print(len(ages))
+print(ages)</code></pre><dl class="pc-cinco"><div><dt>Key</dt><dd>What you use to look things up. Usually a text or a number, and it isn&#x27;t repeated.</dd></div><div><dt>Value</dt><dd>What you store under that key. It can be anything, even a list.</dd></div><div><dt>Order</dt><dd>The order in which the keys were added is kept.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">prices = {<span class="st">&quot;bread&quot;</span>: <span class="nm">1.2</span>, <span class="st">&quot;milk&quot;</span>: <span class="nm">0.9</span>, <span class="st">&quot;coffee&quot;</span>: <span class="nm">4.5</span>}
+print(prices[<span class="st">&quot;coffee&quot;</span>] - prices[<span class="st">&quot;bread&quot;</span>])</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3.3</p><p>4.5 − 1.2 = 3.3.</p></details></div></section><section class="pc-paso"><h2>Adding, changing and deleting</h2><p>Assigning to a <strong>new</strong> key adds it; assigning to a key that <strong>already exists</strong> replaces its value. <code>del</code> deletes it.</p><pre class="pc-codigo"><code class="language-python">stock = {<span class="st">&quot;apples&quot;</span>: <span class="nm">10</span>}
+stock[<span class="st">&quot;pears&quot;</span>] = <span class="nm">4</span>        <span class="cm"># new</span>
+stock[<span class="st">&quot;apples&quot;</span>] -= <span class="nm">3</span>      <span class="cm"># change</span>
+print(stock)
+del stock[<span class="st">&quot;pears&quot;</span>]
+print(stock)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">d = {<span class="st">&quot;a&quot;</span>: <span class="nm">1</span>}
+d[<span class="st">&quot;b&quot;</span>] = <span class="nm">2</span>
+d[<span class="st">&quot;a&quot;</span>] = <span class="nm">5</span>
+print(d)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> {&#x27;a&#x27;: 5, &#x27;b&#x27;: 2}</p><p>&quot;b&quot; is added; &quot;a&quot; already existed, so its value becomes 5 (and it keeps its position).</p></details></div></section><section class="pc-paso"><h2>Keys that don&#x27;t exist</h2><p>Asking for a key that doesn&#x27;t exist produces a <strong>KeyError</strong>. Two ways to avoid it:</p><pre class="pc-codigo"><code class="language-python">phones = {<span class="st">&quot;Ana&quot;</span>: <span class="st">&quot;600111222&quot;</span>}
+print(<span class="st">&quot;Luis&quot;</span> <span class="kw">in</span> phones)                 <span class="cm"># does the key exist?</span>
+print(phones.get(<span class="st">&quot;Luis&quot;</span>))               <span class="cm"># None if it doesn&#x27;t</span>
+print(phones.get(<span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;unknown&quot;</span>))    <span class="cm"># or the value you choose</span>
+print(phones[<span class="st">&quot;Luis&quot;</span>])                   <span class="cm"># KeyError</span></code></pre><aside class="pc-aviso pc-info"><strong>in looks at the keys</strong><p><code>&quot;Ana&quot; in phones</code> asks about the <strong>keys</strong>, not the values. To search the values: <code>&quot;600111222&quot; in phones.values()</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">marks = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">8</span>}
+print(marks.get(<span class="st">&quot;Ana&quot;</span>, <span class="nm">0</span>), marks.get(<span class="st">&quot;Leo&quot;</span>, <span class="nm">0</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 8 0</p><p>&quot;Ana&quot; exists: 8. &quot;Leo&quot; doesn&#x27;t: get returns the default value, 0.</p></details></div></section><section class="pc-paso"><h2>Going through a dictionary</h2><p><code>for key in d</code> goes through the keys. To go through the values, <code>d.values()</code>; for both at once, <code>d.items()</code>:</p><pre class="pc-codigo"><code class="language-python">marks = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">8</span>, <span class="st">&quot;Luis&quot;</span>: <span class="nm">6.5</span>, <span class="st">&quot;Eva&quot;</span>: <span class="nm">9</span>}
+<span class="kw">for</span> name <span class="kw">in</span> marks:
+    print(name)
+print(sum(marks.values()) / len(marks))
+<span class="kw">for</span> name, mark <span class="kw">in</span> marks.items():
+    print(f<span class="st">&quot;{name}: {mark}&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">d = {<span class="st">&quot;x&quot;</span>: <span class="nm">3</span>, <span class="st">&quot;y&quot;</span>: <span class="nm">5</span>}
+total = <span class="nm">0</span>
+<span class="kw">for</span> k, v <span class="kw">in</span> d.items():
+    total += v
+print(total)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 8</p><p>The values are added up: 3 + 5.</p></details></div></section><section class="pc-paso"><h2>Counting with a dictionary</h2><p>The star use: counting how many times each thing appears. Each item is a key and its value, the counter. <code>get(x, 0)</code> handles the first time it appears:</p><pre class="pc-codigo"><code class="language-python">votes = [<span class="st">&quot;yes&quot;</span>, <span class="st">&quot;no&quot;</span>, <span class="st">&quot;yes&quot;</span>, <span class="st">&quot;yes&quot;</span>, <span class="st">&quot;abstain&quot;</span>, <span class="st">&quot;no&quot;</span>]
+count = {}
+<span class="kw">for</span> v <span class="kw">in</span> votes:
+    count[v] = count.get(v, <span class="nm">0</span>) + <span class="nm">1</span>
+print(count)</code></pre><p>Watch how the dictionary grows step by step:</p><pre class="pc-codigo"><code class="language-python">count = {}
+<span class="kw">for</span> letter <span class="kw">in</span> <span class="st">&quot;ana&quot;</span>:
+    count[letter] = count.get(letter, <span class="nm">0</span>) + <span class="nm">1</span>
+print(count)</code></pre><p class="pc-pie">In Moonix you can run this code step by step and watch every variable change.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">c = {}
+<span class="kw">for</span> x <span class="kw">in</span> [<span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">2</span>, <span class="nm">2</span>]:
+    c[x] = c.get(x, <span class="nm">0</span>) + <span class="nm">1</span>
+print(c)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> {2: 3, 3: 1}</p><p>The 2 appears three times and the 3, once.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/diccionarios">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../alias/"><small>Previous lesson</small>Mutability and aliasing</a><a class="pc-sig" href="../tuplas/"><small>Next lesson</small>Tuples</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

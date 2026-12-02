@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Expresiones regulares básicas en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="find busca un texto exacto. Pero ¿cómo buscas «cualquier número» o «algo con forma de código postal»? Con expresiones regulares. Explicar qué es una expresión regular y para qué sirve · Buscar patrones con re.search y re.findall" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/regex/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/regex/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/regex/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/regex/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/regex/" />
+  <meta property="og:title" content="Expresiones regulares básicas en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="find busca un texto exacto. Pero ¿cómo buscas «cualquier número» o «algo con forma de código postal»? Con expresiones regulares. Explicar qué es una expresión regular y para qué sirve · Buscar patrones con re.search y re.findall" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Expresiones regulares básicas"}]},{"@type":"LearningResource","name":"Expresiones regulares básicas en Python","description":"find busca un texto exacto. Pero ¿cómo buscas «cualquier número» o «algo con forma de código postal»? Con expresiones regulares. Explicar qué es una expresión regular y para qué sirve · Buscar patrones con re.search y re.findall","url":"https://moonix.lunadev.es/curso-python/regex/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Explicar qué es una expresión regular y para qué sirve","Buscar patrones con re.search y re.findall","Usar clases (\\d, \\w, [abc]) y cuantificadores (+, , ?, {n})","Validar un formato completo con re.fullmatch","Sustituir con re.sub"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/regex/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/regex">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Expresiones regulares básicas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Cadenas de texto</p>
+        <h1>Expresiones regulares básicas en Python</h1>
+        <p class="pc-entradilla">find busca un texto exacto. Pero ¿cómo buscas «cualquier número» o «algo con forma de código postal»? Con expresiones regulares.</p>
+        <p class="pc-meta">8.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es una expresión regular y para qué sirve</li><li>Buscar patrones con re.search y re.findall</li><li>Usar clases (\d, \w, [abc]) y cuantificadores (+, *, ?, {n})</li><li>Validar un formato completo con re.fullmatch</li><li>Sustituir con re.sub</li></ul></section>
+      <section class="pc-paso"><h2>Buscar patrones, no textos exactos</h2><p>Una <strong>expresión regular</strong> (*regex*) describe la <strong>forma</strong> de un texto: «uno o más dígitos», «una palabra que empieza por mayúscula»… Python las maneja con el módulo <code>re</code>.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+texto = <span class="st">&quot;Pedido 4521: 3 libros y 12 cuadernos&quot;</span>
+print(re.findall(r<span class="st">&quot;\d+&quot;</span>, texto))</code></pre><dl class="pc-cinco"><div><dt>r&quot;...&quot;</dt><dd>Texto «crudo»: las barras \ se toman tal cual. Escribe siempre los patrones así.</dd></div><div><dt>\d</dt><dd>Un dígito (0-9).</dd></div><div><dt>+</dt><dd>Uno o más del anterior: <code>\d+</code> es un número entero.</dd></div><div><dt>re.findall</dt><dd>Devuelve todos los trozos que encajan, en una lista.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+print(re.findall(r<span class="st">&quot;\d+&quot;</span>, <span class="st">&quot;a1 bb22 ccc333&quot;</span>))</code></pre><ul class="pc-opciones"><li>[&#x27;1&#x27;, &#x27;22&#x27;, &#x27;333&#x27;]</li><li>[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;3&#x27;, &#x27;3&#x27;]</li><li>[1, 22, 333]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [&#x27;1&#x27;, &#x27;22&#x27;, &#x27;333&#x27;]</p><p>Cada grupo de dígitos seguidos es una coincidencia. Se devuelven como textos.</p></details></div></section><section class="pc-paso"><h2>Los símbolos más útiles</h2><dl class="pc-cinco"><div><dt>\d  \w  \s</dt><dd>Dígito · letra, dígito o _ · espacio en blanco.</dd></div><div><dt>.</dt><dd>Cualquier carácter (salvo salto de línea). Para un punto de verdad: <code>\.</code></dd></div><div><dt>[aeiou]  [A-Z]</dt><dd>Uno de los caracteres de la lista o del rango.</dd></div><div><dt>+  *  ?</dt><dd>Uno o más · cero o más · cero o uno (opcional).</dd></div><div><dt>{3}  {2,4}</dt><dd>Exactamente 3 · entre 2 y 4.</dd></div><div><dt>^  $</dt><dd>Principio · final del texto.</dd></div></dl><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+frase = <span class="st">&quot;Ana y Luis viven en Toledo desde 2019&quot;</span>
+print(re.findall(r<span class="st">&quot;[A-Z]\w+&quot;</span>, frase))     <span class="cm"># palabras con mayúscula</span>
+print(re.findall(r<span class="st">&quot;\d{4}&quot;</span>, frase))        <span class="cm"># números de 4 cifras</span>
+print(re.findall(r<span class="st">&quot;\b\w{3}\b&quot;</span>, frase))     <span class="cm"># palabras de 3 letras</span></code></pre><aside class="pc-aviso pc-info"><strong>\b</strong><p><code>\b</code> marca el borde de una palabra: así <code>\w{3}</code> no encaja con trozos de palabras más largas.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+print(re.findall(r<span class="st">&quot;[aeiou]&quot;</span>, <span class="st">&quot;murciélago&quot;</span>))</code></pre><ul class="pc-opciones"><li>[&#x27;u&#x27;, &#x27;i&#x27;, &#x27;a&#x27;, &#x27;o&#x27;]</li><li>[&#x27;u&#x27;, &#x27;i&#x27;, &#x27;é&#x27;, &#x27;a&#x27;, &#x27;o&#x27;]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [&#x27;u&#x27;, &#x27;i&#x27;, &#x27;a&#x27;, &#x27;o&#x27;]</p><p>La «é» lleva tilde y no está en la lista [aeiou].</p></details></div></section><section class="pc-paso"><h2>search: ¿aparece? ¿dónde?</h2><p><code>re.search(patron, texto)</code> busca la <strong>primera</strong> coincidencia. Si no la hay, devuelve <code>None</code>; si la hay, devuelve un objeto con el texto encontrado (<code>.group()</code>) y su posición (<code>.start()</code>).</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+m = re.search(r<span class="st">&quot;\d+&quot;</span>, <span class="st">&quot;Tengo 3 gatos y 2 perros&quot;</span>)
+<span class="kw">if</span> m:
+    print(<span class="st">&quot;Encontrado:&quot;</span>, m.group(), <span class="st">&quot;en la posición&quot;</span>, m.start())
+
+print(re.search(r<span class="st">&quot;\d+&quot;</span>, <span class="st">&quot;sin números&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+m = re.search(r<span class="st">&quot;[A-Z]+&quot;</span>, <span class="st">&quot;abcDEFghiJK&quot;</span>)
+print(m.group())</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> DEF</p><p>La primera secuencia de mayúsculas seguidas es «DEF». search se detiene ahí.</p></details></div></section><section class="pc-paso"><h2>Validar un formato completo</h2><p>Para comprobar que <strong>todo</strong> el texto tiene una forma concreta, usa <code>re.fullmatch</code>: el patrón tiene que encajar de principio a fin.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+<span class="kw">def</span> es_codigo_postal(cp):
+    <span class="kw">return</span> re.fullmatch(r<span class="st">&quot;\d{5}&quot;</span>, cp) <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>
+
+print(es_codigo_postal(<span class="st">&quot;28013&quot;</span>))
+print(es_codigo_postal(<span class="st">&quot;2801&quot;</span>))
+print(es_codigo_postal(<span class="st">&quot;28013A&quot;</span>))</code></pre><aside class="pc-aviso pc-tip"><strong>is not None</strong><p><code>fullmatch</code> devuelve un objeto o <code>None</code>. Compararlo con <code>is not None</code> lo convierte en un True/False limpio.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué patrón valida un DNI español (8 dígitos y una letra mayúscula)?</p><ul class="pc-opciones"><li>r&quot;\d{8}[A-Z]&quot;</li><li>r&quot;\d+[A-Z]&quot;</li><li>r&quot;\d{8}\w&quot;</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> r&quot;\d{8}[A-Z]&quot;</p></details></div></section><section class="pc-paso"><h2>Sustituir con re.sub</h2><p><code>re.sub(patron, reemplazo, texto)</code> es como replace, pero con patrones:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+print(re.sub(r<span class="st">&quot;\s+&quot;</span>, <span class="st">&quot; &quot;</span>, <span class="st">&quot;demasiados    espacios   aquí&quot;</span>))
+print(re.sub(r<span class="st">&quot;\d&quot;</span>, <span class="st">&quot;#&quot;</span>, <span class="st">&quot;Mi PIN es 4821&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+print(re.sub(r<span class="st">&quot;[aeiou]&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="st">&quot;programar&quot;</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> prgrmr</p><p>Cada vocal se sustituye por un texto vacío: desaparecen.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/regex">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../metodos/"><small>Lección anterior</small>Métodos de cadena</a><a class="pc-sig" href="../listas/"><small>Lección siguiente</small>Listas y operaciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

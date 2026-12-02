@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Recorrer listas en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Con una lista y un bucle puedes procesar cien datos igual que uno. Hoy aprendes los tres patrones que lo resuelven casi todo. Recorrer una lista con for, por elementos o por posiciones (enumerate) · Construir una lista nueva transformando cada elemento (mapear)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/recorrer-listas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recorrer-listas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recorrer-listas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recorrer-listas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/recorrer-listas/" />
+  <meta property="og:title" content="Recorrer listas en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Con una lista y un bucle puedes procesar cien datos igual que uno. Hoy aprendes los tres patrones que lo resuelven casi todo. Recorrer una lista con for, por elementos o por posiciones (enumerate) · Construir una lista nueva transformando cada elemento (mapear)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Recorrer listas"}]},{"@type":"LearningResource","name":"Recorrer listas en Python","description":"Con una lista y un bucle puedes procesar cien datos igual que uno. Hoy aprendes los tres patrones que lo resuelven casi todo. Recorrer una lista con for, por elementos o por posiciones (enumerate) · Construir una lista nueva transformando cada elemento (mapear)","url":"https://moonix.lunadev.es/curso-python/recorrer-listas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Recorrer una lista con for, por elementos o por posiciones (enumerate)","Construir una lista nueva transformando cada elemento (mapear)","Quedarte solo con los elementos que cumplen algo (filtrar)","Reducir una lista a un único valor (acumular)","Escribir mapeos y filtros cortos con comprensiones de listas"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/recorrer-listas/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/recorrer-listas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Recorrer listas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 9 · Listas</p>
+        <h1>Recorrer listas en Python</h1>
+        <p class="pc-entradilla">Con una lista y un bucle puedes procesar cien datos igual que uno. Hoy aprendes los tres patrones que lo resuelven casi todo.</p>
+        <p class="pc-meta">9.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Recorrer una lista con for, por elementos o por posiciones (enumerate)</li><li>Construir una lista nueva transformando cada elemento (mapear)</li><li>Quedarte solo con los elementos que cumplen algo (filtrar)</li><li>Reducir una lista a un único valor (acumular)</li><li>Escribir mapeos y filtros cortos con comprensiones de listas</li></ul></section>
+      <section class="pc-paso"><h2>Recorrer elemento a elemento</h2><p><code>for</code> recorre los elementos de una lista igual que los caracteres de un texto. Si además necesitas la posición, <code>enumerate</code> te da las dos cosas:</p><pre class="pc-codigo"><code class="language-python">invitados = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;Eva&quot;</span>]
+<span class="kw">for</span> nombre <span class="kw">in</span> invitados:
+    print(<span class="st">&quot;Hola,&quot;</span>, nombre)
+
+<span class="kw">for</span> i, nombre <span class="kw">in</span> enumerate(invitados):
+    print(i + <span class="nm">1</span>, nombre)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice (en una línea):</p><pre class="pc-codigo"><code class="language-python"><span class="kw">for</span> i, x <span class="kw">in</span> enumerate([<span class="st">&quot;a&quot;</span>, <span class="st">&quot;b&quot;</span>, <span class="st">&quot;c&quot;</span>]):
+    print(i, x, end=<span class="st">&quot; &quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 0 a 1 b 2 c</p><p>enumerate empieza a contar en 0 y da la posición y el elemento en cada vuelta.</p></details></div></section><section class="pc-paso"><h2>Mapear, filtrar y acumular</h2><p>Casi todo lo que harás con listas encaja en uno de estos tres patrones. Los tres empiezan antes del bucle y terminan después:</p><dl class="pc-cinco"><div><dt>Mapear</dt><dd>Lista nueva vacía; en cada vuelta, <code>append</code> del elemento <strong>transformado</strong>.</dd></div><div><dt>Filtrar</dt><dd>Lista nueva vacía; <code>append</code> solo de los elementos que <strong>cumplen</strong> una condición.</dd></div><div><dt>Acumular</dt><dd>Un valor inicial (0, 1, &quot;&quot;…); en cada vuelta, se <strong>combina</strong> con el elemento.</dd></div></dl><pre class="pc-codigo"><code class="language-python">precios = [<span class="nm">10</span>, <span class="nm">25</span>, <span class="nm">4</span>, <span class="nm">60</span>]
+
+con_iva = []                    <span class="cm"># mapear</span>
+<span class="kw">for</span> p <span class="kw">in</span> precios:
+    con_iva.append(round(p * <span class="nm">1.21</span>, <span class="nm">2</span>))
+
+caros = []                      <span class="cm"># filtrar</span>
+<span class="kw">for</span> p <span class="kw">in</span> precios:
+    <span class="kw">if</span> p &gt; <span class="nm">20</span>:
+        caros.append(p)
+
+total = <span class="nm">0</span>                       <span class="cm"># acumular</span>
+<span class="kw">for</span> p <span class="kw">in</span> precios:
+    total += p
+
+print(con_iva, caros, total)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">pares = []
+<span class="kw">for</span> n <span class="kw">in</span> [<span class="nm">3</span>, <span class="nm">8</span>, <span class="nm">5</span>, <span class="nm">12</span>, <span class="nm">7</span>]:
+    <span class="kw">if</span> n % <span class="nm">2</span> == <span class="nm">0</span>:
+        pares.append(n)
+print(pares)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [8, 12]</p><p>Solo se añaden los elementos que cumplen la condición.</p></details></div></section><section class="pc-paso"><h2>Cambiar la variable no cambia la lista</h2><p>Un error muy frecuente: intentar modificar la lista cambiando la variable del bucle. La variable es solo una etiqueta temporal para cada elemento; reasignarla no toca la lista.</p><pre class="pc-codigo"><code class="language-python">notas = [<span class="nm">5</span>, <span class="nm">6</span>, <span class="nm">7</span>]
+<span class="kw">for</span> n <span class="kw">in</span> notas:
+    n = n + <span class="nm">1</span>        <span class="cm"># cambia n, no la lista</span>
+print(notas)
+
+<span class="kw">for</span> i <span class="kw">in</span> range(len(notas)):
+    notas[i] = notas[i] + <span class="nm">1</span>   <span class="cm"># esto sí</span>
+print(notas)</code></pre><aside class="pc-aviso pc-tip"><strong>Dos opciones</strong><p>O modificas la lista por posiciones (<code>lista[i] = …</code>), o —normalmente más claro— construyes una lista nueva con el patrón mapear.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">v = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+<span class="kw">for</span> x <span class="kw">in</span> v:
+    x = x * <span class="nm">10</span>
+print(v)</code></pre><ul class="pc-opciones"><li>[1, 2, 3]</li><li>[10, 20, 30]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [1, 2, 3]</p></details></div></section><section class="pc-paso"><h2>De texto a lista y vuelta</h2><p><code>split</code> convierte un texto en una lista y <code>join</code> hace lo contrario. Con un bucle en medio puedes procesar palabra a palabra:</p><pre class="pc-codigo"><code class="language-python">frase = <span class="st">&quot;el gato come pescado&quot;</span>
+palabras = frase.split()
+largas = []
+<span class="kw">for</span> p <span class="kw">in</span> palabras:
+    <span class="kw">if</span> len(p) &gt; <span class="nm">3</span>:
+        largas.append(p.upper())
+print(<span class="st">&quot; &quot;</span>.join(largas))
+
+print(list(<span class="st">&quot;hola&quot;</span>))   <span class="cm"># un texto como lista de caracteres</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">datos = <span class="st">&quot;3,7,2&quot;</span>
+total = <span class="nm">0</span>
+<span class="kw">for</span> trozo <span class="kw">in</span> datos.split(<span class="st">&quot;,&quot;</span>):
+    total += int(trozo)
+print(total)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 12</p><p>split(&quot;,&quot;) da [&quot;3&quot;, &quot;7&quot;, &quot;2&quot;]; cada trozo se convierte en número y se suma.</p></details></div></section><section class="pc-paso"><h2>Comprensiones de listas</h2><p>Mapear y filtrar son tan habituales que Python tiene una forma corta: la <strong>comprensión de listas</strong>. Se lee casi como en español: «el doble de n, para cada n de números, si n es positivo».</p><pre class="pc-codigo"><code class="language-python">numeros = [<span class="nm">4</span>, -<span class="nm">2</span>, <span class="nm">7</span>, <span class="nm">0</span>, -<span class="nm">5</span>]
+dobles = [n * <span class="nm">2</span> <span class="kw">for</span> n <span class="kw">in</span> numeros]
+positivos = [n <span class="kw">for</span> n <span class="kw">in</span> numeros <span class="kw">if</span> n &gt; <span class="nm">0</span>]
+cuadrados_positivos = [n ** <span class="nm">2</span> <span class="kw">for</span> n <span class="kw">in</span> numeros <span class="kw">if</span> n &gt; <span class="nm">0</span>]
+print(dobles)
+print(positivos)
+print(cuadrados_positivos)</code></pre><aside class="pc-aviso pc-info"><strong>Úsalas con moderación</strong><p>Son ideales para transformaciones cortas. Si la lógica no cabe cómodamente en una línea, el bucle con append se lee mejor.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print([len(p) <span class="kw">for</span> p <span class="kw">in</span> [<span class="st">&quot;sol&quot;</span>, <span class="st">&quot;luna&quot;</span>, <span class="st">&quot;mar&quot;</span>]])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [3, 4, 3]</p><p>Una lista con la longitud de cada palabra.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/recorrer-listas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../listas/"><small>Lección anterior</small>Listas y operaciones</a><a class="pc-sig" href="../alias/"><small>Lección siguiente</small>Mutabilidad y alias</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Depurar HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="El navegador nunca te dirá «error»: arregla lo que puede y sigue. Por eso los errores de HTML son silenciosos… y hay que saber buscarlos. Entender por qué el navegador «perdona» los errores · Usar los avisos del validador para encontrarlos" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-depurar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-depurar/" />
+  <meta property="og:title" content="Depurar HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="El navegador nunca te dirá «error»: arregla lo que puede y sigue. Por eso los errores de HTML son silenciosos… y hay que saber buscarlos. Entender por qué el navegador «perdona» los errores · Usar los avisos del validador para encontrarlos" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Depurar HTML"}]},{"@type":"LearningResource","name":"Depurar HTML","description":"El navegador nunca te dirá «error»: arregla lo que puede y sigue. Por eso los errores de HTML son silenciosos… y hay que saber buscarlos. Entender por qué el navegador «perdona» los errores · Usar los avisos del validador para encontrarlos","url":"https://moonix.lunadev.es/curso-html/html-depurar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Entender por qué el navegador «perdona» los errores","Usar los avisos del validador para encontrarlos","Seguir un método de revisión antes de dar una página por terminada"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-depurar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Depurar HTML</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Publicar, depurar y proyecto final</p>
+        <h1>Depurar HTML</h1>
+        <p class="pc-entradilla">El navegador nunca te dirá «error»: arregla lo que puede y sigue. Por eso los errores de HTML son silenciosos… y hay que saber buscarlos.</p>
+        <p class="pc-meta">7.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Entender por qué el navegador «perdona» los errores</li><li>Usar los avisos del validador para encontrarlos</li><li>Seguir un método de revisión antes de dar una página por terminada</li></ul></section>
+      <section class="pc-paso"><h2>Un lenguaje permisivo</h2><p>En Python, un error detiene el programa y te dice la línea. En HTML no: el navegador es <strong>permisivo</strong> y repara el código a su manera. La página «funciona»… pero quizá no como querías, y un lector de pantalla puede entenderla peor.</p><p class="pc-titulo-codigo">Ejecuta y lee los avisos</p><pre class="pc-codigo"><code class="language-html">&lt;h1&gt;Mi página&lt;/h2&gt;
+&lt;p&gt;Un párrafo con &lt;em&gt;énfasis&lt;/p&gt;
+&lt;p id=&quot;intro&quot;&gt;Hola&lt;/p&gt;
+&lt;p id=&quot;intro&quot;&gt;Adiós&lt;/p&gt;
+&lt;img src=&quot;foto.jpg&quot;&gt;</code></pre><p>Herramientas para encontrarlos:</p><details class="pc-mas"><summary>Tu caja de herramientas</summary><ul><li>Los <strong>avisos de la Vista previa</strong> de Moonix: etiquetas sin cerrar o cruzadas, <code>id</code> repetidos, imágenes sin <code>alt</code>, bloques dentro de un párrafo.</li><li>El <strong>paso a paso</strong>: muestra el árbol que ha construido el navegador. Si una caja no está donde esperabas, ahí está el error.</li><li>El <strong>validador del W3C</strong> (validator.w3.org): revisa una página entera y explica cada error. Es la herramienta profesional de referencia.</li><li>Las <strong>herramientas de desarrollo</strong> del navegador (F12 → Elementos): el árbol real de cualquier web.</li></ul></details></section><section class="pc-paso"><h2>Los errores más habituales</h2><details class="pc-mas"><summary>Método de revisión antes de dar una página por terminada</summary><ul><li>1. ¿Hay <strong>DOCTYPE</strong>, <code>lang</code>, <code>charset</code> y <code>title</code>?</li><li>2. ¿Los <strong>títulos</strong> forman una jerarquía sin saltos y hay un solo <code>h1</code>?</li><li>3. ¿Cada <strong>etiqueta</strong> se cierra y no se cruza con otra? (avisos de la Vista previa)</li><li>4. ¿Cada imagen tiene <code>alt</code>? ¿Cada campo, su <code>label</code>? ¿Cada enlace, un texto claro?</li><li>5. ¿Las <strong>zonas</strong> (<code>header</code>, <code>nav</code>, <code>main</code>, <code>footer</code>) están bien elegidas?</li><li>6. ¿Los <code>id</code> son únicos?</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-depurar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-head-pro/"><small>Lección anterior</small>Una página lista para publicar: el head completo</a><a class="pc-sig" href="../html-proyecto/"><small>Lección siguiente</small>Proyecto final: tu página personal</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>return a fondo en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 6: ya usas return, pero hoy aprendes a sacarle todo el partido: salidas tempranas, código muerto y funciones que devuelven más de un valor. Usar varios return en una función y salir en cuanto se conoce la respuesta · Reconocer el código muerto que hay después de un return" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/retorno/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/retorno/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/retorno/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/retorno/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/retorno/" />
+  <meta property="og:title" content="return a fondo en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 6: ya usas return, pero hoy aprendes a sacarle todo el partido: salidas tempranas, código muerto y funciones que devuelven más de un valor. Usar varios return en una función y salir en cuanto se conoce la respuesta · Reconocer el código muerto que hay después de un return" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"return a fondo"}]},{"@type":"LearningResource","name":"return a fondo en Python","description":"Empiezas el Módulo 6: ya usas return, pero hoy aprendes a sacarle todo el partido: salidas tempranas, código muerto y funciones que devuelven más de un valor. Usar varios return en una función y salir en cuanto se conoce la respuesta · Reconocer el código muerto que hay después de un return","url":"https://moonix.lunadev.es/curso-python/retorno/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Usar varios return en una función y salir en cuanto se conoce la respuesta","Reconocer el código muerto que hay después de un return","Comprobar que todos los caminos devuelven un valor del mismo tipo","Devolver dos valores a la vez y recogerlos en dos variables"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/retorno/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/retorno">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">return a fondo</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Valores de retorno y composición</p>
+        <h1>return a fondo en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 6: ya usas return, pero hoy aprendes a sacarle todo el partido: salidas tempranas, código muerto y funciones que devuelven más de un valor.</p>
+        <p class="pc-meta">6.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar varios return en una función y salir en cuanto se conoce la respuesta</li><li>Reconocer el código muerto que hay después de un return</li><li>Comprobar que todos los caminos devuelven un valor del mismo tipo</li><li>Devolver dos valores a la vez y recogerlos en dos variables</li></ul></section>
+      <section class="pc-paso"><h2>Varios return en una función</h2><p>Una función puede tener varios <code>return</code>, uno en cada camino. En cuanto se ejecuta uno, la función <strong>termina</strong>: no se ejecuta nada más de ella.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> valor_absoluto(x):
+    <span class="kw">if</span> x &lt; <span class="nm">0</span>:
+        <span class="kw">return</span> -x
+    <span class="kw">return</span> x
+
+print(valor_absoluto(-<span class="nm">7</span>), valor_absoluto(<span class="nm">3</span>))</code></pre><p class="pc-pie">No hace falta <code>else</code>: si x &lt; 0, el primer return ya ha salido de la función.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> mayor(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> a
+    <span class="kw">return</span> b
+
+print(mayor(<span class="nm">3</span>, <span class="nm">9</span>), mayor(<span class="nm">5</span>, <span class="nm">2</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 9 5</p><p>mayor(3, 9): 3 &gt; 9 es False, se salta el if y devuelve b (9). mayor(5, 2): devuelve a (5) y termina.</p></details></div></section><section class="pc-paso"><h2>Código muerto</h2><p>Las líneas que hay <strong>después</strong> de un <code>return</code> en el mismo bloque nunca se ejecutan: es <strong>código muerto</strong>. Python no avisa, así que es un error silencioso.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(base, altura):
+    <span class="kw">return</span> base * altura
+    print(<span class="st">&quot;Área calculada&quot;</span>)   <span class="cm"># código muerto</span>
+
+print(area(<span class="nm">3</span>, <span class="nm">4</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> f(x):
+    resultado = x * <span class="nm">2</span>
+    <span class="kw">return</span> resultado
+    resultado = resultado + <span class="nm">100</span>
+
+print(f(<span class="nm">5</span>))</code></pre><ul class="pc-opciones"><li>10</li><li>110</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10</p></details></div></section><section class="pc-paso"><h2>Todos los caminos, el mismo tipo</h2><p>Ya sabes que si un camino no llega a un <code>return</code> la función devuelve <code>None</code>. Hay un segundo cuidado: que todos los caminos devuelvan <strong>el mismo tipo</strong> de valor. Si unos devuelven un número y otros un texto, quien use la función no sabrá qué esperar.</p><p class="pc-titulo-codigo">Mezcla tipos</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> precio(edad):
+    <span class="kw">if</span> edad &lt; <span class="nm">12</span>:
+        <span class="kw">return</span> <span class="st">&quot;Gratis&quot;</span>
+    <span class="kw">return</span> <span class="nm">10</span>
+
+total = precio(<span class="nm">30</span>) + precio(<span class="nm">8</span>)   <span class="cm"># ¡TypeError!</span></code></pre><p class="pc-titulo-codigo">Siempre un número</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> precio(edad):
+    <span class="kw">if</span> edad &lt; <span class="nm">12</span>:
+        <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">return</span> <span class="nm">10</span>
+
+print(precio(<span class="nm">30</span>) + precio(<span class="nm">8</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una función <code>buscar_nota(nombre)</code> devuelve la nota de una alumna. ¿Qué debería devolver si la alumna no existe?</p><ul class="pc-opciones"><li>None, y documentarlo en el docstring</li><li>El texto &quot;No existe&quot;</li><li>0</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> None, y documentarlo en el docstring</p></details></div></section><section class="pc-paso"><h2>Devolver dos valores</h2><p>A veces una función calcula dos resultados relacionados. Puedes devolver los dos separándolos con una coma y recogerlos en dos variables:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> division(a, b):
+    <span class="kw">return</span> a // b, a % b
+
+cociente, resto = division(<span class="nm">17</span>, <span class="nm">5</span>)
+print(<span class="st">&quot;Cociente:&quot;</span>, cociente)
+print(<span class="st">&quot;Resto:&quot;</span>, resto)</code></pre><aside class="pc-aviso pc-info"><strong>En realidad es una tupla</strong><p>Python agrupa los dos valores en una <strong>tupla</strong>, que conocerás en el Módulo 10. Por ahora basta con saber que se recogen en el mismo orden: el primero en la primera variable.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> min_max(a, b):
+    <span class="kw">if</span> a &lt; b:
+        <span class="kw">return</span> a, b
+    <span class="kw">return</span> b, a
+
+menor, mayor = min_max(<span class="nm">8</span>, <span class="nm">3</span>)
+print(menor, mayor)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3 8</p><p>8 &lt; 3 es False: devuelve (b, a) = (3, 8). menor recibe 3 y mayor recibe 8.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/retorno">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../recursion/"><small>Lección anterior</small>Recursión</a><a class="pc-sig" href="../incremental/"><small>Lección siguiente</small>Desarrollo incremental</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

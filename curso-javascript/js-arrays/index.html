@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Arrays: crear, leer y recorrer en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Una lista de la compra, las notas de un trimestre, los mensajes de un chat… Cuando tienes muchos datos del mismo tipo, los guardas en un array. Crear un array y leer sus elementos por posición · Añadir y quitar elementos" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-arrays/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-arrays/" />
+  <meta property="og:title" content="Arrays: crear, leer y recorrer en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Una lista de la compra, las notas de un trimestre, los mensajes de un chat… Cuando tienes muchos datos del mismo tipo, los guardas en un array. Crear un array y leer sus elementos por posición · Añadir y quitar elementos" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Arrays: crear, leer y recorrer"}]},{"@type":"LearningResource","name":"Arrays: crear, leer y recorrer en JavaScript","description":"Una lista de la compra, las notas de un trimestre, los mensajes de un chat… Cuando tienes muchos datos del mismo tipo, los guardas en un array. Crear un array y leer sus elementos por posición · Añadir y quitar elementos","url":"https://moonix.lunadev.es/curso-javascript/js-arrays/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Crear un array y leer sus elementos por posición","Añadir y quitar elementos","Recorrer un array con for…of y con índice","Pasar de texto a array con split y al revés con join"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-arrays">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Arrays: crear, leer y recorrer</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Arrays</p>
+        <h1>Arrays: crear, leer y recorrer en JavaScript</h1>
+        <p class="pc-entradilla">Una lista de la compra, las notas de un trimestre, los mensajes de un chat… Cuando tienes muchos datos del mismo tipo, los guardas en un array.</p>
+        <p class="pc-meta">5.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear un array y leer sus elementos por posición</li><li>Añadir y quitar elementos</li><li>Recorrer un array con for…of y con índice</li><li>Pasar de texto a array con split y al revés con join</li></ul></section>
+      <section class="pc-paso"><h2>Crear y leer</h2><p>Un <strong>array</strong> es una lista ordenada de valores entre corchetes, separados por comas. Como en los textos, cada elemento tiene una <strong>posición</strong> que empieza en 0, y <code>length</code> dice cuántos hay.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> compra = [<span class="st">&quot;pan&quot;</span>, <span class="st">&quot;leche&quot;</span>, <span class="st">&quot;huevos&quot;</span>];
+console.log(compra);
+console.log(compra[<span class="nm">0</span>], compra.length);
+console.log(compra[compra.length - <span class="nm">1</span>], compra.at(-<span class="nm">1</span>));
+console.log(compra[<span class="nm">5</span>]);</code></pre><p>Los elementos se pueden <strong>cambiar</strong> por posición. Aunque el array esté en una <code>const</code>, su contenido sí puede cambiar: lo que no se puede es cambiar la variable por <strong>otro</strong> array.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> notas = [<span class="nm">6</span>, <span class="nm">8</span>, <span class="nm">5</span>];
+notas[<span class="nm">2</span>] = <span class="nm">7</span>;
+notas.push(<span class="nm">9</span>);
+console.log(notas, notas.length);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p>Un array es como una lista de Python: <code>append</code> se llama <code>push</code>, <code>len(lista)</code> es <code>lista.length</code> e <code>in</code> es <code>lista.includes(x)</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> a = [<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>];
+a[<span class="nm">1</span>] = a[<span class="nm">0</span>] + a[<span class="nm">2</span>];
+console.log(a);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [10, 40, 30]</p><p>La posición 1 (el segundo) pasa a ser 10 + 30.</p></details></div></section><section class="pc-paso"><h2>Añadir, quitar y buscar</h2><p><code>push</code> añade al final y <code>pop</code> quita el último; <code>unshift</code> añade al principio y <code>shift</code> quita el primero. <code>includes</code> dice si un valor está y <code>indexOf</code> en qué posición (o −1).</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> cola = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>];
+cola.push(<span class="st">&quot;Eva&quot;</span>);
+cola.unshift(<span class="st">&quot;Lía&quot;</span>);
+<span class="kw">const</span> atendida = cola.shift();
+<span class="kw">const</span> ultima = cola.pop();
+console.log(atendida, ultima, cola);
+console.log(cola.includes(<span class="st">&quot;Luis&quot;</span>), cola.indexOf(<span class="st">&quot;Eva&quot;</span>));</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> pila = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>];
+pila.push(<span class="nm">4</span>);
+pila.pop();
+pila.pop();
+console.log(pila);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [1, 2]</p><p>Se añade el 4 y después se quitan el 4 y el 3.</p></details></div></section><section class="pc-paso"><h2>Recorrer</h2><p>Para hacer algo con <strong>cada</strong> elemento: <code>for…of</code> da los valores uno a uno; un <code>for</code> con índice da también la posición. Y el método <code>forEach</code> recibe un callback que se llama con cada elemento.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> planetas = [<span class="st">&quot;Mercurio&quot;</span>, <span class="st">&quot;Venus&quot;</span>, <span class="st">&quot;Tierra&quot;</span>];
+<span class="kw">for</span> (<span class="kw">const</span> p <span class="kw">of</span> planetas) {
+  console.log(p);
+}
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">0</span>; i &lt; planetas.length; i++) {
+  console.log(<span class="st">`${i + 1}. ${planetas[i]}`</span>);
+}
+planetas.forEach((p, i) =&gt; console.log(i, p.toUpperCase()));</code></pre><p>Muy útil: <code>split</code> parte un texto en un array, y <code>join</code> une un array en un texto.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> linea = <span class="st">&quot;rojo,verde,azul&quot;</span>;
+<span class="kw">const</span> colores = linea.split(<span class="st">&quot;,&quot;</span>);
+console.log(colores, colores.length);
+console.log(colores.join(<span class="st">&quot; · &quot;</span>));
+console.log(<span class="st">&quot;hola&quot;</span>.split(<span class="st">&quot;&quot;</span>));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> partes = <span class="st">&quot;2026-11-30&quot;</span>.split(<span class="st">&quot;-&quot;</span>);
+console.log(partes[<span class="nm">1</span>], partes.length);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 11 3</p><p>Queda <code>[&quot;2026&quot;, &quot;11&quot;, &quot;30&quot;]</code>: tres partes, y la posición 1 es &quot;11&quot;.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-arrays">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-callbacks/"><small>Lección anterior</small>Funciones como valores</a><a class="pc-sig" href="../js-metodos-array/"><small>Lección siguiente</small>map, filter, find y reduce</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

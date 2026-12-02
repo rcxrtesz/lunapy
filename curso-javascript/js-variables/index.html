@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Variables con let y const en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Las variables son la base de cualquier programa. En JavaScript se declaran con let o const: hoy verás cuándo usar cada una y cómo pedir datos. Declarar variables con let y const · Modificar una variable a partir de su valor" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-variables/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-variables/" />
+  <meta property="og:title" content="Variables con let y const en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Las variables son la base de cualquier programa. En JavaScript se declaran con let o const: hoy verás cuándo usar cada una y cómo pedir datos. Declarar variables con let y const · Modificar una variable a partir de su valor" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Variables con let y const"}]},{"@type":"LearningResource","name":"Variables con let y const en JavaScript","description":"Las variables son la base de cualquier programa. En JavaScript se declaran con let o const: hoy verás cuándo usar cada una y cómo pedir datos. Declarar variables con let y const · Modificar una variable a partir de su valor","url":"https://moonix.lunadev.es/curso-javascript/js-variables/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Declarar variables con let y const","Modificar una variable a partir de su valor","Pedir datos con prompt()","Reconocer ReferenceError y TypeError"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-variables">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Variables con let y const</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Primeros pasos</p>
+        <h1>Variables con let y const en JavaScript</h1>
+        <p class="pc-entradilla">Las variables son la base de cualquier programa. En JavaScript se declaran con let o const: hoy verás cuándo usar cada una y cómo pedir datos.</p>
+        <p class="pc-meta">1.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Declarar variables con let y const</li><li>Modificar una variable a partir de su valor</li><li>Pedir datos con prompt()</li><li>Reconocer ReferenceError y TypeError</li></ul></section>
+      <section class="pc-paso"><h2>Declarar: let y const</h2><p>Una <strong>variable</strong> es un nombre que guarda un valor. En JavaScript, antes de usarla se <strong>declara</strong>: <code>let</code> si su valor va a cambiar y <code>const</code> si no.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombre = <span class="st">&quot;Lucía&quot;</span>;
+<span class="kw">let</span> edad = <span class="nm">18</span>;
+console.log(nombre);
+console.log(nombre, <span class="st">&quot;tiene&quot;</span>, edad, <span class="st">&quot;años&quot;</span>);</code></pre><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p>Es la misma idea que <code>nombre = &quot;Lucía&quot;</code>, pero con <code>let</code>/<code>const</code> delante la primera vez.</p></aside><details class="pc-mas"><summary>Cómo nombrar variables</summary><ul><li>Letras, números, <code>_</code> y <code>$</code>, sin empezar por número ni usar espacios.</li><li>Se distinguen mayúsculas: <code>edad</code> y <code>Edad</code> son dos variables distintas.</li><li>Por costumbre, varias palabras se juntan en <strong>camelCase</strong>: <code>precioFinal</code>, <code>numeroDeVidas</code>.</li><li>Hay palabras reservadas que no se pueden usar: <code>let</code>, <code>const</code>, <code>if</code>, <code>for</code>, <code>function</code>…</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿qué mostrará este programa?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> ciudad = <span class="st">&quot;Sevilla&quot;</span>;
+console.log(ciudad);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Sevilla</p><p><code>console.log(ciudad)</code> muestra el <strong>valor</strong> de la variable, no su nombre.</p></details></div></section><section class="pc-paso"><h2>Modificar con let</h2><p>Con <code>let</code> puedes asignar un valor nuevo (sin volver a escribir <code>let</code>). Con <code>const</code>, JavaScript no te deja: es una forma de protegerte de cambios por error.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> puntos = <span class="nm">5</span>;
+puntos = puntos * <span class="nm">3</span>;
+puntos = puntos - <span class="nm">1</span>;
+console.log(puntos);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Lee <code>puntos = puntos * 3</code> de derecha a izquierda: <strong>primero</strong> se calcula con el valor viejo (5 × 3) y <strong>después</strong> se guarda el resultado.</p><p class="pc-titulo-codigo">Ejecuta y lee el error</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> precio = <span class="nm">10</span>;
+precio = <span class="nm">12</span>;
+console.log(precio);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Una variable va a contar las vueltas de un bucle. ¿Cómo la declaras?</p><ul class="pc-opciones"><li>Con <code>let</code>, porque su valor cambia</li><li>Con <code>const</code></li><li>Sin nada: <code>vueltas = 0</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Con <code>let</code>, porque su valor cambia</p></details></div></section><section class="pc-paso"><h2>Pedir datos con prompt()</h2><p><code>prompt(&quot;pregunta&quot;)</code> muestra una pregunta y <strong>devuelve lo que se escribe</strong>. Aquí la respuesta se escribe en la consola. Ejecuta y responde:</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombre = prompt(<span class="st">&quot;¿Cómo te llamas? &quot;</span>);
+console.log(<span class="st">&quot;Encantada,&quot;</span>, nombre);</code></pre><aside class="pc-aviso pc-warn"><strong>prompt() siempre devuelve texto</strong><p>Aunque escribas <code>5</code>, lo que llega es el <strong>texto</strong> <code>&quot;5&quot;</code>. Y con texto, <code>+</code> <strong>une</strong> en lugar de sumar: <code>&quot;5&quot; + 3</code> da <code>&quot;53&quot;</code>. Convierte con <code>Number()</code> lo que tenga que ser un número.</p></aside><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> edad = prompt(<span class="st">&quot;¿Cuántos años tienes? &quot;</span>);
+console.log(<span class="st">&quot;Sin convertir:&quot;</span>, edad + <span class="nm">1</span>);
+console.log(<span class="st">&quot;Convertido:&quot;</span>, Number(edad) + <span class="nm">1</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;5&quot;</span> + <span class="nm">3</span>);
+console.log(Number(<span class="st">&quot;5&quot;</span>) + <span class="nm">3</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 53
+8</p><p>Con un texto de por medio, <code>+</code> concatena. <code>Number(&quot;5&quot;)</code> es el número 5.</p></details></div></section><section class="pc-paso"><h2>Errores habituales</h2><p>Ejecuta cada ejemplo y lee la explicación del error.</p><p class="pc-titulo-codigo">Usar una variable que no existe</p><pre class="pc-codigo"><code class="language-javascript">console.log(nombre);</code></pre><p class="pc-titulo-codigo">Mayúsculas distintas</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> edad = <span class="nm">20</span>;
+console.log(Edad);</code></pre><p class="pc-titulo-codigo">Declarar dos veces</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">let</span> vidas = <span class="nm">3</span>;
+<span class="kw">let</span> vidas = <span class="nm">2</span>;</code></pre><p class="pc-titulo-codigo">Un método mal escrito</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> saludo = <span class="st">&quot;hola&quot;</span>;
+console.log(saludo.toUppercase());</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-variables">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-que-es/"><small>Lección anterior</small>Qué es JavaScript y la consola</a><a class="pc-sig" href="../js-numeros/"><small>Lección siguiente</small>Números y operadores</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

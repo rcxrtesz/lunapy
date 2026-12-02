@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Basic regular expressions in Python · Python course · Moonix</title>
+  <meta name="description" content="find looks for an exact text. But how do you look for «any number» or «something shaped like a postcode»? With regular expressions. Explain what a regular expression is and what it&#x27;s for · Search for patterns with re.search and re.findall" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/regex/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/regex/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/regex/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/regex/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/regex/" />
+  <meta property="og:title" content="Basic regular expressions in Python · Python course · Moonix" />
+  <meta property="og:description" content="find looks for an exact text. But how do you look for «any number» or «something shaped like a postcode»? With regular expressions. Explain what a regular expression is and what it&#x27;s for · Search for patterns with re.search and re.findall" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Basic regular expressions"}]},{"@type":"LearningResource","name":"Basic regular expressions in Python","description":"find looks for an exact text. But how do you look for «any number» or «something shaped like a postcode»? With regular expressions. Explain what a regular expression is and what it's for · Search for patterns with re.search and re.findall","url":"https://moonix.lunadev.es/en/python-course/regex/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Explain what a regular expression is and what it's for","Search for patterns with re.search and re.findall","Use classes (\\d, \\w, [abc]) and quantifiers (+, , ?, {n})","Validate a whole format with re.fullmatch","Replace with re.sub"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/regex/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/regex">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Basic regular expressions</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 8 · Strings</p>
+        <h1>Basic regular expressions in Python</h1>
+        <p class="pc-entradilla">find looks for an exact text. But how do you look for «any number» or «something shaped like a postcode»? With regular expressions.</p>
+        <p class="pc-meta">8.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Explain what a regular expression is and what it&#x27;s for</li><li>Search for patterns with re.search and re.findall</li><li>Use classes (\d, \w, [abc]) and quantifiers (+, *, ?, {n})</li><li>Validate a whole format with re.fullmatch</li><li>Replace with re.sub</li></ul></section>
+      <section class="pc-paso"><h2>Looking for patterns, not exact texts</h2><p>A <strong>regular expression</strong> (*regex*) describes the <strong>shape</strong> of a text: «one or more digits», «a word starting with a capital letter»… Python handles them with the <code>re</code> module.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+text = <span class="st">&quot;Order 4521: 3 books and 12 notebooks&quot;</span>
+print(re.findall(r<span class="st">&quot;\d+&quot;</span>, text))</code></pre><dl class="pc-cinco"><div><dt>r&quot;...&quot;</dt><dd>«Raw» text: the backslashes \ are taken as they are. Always write patterns like this.</dd></div><div><dt>\d</dt><dd>A digit (0-9).</dd></div><div><dt>+</dt><dd>One or more of the previous one: <code>\d+</code> is a whole number.</dd></div><div><dt>re.findall</dt><dd>Returns every piece that matches, in a list.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+print(re.findall(r<span class="st">&quot;\d+&quot;</span>, <span class="st">&quot;a1 bb22 ccc333&quot;</span>))</code></pre><ul class="pc-opciones"><li>[&#x27;1&#x27;, &#x27;22&#x27;, &#x27;333&#x27;]</li><li>[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;3&#x27;, &#x27;3&#x27;]</li><li>[1, 22, 333]</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [&#x27;1&#x27;, &#x27;22&#x27;, &#x27;333&#x27;]</p><p>Each group of digits next to each other is a match. They&#x27;re returned as texts.</p></details></div></section><section class="pc-paso"><h2>The most useful symbols</h2><dl class="pc-cinco"><div><dt>\d  \w  \s</dt><dd>Digit · letter, digit or _ · whitespace.</dd></div><div><dt>.</dt><dd>Any character (except a line break). For a real dot: <code>\.</code></dd></div><div><dt>[aeiou]  [A-Z]</dt><dd>One of the characters in the list or the range.</dd></div><div><dt>+  *  ?</dt><dd>One or more · zero or more · zero or one (optional).</dd></div><div><dt>{3}  {2,4}</dt><dd>Exactly 3 · between 2 and 4.</dd></div><div><dt>^  $</dt><dd>Start · end of the text.</dd></div></dl><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+sentence = <span class="st">&quot;Ana and Luis have lived in Toledo since 2019&quot;</span>
+print(re.findall(r<span class="st">&quot;[A-Z]\w+&quot;</span>, sentence))     <span class="cm"># words with a capital</span>
+print(re.findall(r<span class="st">&quot;\d{4}&quot;</span>, sentence))        <span class="cm"># 4-digit numbers</span>
+print(re.findall(r<span class="st">&quot;\b\w{3}\b&quot;</span>, sentence))     <span class="cm"># 3-letter words</span></code></pre><aside class="pc-aviso pc-info"><strong>\b</strong><p><code>\b</code> marks the edge of a word: that way <code>\w{3}</code> doesn&#x27;t match pieces of longer words.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+print(re.findall(r<span class="st">&quot;[aeiou]&quot;</span>, <span class="st">&quot;café&quot;</span>))</code></pre><ul class="pc-opciones"><li>[&#x27;a&#x27;]</li><li>[&#x27;a&#x27;, &#x27;é&#x27;]</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [&#x27;a&#x27;]</p><p>The «é» has an accent and isn&#x27;t in the list [aeiou].</p></details></div></section><section class="pc-paso"><h2>search: is it there? where?</h2><p><code>re.search(pattern, text)</code> looks for the <strong>first</strong> match. If there isn&#x27;t one, it returns <code>None</code>; if there is, it returns an object with the text found (<code>.group()</code>) and its position (<code>.start()</code>).</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+m = re.search(r<span class="st">&quot;\d+&quot;</span>, <span class="st">&quot;I have 3 cats and 2 dogs&quot;</span>)
+<span class="kw">if</span> m:
+    print(<span class="st">&quot;Found:&quot;</span>, m.group(), <span class="st">&quot;at position&quot;</span>, m.start())
+
+print(re.search(r<span class="st">&quot;\d+&quot;</span>, <span class="st">&quot;no numbers&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+m = re.search(r<span class="st">&quot;[A-Z]+&quot;</span>, <span class="st">&quot;abcDEFghiJK&quot;</span>)
+print(m.group())</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> DEF</p><p>The first sequence of capitals next to each other is «DEF». search stops there.</p></details></div></section><section class="pc-paso"><h2>Validating a whole format</h2><p>To check that the <strong>whole</strong> text has a specific shape, use <code>re.fullmatch</code>: the pattern has to match from start to finish.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+<span class="kw">def</span> is_zip_code(code):
+    <span class="kw">return</span> re.fullmatch(r<span class="st">&quot;\d{5}&quot;</span>, code) <span class="kw">is</span> <span class="kw">not</span> <span class="kw">None</span>
+
+print(is_zip_code(<span class="st">&quot;28013&quot;</span>))
+print(is_zip_code(<span class="st">&quot;2801&quot;</span>))
+print(is_zip_code(<span class="st">&quot;28013A&quot;</span>))</code></pre><aside class="pc-aviso pc-tip"><strong>is not None</strong><p><code>fullmatch</code> returns an object or <code>None</code>. Comparing it with <code>is not None</code> turns it into a clean True/False.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Which pattern validates a Spanish ID number (8 digits and one capital letter)?</p><ul class="pc-opciones"><li>r&quot;\d{8}[A-Z]&quot;</li><li>r&quot;\d+[A-Z]&quot;</li><li>r&quot;\d{8}\w&quot;</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> r&quot;\d{8}[A-Z]&quot;</p></details></div></section><section class="pc-paso"><h2>Replacing with re.sub</h2><p><code>re.sub(pattern, replacement, text)</code> is like replace, but with patterns:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+
+print(re.sub(r<span class="st">&quot;\s+&quot;</span>, <span class="st">&quot; &quot;</span>, <span class="st">&quot;too    many   spaces  here&quot;</span>))
+print(re.sub(r<span class="st">&quot;\d&quot;</span>, <span class="st">&quot;#&quot;</span>, <span class="st">&quot;My PIN is 4821&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> re
+print(re.sub(r<span class="st">&quot;[aeiou]&quot;</span>, <span class="st">&quot;&quot;</span>, <span class="st">&quot;programmer&quot;</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> prgrmmr</p><p>Each vowel is replaced with an empty text: they disappear.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/regex">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../metodos/"><small>Previous lesson</small>String methods</a><a class="pc-sig" href="../listas/"><small>Next lesson</small>Lists and operations</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

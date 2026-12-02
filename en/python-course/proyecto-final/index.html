@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Final project: expense manager in Python · Python course · Moonix</title>
+  <meta name="description" content="Final project: you&#x27;re going to build a personal expense manager that reads a file, summarises it and produces a report. Everything you&#x27;ve learnt, in a single program. Plan a complete program before writing it · Model the data with a class" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/proyecto-final/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-final/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-final/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-final/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/proyecto-final/" />
+  <meta property="og:title" content="Final project: expense manager in Python · Python course · Moonix" />
+  <meta property="og:description" content="Final project: you&#x27;re going to build a personal expense manager that reads a file, summarises it and produces a report. Everything you&#x27;ve learnt, in a single program. Plan a complete program before writing it · Model the data with a class" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Final project: expense manager"}]},{"@type":"LearningResource","name":"Final project: expense manager in Python","description":"Final project: you're going to build a personal expense manager that reads a file, summarises it and produces a report. Everything you've learnt, in a single program. Plan a complete program before writing it · Model the data with a class","url":"https://moonix.lunadev.es/en/python-course/proyecto-final/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT50M","teaches":["Plan a complete program before writing it","Model the data with a class","Load data from a CSV file while tolerating faulty lines","Summarise by category with a dictionary","Present a sorted report with a text chart"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/proyecto-final/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/proyecto-final">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Final project: expense manager</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 13 · Debugging, good practices and projects</p>
+        <h1>Final project: expense manager in Python</h1>
+        <p class="pc-entradilla">Final project: you&#x27;re going to build a personal expense manager that reads a file, summarises it and produces a report. Everything you&#x27;ve learnt, in a single program.</p>
+        <p class="pc-meta">13.3 · 50 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Plan a complete program before writing it</li><li>Model the data with a class</li><li>Load data from a CSV file while tolerating faulty lines</li><li>Summarise by category with a dictionary</li><li>Present a sorted report with a text chart</li></ul></section>
+      <section class="pc-paso"><h2>The project plan</h2><p>We want a program that reads the expenses from a file, says how much has been spent in each category and shows it in a clear report. Before writing a single line, we <strong>design</strong>:</p><dl class="pc-cinco"><div><dt>Data</dt><dd>An <code>Expense</code> class with date, category, amount and description.</dd></div><div><dt>Input</dt><dd><code>load(file)</code> → list of Expense, skipping the lines with errors.</dd></div><div><dt>Processing</dt><dd><code>by_category(expenses)</code> → dictionary category → total.</dd></div><div><dt>Output</dt><dd><code>report(totals)</code> → lines sorted from most to least, with text bars.</dd></div><div><dt>Program</dt><dd><code>main()</code> joins the pieces together.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>One piece at a time</strong><p>Each activity in this lesson builds one piece, and the starting code already brings the earlier ones. That way you can test each one separately, as in incremental development.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Why is an Expense class better than (date, category, amount, description) tuples?</p><ul class="pc-opciones"><li>Because expense.amount is easier to understand than expense[2] and you can add a __str__ to it</li><li>Because tuples can&#x27;t store numbers</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Because expense.amount is easier to understand than expense[2] and you can add a __str__ to it</p></details></div></section><section class="pc-paso"><h2>The data and the file</h2><p>The expenses file is a CSV. Look at the fourth row: someone typed «abc» in the amount. The program mustn&#x27;t break because of that.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;expenses.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;date,category,amount,description\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-10-02,food,23.5,market\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-10-05,leisure,12,cinema\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-10-09,food,abc,typo\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-11-01,transport,40,travel pass\n&quot;</span>)
+    f.write(<span class="st">&quot;2026-11-03,food,18.25,dinner\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;expenses.csv&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><p>And this is what an Expense looks like with its <code>__str__</code>:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Expense:
+    <span class="kw">def</span> __init__(self, date, category, amount, description):
+        self.date = date
+        self.category = category
+        self.amount = amount
+        self.description = description
+
+    <span class="kw">def</span> __str__(self):
+        <span class="kw">return</span> f<span class="st">&quot;{self.date} {self.category}: {self.amount:.2f} € ({self.description})&quot;</span>
+
+print(Expense(<span class="st">&quot;2026-10-02&quot;</span>, <span class="st">&quot;food&quot;</span>, <span class="nm">23.5</span>, <span class="st">&quot;market&quot;</span>))</code></pre></section><section class="pc-paso"><h2>How the pieces fit together</h2><p>Once you have the three functions, main() only has to chain them together. This is what the final program looks like (with the functions summarised):</p><p class="pc-titulo-codigo">Final structure</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> main():
+    expenses = load(<span class="st">&quot;expenses.csv&quot;</span>)
+    totals = by_category(expenses)
+    report(totals)
+
+<span class="kw">if</span> __name__ == <span class="st">&quot;__main__&quot;</span>:
+    main()</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">In what order do the functions have to be called inside main()?</p><ul class="pc-opciones"><li>load → by_category → report</li><li>report → load → by_category</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> load → by_category → report</p></details></div><details class="pc-mas"><summary>Ideas for extending it further</summary><ul><li>A summary per month: the key would be <code>expense.date[:7]</code> («2026-10»).</li><li>A budget per category that warns you when it&#x27;s exceeded.</li><li>Asking for new expenses with input (validating with try) and adding them to the file with mode &quot;a&quot;.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/proyecto-final">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../estilo/"><small>Previous lesson</small>Style and good practice</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>if, else y condiciones en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Hasta ahora tus programas hacían siempre lo mismo. Con if, deciden: hacen una cosa u otra según los datos. Ejecutar código solo si se cumple una condición · Elegir entre varios caminos con else if" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-condicionales/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-condicionales/" />
+  <meta property="og:title" content="if, else y condiciones en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Hasta ahora tus programas hacían siempre lo mismo. Con if, deciden: hacen una cosa u otra según los datos. Ejecutar código solo si se cumple una condición · Elegir entre varios caminos con else if" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"if, else y condiciones"}]},{"@type":"LearningResource","name":"if, else y condiciones en JavaScript","description":"Hasta ahora tus programas hacían siempre lo mismo. Con if, deciden: hacen una cosa u otra según los datos. Ejecutar código solo si se cumple una condición · Elegir entre varios caminos con else if","url":"https://moonix.lunadev.es/curso-javascript/js-condicionales/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Ejecutar código solo si se cumple una condición","Elegir entre varios caminos con else if","Ordenar bien las condiciones","Saber qué valores cuentan como falsos"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-condicionales">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">if, else y condiciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Decisiones y bucles</p>
+        <h1>if, else y condiciones en JavaScript</h1>
+        <p class="pc-entradilla">Hasta ahora tus programas hacían siempre lo mismo. Con if, deciden: hacen una cosa u otra según los datos.</p>
+        <p class="pc-meta">3.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Ejecutar código solo si se cumple una condición</li><li>Elegir entre varios caminos con else if</li><li>Ordenar bien las condiciones</li><li>Saber qué valores cuentan como falsos</li></ul></section>
+      <section class="pc-paso"><h2>if: solo si se cumple</h2><p><code>if (condición) { … }</code> ejecuta lo que hay entre llaves <strong>solo si</strong> la condición es <code>true</code>. Después, el programa sigue normalmente.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> temperatura = <span class="nm">30</span>;
+<span class="kw">if</span> (temperatura &gt; <span class="nm">25</span>) {
+  console.log(<span class="st">&quot;Hace calor&quot;</span>);
+  console.log(<span class="st">&quot;Lleva agua&quot;</span>);
+}
+console.log(<span class="st">&quot;Fin&quot;</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p>La condición va <strong>entre paréntesis</strong> y el bloque <strong>entre llaves</strong> <code>{ }</code>. La sangría no cuenta para JavaScript, pero ponla siempre: es lo que hace legible el código.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> puntos = <span class="nm">40</span>;
+<span class="kw">if</span> (puntos &gt;= <span class="nm">50</span>) {
+  console.log(<span class="st">&quot;Aprobado&quot;</span>);
+}
+console.log(<span class="st">&quot;Nota:&quot;</span>, puntos);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Nota: 40</p><p>La condición es falsa: se salta el bloque y sigue con la última línea.</p></details></div></section><section class="pc-paso"><h2>else y else if</h2><p><code>else</code> da un camino para cuando la condición es falsa. Con <code>else if</code> encadenas varias condiciones: se comprueban <strong>en orden</strong> y solo se ejecuta el <strong>primer</strong> bloque cuya condición se cumple.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nota = <span class="nm">7.5</span>;
+<span class="kw">if</span> (nota &gt;= <span class="nm">9</span>) {
+  console.log(<span class="st">&quot;Sobresaliente&quot;</span>);
+} <span class="kw">else</span> <span class="kw">if</span> (nota &gt;= <span class="nm">7</span>) {
+  console.log(<span class="st">&quot;Notable&quot;</span>);
+} <span class="kw">else</span> <span class="kw">if</span> (nota &gt;= <span class="nm">5</span>) {
+  console.log(<span class="st">&quot;Aprobado&quot;</span>);
+} <span class="kw">else</span> {
+  console.log(<span class="st">&quot;Suspenso&quot;</span>);
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-warn"><strong>El orden importa</strong><p>Si pusieras primero <code>nota &gt;= 5</code>, un 9.5 diría «Aprobado»: es la primera condición que se cumple y las demás ya no se miran. Ordena de la más exigente a la menos.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> x = <span class="nm">15</span>;
+<span class="kw">if</span> (x &gt; <span class="nm">10</span>) {
+  console.log(<span class="st">&quot;mayor que 10&quot;</span>);
+} <span class="kw">else</span> <span class="kw">if</span> (x &gt; <span class="nm">5</span>) {
+  console.log(<span class="st">&quot;mayor que 5&quot;</span>);
+} <span class="kw">else</span> {
+  console.log(<span class="st">&quot;pequeño&quot;</span>);
+}</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> mayor que 10</p><p>Aunque 15 también es mayor que 5, solo se ejecuta el primer bloque que se cumple.</p></details></div></section><section class="pc-paso"><h2>Verdadero y falso</h2><p>La condición no tiene por qué ser una comparación: JavaScript convierte cualquier valor en verdadero o falso. Son <strong>falsos</strong> <code>false</code>, <code>0</code>, <code>&quot;&quot;</code> (texto vacío), <code>null</code>, <code>undefined</code> y <code>NaN</code>; <strong>todo lo demás</strong> es verdadero.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> nombre = prompt(<span class="st">&quot;Nombre (o déjalo vacío): &quot;</span>);
+<span class="kw">if</span> (nombre) {
+  console.log(<span class="st">`Hola, ${nombre}`</span>);
+} <span class="kw">else</span> {
+  console.log(<span class="st">&quot;No has escrito nada&quot;</span>);
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál de estos valores hace que se ejecute el bloque de un <code>if</code>?</p><ul class="pc-opciones"><li><code>&quot;0&quot;</code></li><li><code>0</code></li><li><code>&quot;&quot;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>&quot;0&quot;</code></p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-condicionales">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-conversiones/"><small>Lección anterior</small>Tipos, conversiones y comparaciones</a><a class="pc-sig" href="../js-logicos/"><small>Lección siguiente</small>Operadores lógicos, switch y ternario</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

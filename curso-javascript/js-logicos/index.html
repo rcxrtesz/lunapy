@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Operadores lógicos, switch y ternario en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="«Si tiene entrada Y es mayor de edad», «si llueve O hace frío»… Hoy combinarás condiciones y conocerás dos formas más de decidir. Combinar condiciones con &amp;&amp;, || y ! · Escribir decisiones cortas con el operador ternario" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-logicos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-logicos/" />
+  <meta property="og:title" content="Operadores lógicos, switch y ternario en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="«Si tiene entrada Y es mayor de edad», «si llueve O hace frío»… Hoy combinarás condiciones y conocerás dos formas más de decidir. Combinar condiciones con &amp;&amp;, || y ! · Escribir decisiones cortas con el operador ternario" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Operadores lógicos, switch y ternario"}]},{"@type":"LearningResource","name":"Operadores lógicos, switch y ternario en JavaScript","description":"«Si tiene entrada Y es mayor de edad», «si llueve O hace frío»… Hoy combinarás condiciones y conocerás dos formas más de decidir. Combinar condiciones con &&, || y ! · Escribir decisiones cortas con el operador ternario","url":"https://moonix.lunadev.es/curso-javascript/js-logicos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Combinar condiciones con &&, || y !","Escribir decisiones cortas con el operador ternario","Elegir entre muchos valores con switch","Dar valores por defecto con ??"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-logicos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Operadores lógicos, switch y ternario</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Decisiones y bucles</p>
+        <h1>Operadores lógicos, switch y ternario en JavaScript</h1>
+        <p class="pc-entradilla">«Si tiene entrada Y es mayor de edad», «si llueve O hace frío»… Hoy combinarás condiciones y conocerás dos formas más de decidir.</p>
+        <p class="pc-meta">3.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Combinar condiciones con &amp;&amp;, || y !</li><li>Escribir decisiones cortas con el operador ternario</li><li>Elegir entre muchos valores con switch</li><li>Dar valores por defecto con ??</li></ul></section>
+      <section class="pc-paso"><h2>Y, O, NO</h2><p><code>a &amp;&amp; b</code> («y») es verdadero si <strong>los dos</strong> lo son. <code>a || b</code> («o») si <strong>al menos uno</strong> lo es. <code>!a</code> («no») invierte el valor.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> edad = <span class="nm">20</span>;
+<span class="kw">const</span> entrada = <span class="kw">true</span>;
+console.log(edad &gt;= <span class="nm">18</span> &amp;&amp; entrada);
+console.log(edad &lt; <span class="nm">12</span> || edad &gt;= <span class="nm">65</span>);
+console.log(!entrada);
+<span class="kw">if</span> (edad &gt;= <span class="nm">18</span> &amp;&amp; entrada) {
+  console.log(<span class="st">&quot;Puede pasar al concierto&quot;</span>);
+}</code></pre><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p><code>and</code>, <code>or</code> y <code>not</code> se escriben <code>&amp;&amp;</code>, <code>||</code> y <code>!</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> x = <span class="nm">7</span>;
+console.log(x &gt; <span class="nm">5</span> &amp;&amp; x &lt; <span class="nm">10</span>, x &lt; <span class="nm">5</span> || x &gt; <span class="nm">10</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> true false</p><p>7 está entre 5 y 10: la primera es verdadera; no es menor que 5 ni mayor que 10: la segunda, falsa.</p></details></div></section><section class="pc-paso"><h2>El ternario y ??</h2><p>El operador <strong>ternario</strong> <code>condición ? siVerdad : siFalso</code> es un if/else que <strong>da un valor</strong>. Es ideal para elegir entre dos textos.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> n = <span class="nm">7</span>;
+<span class="kw">const</span> tipo = n % <span class="nm">2</span> === <span class="nm">0</span> ? <span class="st">&quot;par&quot;</span> : <span class="st">&quot;impar&quot;</span>;
+console.log(<span class="st">`${n} es ${tipo}`</span>);
+<span class="kw">const</span> mensajes = <span class="nm">1</span>;
+console.log(<span class="st">`Tienes ${mensajes} ${mensajes === 1 ? &quot;mensaje&quot; : &quot;mensajes&quot;}`</span>);</code></pre><details class="pc-mas"><summary>Valores por defecto con ??</summary><ul><li><code>a ?? b</code> da <code>a</code>, salvo que <code>a</code> sea <code>null</code> o <code>undefined</code>: entonces da <code>b</code>. Sirve para poner un valor por defecto.</li><li><code>let apodo = null; console.log(apodo ?? &quot;sin apodo&quot;);</code> muestra «sin apodo».</li><li>A diferencia de <code>||</code>, <code>??</code> respeta el <code>0</code> y el texto vacío: <code>0 ?? 5</code> da 0, pero <code>0 || 5</code> da 5.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> stock = <span class="nm">0</span>;
+console.log(stock &gt; <span class="nm">0</span> ? <span class="st">&quot;Disponible&quot;</span> : <span class="st">&quot;Agotado&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Agotado</p><p><code>0 &gt; 0</code> es falso: se elige lo que va detrás de los dos puntos.</p></details></div></section><section class="pc-paso"><h2>switch</h2><p><code>switch</code> compara un valor con varios <code>case</code> (con <code>===</code>) y salta al que coincide. Cada caso termina con <code>break</code>; <code>default</code> es para cuando no coincide ninguno.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> fruta = <span class="st">&quot;pera&quot;</span>;
+switch (fruta) {
+  case <span class="st">&quot;manzana&quot;</span>:
+    console.log(<span class="st">&quot;1,20 €/kg&quot;</span>);
+    break;
+  case <span class="st">&quot;pera&quot;</span>:
+  case <span class="st">&quot;melocotón&quot;</span>:
+    console.log(<span class="st">&quot;1,80 €/kg&quot;</span>);
+    break;
+  default:
+    console.log(<span class="st">&quot;No la tenemos&quot;</span>);
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-warn"><strong>Sin break, sigue de largo</strong><p>Si olvidas el <code>break</code>, JavaScript <strong>continúa</strong> ejecutando los casos siguientes aunque no coincidan. A veces se hace a propósito (como <code>&quot;pera&quot;</code> y <code>&quot;melocotón&quot;</code>, que comparten precio), pero casi siempre es un error.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará? (fíjate en los break)</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> n = <span class="nm">1</span>;
+switch (n) {
+  case <span class="nm">1</span>:
+    console.log(<span class="st">&quot;uno&quot;</span>);
+  case <span class="nm">2</span>:
+    console.log(<span class="st">&quot;dos&quot;</span>);
+    break;
+  case <span class="nm">3</span>:
+    console.log(<span class="st">&quot;tres&quot;</span>);
+}</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> uno
+dos</p><p>Sin <code>break</code> en el caso 1, sigue con el caso 2 hasta encontrar un <code>break</code>.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-logicos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-condicionales/"><small>Lección anterior</small>if, else y condiciones</a><a class="pc-sig" href="../js-bucles/"><small>Lección siguiente</small>Bucles for y while</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

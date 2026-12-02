@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Classes and objects in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 12: until now you used types that came with Python (int, str, list…). Today you create your own. Explain what a class is and what an object (instance) is · Define a class with __init__ and store attributes in self" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/clases/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/clases/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/clases/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/clases/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/clases/" />
+  <meta property="og:title" content="Classes and objects in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 12: until now you used types that came with Python (int, str, list…). Today you create your own. Explain what a class is and what an object (instance) is · Define a class with __init__ and store attributes in self" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Classes and objects"}]},{"@type":"LearningResource","name":"Classes and objects in Python","description":"You're starting Module 12: until now you used types that came with Python (int, str, list…). Today you create your own. Explain what a class is and what an object (instance) is · Define a class with __init__ and store attributes in self","url":"https://moonix.lunadev.es/en/python-course/clases/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Explain what a class is and what an object (instance) is","Define a class with __init__ and store attributes in self","Create objects and read or change their attributes","Pass objects to functions","Recognise the mistake of forgetting self."],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/clases/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/clases">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Classes and objects</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 12 · Classes, objects and object-oriented programming</p>
+        <h1>Classes and objects in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 12: until now you used types that came with Python (int, str, list…). Today you create your own.</p>
+        <p class="pc-meta">12.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Explain what a class is and what an object (instance) is</li><li>Define a class with __init__ and store attributes in self</li><li>Create objects and read or change their attributes</li><li>Pass objects to functions</li><li>Recognise the mistake of forgetting self.</li></ul></section>
+      <section class="pc-paso"><h2>Made-to-measure types</h2><p>Imagine you manage books. You could store each one in separate variables or in a tuple <code>(&quot;Hopscotch&quot;, &quot;Cortázar&quot;, 1963)</code>… but remembering which position each piece of data is in gets messy. A <strong>class</strong> lets you create a new type, <code>Book</code>, with data that has <strong>names</strong>: <code>book.title</code>, <code>book.author</code>…</p><dl class="pc-cinco"><div><dt>Class</dt><dd>The mould or template: it describes what data a book has.</dd></div><div><dt>Object (instance)</dt><dd>A specific book created from the mould. There can be many.</dd></div><div><dt>Attribute</dt><dd>A piece of data each object stores: <code>book.title</code>.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">In a recipe app, what would be a class and what an object?</p><ul class="pc-opciones"><li>Class: Recipe. Object: the specific recipe for the omelette</li><li>Class: the omelette. Object: Recipe</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Class: Recipe. Object: the specific recipe for the omelette</p></details></div></section><section class="pc-paso"><h2>Defining a class</h2><p>A class is defined with <code>class</code> and a name that, by convention, starts with a <strong>capital letter</strong>. The special method <code>__init__</code> runs when each object is created and stores its data in <strong>self</strong>, which represents the object being created.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Book:
+    <span class="kw">def</span> __init__(self, title, author, pages):
+        self.title = title
+        self.author = author
+        self.pages = pages
+
+my_book = Book(<span class="st">&quot;Hopscotch&quot;</span>, <span class="st">&quot;Julio Cortázar&quot;</span>, <span class="nm">600</span>)
+other = Book(<span class="st">&quot;Nada&quot;</span>, <span class="st">&quot;Carmen Laforet&quot;</span>, <span class="nm">300</span>)
+print(my_book.title, <span class="st">&quot;-&quot;</span>, my_book.author)
+print(other.pages)</code></pre><aside class="pc-aviso pc-info"><strong>And self?</strong><p>When you write <code>Book(&quot;Hopscotch&quot;, …)</code>, Python creates an empty object and calls <code>__init__</code> passing it as <code>self</code>. That&#x27;s why <code>self.title = title</code> stores the title <strong>in that object</strong>. You don&#x27;t pass self: Python does.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Point:
+    <span class="kw">def</span> __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p = Point(<span class="nm">3</span>, <span class="nm">4</span>)
+q = Point(<span class="nm">10</span>, <span class="nm">0</span>)
+print(p.x + q.x, p.y)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 13 4</p><p>Each object has its own attributes: p.x is 3 and q.x is 10.</p></details></div></section><section class="pc-paso"><h2>Objects can be changed</h2><p>Attributes can be read and also <strong>changed</strong>. And as with lists, if two variables point to the same object, the changes are seen from both.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Book:
+    <span class="kw">def</span> __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+        self.read = <span class="nm">0</span>          <span class="cm"># attribute with a starting value</span>
+
+book = Book(<span class="st">&quot;Nada&quot;</span>, <span class="nm">300</span>)
+book.read = <span class="nm">120</span>
+print(book.read, <span class="st">&quot;of&quot;</span>, book.pages)
+
+alias = book
+alias.read = <span class="nm">300</span>
+print(book.read)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Box:
+    <span class="kw">def</span> __init__(self):
+        self.contents = <span class="nm">0</span>
+
+a = Box()
+b = a
+b.contents = <span class="nm">5</span>
+c = Box()
+print(a.contents, c.contents)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 5 0</p><p>a and b are the same object; c is a different box, with its own contents.</p></details></div></section><section class="pc-paso"><h2>Objects in functions</h2><p>An object can be passed to a function like any other value. The function reads (or changes) its attributes:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Book:
+    <span class="kw">def</span> __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+        self.read = <span class="nm">0</span>
+
+<span class="kw">def</span> progress(book):
+    <span class="kw">return</span> round(book.read / book.pages * <span class="nm">100</span>)
+
+nada = Book(<span class="st">&quot;Nada&quot;</span>, <span class="nm">300</span>)
+nada.read = <span class="nm">75</span>
+print(f<span class="st">&quot;{nada.title}: {progress(nada)} %&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Methods are coming</strong><p>A function that works with a specific type of object usually fits better <strong>inside</strong> the class, as a method. That&#x27;s what you&#x27;ll see in the next lesson.</p></aside></section><section class="pc-paso"><h2>The mistake of forgetting self.</h2><p>Inside <code>__init__</code>, if you write <code>title = title</code> instead of <code>self.title = title</code>, you create a <strong>local</strong> variable that disappears at the end. The object is left without the attribute:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Book:
+    <span class="kw">def</span> __init__(self, title):
+        title = title        <span class="cm"># self. is missing!</span>
+
+book = Book(<span class="st">&quot;Nada&quot;</span>)
+print(book.title)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">class</span> Dog:
+    <span class="kw">def</span> __init__(self, name):
+        name = name
+
+print(Dog(<span class="st">&quot;Toby&quot;</span>).name)</code></pre><ul class="pc-opciones"><li>AttributeError: the object doesn&#x27;t have the attribute name</li><li>It shows Toby</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> AttributeError: the object doesn&#x27;t have the attribute name</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/clases">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../excepciones/"><small>Previous lesson</small>Exceptions</a><a class="pc-sig" href="../metodos-clase/"><small>Next lesson</small>Methods</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

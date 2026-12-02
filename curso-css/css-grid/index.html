@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Grid en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Para filas y columnas a la vez (una galería, el esqueleto de una página), Grid es la herramienta: dibujas la rejilla y colocas las cajas. Crear una rejilla con grid-template-columns · Usar la unidad fr y repeat()" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-grid/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-grid/" />
+  <meta property="og:title" content="Grid en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Para filas y columnas a la vez (una galería, el esqueleto de una página), Grid es la herramienta: dibujas la rejilla y colocas las cajas. Crear una rejilla con grid-template-columns · Usar la unidad fr y repeat()" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Grid"}]},{"@type":"LearningResource","name":"Grid en CSS","description":"Para filas y columnas a la vez (una galería, el esqueleto de una página), Grid es la herramienta: dibujas la rejilla y colocas las cajas. Crear una rejilla con grid-template-columns · Usar la unidad fr y repeat()","url":"https://moonix.lunadev.es/curso-css/css-grid/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Crear una rejilla con grid-template-columns","Usar la unidad fr y repeat()","Hacer que un elemento ocupe varias columnas","Crear rejillas que se adaptan con auto-fit y minmax()"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-grid">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Grid</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Maquetación</p>
+        <h1>Grid en CSS</h1>
+        <p class="pc-entradilla">Para filas y columnas a la vez (una galería, el esqueleto de una página), Grid es la herramienta: dibujas la rejilla y colocas las cajas.</p>
+        <p class="pc-meta">6.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear una rejilla con <code>grid-template-columns</code></li><li>Usar la unidad <code>fr</code> y <code>repeat()</code></li><li>Hacer que un elemento ocupe varias columnas</li><li>Crear rejillas que se adaptan con <code>auto-fit</code> y <code>minmax()</code></li></ul></section>
+      <section class="pc-paso"><h2>Dibujar la rejilla</h2><p>Grid trabaja en <strong>dos dimensiones</strong>. Con <code>display: grid</code> y <code>grid-template-columns</code> defines las columnas; los hijos se colocan solos, celda a celda. La unidad <code>fr</code> es una <strong>fracción</strong> del espacio libre: <code>1fr 1fr 1fr</code> son tres columnas iguales, que también se escribe <code>repeat(3, 1fr)</code>.</p><pre class="pc-codigo"><code class="language-css">.item, .foto {
+  padding: 1rem;
+  background-color: #ddd6fe;
+  border: 1px solid #a78bfa;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>grid-template-columns: 2fr 1fr</code> en un contenedor de 600px (sin huecos), ¿cuánto mide la primera columna?</p><ul class="pc-opciones"><li>400px</li><li>300px</li><li>200px</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 400px</p></details></div></section><section class="pc-paso"><h2>Ocupar varias celdas</h2><p><code>grid-column: span 2</code> hace que un elemento ocupe <strong>dos columnas</strong> (y <code>grid-row: span 2</code>, dos filas).</p><pre class="pc-codigo"><code class="language-css">.item, .foto {
+  padding: 1rem;
+  background-color: #ddd6fe;
+  border: 1px solid #a78bfa;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.foto:first-child {
+  grid-column: span 2;
+}</code></pre><details class="pc-mas"><summary>Una rejilla que se adapta sola</summary><ul><li><code>grid-template-columns: repeat(auto-fit, minmax(150px, 1fr))</code> mete tantas columnas como quepan, de al menos 150px cada una.</li><li>En un móvil habrá una o dos; en una pantalla grande, muchas. Sin una sola media query.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-grid">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-flex/"><small>Lección anterior</small>Flexbox</a><a class="pc-sig" href="../css-posicion/"><small>Lección siguiente</small>Posicionamiento</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

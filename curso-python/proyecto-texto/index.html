@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proyecto: análisis de texto en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Proyecto de módulo: vas a construir un analizador de textos que cuenta palabras, encuentra las más usadas y genera un informe. Todo con lo que ya sabes. Descomponer un problema mediano en funciones pequeñas · Limpiar un texto: minúsculas y sin signos de puntuación" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/proyecto-texto/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-texto/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-texto/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-texto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/proyecto-texto/" />
+  <meta property="og:title" content="Proyecto: análisis de texto en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Proyecto de módulo: vas a construir un analizador de textos que cuenta palabras, encuentra las más usadas y genera un informe. Todo con lo que ya sabes. Descomponer un problema mediano en funciones pequeñas · Limpiar un texto: minúsculas y sin signos de puntuación" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Proyecto: análisis de texto"}]},{"@type":"LearningResource","name":"Proyecto: análisis de texto en Python","description":"Proyecto de módulo: vas a construir un analizador de textos que cuenta palabras, encuentra las más usadas y genera un informe. Todo con lo que ya sabes. Descomponer un problema mediano en funciones pequeñas · Limpiar un texto: minúsculas y sin signos de puntuación","url":"https://moonix.lunadev.es/curso-python/proyecto-texto/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT40M","teaches":["Descomponer un problema mediano en funciones pequeñas","Limpiar un texto: minúsculas y sin signos de puntuación","Contar la frecuencia de cada palabra con un diccionario","Obtener las palabras más frecuentes ordenando por frecuencia","Unir todas las piezas en un informe"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/proyecto-texto/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/proyecto-texto">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Proyecto: análisis de texto</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 10 · Diccionarios y tuplas</p>
+        <h1>Proyecto: análisis de texto en Python</h1>
+        <p class="pc-entradilla">Proyecto de módulo: vas a construir un analizador de textos que cuenta palabras, encuentra las más usadas y genera un informe. Todo con lo que ya sabes.</p>
+        <p class="pc-meta">10.3 · 40 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Descomponer un problema mediano en funciones pequeñas</li><li>Limpiar un texto: minúsculas y sin signos de puntuación</li><li>Contar la frecuencia de cada palabra con un diccionario</li><li>Obtener las palabras más frecuentes ordenando por frecuencia</li><li>Unir todas las piezas en un informe</li></ul></section>
+      <section class="pc-paso"><h2>El plan</h2><p>Queremos que, dado un texto, el programa diga cuántas palabras tiene, cuántas son distintas y cuáles son las más repetidas. Antes de programar, <strong>descomponemos</strong>:</p><dl class="pc-cinco"><div><dt>1 · limpiar(texto)</dt><dd>Pasar a minúsculas y quitar los signos de puntuación.</dd></div><div><dt>2 · contar(palabras)</dt><dd>Diccionario palabra → número de veces.</dd></div><div><dt>3 · mas_frecuentes(recuento, n)</dt><dd>Las n palabras con más apariciones.</dd></div><div><dt>4 · informe(texto)</dt><dd>Usar las tres anteriores y mostrar el resultado.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>Una pieza cada vez</strong><p>Escribe y prueba cada función por separado, como en el desarrollo incremental. Cuando las tres funcionen, el informe será casi inmediato.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué hay que limpiar el texto antes de contar?</p><ul class="pc-opciones"><li>Para que «Sol», «sol» y «sol,» cuenten como la misma palabra</li><li>Para que el programa vaya más rápido</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Para que «Sol», «sol» y «sol,» cuenten como la misma palabra</p></details></div></section><section class="pc-paso"><h2>Paso 1: limpiar</h2><p>Minúsculas con <code>lower()</code> y, para cada signo de puntuación, un <code>replace</code> que lo elimine:</p><pre class="pc-codigo"><code class="language-python">SIGNOS = <span class="st">&quot;.,;:¡!¿?\&quot;()&quot;</span>
+
+<span class="kw">def</span> limpiar(texto):
+    texto = texto.lower()
+    <span class="kw">for</span> signo <span class="kw">in</span> SIGNOS:
+        texto = texto.replace(signo, <span class="st">&quot;&quot;</span>)
+    <span class="kw">return</span> texto
+
+print(limpiar(<span class="st">&quot;¡Hola, Mundo! ¿Qué tal?&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con esa función, ¿cuántas palabras da limpiar(&quot;Sol, sol. SOL&quot;).split()?</p><pre class="pc-codigo"><code class="language-python">SIGNOS = <span class="st">&quot;.,;:¡!¿?\&quot;()&quot;</span>
+
+<span class="kw">def</span> limpiar(texto):
+    texto = texto.lower()
+    <span class="kw">for</span> signo <span class="kw">in</span> SIGNOS:
+        texto = texto.replace(signo, <span class="st">&quot;&quot;</span>)
+    <span class="kw">return</span> texto
+
+print(len(limpiar(<span class="st">&quot;Sol, sol. SOL&quot;</span>).split()))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p>Tres palabras, y después de limpiar las tres son exactamente «sol».</p></details></div></section><section class="pc-paso"><h2>Paso 2: contar</h2><p>El patrón del diccionario contador, aplicado a palabras:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> contar(palabras):
+    recuento = {}
+    <span class="kw">for</span> p <span class="kw">in</span> palabras:
+        recuento[p] = recuento.get(p, <span class="nm">0</span>) + <span class="nm">1</span>
+    <span class="kw">return</span> recuento
+
+print(contar(<span class="st">&quot;el sol y el mar y el cielo&quot;</span>.split()))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿cuántas palabras distintas hay?</p><pre class="pc-codigo"><code class="language-python">recuento = {}
+<span class="kw">for</span> p <span class="kw">in</span> <span class="st">&quot;a b a c b a&quot;</span>.split():
+    recuento[p] = recuento.get(p, <span class="nm">0</span>) + <span class="nm">1</span>
+print(len(recuento))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p>El diccionario tiene una clave por palabra distinta: a, b y c.</p></details></div></section><section class="pc-paso"><h2>Paso 3: las más frecuentes</h2><p><code>recuento.items()</code> da tuplas (palabra, veces). Ordenándolas por el segundo elemento, de mayor a menor, las primeras son las más frecuentes:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> veces(par):
+    <span class="kw">return</span> par[<span class="nm">1</span>]
+
+<span class="kw">def</span> mas_frecuentes(recuento, n):
+    ordenadas = sorted(recuento.items(), key=veces, reverse=<span class="kw">True</span>)
+    <span class="kw">return</span> ordenadas[:n]
+
+recuento = {<span class="st">&quot;el&quot;</span>: <span class="nm">3</span>, <span class="st">&quot;sol&quot;</span>: <span class="nm">1</span>, <span class="st">&quot;y&quot;</span>: <span class="nm">2</span>, <span class="st">&quot;mar&quot;</span>: <span class="nm">1</span>}
+print(mas_frecuentes(recuento, <span class="nm">2</span>))</code></pre><aside class="pc-aviso pc-info"><strong>Empates</strong><p>sorted es <strong>estable</strong>: si dos palabras tienen las mismas apariciones, conservan el orden en que estaban (el de su primera aparición en el texto).</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> veces(par):
+    <span class="kw">return</span> par[<span class="nm">1</span>]
+
+r = {<span class="st">&quot;a&quot;</span>: <span class="nm">1</span>, <span class="st">&quot;b&quot;</span>: <span class="nm">4</span>, <span class="st">&quot;c&quot;</span>: <span class="nm">2</span>}
+print(sorted(r.items(), key=veces, reverse=<span class="kw">True</span>)[<span class="nm">0</span>])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> (&#x27;b&#x27;, 4)</p><p>La pareja con más apariciones es (&quot;b&quot;, 4).</p></details></div></section><section class="pc-paso"><h2>Paso 4: el informe</h2><p>Con las tres piezas probadas, el informe solo tiene que combinarlas:</p><pre class="pc-codigo"><code class="language-python">SIGNOS = <span class="st">&quot;.,;:¡!¿?\&quot;()&quot;</span>
+
+<span class="kw">def</span> limpiar(texto):
+    texto = texto.lower()
+    <span class="kw">for</span> signo <span class="kw">in</span> SIGNOS:
+        texto = texto.replace(signo, <span class="st">&quot;&quot;</span>)
+    <span class="kw">return</span> texto
+
+<span class="kw">def</span> contar(palabras):
+    recuento = {}
+    <span class="kw">for</span> p <span class="kw">in</span> palabras:
+        recuento[p] = recuento.get(p, <span class="nm">0</span>) + <span class="nm">1</span>
+    <span class="kw">return</span> recuento
+
+<span class="kw">def</span> veces(par):
+    <span class="kw">return</span> par[<span class="nm">1</span>]
+
+<span class="kw">def</span> mas_frecuentes(recuento, n):
+    <span class="kw">return</span> sorted(recuento.items(), key=veces, reverse=<span class="kw">True</span>)[:n]
+
+<span class="kw">def</span> informe(texto):
+    palabras = limpiar(texto).split()
+    recuento = contar(palabras)
+    print(<span class="st">&quot;Palabras:&quot;</span>, len(palabras))
+    print(<span class="st">&quot;Distintas:&quot;</span>, len(recuento))
+    <span class="kw">for</span> palabra, n <span class="kw">in</span> mas_frecuentes(recuento, <span class="nm">3</span>):
+        print(f<span class="st">&quot;  {palabra}: {n}&quot;</span>)
+
+informe(<span class="st">&quot;El mar es azul. El cielo es azul. ¿Y el sol? El sol es amarillo.&quot;</span>)</code></pre><p class="pc-pie">Cambia el texto por uno tuyo y vuelve a ejecutar.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ventaja tiene haber separado el programa en funciones?</p><ul class="pc-opciones"><li>Cada pieza se puede probar, entender y reutilizar por separado</li><li>Que el programa tiene menos líneas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Cada pieza se puede probar, entender y reutilizar por separado</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/proyecto-texto">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../tuplas/"><small>Lección anterior</small>Tuplas</a><a class="pc-sig" href="../archivos/"><small>Lección siguiente</small>Leer y escribir archivos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

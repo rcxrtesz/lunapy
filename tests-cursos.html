@@ -42,7 +42,10 @@
     const CURSOS = { html: { motor: motorWeb(), traza: trazaHTML }, css: { motor: motorWeb(), traza: trazaCSS }, js: { motor: motorJS() } };
     const idsVistos = new Set([...Object.keys(ACT_PY), ...Object.keys(LES_PY)]);
 
+    // ?curso=css prueba solo ese curso (más rápido mientras se escribe uno).
+    const solo = new URLSearchParams(location.search).get('curso');
     for (const [id, c] of Object.entries(CURSOS)) {
+      if (solo && id !== solo) continue;
       const P = await import(`./src/cursos/${id}/index.js`);
       const motor = c.motor;
       motor.start();
@@ -116,13 +119,20 @@
       // ---------- Paso a paso de todos los ejemplos ----------
       const ejemplos = [];
       P.LESSONS.forEach((l) => l.steps.forEach((st) => (st.blocks || []).forEach((b, i) => { if (b.code && b.type !== 'check') ejemplos.push([`${l.id}/${st.id}#${i}`, b.code, b.pagina]); })));
-      Object.values(P.ACTIVITIES).forEach((a) => { if (a.code) ejemplos.push([a.id, a.code, a.pagina]); if (a.solution) ejemplos.push([`${a.id}/solución`, a.solution.code, a.pagina]); });
+      Object.values(P.ACTIVITIES).forEach((a) => { if (a.code) ejemplos.push([a.id, a.code, a.pagina]); if (a.solution) {
+        // Soluciones que solo definen funciones (se comprueban con case.call): se recorren con la primera llamada.
+        const llamada = a.spec && a.spec.cases && a.spec.cases[0] && a.spec.cases[0].call;
+        ejemplos.push([`${a.id}/solución`, llamada ? `${a.solution.code}\n${llamada}` : a.solution.code, a.pagina]);
+      } });
       P.LAB.ejemplos.forEach((e) => ejemplos.push([`lab/${e.name}`, e.code, e.pagina]));
       for (const [nombre, code, pagina] of ejemplos) {
+        // JavaScript con página (DOM): se ejecuta dentro de la página, sin paso a paso.
+        if (id === 'js' && pagina) continue;
         try {
           const r = await traza(code, pagina);
-          const ok = r.steps && r.steps.length >= 2;
-          // En JavaScript, un ejemplo pensado para dar error sí puede terminar en error.
+          // En JavaScript, un ejemplo pensado para dar error sí puede terminar en error; si es de
+          // sintaxis no hay pasos (no llega a ejecutarse), pero el paso a paso explica el error.
+          const ok = (r.steps && r.steps.length >= 2) || (id === 'js' && r.error && r.error.kind === 'sintaxis');
           log(ok, `${id} · paso a paso · ${nombre}`, ok ? `${r.steps.length} pasos` : (r.error && r.error.title) || 'sin pasos');
         } catch (e) {
           log(false, `${id} · paso a paso · ${nombre}`, String(e));

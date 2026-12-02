@@ -4,6 +4,7 @@
 AddType application/wasm .wasm
 AddType application/manifest+json .webmanifest
 AddType font/woff2 .woff2
+AddType image/webp .webp
 
 # Forzar https: necesario para instalar la app y para el service worker
 <IfModule mod_rewrite.c>
@@ -27,6 +28,16 @@ AddType font/woff2 .woff2
   RewriteCond %{QUERY_STRING} !(^|&)sinmudanza
   RewriteRule ^(index\.html)?$ mudanza.html [L]
 </IfModule>
+
+# La app vive en app/ y la portada es la landing pública (desde 12/2026). Red de seguridad para
+# quien aún tenga el service worker anterior: su copia de la app pide los archivos relativos a
+# app/ (app/src/…). Se sirven los de siempre hasta que el service worker se actualiza.
+<IfModule mod_rewrite.c>
+  RewriteRule ^app/(src|vendor|icons|img)/(.*)$ $1/$2 [L]
+  RewriteRule ^app/manifest\.webmanifest$ manifest.webmanifest [L]
+</IfModule>
+
+DirectoryIndex index.html
 
 <IfModule mod_headers.c>
   # Los archivos de la app (todo salvo vendor/) deben comprobarse siempre: así llegan las

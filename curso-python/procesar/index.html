@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Procesar datos en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Los datos reales suelen llegar en tablas: ventas, notas, gastos… Hoy aprendes a leerlas, resumirlas y sacar conclusiones. Reconocer un archivo CSV: filas y columnas separadas por comas · Separar cada fila con split y convertir cada campo a su tipo" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/procesar/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/procesar/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/procesar/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/procesar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/procesar/" />
+  <meta property="og:title" content="Procesar datos en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Los datos reales suelen llegar en tablas: ventas, notas, gastos… Hoy aprendes a leerlas, resumirlas y sacar conclusiones. Reconocer un archivo CSV: filas y columnas separadas por comas · Separar cada fila con split y convertir cada campo a su tipo" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Procesar datos"}]},{"@type":"LearningResource","name":"Procesar datos en Python","description":"Los datos reales suelen llegar en tablas: ventas, notas, gastos… Hoy aprendes a leerlas, resumirlas y sacar conclusiones. Reconocer un archivo CSV: filas y columnas separadas por comas · Separar cada fila con split y convertir cada campo a su tipo","url":"https://moonix.lunadev.es/curso-python/procesar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Reconocer un archivo CSV: filas y columnas separadas por comas","Separar cada fila con split y convertir cada campo a su tipo","Saltar la fila de cabecera","Agrupar y totalizar por categorías con un diccionario","Usar el módulo csv y escribir un informe en otro archivo"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/procesar/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/procesar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Procesar datos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 11 · Archivos y tratamiento de datos</p>
+        <h1>Procesar datos en Python</h1>
+        <p class="pc-entradilla">Los datos reales suelen llegar en tablas: ventas, notas, gastos… Hoy aprendes a leerlas, resumirlas y sacar conclusiones.</p>
+        <p class="pc-meta">11.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Reconocer un archivo CSV: filas y columnas separadas por comas</li><li>Separar cada fila con split y convertir cada campo a su tipo</li><li>Saltar la fila de cabecera</li><li>Agrupar y totalizar por categorías con un diccionario</li><li>Usar el módulo csv y escribir un informe en otro archivo</li></ul></section>
+      <section class="pc-paso"><h2>Datos en tabla: CSV</h2><p>Un archivo <strong>CSV</strong> (*valores separados por comas*) es una tabla en texto: cada línea es una fila y las comas separan las columnas. La primera fila suele ser la <strong>cabecera</strong> con los nombres de las columnas.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;producto,unidades,precio\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;boli,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,2,2.5\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice: ¿cuántas columnas tiene la fila?</p><pre class="pc-codigo"><code class="language-python">fila = <span class="st">&quot;libreta,3,2.5\n&quot;</span>
+print(len(fila.strip().split(<span class="st">&quot;,&quot;</span>)))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p>split(&quot;,&quot;) da [&quot;libreta&quot;, &quot;3&quot;, &quot;2.5&quot;]: tres columnas.</p></details></div></section><section class="pc-paso"><h2>Separar y convertir</h2><p>Al separar, <strong>todo son textos</strong>. Para calcular hay que convertir cada campo a su tipo. Y la cabecera se salta con <code>next(f)</code>, que consume la primera línea:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;producto,unidades,precio\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;boli,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,2,2.5\n&quot;</span>)
+
+total = <span class="nm">0</span>
+<span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>) <span class="kw">as</span> f:
+    next(f)                      <span class="cm"># saltar la cabecera</span>
+    <span class="kw">for</span> linea <span class="kw">in</span> f:
+        producto, unidades, precio = linea.strip().split(<span class="st">&quot;,&quot;</span>)
+        importe = int(unidades) * float(precio)
+        print(producto, importe)
+        total += importe
+print(<span class="st">&quot;Total:&quot;</span>, total)</code></pre><aside class="pc-aviso pc-warn"><strong>Si olvidas la cabecera</strong><p>La primera «fila de datos» sería <code>producto,unidades,precio</code>, e <code>int(&quot;unidades&quot;)</code> daría un ValueError.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">nombre, edad = <span class="st">&quot;Ana,19&quot;</span>.split(<span class="st">&quot;,&quot;</span>)
+print(int(edad) + <span class="nm">1</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 20</p><p>edad es el texto &quot;19&quot;; con int() se convierte en número y se le puede sumar 1.</p></details></div></section><section class="pc-paso"><h2>Agrupar por categorías</h2><p>¿Cuántas unidades se vendieron de <strong>cada</strong> producto? Es el patrón del diccionario contador, pero sumando una cantidad en lugar de 1:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;producto,unidades,precio\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;boli,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,2,2.5\n&quot;</span>)
+
+por_producto = {}
+<span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>) <span class="kw">as</span> f:
+    next(f)
+    <span class="kw">for</span> linea <span class="kw">in</span> f:
+        producto, unidades, precio = linea.strip().split(<span class="st">&quot;,&quot;</span>)
+        por_producto[producto] = por_producto.get(producto, <span class="nm">0</span>) + int(unidades)
+print(por_producto)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">filas = [<span class="st">&quot;a,5&quot;</span>, <span class="st">&quot;b,2&quot;</span>, <span class="st">&quot;a,1&quot;</span>]
+tot = {}
+<span class="kw">for</span> f <span class="kw">in</span> filas:
+    k, v = f.split(<span class="st">&quot;,&quot;</span>)
+    tot[k] = tot.get(k, <span class="nm">0</span>) + int(v)
+print(tot)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> {&#x27;a&#x27;: 6, &#x27;b&#x27;: 2}</p><p>Las dos filas de «a» se suman: 5 + 1 = 6.</p></details></div></section><section class="pc-paso"><h2>El módulo csv y escribir el informe</h2><p>El módulo <code>csv</code> hace el split por ti y resuelve casos difíciles (como comas dentro de un campo entre comillas). <code>csv.reader</code> da cada fila como una lista:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">import</span> csv
+
+<span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    f.write(<span class="st">&quot;producto,unidades,precio\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,3,2.5\n&quot;</span>)
+    f.write(<span class="st">&quot;boli,10,0.8\n&quot;</span>)
+    f.write(<span class="st">&quot;libreta,2,2.5\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;ventas.csv&quot;</span>) <span class="kw">as</span> f:
+    lector = csv.reader(f)
+    cabecera = next(lector)
+    <span class="kw">for</span> fila <span class="kw">in</span> lector:
+        print(fila)</code></pre><p>Y para guardar los resultados, escribe un archivo nuevo con el informe:</p><pre class="pc-codigo"><code class="language-python">resumen = {<span class="st">&quot;libreta&quot;</span>: <span class="nm">5</span>, <span class="st">&quot;boli&quot;</span>: <span class="nm">10</span>}
+<span class="kw">with</span> open(<span class="st">&quot;informe.txt&quot;</span>, <span class="st">&quot;w&quot;</span>) <span class="kw">as</span> f:
+    <span class="kw">for</span> producto, unidades <span class="kw">in</span> resumen.items():
+        f.write(f<span class="st">&quot;{producto}: {unidades} unidades\n&quot;</span>)
+
+<span class="kw">with</span> open(<span class="st">&quot;informe.txt&quot;</span>) <span class="kw">as</span> f:
+    print(f.read())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué da csv.reader en cada vuelta del for?</p><ul class="pc-opciones"><li>Una lista con los campos de la fila, como textos</li><li>Los campos ya convertidos a números</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Una lista con los campos de la fila, como textos</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/procesar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../archivos/"><small>Lección anterior</small>Leer y escribir archivos</a><a class="pc-sig" href="../excepciones/"><small>Lección siguiente</small>Excepciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

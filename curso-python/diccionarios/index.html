@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diccionarios en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 10: una lista encuentra los datos por posición; un diccionario, por nombre. Como una agenda. Guardar parejas clave → valor en un diccionario · Consultar, añadir, modificar y borrar entradas" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/diccionarios/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/diccionarios/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/diccionarios/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/diccionarios/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/diccionarios/" />
+  <meta property="og:title" content="Diccionarios en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 10: una lista encuentra los datos por posición; un diccionario, por nombre. Como una agenda. Guardar parejas clave → valor en un diccionario · Consultar, añadir, modificar y borrar entradas" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Diccionarios"}]},{"@type":"LearningResource","name":"Diccionarios en Python","description":"Empiezas el Módulo 10: una lista encuentra los datos por posición; un diccionario, por nombre. Como una agenda. Guardar parejas clave → valor en un diccionario · Consultar, añadir, modificar y borrar entradas","url":"https://moonix.lunadev.es/curso-python/diccionarios/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Guardar parejas clave → valor en un diccionario","Consultar, añadir, modificar y borrar entradas","Evitar el KeyError con in y con get","Recorrer claves, valores y parejas","Contar apariciones con un diccionario"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/diccionarios/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/diccionarios">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Diccionarios</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 10 · Diccionarios y tuplas</p>
+        <h1>Diccionarios en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 10: una lista encuentra los datos por posición; un diccionario, por nombre. Como una agenda.</p>
+        <p class="pc-meta">10.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Guardar parejas clave → valor en un diccionario</li><li>Consultar, añadir, modificar y borrar entradas</li><li>Evitar el KeyError con in y con get</li><li>Recorrer claves, valores y parejas</li><li>Contar apariciones con un diccionario</li></ul></section>
+      <section class="pc-paso"><h2>Buscar por nombre, no por posición</h2><p>Un <strong>diccionario</strong> guarda parejas <strong>clave → valor</strong>. En lugar de <code>lista[2]</code>, accedes con la clave: <code>edades[&quot;Ana&quot;]</code>. Se escribe entre llaves:</p><pre class="pc-codigo"><code class="language-python">edades = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">19</span>, <span class="st">&quot;Luis&quot;</span>: <span class="nm">22</span>, <span class="st">&quot;Eva&quot;</span>: <span class="nm">20</span>}
+print(edades[<span class="st">&quot;Luis&quot;</span>])
+print(len(edades))
+print(edades)</code></pre><dl class="pc-cinco"><div><dt>Clave</dt><dd>Lo que usas para buscar. Suele ser un texto o un número, y no se repite.</dd></div><div><dt>Valor</dt><dd>Lo que guardas con esa clave. Puede ser cualquier cosa, incluso una lista.</dd></div><div><dt>Orden</dt><dd>Se conserva el orden en que se añadieron las claves.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">precios = {<span class="st">&quot;pan&quot;</span>: <span class="nm">1.2</span>, <span class="st">&quot;leche&quot;</span>: <span class="nm">0.9</span>, <span class="st">&quot;café&quot;</span>: <span class="nm">4.5</span>}
+print(precios[<span class="st">&quot;café&quot;</span>] - precios[<span class="st">&quot;pan&quot;</span>])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3.3</p><p>4.5 − 1.2 = 3.3.</p></details></div></section><section class="pc-paso"><h2>Añadir, modificar y borrar</h2><p>Asignar a una clave <strong>nueva</strong> la añade; asignar a una clave que <strong>ya existe</strong> sustituye su valor. <code>del</code> la borra.</p><pre class="pc-codigo"><code class="language-python">stock = {<span class="st">&quot;manzanas&quot;</span>: <span class="nm">10</span>}
+stock[<span class="st">&quot;peras&quot;</span>] = <span class="nm">4</span>        <span class="cm"># nueva</span>
+stock[<span class="st">&quot;manzanas&quot;</span>] -= <span class="nm">3</span>    <span class="cm"># modificar</span>
+print(stock)
+del stock[<span class="st">&quot;peras&quot;</span>]
+print(stock)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">d = {<span class="st">&quot;a&quot;</span>: <span class="nm">1</span>}
+d[<span class="st">&quot;b&quot;</span>] = <span class="nm">2</span>
+d[<span class="st">&quot;a&quot;</span>] = <span class="nm">5</span>
+print(d)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> {&#x27;a&#x27;: 5, &#x27;b&#x27;: 2}</p><p>&quot;b&quot; se añade; &quot;a&quot; ya existía, así que su valor pasa a ser 5 (y conserva su posición).</p></details></div></section><section class="pc-paso"><h2>Claves que no existen</h2><p>Pedir una clave que no existe produce un <strong>KeyError</strong>. Dos formas de evitarlo:</p><pre class="pc-codigo"><code class="language-python">telefonos = {<span class="st">&quot;Ana&quot;</span>: <span class="st">&quot;600111222&quot;</span>}
+print(<span class="st">&quot;Luis&quot;</span> <span class="kw">in</span> telefonos)                 <span class="cm"># ¿existe la clave?</span>
+print(telefonos.get(<span class="st">&quot;Luis&quot;</span>))               <span class="cm"># None si no existe</span>
+print(telefonos.get(<span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;desconocido&quot;</span>))  <span class="cm"># o el valor que elijas</span>
+print(telefonos[<span class="st">&quot;Luis&quot;</span>])                   <span class="cm"># KeyError</span></code></pre><aside class="pc-aviso pc-info"><strong>in mira las claves</strong><p><code>&quot;Ana&quot; in telefonos</code> pregunta por las <strong>claves</strong>, no por los valores. Para buscar en los valores: <code>&quot;600111222&quot; in telefonos.values()</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">notas = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">8</span>}
+print(notas.get(<span class="st">&quot;Ana&quot;</span>, <span class="nm">0</span>), notas.get(<span class="st">&quot;Leo&quot;</span>, <span class="nm">0</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 8 0</p><p>&quot;Ana&quot; existe: 8. &quot;Leo&quot; no: get devuelve el valor por defecto, 0.</p></details></div></section><section class="pc-paso"><h2>Recorrer un diccionario</h2><p><code>for clave in dic</code> recorre las claves. Para recorrer los valores, <code>dic.values()</code>; para las dos cosas a la vez, <code>dic.items()</code>:</p><pre class="pc-codigo"><code class="language-python">notas = {<span class="st">&quot;Ana&quot;</span>: <span class="nm">8</span>, <span class="st">&quot;Luis&quot;</span>: <span class="nm">6.5</span>, <span class="st">&quot;Eva&quot;</span>: <span class="nm">9</span>}
+<span class="kw">for</span> nombre <span class="kw">in</span> notas:
+    print(nombre)
+print(sum(notas.values()) / len(notas))
+<span class="kw">for</span> nombre, nota <span class="kw">in</span> notas.items():
+    print(f<span class="st">&quot;{nombre}: {nota}&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">d = {<span class="st">&quot;x&quot;</span>: <span class="nm">3</span>, <span class="st">&quot;y&quot;</span>: <span class="nm">5</span>}
+total = <span class="nm">0</span>
+<span class="kw">for</span> k, v <span class="kw">in</span> d.items():
+    total += v
+print(total)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 8</p><p>Se suman los valores: 3 + 5.</p></details></div></section><section class="pc-paso"><h2>Contar con un diccionario</h2><p>El uso estrella: contar cuántas veces aparece cada cosa. Cada elemento es una clave y su valor, el contador. <code>get(x, 0)</code> resuelve la primera vez que aparece:</p><pre class="pc-codigo"><code class="language-python">votos = [<span class="st">&quot;sí&quot;</span>, <span class="st">&quot;no&quot;</span>, <span class="st">&quot;sí&quot;</span>, <span class="st">&quot;sí&quot;</span>, <span class="st">&quot;abstención&quot;</span>, <span class="st">&quot;no&quot;</span>]
+recuento = {}
+<span class="kw">for</span> v <span class="kw">in</span> votos:
+    recuento[v] = recuento.get(v, <span class="nm">0</span>) + <span class="nm">1</span>
+print(recuento)</code></pre><p>Mira cómo crece el diccionario paso a paso:</p><pre class="pc-codigo"><code class="language-python">recuento = {}
+<span class="kw">for</span> letra <span class="kw">in</span> <span class="st">&quot;ana&quot;</span>:
+    recuento[letra] = recuento.get(letra, <span class="nm">0</span>) + <span class="nm">1</span>
+print(recuento)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">c = {}
+<span class="kw">for</span> x <span class="kw">in</span> [<span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">2</span>, <span class="nm">2</span>]:
+    c[x] = c.get(x, <span class="nm">0</span>) + <span class="nm">1</span>
+print(c)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> {2: 3, 3: 1}</p><p>El 2 aparece tres veces y el 3, una.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/diccionarios">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../alias/"><small>Lección anterior</small>Mutabilidad y alias</a><a class="pc-sig" href="../tuplas/"><small>Lección siguiente</small>Tuplas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -76,7 +76,7 @@ const SUGERENCIAS = [
 
 /** Carita de Lunakiri (Kuromi con casco y luna) que acompaña sus mensajes. */
 export function AvatarLunakiri({ grande }) {
-  return html`<img class=${`asis-avatar-img ${grande ? 'lg' : ''}`} src="./img/kuromi_luna.png" alt="" width="64" height="63" />`;
+  return html`<img class=${`asis-avatar-img ${grande ? 'lg' : ''}`} src="../img/kuromi_luna.png" alt="" width="64" height="63" />`;
 }
 
 function Aviso({ icono, children }) {
@@ -136,7 +136,7 @@ export function Chat() {
   return html`<div class="asis-chat">
     <div class="asis-mensajes" ref=${lista} aria-live="polite">
       ${!mensajes.length && html`<div class="asis-bienvenida">
-        <img class="asis-motera" src="./img/kuromi_motera.png" alt="Lunakiri" width="120" height="173" />
+        <img class="asis-motera" src="../img/kuromi_motera.png" alt="Lunakiri" width="120" height="173" />
         <b>${t('¡Hola! Soy Lunakiri. ¿En qué te ayudo?', "Hi! I'm Lunakiri. How can I help?")}</b>
         <p class="small muted">${t(`Pregúntame cualquier duda de ${CURSO.nombre}: conceptos, errores, ejercicios… Te explico el porqué y te doy pistas sin destriparte las soluciones.`, `Ask me anything about ${CURSO.nombre}: concepts, errors, exercises… I'll explain the why and give you hints without spoiling the solutions.`)}</p>
         <div class="asis-sugerencias">${SUGERENCIAS.map((s) => html`<button class="btn sm" onClick=${() => preguntar(s, { conContexto })} disabled=${estado.enviando || !pwa.online}>${s}</button>`)}</div>
@@ -196,7 +196,7 @@ export function AsistenteFlotante({ oculto, saludar }) {
       ${saludo && html`<div class="asis-saludo" role="status">${t(html`¡Hola! Soy <b>Lunakiri</b> 🌙<br />¿Te ayudo con ${CURSO.nombre}?`, html`Hi! I'm <b>Lunakiri</b> 🌙<br />Can I help you with ${CURSO.nombre}?`)}</div>`}
       <button class="asis-fab" onClick=${() => { setSaludo(false); abrirAsistente(); }}
         aria-label=${t('Abrir a Lunakiri, la asistente', 'Open Lunakiri, the assistant')} title=${t('Pregunta tus dudas a Lunakiri', 'Ask Lunakiri your questions')}>
-        <img src="./img/kuromi_vespa.png" alt="" width="79" height="102" draggable="false" /></button>
+        <img src="../img/kuromi_vespa.png" alt="" width="79" height="102" draggable="false" /></button>
     </div>`;
   }
   return html`<section class="asis-panel" role="dialog" aria-label=${t('Lunakiri, la asistente', 'Lunakiri, the assistant')}>

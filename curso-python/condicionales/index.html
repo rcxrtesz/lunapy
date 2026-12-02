@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>if, elif y else en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Tus programas dejan de hacer siempre lo mismo: hoy aprenden a decidir qué hacer según los datos. Ejecutar código solo cuando se cumple una condición con if · Elegir entre dos caminos con else" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/condicionales/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/condicionales/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/condicionales/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/condicionales/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/condicionales/" />
+  <meta property="og:title" content="if, elif y else en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Tus programas dejan de hacer siempre lo mismo: hoy aprenden a decidir qué hacer según los datos. Ejecutar código solo cuando se cumple una condición con if · Elegir entre dos caminos con else" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"if, elif y else"}]},{"@type":"LearningResource","name":"if, elif y else en Python","description":"Tus programas dejan de hacer siempre lo mismo: hoy aprenden a decidir qué hacer según los datos. Ejecutar código solo cuando se cumple una condición con if · Elegir entre dos caminos con else","url":"https://moonix.lunadev.es/curso-python/condicionales/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Ejecutar código solo cuando se cumple una condición con if","Elegir entre dos caminos con else","Encadenar varias opciones con elif y ordenar bien las condiciones","Anidar condicionales y simplificarlos con and/or","Usar condicionales dentro de funciones que devuelven un resultado"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/condicionales/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/condicionales">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">if, elif y else</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Condicionales, lógica booleana y recursión</p>
+        <h1>if, elif y else en Python</h1>
+        <p class="pc-entradilla">Tus programas dejan de hacer siempre lo mismo: hoy aprenden a decidir qué hacer según los datos.</p>
+        <p class="pc-meta">5.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Ejecutar código solo cuando se cumple una condición con if</li><li>Elegir entre dos caminos con else</li><li>Encadenar varias opciones con elif y ordenar bien las condiciones</li><li>Anidar condicionales y simplificarlos con and/or</li><li>Usar condicionales dentro de funciones que devuelven un resultado</li></ul></section>
+      <section class="pc-paso"><h2>if: hacer algo solo si…</h2><p><code>if</code> ejecuta un bloque de código <strong>solo si</strong> su condición es verdadera. Igual que en las funciones, el bloque se marca con dos puntos y sangría.</p><pre class="pc-codigo"><code class="language-python">temperatura = <span class="nm">32</span>
+<span class="kw">if</span> temperatura &gt; <span class="nm">30</span>:
+    print(<span class="st">&quot;¡Hace calor!&quot;</span>)
+    print(<span class="st">&quot;Bebe agua.&quot;</span>)
+print(<span class="st">&quot;Fin del parte&quot;</span>)</code></pre><p class="pc-pie">Cambia la temperatura a 20 y vuelve a ejecutar: las dos líneas sangradas desaparecen; la última, no.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">saldo = <span class="nm">5</span>
+<span class="kw">if</span> saldo &lt; <span class="nm">0</span>:
+    print(<span class="st">&quot;En números rojos&quot;</span>)
+print(<span class="st">&quot;Saldo:&quot;</span>, saldo)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Saldo: 5</p><p>5 &lt; 0 es False: el bloque del if se salta. La última línea no tiene sangría, así que se ejecuta siempre.</p></details></div></section><section class="pc-paso"><h2>else: si no, lo otro</h2><p>Con <code>else</code> das un camino alternativo: se ejecuta exactamente <strong>uno</strong> de los dos bloques.</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">7</span>
+<span class="kw">if</span> n % <span class="nm">2</span> == <span class="nm">0</span>:
+    print(n, <span class="st">&quot;es par&quot;</span>)
+<span class="kw">else</span>:
+    print(n, <span class="st">&quot;es impar&quot;</span>)</code></pre><p>Sigue la ejecución paso a paso y observa qué líneas se saltan:</p><pre class="pc-codigo"><code class="language-python">edad = <span class="nm">16</span>
+<span class="kw">if</span> edad &gt;= <span class="nm">18</span>:
+    mensaje = <span class="st">&quot;Puedes votar&quot;</span>
+<span class="kw">else</span>:
+    mensaje = <span class="st">&quot;Aún no puedes votar&quot;</span>
+print(mensaje)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">nota = <span class="nm">4.5</span>
+<span class="kw">if</span> nota &gt;= <span class="nm">5</span>:
+    print(<span class="st">&quot;Aprobado&quot;</span>)
+<span class="kw">else</span>:
+    print(<span class="st">&quot;Suspenso&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Suspenso</p><p>4.5 &gt;= 5 es False, así que se ejecuta el bloque del else.</p></details></div></section><section class="pc-paso"><h2>elif: varias opciones</h2><p>Cuando hay más de dos caminos, <code>elif</code> (abreviatura de *else if*) añade condiciones intermedias. Python las comprueba <strong>en orden</strong> y ejecuta solo el <strong>primer</strong> bloque cuya condición sea verdadera.</p><pre class="pc-codigo"><code class="language-python">nota = <span class="nm">7.5</span>
+<span class="kw">if</span> nota &gt;= <span class="nm">9</span>:
+    print(<span class="st">&quot;Sobresaliente&quot;</span>)
+<span class="kw">elif</span> nota &gt;= <span class="nm">7</span>:
+    print(<span class="st">&quot;Notable&quot;</span>)
+<span class="kw">elif</span> nota &gt;= <span class="nm">5</span>:
+    print(<span class="st">&quot;Aprobado&quot;</span>)
+<span class="kw">else</span>:
+    print(<span class="st">&quot;Suspenso&quot;</span>)</code></pre><aside class="pc-aviso pc-warn"><strong>El orden importa</strong><p>Si pusieras <code>nota &gt;= 5</code> primero, un 9.5 entraría ahí («Aprobado») y nunca llegaría a «Sobresaliente». Con <code>&gt;=</code>, ordena de la condición más exigente a la menos.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">50</span>
+<span class="kw">if</span> x &gt; <span class="nm">10</span>:
+    print(<span class="st">&quot;grande&quot;</span>)
+<span class="kw">elif</span> x &gt; <span class="nm">40</span>:
+    print(<span class="st">&quot;enorme&quot;</span>)
+<span class="kw">else</span>:
+    print(<span class="st">&quot;pequeño&quot;</span>)</code></pre><ul class="pc-opciones"><li>grande</li><li>enorme</li><li>grande y enorme</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> grande</p></details></div></section><section class="pc-paso"><h2>Condicionales anidados</h2><p>Un <code>if</code> puede ir dentro de otro. Funciona, pero cada nivel añade sangría y cuesta más de leer. A menudo se puede simplificar con <code>and</code>:</p><p class="pc-titulo-codigo">Anidado</p><pre class="pc-codigo"><code class="language-python">edad = <span class="nm">25</span>
+carnet = <span class="kw">True</span>
+<span class="kw">if</span> edad &gt;= <span class="nm">18</span>:
+    <span class="kw">if</span> carnet:
+        print(<span class="st">&quot;Puedes conducir&quot;</span>)</code></pre><p class="pc-titulo-codigo">Simplificado</p><pre class="pc-codigo"><code class="language-python">edad = <span class="nm">25</span>
+carnet = <span class="kw">True</span>
+<span class="kw">if</span> edad &gt;= <span class="nm">18</span> <span class="kw">and</span> carnet:
+    print(<span class="st">&quot;Puedes conducir&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>if con booleanos</strong><p>Si una variable ya es True o False, úsala directamente: <code>if carnet:</code> en lugar de <code>if carnet == True:</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">8</span>
+<span class="kw">if</span> x &gt; <span class="nm">5</span>:
+    <span class="kw">if</span> x % <span class="nm">2</span> == <span class="nm">0</span>:
+        print(<span class="st">&quot;grande y par&quot;</span>)
+    <span class="kw">else</span>:
+        print(<span class="st">&quot;grande e impar&quot;</span>)
+<span class="kw">else</span>:
+    print(<span class="st">&quot;pequeño&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> grande y par</p><p>8 &gt; 5 entra en el primer bloque; dentro, 8 es par.</p></details></div></section><section class="pc-paso"><h2>Condicionales dentro de funciones</h2><p>Lo más habitual es usar <code>if</code> dentro de una función que <strong>devuelve</strong> un resultado distinto según el caso. En cuanto se ejecuta un <code>return</code>, la función termina:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> calificacion(nota):
+    <span class="kw">if</span> nota &gt;= <span class="nm">9</span>:
+        <span class="kw">return</span> <span class="st">&quot;Sobresaliente&quot;</span>
+    <span class="kw">elif</span> nota &gt;= <span class="nm">7</span>:
+        <span class="kw">return</span> <span class="st">&quot;Notable&quot;</span>
+    <span class="kw">elif</span> nota &gt;= <span class="nm">5</span>:
+        <span class="kw">return</span> <span class="st">&quot;Aprobado&quot;</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> <span class="st">&quot;Suspenso&quot;</span>
+
+print(calificacion(<span class="nm">9.2</span>), calificacion(<span class="nm">6</span>), calificacion(<span class="nm">3</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>Que todos los caminos devuelvan algo</strong><p>Si una función tiene <code>return</code> en el <code>if</code> pero no en el resto de casos, en esos casos devolverá <code>None</code>. Comprueba que cada camino termina en un <code>return</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> signo(x):
+    <span class="kw">if</span> x &gt; <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="st">&quot;positivo&quot;</span>
+    <span class="kw">elif</span> x &lt; <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="st">&quot;negativo&quot;</span>
+
+print(signo(<span class="nm">0</span>))</code></pre><ul class="pc-opciones"><li>None</li><li>positivo</li><li>Un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> None</p><p>Falta el caso del cero: un <code>else: return &quot;cero&quot;</code> lo resolvería.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/condicionales">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../booleanas/"><small>Lección anterior</small>Expresiones booleanas</a><a class="pc-sig" href="../recursion/"><small>Lección siguiente</small>Recursión</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

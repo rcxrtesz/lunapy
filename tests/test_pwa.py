@@ -36,11 +36,12 @@ class PwaTests(unittest.TestCase):
 
     def test_no_external_resources(self):
         """Sin conexión no se puede cargar nada de internet: todo debe ser local."""
-        files = ["index.html", "sw.js", "src/styles.css", "src/engine/worker.js", "src/lib/ui.js"]
+        files = ["app/index.html", "index.html", "en/index.html", "sw.js", "src/styles.css", "src/engine/worker.js", "src/lib/ui.js"]
         for base, _d, names in os.walk(os.path.join(ROOT, "src")):
             files += [os.path.relpath(os.path.join(base, n), ROOT) for n in names if n.endswith(".js")]
-        # Recursos que se cargan (scripts, estilos, módulos, fuentes, fetch). Los enlaces <a href> sí pueden ser externos.
-        pattern = re.compile(r"""(?:\bsrc\s*=|\bfrom\s|importScripts\(|url\(|fetch\(|<link[^>]*href=)\s*['"`(]?\s*https?://""")
+        # Recursos que se cargan (scripts, estilos, módulos, fuentes, fetch). Los enlaces <a href> sí pueden ser
+        # externos, y también <link rel="canonical|alternate"> (direcciones para buscadores, no se descargan).
+        pattern = re.compile(r"""(?:\bsrc\s*=|\bfrom\s|importScripts\(|url\(|fetch\(|<link(?![^>]*rel="(?:canonical|alternate)")[^>]*href=)\s*['"`(]?\s*https?://""")
         for rel in sorted(set(files)):
             self.assertIsNone(pattern.search(read(rel)), f"{rel} carga un recurso externo")
 
@@ -54,7 +55,7 @@ class PwaTests(unittest.TestCase):
         self.assertIn("./vendor/pyodide/pyodide.asm.wasm", assets)
         self.assertIn("./src/engine/runtime.py", assets)
         for a in assets:
-            if a != "./":
+            if a != "./app/":
                 self.assertTrue(os.path.exists(os.path.join(ROOT, a[2:])), a)
 
     def test_vendor_integrity(self):

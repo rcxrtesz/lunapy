@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>String methods in Python · Python course · Moonix</title>
+  <meta name="description" content="Texts come with built-in tools: changing to capitals, removing spaces, replacing, counting… Today you get to know them. Call methods with the text.method() notation · Transform texts: upper, lower, title, strip and replace" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/metodos/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/metodos/" />
+  <meta property="og:title" content="String methods in Python · Python course · Moonix" />
+  <meta property="og:description" content="Texts come with built-in tools: changing to capitals, removing spaces, replacing, counting… Today you get to know them. Call methods with the text.method() notation · Transform texts: upper, lower, title, strip and replace" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"String methods"}]},{"@type":"LearningResource","name":"String methods in Python","description":"Texts come with built-in tools: changing to capitals, removing spaces, replacing, counting… Today you get to know them. Call methods with the text.method() notation · Transform texts: upper, lower, title, strip and replace","url":"https://moonix.lunadev.es/en/python-course/metodos/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Call methods with the text.method() notation","Transform texts: upper, lower, title, strip and replace","Search and count: find, count, startswith and endswith","Remember that methods return a new text","Split a text into words with split and join them with join"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/metodos/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/metodos">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">String methods</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 8 · Strings</p>
+        <h1>String methods in Python</h1>
+        <p class="pc-entradilla">Texts come with built-in tools: changing to capitals, removing spaces, replacing, counting… Today you get to know them.</p>
+        <p class="pc-meta">8.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Call methods with the text.method() notation</li><li>Transform texts: upper, lower, title, strip and replace</li><li>Search and count: find, count, startswith and endswith</li><li>Remember that methods return a new text</li><li>Split a text into words with split and join them with join</li></ul></section>
+      <section class="pc-paso"><h2>What is a method?</h2><p>A <strong>method</strong> is a function that belongs to a data type. You call it with a dot after the value: <code>text.upper()</code>. It&#x27;s like <code>len(text)</code>, but written the other way round: first the data, then the action.</p><pre class="pc-codigo"><code class="language-python">name = <span class="st">&quot;lucía garcía&quot;</span>
+print(name.upper())
+print(name.title())
+print(<span class="st">&quot;HELLO&quot;</span>.lower())</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;good morning&quot;</span>.title())</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Good Morning</p><p>title() capitalises the first letter of each word.</p></details></div></section><section class="pc-paso"><h2>Methods return a new text</h2><p>Since texts are immutable, a method <strong>doesn&#x27;t change</strong> the original text: it returns a new one. If you want to keep the result, store it.</p><pre class="pc-codigo"><code class="language-python">city = <span class="st">&quot;madrid&quot;</span>
+city.upper()          <span class="cm"># worked out… and lost</span>
+print(city)
+city = city.upper()  <span class="cm"># now it&#x27;s stored</span>
+print(city)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python">x = <span class="st">&quot;  hello  &quot;</span>
+x.strip()
+print(<span class="st">&quot;[&quot;</span> + x + <span class="st">&quot;]&quot;</span>)</code></pre><ul class="pc-opciones"><li>[  hello  ]</li><li>[hello]</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [  hello  ]</p></details></div></section><section class="pc-paso"><h2>Cleaning and transforming</h2><dl class="pc-cinco"><div><dt>strip()</dt><dd>Removes the spaces at the start and end. Essential with data a person types.</dd></div><div><dt>replace(a, b)</dt><dd>Changes every occurrence of a to b.</dd></div><div><dt>upper() / lower()</dt><dd>All capitals / all lower case. Useful for comparing without caring about capitals.</dd></div></dl><pre class="pc-codigo"><code class="language-python">answer = <span class="st">&quot;  YES &quot;</span>
+print(answer.strip().lower() == <span class="st">&quot;yes&quot;</span>)   <span class="cm"># chained methods</span>
+print(<span class="st">&quot;3,5&quot;</span>.replace(<span class="st">&quot;,&quot;</span>, <span class="st">&quot;.&quot;</span>))
+print(float(<span class="st">&quot;3,5&quot;</span>.replace(<span class="st">&quot;,&quot;</span>, <span class="st">&quot;.&quot;</span>)) * <span class="nm">2</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Chaining</strong><p><code>answer.strip().lower()</code> applies the methods from left to right: first it removes the spaces and then turns the result into lower case.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;banana&quot;</span>.replace(<span class="st">&quot;a&quot;</span>, <span class="st">&quot;o&quot;</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> bonono</p><p>replace changes <strong>every</strong> occurrence.</p></details></div></section><section class="pc-paso"><h2>Searching and counting</h2><dl class="pc-cinco"><div><dt>find(x)</dt><dd>Position of the first occurrence of x, or −1 if it isn&#x27;t there.</dd></div><div><dt>count(x)</dt><dd>How many times x appears.</dd></div><div><dt>startswith(x) / endswith(x)</dt><dd>Does it start / end with x? They return True or False.</dd></div></dl><pre class="pc-codigo"><code class="language-python">email = <span class="st">&quot;ana.lopez@mail.com&quot;</span>
+print(email.find(<span class="st">&quot;@&quot;</span>))
+print(email.count(<span class="st">&quot;.&quot;</span>))
+print(email.endswith(<span class="st">&quot;.com&quot;</span>))
+print(email[:email.find(<span class="st">&quot;@&quot;</span>)])   <span class="cm"># user</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;programmer&quot;</span>
+print(s.find(<span class="st">&quot;r&quot;</span>), s.count(<span class="st">&quot;r&quot;</span>), s.find(<span class="st">&quot;z&quot;</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 1 3 -1</p><p>The first «r» is at position 1; there are three; the «z» isn&#x27;t there: −1.</p></details></div></section><section class="pc-paso"><h2>Splitting and joining words</h2><p><code>split()</code> splits a text into pieces (by default, at the spaces) and returns a <strong>list</strong>, which you&#x27;ll get to know in depth in Module 9. You can already go through it with for. <code>join</code> does the opposite: it joins pieces with a separator.</p><pre class="pc-codigo"><code class="language-python">sentence = <span class="st">&quot;learning Python is fun&quot;</span>
+words = sentence.split()
+print(words)
+print(len(words), <span class="st">&quot;words&quot;</span>)
+<span class="kw">for</span> w <span class="kw">in</span> words:
+    print(w.upper())
+print(<span class="st">&quot;-&quot;</span>.join(words))
+print(<span class="st">&quot;12/05/2026&quot;</span>.split(<span class="st">&quot;/&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(len(<span class="st">&quot;  hello   world  &quot;</span>.split()))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 2</p><p>split() with no arguments splits at any number of spaces and ignores the ones at the ends.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/metodos">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../indices/"><small>Previous lesson</small>Indexes and slices</a><a class="pc-sig" href="../regex/"><small>Next lesson</small>Basic regular expressions</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

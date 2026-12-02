@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Lists and operations in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 9: until now each variable stored one piece of data. A list stores many, in order, and can grow or shrink. Create lists and reach their items with indexes and slices · Change items: unlike texts, lists are mutable" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/listas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/listas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/listas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/listas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/listas/" />
+  <meta property="og:title" content="Lists and operations in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 9: until now each variable stored one piece of data. A list stores many, in order, and can grow or shrink. Create lists and reach their items with indexes and slices · Change items: unlike texts, lists are mutable" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Lists and operations"}]},{"@type":"LearningResource","name":"Lists and operations in Python","description":"You're starting Module 9: until now each variable stored one piece of data. A list stores many, in order, and can grow or shrink. Create lists and reach their items with indexes and slices · Change items: unlike texts, lists are mutable","url":"https://moonix.lunadev.es/en/python-course/listas/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Create lists and reach their items with indexes and slices","Change items: unlike texts, lists are mutable","Add and remove items with append, insert, remove and pop","Sort with sort (changes the list) and sorted (returns a new one)","Summarise a list with len, sum, max, min and in"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/listas/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/listas">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Lists and operations</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 9 · Lists</p>
+        <h1>Lists and operations in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 9: until now each variable stored one piece of data. A list stores many, in order, and can grow or shrink.</p>
+        <p class="pc-meta">9.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Create lists and reach their items with indexes and slices</li><li>Change items: unlike texts, lists are mutable</li><li>Add and remove items with append, insert, remove and pop</li><li>Sort with sort (changes the list) and sorted (returns a new one)</li><li>Summarise a list with len, sum, max, min and in</li></ul></section>
+      <section class="pc-paso"><h2>Lots of data in one variable</h2><p>A <strong>list</strong> is a sequence of values in square brackets, separated by commas. Like texts, it uses indexes from 0, negative indexes and slices.</p><pre class="pc-codigo"><code class="language-python">marks = [<span class="nm">7.5</span>, <span class="nm">9</span>, <span class="nm">6</span>, <span class="nm">8.25</span>]
+names = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;Eva&quot;</span>]
+empty = []
+
+print(marks[<span class="nm">0</span>], marks[-<span class="nm">1</span>])
+print(names[<span class="nm">1</span>:])
+print(len(marks), len(empty))
+print(<span class="st">&quot;Eva&quot;</span> <span class="kw">in</span> names)</code></pre><aside class="pc-aviso pc-info"><strong>They can mix types</strong><p>A list can contain anything, even other lists: <code>[1, &quot;two&quot;, 3.0, [4, 5]]</code>. Usually, though, all the items are the same type.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">days = [<span class="st">&quot;mon&quot;</span>, <span class="st">&quot;tue&quot;</span>, <span class="st">&quot;wed&quot;</span>, <span class="st">&quot;thu&quot;</span>, <span class="st">&quot;fri&quot;</span>]
+print(days[<span class="nm">2</span>], days[-<span class="nm">2</span>], len(days))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> wed thu 5</p><p>Position 2: «wed». Second to last: «thu». Five items.</p></details></div></section><section class="pc-paso"><h2>Lists can be changed</h2><p>Unlike texts, lists are <strong>mutable</strong>: you can change an item by assigning it a new value.</p><pre class="pc-codigo"><code class="language-python">marks = [<span class="nm">7.5</span>, <span class="nm">9</span>, <span class="nm">6</span>]
+marks[<span class="nm">2</span>] = <span class="nm">6.5</span>
+print(marks)
+
+text = <span class="st">&quot;cat&quot;</span>
+<span class="cm"># text[0] = &quot;b&quot;  → TypeError: texts can&#x27;t</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python">colours = [<span class="st">&quot;red&quot;</span>, <span class="st">&quot;green&quot;</span>, <span class="st">&quot;blue&quot;</span>]
+colours[-<span class="nm">1</span>] = <span class="st">&quot;black&quot;</span>
+print(colours)</code></pre><ul class="pc-opciones"><li>[&#x27;red&#x27;, &#x27;green&#x27;, &#x27;black&#x27;]</li><li>A TypeError</li><li>[&#x27;red&#x27;, &#x27;green&#x27;, &#x27;blue&#x27;, &#x27;black&#x27;]</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [&#x27;red&#x27;, &#x27;green&#x27;, &#x27;black&#x27;]</p></details></div></section><section class="pc-paso"><h2>Adding and removing</h2><dl class="pc-cinco"><div><dt>append(x)</dt><dd>Adds x at the end.</dd></div><div><dt>insert(i, x)</dt><dd>Inserts x at position i.</dd></div><div><dt>remove(x)</dt><dd>Removes the first occurrence of x (error if it isn&#x27;t there).</dd></div><div><dt>pop()</dt><dd>Removes and <strong>returns</strong> the last one (or the one at the position you give it).</dd></div></dl><pre class="pc-codigo"><code class="language-python">basket = [<span class="st">&quot;bread&quot;</span>, <span class="st">&quot;milk&quot;</span>]
+basket.append(<span class="st">&quot;eggs&quot;</span>)
+basket.insert(<span class="nm">0</span>, <span class="st">&quot;coffee&quot;</span>)
+print(basket)
+basket.remove(<span class="st">&quot;milk&quot;</span>)
+last = basket.pop()
+print(basket, <span class="st">&quot;— I took out:&quot;</span>, last)</code></pre><p>You can also join lists with <code>+</code> and repeat them with <code>*</code>, just like texts:</p><pre class="pc-codigo"><code class="language-python">print([<span class="nm">1</span>, <span class="nm">2</span>] + [<span class="nm">3</span>, <span class="nm">4</span>])
+print([<span class="nm">0</span>] * <span class="nm">5</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">stack = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+stack.append(<span class="nm">4</span>)
+stack.pop(<span class="nm">0</span>)
+print(stack)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [2, 3, 4]</p><p>append adds the 4 at the end; pop(0) removes the one at position 0 (the 1).</p></details></div></section><section class="pc-paso"><h2>sort and sorted</h2><p>There are two ways of sorting, and the difference matters:</p><dl class="pc-cinco"><div><dt>list.sort()</dt><dd><strong>Changes</strong> the list and returns <code>None</code>.</dd></div><div><dt>sorted(list)</dt><dd>Returns a <strong>new</strong> sorted list and leaves the original as it was.</dd></div></dl><pre class="pc-codigo"><code class="language-python">times = [<span class="nm">12.5</span>, <span class="nm">10.1</span>, <span class="nm">11.8</span>]
+ordered = sorted(times)
+print(ordered, times)
+
+times.sort()
+print(times)
+
+print(sorted(times, reverse=<span class="kw">True</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>Classic trap</strong><p><code>x = list.sort()</code> leaves the value <code>None</code> in x: sort sorts the list, but doesn&#x27;t return anything.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">a = [<span class="nm">3</span>, <span class="nm">1</span>, <span class="nm">2</span>]
+b = a.sort()
+print(a, b)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> [1, 2, 3] None</p><p>sort sorts a and returns None, which is what gets stored in b.</p></details></div></section><section class="pc-paso"><h2>Summarising a list</h2><p>Functions you already know work directly with lists of numbers:</p><pre class="pc-codigo"><code class="language-python">marks = [<span class="nm">7.5</span>, <span class="nm">9</span>, <span class="nm">6</span>, <span class="nm">8.25</span>]
+print(<span class="st">&quot;Sum:&quot;</span>, sum(marks))
+print(<span class="st">&quot;Highest:&quot;</span>, max(marks), <span class="st">&quot;Lowest:&quot;</span>, min(marks))
+print(<span class="st">&quot;Average:&quot;</span>, round(sum(marks) / len(marks), <span class="nm">2</span>))
+print(<span class="st">&quot;Is there a 9?&quot;</span>, <span class="nm">9</span> <span class="kw">in</span> marks)
+print(<span class="st">&quot;Position of the 6:&quot;</span>, marks.index(<span class="nm">6</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">v = [<span class="nm">4</span>, <span class="nm">8</span>, <span class="nm">2</span>, <span class="nm">6</span>]
+print(sum(v) / len(v), max(v) - min(v))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 5.0 6</p><p>20 / 4 = 5.0 and 8 − 2 = 6.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/listas">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../regex/"><small>Previous lesson</small>Basic regular expressions</a><a class="pc-sig" href="../recorrer-listas/"><small>Next lesson</small>Looping over lists</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

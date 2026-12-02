@@ -195,7 +195,7 @@ const L_AVANZADO = {
   id: 'html-texto-avanzado', moduleId: 'html-m2', code: '2.4', title: 'Citas, código y otros textos', minutes: 20, bonusXp: 20,
   teaser: 'Una cita, una abreviatura, un trozo de código, una fórmula… HTML tiene elementos con nombre propio para cada uno.',
   celebration: 'Ya sabes marcar citas, abreviaturas, código y fórmulas con el elemento que les corresponde.',
-  objectives: ['Marcar citas largas y cortas', 'Explicar abreviaturas con `<abbr>`', 'Mostrar código con `<code>` y `<pre>`', 'Escribir subíndices y superíndices'],
+  objectives: ['Marcar citas largas y cortas', 'Explicar abreviaturas con `<abbr>`', 'Mostrar código con `<code>` y `<pre>`', 'Escribir subíndices y superíndices', 'Escribir caracteres especiales (`&lt;`, `&amp;`, `&nbsp;`)'],
   prerequisites: ['Lecciones 2.1–2.3'],
   steps: [
     {
@@ -225,8 +225,25 @@ const L_AVANZADO = {
         },
       ],
     },
+    {
+      id: 'entidades', title: 'Caracteres especiales', concepts: ['html-texto-avanzado'],
+      blocks: [
+        { type: 'p', text: '¿Cómo escribes `<p>` como **texto**, si el navegador lo toma por una etiqueta? Con **referencias de carácter** (entidades): empiezan por `&` y terminan en `;`. Las imprescindibles: `&lt;` (<), `&gt;` (>) y `&amp;` (el propio &). Otras útiles: `&nbsp;` (un espacio que no deja cortar la línea, como en «10&nbsp;km») y `&copy;` (©).' },
+        { type: 'code', run: true, code: '<p>Un párrafo se escribe así: <code>&lt;p&gt;Hola&lt;/p&gt;</code></p>\n<p>Moto &amp; Club &copy; 2026 · Ruta de 120&nbsp;km</p>' },
+        {
+          type: 'check', id: 'html-q-entidad', concept: 'html-texto-avanzado', mode: 'choice',
+          question: 'Quieres que se lea, tal cual, «a < b». ¿Qué escribes?',
+          options: [
+            { text: '`a &lt; b`', correct: true },
+            { text: '`a < b`', why: 'A veces funciona, pero `<` seguido de una letra abre una etiqueta: es mejor escaparlo siempre.' },
+            { text: '`a &amp;lt; b`', why: 'Eso mostraría literalmente «&lt;»: has escapado el `&`.' },
+          ],
+        },
+      ],
+    },
     { id: 'a1', activity: 'html-txt-complete' },
     { id: 'a2', activity: 'html-txt-build' },
+    { id: 'a3', activity: 'html-txt-entidades' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -464,6 +481,31 @@ export const ACTIVITIES_M2 = {
     },
     wrongs: [{ code: '<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>Carta de admisión</title></head><body>\n<p>Escuela LunaDev Calle de la Luna, 3 Madrid</p>\n<h1>Admisión en el curso de programación</h1>\n<p><strong>Enhorabuena</strong>: has sido admitida.</p>\n<ol><li>DNI</li><li>Una foto</li><li>Tu <abbr title="currículum vítae">CV</abbr></li></ol>\n</body></html>', category: 'logica' }],
   },
+  'html-txt-entidades': {
+    id: 'html-txt-entidades', type: 'code', variant: 'fix', kindLabel: 'Detecta y corrige el error', topic: T,
+    title: 'La chuleta que se rompe', difficulty: 2, xp: 20, concepts: ['html-texto-avanzado'],
+    statement: 'Esta chuleta de HTML debería **mostrar** las etiquetas como texto, pero el navegador las interpreta: la lista sale vacía o con elementos raros. Escapa los `<` y `>` dentro de los `code` y el `&` de «Moto & Club».',
+    starter: '<h2>Chuleta de Moto & Club</h2>\n<ul>\n  <li><code><p></code>: un párrafo</li>\n  <li><code><strong></code>: importante</li>\n  <li><code><br></code>: salto de línea</li>\n</ul>',
+    spec: {
+      dom: [
+        { label: 'Se ve <p>', selector: 'li code', text: '<p>', msg: 'El primer `code` debe mostrar el texto «<p>»: escribe `&lt;p&gt;`.' },
+        { label: 'Se ve <strong>', selector: 'li code', text: '<strong>', msg: 'El segundo debe mostrar «<strong>».' },
+        { label: 'Se ve <br>', selector: 'li code', text: '<br>', msg: 'El tercero debe mostrar «<br>».' },
+        { label: 'Sin etiquetas de verdad dentro', selector: 'code p, code strong, code br, li p', min: 0, max: 0, msg: 'Dentro de los `code` no debe quedar ninguna etiqueta real.' },
+        { label: 'Título', selector: 'h2', text: 'Chuleta de Moto & Club', msg: 'El título debe seguir diciendo «Chuleta de Moto & Club».' },
+      ],
+      must: [{ re: 'Moto &amp; Club', msg: 'Escapa también el `&` del título: `&amp;`.', title: 'El &, también', category: 'comprension' }],
+      sinAvisos: true,
+    },
+    hints: [
+      { level: 'Orientación', text: 'Cada `<` que deba verse como texto pasa a `&lt;`, y cada `>`, a `&gt;`.' },
+      { level: 'Razonamiento', text: 'El navegador no distingue «quiero mostrar una etiqueta» de «quiero usarla»: hay que decírselo.' },
+      { level: 'Pseudocódigo', text: '<code>&lt;p&gt;</code>\nMoto &amp; Club', pre: true },
+      { level: 'Ayuda técnica', text: 'Usa Paso a paso: verás que el navegador crea un párrafo y un `strong` de verdad dentro de la lista.' },
+    ],
+    solution: { code: '<h2>Chuleta de Moto &amp; Club</h2>\n<ul>\n  <li><code>&lt;p&gt;</code>: un párrafo</li>\n  <li><code>&lt;strong&gt;</code>: importante</li>\n  <li><code>&lt;br&gt;</code>: salto de línea</li>\n</ul>', explanation: 'Con las referencias de carácter, el navegador muestra los símbolos en lugar de interpretarlos.' },
+    wrongs: [{ code: '<h2>Chuleta de Moto &amp; Club</h2>\n<ul>\n  <li><code>&lt;p></code>: un párrafo</li>\n  <li><code><strong></code>: importante</li>\n  <li><code>&lt;br&gt;</code>: salto de línea</li>\n</ul>', category: 'logica' }],
+  },
 };
 
 export const REVIEW_M2 = [
@@ -472,4 +514,5 @@ export const REVIEW_M2 = [
   { id: 'html-r-li', concept: 'html-listas', mode: 'text', question: '¿Qué elemento va siempre como hijo directo de `<ul>`? (escribe la etiqueta de apertura)', answer: '<li>', explain: 'Dentro de una lista solo van `<li>`.' },
   { id: 'html-r-ol', concept: 'html-listas', mode: 'choice', question: 'Los pasos para instalar un programa: ¿qué lista?', options: [{ text: '`<ol>`', correct: true }, { text: '`<ul>`' }], explain: 'El orden importa.' },
   { id: 'html-r-pre', concept: 'html-texto-avanzado', mode: 'choice', question: '¿Qué elemento conserva los saltos de línea del código?', options: [{ text: '`<pre>`', correct: true }, { text: '`<code>`' }, { text: '`<p>`' }], explain: '`pre` = preformateado.' },
+  { id: 'html-r-entidad', concept: 'html-texto-avanzado', mode: 'text', question: '¿Qué escribes para que se vea el símbolo «<» como texto?', answer: '&lt;', explain: 'Y `&amp;` para el propio &.' },
 ];

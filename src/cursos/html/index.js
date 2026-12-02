@@ -12,8 +12,14 @@ import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
 import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
+// Lecciones añadidas después (imágenes adaptables, iframe, accesibilidad, interactivos,
+// formularios a fondo y el head completo): van en su archivo y se intercalan en su módulo.
+import { CONCEPTS_M3B, LESSONS_M3B, ACTIVITIES_M3B, REVIEW_M3B } from './m3b.js';
+import { CONCEPTS_M4B, LESSONS_M4B, ACTIVITIES_M4B, REVIEW_M4B } from './m4b.js';
+import { CONCEPTS_M6B, LESSONS_M6B, ACTIVITIES_M6B, REVIEW_M6B } from './m6b.js';
+import { CONCEPTS_M7B, LESSONS_M7B, ACTIVITIES_M7B, REVIEW_M7B } from './m7b.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M3B, ...CONCEPTS_M4B, ...CONCEPTS_M6B, ...CONCEPTS_M7B };
 
 export const MODULES = [
   {
@@ -40,23 +46,27 @@ export const MODULES = [
     ],
   },
   {
-    id: 'html-m3', num: 3, title: 'Enlaces, imágenes y multimedia', book: ['MDN · Creating links · HTML images · Video and audio'], cisco: '',
-    objectives: ['Enlazar con rutas absolutas y relativas', 'Insertar imágenes accesibles', 'Añadir audio y vídeo'],
+    id: 'html-m3', num: 3, title: 'Enlaces, imágenes y multimedia', book: ['MDN · Creating links · HTML images · Video and audio · Responsive images · iframe'], cisco: '',
+    objectives: ['Enlazar con rutas absolutas y relativas', 'Insertar imágenes accesibles', 'Añadir audio y vídeo', 'Servir la imagen adecuada a cada pantalla', 'Incrustar mapas y vídeos con iframe'],
     prerequisites: ['Módulo 2'],
     lessons: [
       { id: 'html-enlaces', title: 'Enlaces y rutas' },
       { id: 'html-imagenes', title: 'Imágenes y texto alternativo' },
       { id: 'html-multimedia', title: 'Audio y vídeo' },
+      { id: 'html-img-adaptables', title: 'Imágenes adaptables' },
+      { id: 'html-incrustar', title: 'Incrustar mapas y vídeos' },
       { title: 'Reto del módulo: página de presentación', challenge: 'html-reto-presentacion' },
     ],
   },
   {
-    id: 'html-m4', num: 4, title: 'Estructura semántica y accesibilidad', book: ['MDN · Structuring documents'], cisco: '',
-    objectives: ['Organizar una página en zonas con significado', 'Elegir entre elementos semánticos, div y span', 'Pensar en quien usa lector de pantalla'],
+    id: 'html-m4', num: 4, title: 'Estructura semántica y accesibilidad', book: ['MDN · Structuring documents · Accessibility · WAI-ARIA basics · details · popover'], cisco: '',
+    objectives: ['Organizar una página en zonas con significado', 'Elegir entre elementos semánticos, div y span', 'Hacer páginas usables con teclado y lector de pantalla', 'Usar desplegables y ventanas emergentes nativas'],
     prerequisites: ['Módulo 3'],
     lessons: [
       { id: 'html-zonas', title: 'Las zonas de una página' },
       { id: 'html-div-span', title: 'div y span: cuándo sí y cuándo no' },
+      { id: 'html-accesibilidad', title: 'Accesibilidad: teclado, foco y ARIA' },
+      { id: 'html-interactivos', title: 'Elementos que hacen cosas (sin JavaScript)' },
       { title: 'Reto del módulo: estructura una página de contenido', challenge: 'html-reto-estructura' },
     ],
   },
@@ -72,32 +82,34 @@ export const MODULES = [
   },
   {
     id: 'html-m6', num: 6, title: 'Formularios', book: ['MDN · Forms and buttons'], cisco: '',
-    objectives: ['Recoger datos con campos y etiquetas', 'Elegir el tipo de campo adecuado', 'Validar sin JavaScript'],
+    objectives: ['Recoger datos con campos y etiquetas', 'Elegir el tipo de campo adecuado', 'Validar sin JavaScript', 'Hacer formularios que se rellenan solos y sacan el teclado adecuado'],
     prerequisites: ['Módulo 5'],
     lessons: [
       { id: 'html-formularios', title: 'Campos y etiquetas' },
       { id: 'html-campos', title: 'Tipos de campo y validación' },
+      { id: 'html-form-pro', title: 'Formularios cómodos y bien validados' },
       { title: 'Reto del módulo: formulario de opinión', challenge: 'html-reto-opinion' },
     ],
   },
   {
-    id: 'html-m7', num: 7, title: 'Depuración y proyecto final', book: ['MDN · Debugging HTML'], cisco: '',
-    objectives: ['Encontrar y corregir errores de HTML', 'Planificar y construir una página completa'],
+    id: 'html-m7', num: 7, title: 'Publicar, depurar y proyecto final', book: ['MDN · What’s in the head? · Debugging HTML'], cisco: '',
+    objectives: ['Preparar el head para buscadores y redes', 'Enlazar CSS y JavaScript', 'Encontrar y corregir errores de HTML', 'Planificar y construir una página completa'],
     prerequisites: ['Módulos 1–6'],
     lessons: [
+      { id: 'html-head-pro', title: 'Una página lista para publicar: el head completo' },
       { id: 'html-depurar', title: 'Depurar HTML' },
       { id: 'html-proyecto', title: 'Proyecto final: tu página personal' },
     ],
   },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M3B, ...LESSONS_M4, ...LESSONS_M4B, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M6B, ...LESSONS_M7B, ...LESSONS_M7];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M3B, ...ACTIVITIES_M4B, ...ACTIVITIES_M6B, ...ACTIVITIES_M7B };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M3B, ...REVIEW_M4, ...REVIEW_M4B, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M6B, ...REVIEW_M7B, ...REVIEW_M7];
 
 export const MAPA = {
   intro: 'Siete módulos para pasar de no saber qué es una etiqueta a construir tu propia página. Sigue el itinerario de HTML de MDN Web Docs, completado con web.dev y The Odin Project.',
-  estado: 'Curso completo: 7 módulos, 17 lecciones y 6 retos.',
+  estado: 'Curso completo: 7 módulos, 24 lecciones, 5 retos y un proyecto final.',
 };
 
 export const LAB = {
@@ -114,6 +126,10 @@ export const LAB = {
     ['<ul> / <ol> + <li>', 'listas sin orden y ordenadas'],
     ['<a href="…">', 'enlace'],
     ['<img src="…" alt="…">', 'imagen (no se cierra)'],
+    ['&lt; · &amp; · &nbsp;', '< · & · espacio que no se corta'],
+    ['<button> · <a href>', 'hace algo · te lleva'],
+    ['<details><summary>', 'desplegable'],
+    ['<link rel="stylesheet" href="…">', 'enlaza el CSS'],
     ['<!-- … -->', 'comentario (no se ve)'],
   ],
 };

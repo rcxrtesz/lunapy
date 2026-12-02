@@ -198,7 +198,7 @@ export function PantallaEnlace({ tipo, token, alTerminar }) {
 
   return html`<div class="bienvenida" role="dialog" aria-modal="true" aria-labelledby="enlace-titulo">
     <div class="bienvenida-tarjeta">
-      <img class="bienvenida-kuromi" src="./img/kuromi_luna.png" alt="" width="120" height="119" />
+      <img class="bienvenida-kuromi" src="../img/kuromi_luna.png" alt="" width="120" height="119" />
       <h1 id="enlace-titulo">${tipo === 'verificar' ? t('Activar tu cuenta', 'Activate your account') : t('Elige una contraseña nueva', 'Choose a new password')}</h1>
       ${cuerpo}
     </div>

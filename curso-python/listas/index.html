@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Listas y operaciones en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 9: hasta ahora cada variable guardaba un dato. Una lista guarda muchos, en orden, y puede crecer o encoger. Crear listas y acceder a sus elementos con índices y porciones · Modificar elementos: a diferencia de los textos, las listas son mutables" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/listas/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/listas/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/listas/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/listas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/listas/" />
+  <meta property="og:title" content="Listas y operaciones en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 9: hasta ahora cada variable guardaba un dato. Una lista guarda muchos, en orden, y puede crecer o encoger. Crear listas y acceder a sus elementos con índices y porciones · Modificar elementos: a diferencia de los textos, las listas son mutables" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Listas y operaciones"}]},{"@type":"LearningResource","name":"Listas y operaciones en Python","description":"Empiezas el Módulo 9: hasta ahora cada variable guardaba un dato. Una lista guarda muchos, en orden, y puede crecer o encoger. Crear listas y acceder a sus elementos con índices y porciones · Modificar elementos: a diferencia de los textos, las listas son mutables","url":"https://moonix.lunadev.es/curso-python/listas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Crear listas y acceder a sus elementos con índices y porciones","Modificar elementos: a diferencia de los textos, las listas son mutables","Añadir y quitar elementos con append, insert, remove y pop","Ordenar con sort (modifica) y sorted (devuelve una nueva)","Resumir una lista con len, sum, max, min e in"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/listas/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/listas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Listas y operaciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 9 · Listas</p>
+        <h1>Listas y operaciones en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 9: hasta ahora cada variable guardaba un dato. Una lista guarda muchos, en orden, y puede crecer o encoger.</p>
+        <p class="pc-meta">9.1 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear listas y acceder a sus elementos con índices y porciones</li><li>Modificar elementos: a diferencia de los textos, las listas son mutables</li><li>Añadir y quitar elementos con append, insert, remove y pop</li><li>Ordenar con sort (modifica) y sorted (devuelve una nueva)</li><li>Resumir una lista con len, sum, max, min e in</li></ul></section>
+      <section class="pc-paso"><h2>Muchos datos en una variable</h2><p>Una <strong>lista</strong> es una secuencia de valores entre corchetes, separados por comas. Como los textos, usa índices desde 0, índices negativos y porciones.</p><pre class="pc-codigo"><code class="language-python">notas = [<span class="nm">7.5</span>, <span class="nm">9</span>, <span class="nm">6</span>, <span class="nm">8.25</span>]
+nombres = [<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Luis&quot;</span>, <span class="st">&quot;Eva&quot;</span>]
+vacia = []
+
+print(notas[<span class="nm">0</span>], notas[-<span class="nm">1</span>])
+print(nombres[<span class="nm">1</span>:])
+print(len(notas), len(vacia))
+print(<span class="st">&quot;Eva&quot;</span> <span class="kw">in</span> nombres)</code></pre><aside class="pc-aviso pc-info"><strong>Pueden mezclar tipos</strong><p>Una lista puede contener cualquier cosa, incluso otras listas: <code>[1, &quot;dos&quot;, 3.0, [4, 5]]</code>. Lo habitual, eso sí, es que todos los elementos sean del mismo tipo.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">dias = [<span class="st">&quot;lun&quot;</span>, <span class="st">&quot;mar&quot;</span>, <span class="st">&quot;mié&quot;</span>, <span class="st">&quot;jue&quot;</span>, <span class="st">&quot;vie&quot;</span>]
+print(dias[<span class="nm">2</span>], dias[-<span class="nm">2</span>], len(dias))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> mié jue 5</p><p>Posición 2: «mié». Penúltima: «jue». Cinco elementos.</p></details></div></section><section class="pc-paso"><h2>Las listas sí se pueden cambiar</h2><p>A diferencia de los textos, las listas son <strong>mutables</strong>: puedes cambiar un elemento asignándole un valor nuevo.</p><pre class="pc-codigo"><code class="language-python">notas = [<span class="nm">7.5</span>, <span class="nm">9</span>, <span class="nm">6</span>]
+notas[<span class="nm">2</span>] = <span class="nm">6.5</span>
+print(notas)
+
+texto = <span class="st">&quot;gato&quot;</span>
+<span class="cm"># texto[0] = &quot;p&quot;  → TypeError: los textos no</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">colores = [<span class="st">&quot;rojo&quot;</span>, <span class="st">&quot;verde&quot;</span>, <span class="st">&quot;azul&quot;</span>]
+colores[-<span class="nm">1</span>] = <span class="st">&quot;negro&quot;</span>
+print(colores)</code></pre><ul class="pc-opciones"><li>[&#x27;rojo&#x27;, &#x27;verde&#x27;, &#x27;negro&#x27;]</li><li>Un TypeError</li><li>[&#x27;rojo&#x27;, &#x27;verde&#x27;, &#x27;azul&#x27;, &#x27;negro&#x27;]</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [&#x27;rojo&#x27;, &#x27;verde&#x27;, &#x27;negro&#x27;]</p></details></div></section><section class="pc-paso"><h2>Añadir y quitar</h2><dl class="pc-cinco"><div><dt>append(x)</dt><dd>Añade x al final.</dd></div><div><dt>insert(i, x)</dt><dd>Inserta x en la posición i.</dd></div><div><dt>remove(x)</dt><dd>Quita la primera aparición de x (error si no está).</dd></div><div><dt>pop()</dt><dd>Quita y <strong>devuelve</strong> el último (o el de la posición que le digas).</dd></div></dl><pre class="pc-codigo"><code class="language-python">cesta = [<span class="st">&quot;pan&quot;</span>, <span class="st">&quot;leche&quot;</span>]
+cesta.append(<span class="st">&quot;huevos&quot;</span>)
+cesta.insert(<span class="nm">0</span>, <span class="st">&quot;café&quot;</span>)
+print(cesta)
+cesta.remove(<span class="st">&quot;leche&quot;</span>)
+ultimo = cesta.pop()
+print(cesta, <span class="st">&quot;— he sacado:&quot;</span>, ultimo)</code></pre><p>También puedes unir listas con <code>+</code> y repetirlas con <code>*</code>, como los textos:</p><pre class="pc-codigo"><code class="language-python">print([<span class="nm">1</span>, <span class="nm">2</span>] + [<span class="nm">3</span>, <span class="nm">4</span>])
+print([<span class="nm">0</span>] * <span class="nm">5</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">pila = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>]
+pila.append(<span class="nm">4</span>)
+pila.pop(<span class="nm">0</span>)
+print(pila)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [2, 3, 4]</p><p>append añade el 4 al final; pop(0) quita el de la posición 0 (el 1).</p></details></div></section><section class="pc-paso"><h2>sort y sorted</h2><p>Hay dos formas de ordenar, y la diferencia importa:</p><dl class="pc-cinco"><div><dt>lista.sort()</dt><dd><strong>Modifica</strong> la lista y devuelve <code>None</code>.</dd></div><div><dt>sorted(lista)</dt><dd>Devuelve una lista <strong>nueva</strong> ordenada y deja la original igual.</dd></div></dl><pre class="pc-codigo"><code class="language-python">tiempos = [<span class="nm">12.5</span>, <span class="nm">10.1</span>, <span class="nm">11.8</span>]
+ordenados = sorted(tiempos)
+print(ordenados, tiempos)
+
+tiempos.sort()
+print(tiempos)
+
+print(sorted(tiempos, reverse=<span class="kw">True</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>Trampa clásica</strong><p><code>x = lista.sort()</code> deja en x el valor <code>None</code>: sort ordena la lista, pero no devuelve nada.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">a = [<span class="nm">3</span>, <span class="nm">1</span>, <span class="nm">2</span>]
+b = a.sort()
+print(a, b)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [1, 2, 3] None</p><p>sort ordena a y devuelve None, que es lo que se guarda en b.</p></details></div></section><section class="pc-paso"><h2>Resumir una lista</h2><p>Funciones que ya conoces trabajan directamente con listas de números:</p><pre class="pc-codigo"><code class="language-python">notas = [<span class="nm">7.5</span>, <span class="nm">9</span>, <span class="nm">6</span>, <span class="nm">8.25</span>]
+print(<span class="st">&quot;Suma:&quot;</span>, sum(notas))
+print(<span class="st">&quot;Máxima:&quot;</span>, max(notas), <span class="st">&quot;Mínima:&quot;</span>, min(notas))
+print(<span class="st">&quot;Media:&quot;</span>, round(sum(notas) / len(notas), <span class="nm">2</span>))
+print(<span class="st">&quot;¿Hay un 9?&quot;</span>, <span class="nm">9</span> <span class="kw">in</span> notas)
+print(<span class="st">&quot;Posición del 6:&quot;</span>, notas.index(<span class="nm">6</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">v = [<span class="nm">4</span>, <span class="nm">8</span>, <span class="nm">2</span>, <span class="nm">6</span>]
+print(sum(v) / len(v), max(v) - min(v))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5.0 6</p><p>20 / 4 = 5.0 y 8 − 2 = 6.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/listas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../regex/"><small>Lección anterior</small>Expresiones regulares básicas</a><a class="pc-sig" href="../recorrer-listas/"><small>Lección siguiente</small>Recorrer listas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://moonix.lunadev.es/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/algoritmos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/algoritmos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/algoritmos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/algoritmos/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/calculadora/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/calculadora/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/calculadora/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/calculadora/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/primer-programa/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/primer-programa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/primer-programa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/primer-programa/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/variables/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/variables/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/variables/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/variables/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/expresiones/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/expresiones/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/expresiones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/expresiones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/entrada/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/entrada/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/entrada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/entrada/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/llamar-funciones/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/llamar-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/llamar-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/llamar-funciones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/definir-funciones/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/definir-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/definir-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/definir-funciones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/parametros/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/parametros/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/parametros/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/parametros/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/encapsular/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/encapsular/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/encapsular/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/encapsular/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/interfaces/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/interfaces/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/interfaces/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/interfaces/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/refactorizar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/refactorizar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/refactorizar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/refactorizar/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/booleanas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/booleanas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/booleanas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/booleanas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/condicionales/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/condicionales/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/condicionales/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/condicionales/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/recursion/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recursion/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/retorno/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/retorno/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/retorno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/retorno/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/incremental/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/incremental/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/incremental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/incremental/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/composicion/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/composicion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/composicion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/composicion/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/bucle-for/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-for/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-for/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-for/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/bucle-while/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-while/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-while/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-while/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/busqueda/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/busqueda/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/busqueda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/busqueda/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/indices/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/indices/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/indices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/indices/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/metodos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/regex/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/regex/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/regex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/regex/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/listas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/listas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/listas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/listas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/recorrer-listas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recorrer-listas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recorrer-listas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recorrer-listas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/alias/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/alias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/alias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/alias/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/diccionarios/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/diccionarios/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/diccionarios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/diccionarios/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/tuplas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/tuplas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/tuplas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/tuplas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/proyecto-texto/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-texto/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-texto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-texto/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/archivos/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/archivos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/archivos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/archivos/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/procesar/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/procesar/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/procesar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/procesar/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/excepciones/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/excepciones/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/excepciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/excepciones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/clases/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/clases/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/clases/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/clases/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/metodos-clase/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos-clase/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos-clase/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos-clase/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/herencia/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/herencia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/herencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/herencia/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/depuracion/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/depuracion/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/depuracion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/depuracion/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/estilo/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/estilo/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/estilo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/estilo/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-python/proyecto-final/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-final/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-final/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-final/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/algoritmos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/algoritmos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/algoritmos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/algoritmos/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/calculadora/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/calculadora/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/calculadora/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/calculadora/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/primer-programa/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/primer-programa/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/primer-programa/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/primer-programa/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/variables/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/variables/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/variables/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/variables/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/expresiones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/expresiones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/expresiones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/expresiones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/entrada/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/entrada/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/entrada/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/entrada/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/llamar-funciones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/llamar-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/llamar-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/llamar-funciones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/definir-funciones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/definir-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/definir-funciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/definir-funciones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/parametros/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/parametros/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/parametros/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/parametros/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/encapsular/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/encapsular/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/encapsular/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/encapsular/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/interfaces/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/interfaces/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/interfaces/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/interfaces/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/refactorizar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/refactorizar/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/refactorizar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/refactorizar/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/booleanas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/booleanas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/booleanas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/booleanas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/condicionales/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/condicionales/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/condicionales/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/condicionales/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/recursion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recursion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recursion/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/retorno/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/retorno/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/retorno/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/retorno/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/incremental/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/incremental/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/incremental/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/incremental/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/composicion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/composicion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/composicion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/composicion/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/bucle-for/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-for/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-for/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-for/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/bucle-while/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-while/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-while/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-while/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/busqueda/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/busqueda/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/busqueda/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/busqueda/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/indices/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/indices/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/indices/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/indices/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/metodos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/regex/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/regex/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/regex/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/regex/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/listas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/listas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/listas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/listas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/recorrer-listas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recorrer-listas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recorrer-listas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recorrer-listas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/alias/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/alias/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/alias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/alias/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/diccionarios/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/diccionarios/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/diccionarios/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/diccionarios/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/tuplas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/tuplas/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/tuplas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/tuplas/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/proyecto-texto/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-texto/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-texto/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-texto/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/archivos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/archivos/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/archivos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/archivos/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/procesar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/procesar/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/procesar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/procesar/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/excepciones/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/excepciones/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/excepciones/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/excepciones/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/clases/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/clases/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/clases/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/clases/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/metodos-clase/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/metodos-clase/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/metodos-clase/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/metodos-clase/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/herencia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/herencia/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/herencia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/herencia/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/depuracion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/depuracion/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/depuracion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/depuracion/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/estilo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/estilo/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/estilo/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/estilo/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/en/python-course/proyecto-final/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/proyecto-final/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/proyecto-final/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/proyecto-final/"/>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-etiquetas/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-atributos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-documento/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-titulos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-enfasis/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-listas/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-texto-avanzado/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-enlaces/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-imagenes/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-multimedia/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-img-adaptables/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-incrustar/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-zonas/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-div-span/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-accesibilidad/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-interactivos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-tablas/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-tablas-a11y/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-formularios/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-campos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-form-pro/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-head-pro/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-depurar/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-html/html-proyecto/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-que-es/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-selectores/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-color-texto/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-pseudo/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-combinadores/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-caja/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-cascada/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-unidades/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-tamanos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-decoracion/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-overflow/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-tipografia/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-listas-enlaces/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-flujo/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-flex/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-grid/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-posicion/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-variables/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-funciones/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-transiciones/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-animaciones/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-areas/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-patrones/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-imagenes/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-adaptable/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-moderno/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-organizar/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-depurar/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-proyecto/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-sticky/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-snap/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-anim/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-scroll-anim/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-container/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-subgrid/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-css/css-amp-capas/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-que-es/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-variables/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-numeros/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-textos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-metodos-texto/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-conversiones/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-condicionales/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-logicos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-bucles/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-funciones/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-flecha/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-callbacks/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-arrays/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-metodos-array/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-ordenar/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-objetos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-listas-objetos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-json/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-dom/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-dom-crear/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-eventos/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-async/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-fetch/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-depurar/</loc>
+  </url>
+  <url>
+    <loc>https://moonix.lunadev.es/curso-javascript/js-proyecto/</loc>
+  </url>
+</urlset>

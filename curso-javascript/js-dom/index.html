@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Seleccionar y modificar la página en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Hasta ahora tus programas escribían en una consola. Ha llegado el momento de lo que de verdad hace JavaScript en la web: cambiar la página. Entender la página como un árbol de objetos (el DOM) · Seleccionar elementos con querySelector y querySelectorAll" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-dom/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-dom/" />
+  <meta property="og:title" content="Seleccionar y modificar la página en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Hasta ahora tus programas escribían en una consola. Ha llegado el momento de lo que de verdad hace JavaScript en la web: cambiar la página. Entender la página como un árbol de objetos (el DOM) · Seleccionar elementos con querySelector y querySelectorAll" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Seleccionar y modificar la página"}]},{"@type":"LearningResource","name":"Seleccionar y modificar la página en JavaScript","description":"Hasta ahora tus programas escribían en una consola. Ha llegado el momento de lo que de verdad hace JavaScript en la web: cambiar la página. Entender la página como un árbol de objetos (el DOM) · Seleccionar elementos con querySelector y querySelectorAll","url":"https://moonix.lunadev.es/curso-javascript/js-dom/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Entender la página como un árbol de objetos (el DOM)","Seleccionar elementos con querySelector y querySelectorAll","Cambiar textos con textContent","Cambiar clases, atributos y estilos"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-dom">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Seleccionar y modificar la página</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · El DOM y los eventos</p>
+        <h1>Seleccionar y modificar la página en JavaScript</h1>
+        <p class="pc-entradilla">Hasta ahora tus programas escribían en una consola. Ha llegado el momento de lo que de verdad hace JavaScript en la web: cambiar la página.</p>
+        <p class="pc-meta">7.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Entender la página como un árbol de objetos (el DOM)</li><li>Seleccionar elementos con querySelector y querySelectorAll</li><li>Cambiar textos con textContent</li><li>Cambiar clases, atributos y estilos</li></ul></section>
+      <section class="pc-paso"><h2>La página es un árbol</h2><p>Cuando el navegador lee el HTML, construye un <strong>árbol de objetos</strong>: el <strong>DOM</strong> (*Document Object Model*). Cada etiqueta es un objeto con propiedades y métodos, y JavaScript puede leerlos y cambiarlos. Al cambiar el DOM, la página cambia al instante.</p><p>En este módulo tu programa se ejecuta <strong>dentro de una página</strong> (puedes verla arriba, en solo lectura). Ejecuta el ejemplo: la vista previa muestra la página después de tu programa, y debajo, su consola.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> titulo = document.querySelector(<span class="st">&quot;#titulo&quot;</span>);
+console.log(titulo.textContent);
+titulo.textContent = <span class="st">&quot;Noticias de hoy&quot;</span>;</code></pre><dl class="pc-cinco"><div><dt>Qué es</dt><dd>La representación de la página como objetos que JavaScript puede manejar.</dd></div><div><dt>Para qué sirve</dt><dd>Para cambiar lo que se ve sin recargar: textos, colores, elementos nuevos…</dd></div><div><dt>Cómo funciona</dt><dd>Seleccionas un elemento con document.querySelector y cambias sus propiedades.</dd></div><div><dt>Cuándo usarlo</dt><dd>Siempre que la página tenga que reaccionar o mostrar datos que calcula el programa.</dd></div><div><dt>Errores típicos</dt><dd>Un selector que no coincide (querySelector devuelve null) o confundir # (id) con . (clase).</dd></div></dl></section><section class="pc-paso"><h2>Seleccionar elementos</h2><p><code>document.querySelector(selector)</code> devuelve el <strong>primer</strong> elemento que coincide con un selector de CSS (<code>#id</code>, <code>.clase</code>, <code>etiqueta</code>…), o <code>null</code> si no hay ninguno. <code>document.querySelectorAll(selector)</code> devuelve <strong>todos</strong> (una lista que se puede recorrer con <code>for…of</code>).</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> primera = document.querySelector(<span class="st">&quot;.noticia&quot;</span>);
+console.log(primera.textContent);
+<span class="kw">const</span> todas = document.querySelectorAll(<span class="st">&quot;.noticia&quot;</span>);
+console.log(<span class="st">&quot;Hay&quot;</span>, todas.length, <span class="st">&quot;noticias&quot;</span>);
+<span class="kw">for</span> (<span class="kw">const</span> n <span class="kw">of</span> todas) {
+  n.textContent = <span class="st">&quot;📰 &quot;</span> + n.textContent;
+}
+console.log(document.querySelector(<span class="st">&quot;.no-existe&quot;</span>));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">La página tiene <code>&lt;p class=&quot;aviso&quot;&gt;</code> tres veces. ¿Qué devuelve <code>document.querySelector(&quot;.aviso&quot;)</code>?</p><ul class="pc-opciones"><li>El primero de los tres párrafos</li><li>Los tres párrafos</li><li>null</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> El primero de los tres párrafos</p></details></div></section><section class="pc-paso"><h2>Textos, clases y atributos</h2><p><code>textContent</code> lee o cambia el texto. <code>classList.add</code>, <code>remove</code> y <code>toggle</code> (poner si no está, quitar si está) manejan las clases, y así el <strong>estilo lo sigue decidiendo el CSS</strong>. Los atributos se cambian con <code>setAttribute</code> o directamente (<code>img.src</code>, <code>a.href</code>), y el texto de un campo es su <code>value</code>.</p><pre class="pc-codigo"><code class="language-javascript">document.querySelector(<span class="st">&quot;#nombre&quot;</span>).textContent = <span class="st">&quot;Kuromi&quot;</span>;
+<span class="kw">const</span> avatar = document.querySelector(<span class="st">&quot;#avatar&quot;</span>);
+avatar.setAttribute(<span class="st">&quot;alt&quot;</span>, <span class="st">&quot;Avatar de Kuromi&quot;</span>);
+console.log(avatar.getAttribute(<span class="st">&quot;alt&quot;</span>));
+<span class="kw">const</span> estado = document.querySelector(<span class="st">&quot;#estado&quot;</span>);
+estado.textContent = <span class="st">&quot;En línea&quot;</span>;
+estado.classList.remove(<span class="st">&quot;destacado&quot;</span>);
+estado.classList.toggle(<span class="st">&quot;error&quot;</span>);
+console.log(document.querySelector(<span class="st">&quot;#campo&quot;</span>).value);</code></pre><details class="pc-mas"><summary>style y dataset</summary><ul><li><code>el.style.color = &quot;red&quot;</code> cambia un estilo directamente (las propiedades con guion van en camelCase: <code>backgroundColor</code>). Úsalo poco: mejor una clase.</li><li>Los atributos <code>data-algo=&quot;…&quot;</code> sirven para guardar datos en el HTML; se leen con <code>el.dataset.algo</code>.</li><li>Ojo con <code>innerHTML</code>: interpreta el texto como HTML. Con datos que escribe una persona puede inyectar código: para texto, usa siempre <code>textContent</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Un botón tiene la clase <code>activa</code>. ¿Qué hace <code>boton.classList.toggle(&quot;activa&quot;)</code>?</p><ul class="pc-opciones"><li>Se la quita</li><li>Se la vuelve a poner (sigue igual)</li><li>Da un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Se la quita</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-dom">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-json/"><small>Lección anterior</small>JSON</a><a class="pc-sig" href="../js-dom-crear/"><small>Lección siguiente</small>Crear y quitar elementos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

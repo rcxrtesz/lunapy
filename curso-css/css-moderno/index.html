@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CSS moderno: modo oscuro, :has() y anidamiento · Curso de CSS · Moonix</title>
+  <meta name="description" content="En los últimos años CSS ha ganado superpoderes que ya funcionan en todos los navegadores: seguir el modo oscuro del sistema, elegir un elemento según lo que contiene y anidar reglas. Adaptar los colores al modo oscuro del sistema · Mostrar el foco solo a quien usa teclado con :focus-visible" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-moderno/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-moderno/" />
+  <meta property="og:title" content="CSS moderno: modo oscuro, :has() y anidamiento · Curso de CSS · Moonix" />
+  <meta property="og:description" content="En los últimos años CSS ha ganado superpoderes que ya funcionan en todos los navegadores: seguir el modo oscuro del sistema, elegir un elemento según lo que contiene y anidar reglas. Adaptar los colores al modo oscuro del sistema · Mostrar el foco solo a quien usa teclado con :focus-visible" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"CSS moderno: modo oscuro, :has() y anidamiento"}]},{"@type":"LearningResource","name":"CSS moderno: modo oscuro, :has() y anidamiento","description":"En los últimos años CSS ha ganado superpoderes que ya funcionan en todos los navegadores: seguir el modo oscuro del sistema, elegir un elemento según lo que contiene y anidar reglas. Adaptar los colores al modo oscuro del sistema · Mostrar el foco solo a quien usa teclado con :focus-visible","url":"https://moonix.lunadev.es/curso-css/css-moderno/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Adaptar los colores al modo oscuro del sistema","Mostrar el foco solo a quien usa teclado con :focus-visible","Elegir elementos por lo que contienen con :has()","Anidar reglas con &"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-moderno">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">CSS moderno: modo oscuro, :has() y anidamiento</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 9 · Adaptable, CSS moderno y proyecto final</p>
+        <h1>CSS moderno: modo oscuro, :has() y anidamiento</h1>
+        <p class="pc-entradilla">En los últimos años CSS ha ganado superpoderes que ya funcionan en todos los navegadores: seguir el modo oscuro del sistema, elegir un elemento según lo que contiene y anidar reglas.</p>
+        <p class="pc-meta">9.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Adaptar los colores al modo oscuro del sistema</li><li>Mostrar el foco solo a quien usa teclado con <code>:focus-visible</code></li><li>Elegir elementos por lo que contienen con <code>:has()</code></li><li>Anidar reglas con <code>&amp;</code></li></ul></section>
+      <section class="pc-paso"><h2>Modo oscuro del sistema</h2><p><code>@media (prefers-color-scheme: dark)</code> se cumple cuando la persona ha elegido el <strong>modo oscuro</strong> en su sistema. Con variables es facilísimo: en la media query solo se <strong>redefinen</strong> los colores. <code>color-scheme: light dark</code> avisa al navegador para que también oscurezca lo suyo (barras de desplazamiento, campos de formulario).</p><pre class="pc-codigo"><code class="language-css">:root {
+  color-scheme: light dark;
+  --fondo: #faf5ff;
+  --texto: #1f2937;
+  --acento: #7c3aed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #1f1235;
+    --texto: #f5f3ff;
+    --acento: #c4b5fd;
+  }
+}
+
+body {
+  background-color: var(--fondo);
+  color: var(--texto);
+}
+
+a {
+  color: var(--acento);
+}</code></pre><p>Si tu sistema está en modo oscuro, la vista previa ya sale oscura. Si no, cámbialo en los ajustes del sistema y vuelve a ejecutar.</p></section><section class="pc-paso"><h2>:focus-visible</h2><p>El contorno de foco es imprescindible para quien navega con el <strong>teclado</strong> (Tab), pero a mucha gente le molesta verlo al hacer clic con el ratón. <code>:focus-visible</code> se aplica <strong>solo cuando el navegador cree que hace falta ver el foco</strong> (normalmente, al usar el teclado). Así no hay excusa para quitarlo.</p><pre class="pc-codigo"><code class="language-css">button,
+a {
+  outline: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #a855f7;
+  outline-offset: 2px;
+}</code></pre><aside class="pc-aviso pc-warn"><strong>Nunca quites el foco sin reponerlo</strong><p><code>outline: none</code> a secas deja a quien usa el teclado sin saber dónde está. Si lo quitas, da siempre un estilo con <code>:focus-visible</code>.</p></aside></section><section class="pc-paso"><h2>:has(): el selector «padre»</h2><p>Durante años, CSS solo podía elegir elementos según lo que tienen <strong>por encima</strong> (sus antepasados). <code>:has()</code> mira <strong>hacia dentro</strong>: <code>.tarjeta:has(img)</code> elige las tarjetas <strong>que contienen</strong> una imagen. Se le llamó durante años «el selector padre que nunca llegaría».</p><pre class="pc-codigo"><code class="language-css">.tarjeta {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #c4b5fd;
+  border-radius: 12px;
+}
+
+/* Solo las tarjetas con imagen: foto y texto en fila */
+.tarjeta:has(img) {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  background-color: #faf5ff;
+}</code></pre><p>Otros usos: <code>form:has(:invalid)</code> (un formulario con algún campo mal), <code>label:has(input:checked)</code> (la etiqueta de la opción marcada), <code>body:has(dialog[open])</code> (cuando hay un diálogo abierto).</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué elige <code>li:has(&gt; a)</code>?</p><ul class="pc-opciones"><li>Los <code>li</code> que tienen un enlace como hijo directo</li><li>Los enlaces que están dentro de un <code>li</code></li><li>Todos los <code>li</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Los <code>li</code> que tienen un enlace como hijo directo</p></details></div></section><section class="pc-paso"><h2>Anidamiento</h2><p>CSS ya permite <strong>anidar</strong> reglas, como hacían los preprocesadores (Sass): dentro de una regla escribes otras, y <code>&amp;</code> representa el selector de fuera. Así todo lo de un componente queda en un solo bloque.</p><pre class="pc-codigo"><code class="language-css">.tarjeta {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid #c4b5fd;
+
+  &amp; h2 {
+    margin-top: 0;
+    color: #6b21a8;
+  }
+
+  &amp;:hover {
+    border-color: #7c3aed;
+  }
+}</code></pre><p><code>&amp; h2</code> equivale a <code>.tarjeta h2</code> y <code>&amp;:hover</code> a <code>.tarjeta:hover</code>. Ojo: <code>&amp;:hover</code> (sin espacio) es la propia tarjeta; <code>&amp; :hover</code> (con espacio) serían sus descendientes.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Dentro de <code>.menu { … }</code> escribes <code>&amp;.abierto { … }</code>. ¿A qué equivale?</p><ul class="pc-opciones"><li><code>.menu.abierto</code>: el menú cuando además tiene la clase abierto</li><li><code>.menu .abierto</code>: un descendiente con clase abierto</li><li>Es un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>.menu.abierto</code>: el menú cuando además tiene la clase abierto</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-moderno">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-adaptable/"><small>Lección anterior</small>Diseño adaptable y media queries</a><a class="pc-sig" href="../css-organizar/"><small>Lección siguiente</small>Organizar tu CSS</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Depurar CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="«He escrito la regla y no hace nada». Es la frase más repetida de quien aprende CSS. Hoy tendrás un método para resolverla siempre. Usar las herramientas del navegador para ver los estilos aplicados · Seguir un método para encontrar por qué una regla no se aplica" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-depurar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-depurar/" />
+  <meta property="og:title" content="Depurar CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="«He escrito la regla y no hace nada». Es la frase más repetida de quien aprende CSS. Hoy tendrás un método para resolverla siempre. Usar las herramientas del navegador para ver los estilos aplicados · Seguir un método para encontrar por qué una regla no se aplica" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Depurar CSS"}]},{"@type":"LearningResource","name":"Depurar CSS","description":"«He escrito la regla y no hace nada». Es la frase más repetida de quien aprende CSS. Hoy tendrás un método para resolverla siempre. Usar las herramientas del navegador para ver los estilos aplicados · Seguir un método para encontrar por qué una regla no se aplica","url":"https://moonix.lunadev.es/curso-css/css-depurar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Usar las herramientas del navegador para ver los estilos aplicados","Seguir un método para encontrar por qué una regla no se aplica"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-depurar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Depurar CSS</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 9 · Adaptable, CSS moderno y proyecto final</p>
+        <h1>Depurar CSS</h1>
+        <p class="pc-entradilla">«He escrito la regla y no hace nada». Es la frase más repetida de quien aprende CSS. Hoy tendrás un método para resolverla siempre.</p>
+        <p class="pc-meta">9.4 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar las herramientas del navegador para ver los estilos aplicados</li><li>Seguir un método para encontrar por qué una regla no se aplica</li></ul></section>
+      <section class="pc-paso"><h2>Herramientas</h2><details class="pc-mas"><summary>Tu caja de herramientas</summary><ul><li><strong>Avisos de la Vista previa</strong>: propiedades mal escritas, valores no válidos, llaves, punto y coma.</li><li><strong>Paso a paso</strong>: muestra qué elementos elige cada regla. Si una regla no marca nada, el selector no coincide.</li><li><strong>Herramientas del navegador</strong> (F12 → Elementos → Estilos): las declaraciones <strong>tachadas</strong> son las que pierden en la cascada, y la pestaña «Calculado» muestra el valor final y de qué regla sale.</li><li><strong>Truco del contorno</strong>: <code>* { outline: 1px solid red; }</code> dibuja todas las cajas sin cambiar su tamaño.</li></ul></details></section><section class="pc-paso"><h2>El método: ¿por qué no se aplica?</h2><details class="pc-mas"><summary>Pregúntate, en este orden</summary><ul><li>1. ¿Está bien <strong>escrita</strong>? (avisos: propiedad, valor, <code>;</code>, llaves)</li><li>2. ¿El <strong>selector</strong> elige el elemento? (paso a paso; ¿la clase está igual en el HTML, con mayúsculas incluidas?)</li><li>3. ¿<strong>Pierde</strong> contra otra regla? (especificidad y orden; en el navegador sale tachada)</li><li>4. ¿Depende de <strong>otra propiedad</strong>? (<code>width</code> en un elemento en línea, <code>top</code> sin <code>position</code>, <code>z-index</code> sin posicionar, <code>gap</code> sin flex o grid)</li><li>5. ¿Es <strong>heredada</strong> y algo la corta? (enlaces con su color propio)</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-depurar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-organizar/"><small>Lección anterior</small>Organizar tu CSS</a><a class="pc-sig" href="../css-proyecto/"><small>Lección siguiente</small>Proyecto final: dale estilo a tu página personal</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

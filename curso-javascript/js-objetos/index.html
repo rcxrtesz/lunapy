@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Objetos, propiedades y métodos en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Una alumna tiene nombre, edad y notas; un producto, nombre, precio y stock. Para guardar juntos los datos de una misma cosa, JavaScript tiene los objetos. Crear objetos con propiedades · Leer y cambiar propiedades con punto y con corchetes" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-objetos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-objetos/" />
+  <meta property="og:title" content="Objetos, propiedades y métodos en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Una alumna tiene nombre, edad y notas; un producto, nombre, precio y stock. Para guardar juntos los datos de una misma cosa, JavaScript tiene los objetos. Crear objetos con propiedades · Leer y cambiar propiedades con punto y con corchetes" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Objetos, propiedades y métodos"}]},{"@type":"LearningResource","name":"Objetos, propiedades y métodos en JavaScript","description":"Una alumna tiene nombre, edad y notas; un producto, nombre, precio y stock. Para guardar juntos los datos de una misma cosa, JavaScript tiene los objetos. Crear objetos con propiedades · Leer y cambiar propiedades con punto y con corchetes","url":"https://moonix.lunadev.es/curso-javascript/js-objetos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Crear objetos con propiedades","Leer y cambiar propiedades con punto y con corchetes","Escribir métodos que usan this","Recorrer un objeto con Object.keys y Object.entries"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-objetos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Objetos, propiedades y métodos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Objetos y JSON</p>
+        <h1>Objetos, propiedades y métodos en JavaScript</h1>
+        <p class="pc-entradilla">Una alumna tiene nombre, edad y notas; un producto, nombre, precio y stock. Para guardar juntos los datos de una misma cosa, JavaScript tiene los objetos.</p>
+        <p class="pc-meta">6.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear objetos con propiedades</li><li>Leer y cambiar propiedades con punto y con corchetes</li><li>Escribir métodos que usan this</li><li>Recorrer un objeto con Object.keys y Object.entries</li></ul></section>
+      <section class="pc-paso"><h2>Crear y leer</h2><p>Un <strong>objeto</strong> agrupa datos con nombre: pares <code>clave: valor</code> entre llaves. Cada par es una <strong>propiedad</strong>. Se leen con un punto (<code>gata.nombre</code>) o con corchetes y un texto (<code>gata[&quot;nombre&quot;]</code>).</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> gata = {
+  nombre: <span class="st">&quot;Luna&quot;</span>,
+  edad: <span class="nm">3</span>,
+  juguetes: [<span class="st">&quot;ovillo&quot;</span>, <span class="st">&quot;ratón&quot;</span>],
+};
+console.log(gata);
+console.log(gata.nombre, gata[<span class="st">&quot;edad&quot;</span>]);
+console.log(gata.juguetes[<span class="nm">1</span>]);
+console.log(gata.peso);</code></pre><p>Los valores pueden ser de cualquier tipo, también arrays u otros objetos. Si pides una propiedad que no existe, sale <code>undefined</code>.</p><aside class="pc-aviso pc-tip"><strong>Si vienes de Python</strong><p>Un objeto se parece a un diccionario, pero las claves se escriben sin comillas y se suele leer con punto: <code>gata.nombre</code> en lugar de <code>gata[&quot;nombre&quot;]</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> libro = { titulo: <span class="st">&quot;Momo&quot;</span>, paginas: <span class="nm">280</span> };
+console.log(libro.titulo, libro.paginas / <span class="nm">2</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Momo 140</p><p>Cada propiedad se lee con el punto y se usa como cualquier valor.</p></details></div></section><section class="pc-paso"><h2>Cambiar, añadir y borrar</h2><p>Las propiedades se cambian y se <strong>añaden</strong> simplemente asignándolas; <code>delete</code> las borra, e <code>in</code> dice si existen. Los <strong>corchetes</strong> sirven cuando el nombre de la propiedad está en una variable.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> producto = { nombre: <span class="st">&quot;Café&quot;</span>, precio: <span class="nm">1.5</span> };
+producto.precio = <span class="nm">1.8</span>;
+producto.stock = <span class="nm">20</span>;
+delete producto.nombre;
+<span class="kw">const</span> campo = <span class="st">&quot;stock&quot;</span>;
+console.log(producto[campo], <span class="st">&quot;precio&quot;</span> <span class="kw">in</span> producto);
+console.log(producto);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">La variable <code>campo</code> vale <code>&quot;edad&quot;</code>. ¿Cómo lees esa propiedad de <code>persona</code>?</p><ul class="pc-opciones"><li><code>persona[campo]</code></li><li><code>persona.campo</code></li><li><code>persona[&quot;campo&quot;]</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>persona[campo]</code></p></details></div></section><section class="pc-paso"><h2>Métodos y this</h2><p>Si una propiedad es una función, se llama <strong>método</strong>. Dentro de un método, <code>this</code> es el propio objeto: así el método puede leer y cambiar sus propiedades.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> contador = {
+  valor: <span class="nm">0</span>,
+  sumar(n) {
+    <span class="kw">this</span>.valor += n;
+  },
+  mostrar() {
+    <span class="kw">return</span> <span class="st">`Llevas ${this.valor}`</span>;
+  },
+};
+contador.sumar(<span class="nm">5</span>);
+contador.sumar(<span class="nm">2</span>);
+console.log(contador.mostrar());</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><p>Llevas todo el curso usando métodos: <code>texto.toUpperCase()</code>, <code>lista.push(x)</code>, <code>Math.round(x)</code>… Los textos, los arrays y <code>Math</code> son objetos con métodos.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> coche = {
+  marca: <span class="st">&quot;Seat&quot;</span>,
+  km: <span class="nm">100</span>,
+  viajar(d) {
+    <span class="kw">this</span>.km += d;
+  },
+};
+coche.viajar(<span class="nm">50</span>);
+console.log(coche.marca, coche.km);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Seat 150</p><p><code>this.km</code> es la propiedad <code>km</code> del propio coche.</p></details></div></section><section class="pc-paso"><h2>Recorrer un objeto</h2><p><code>Object.keys(obj)</code> da un array con las claves, <code>Object.values(obj)</code> con los valores y <code>Object.entries(obj)</code> con pares <code>[clave, valor]</code>. Con ellos puedes recorrer un objeto con <code>for…of</code>.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> notas = { mates: <span class="nm">8</span>, lengua: <span class="nm">6.5</span>, ciencias: <span class="nm">9</span> };
+console.log(Object.keys(notas));
+console.log(Object.values(notas));
+<span class="kw">for</span> (<span class="kw">const</span> [asignatura, nota] <span class="kw">of</span> Object.entries(notas)) {
+  console.log(<span class="st">`${asignatura}: ${nota}`</span>);
+}</code></pre><p>Un objeto es perfecto para <strong>contar</strong> cosas: la clave es lo que cuentas y el valor, cuántas veces ha aparecido.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> votos = [<span class="st">&quot;sí&quot;</span>, <span class="st">&quot;no&quot;</span>, <span class="st">&quot;sí&quot;</span>, <span class="st">&quot;sí&quot;</span>];
+<span class="kw">const</span> cuenta = {};
+<span class="kw">for</span> (<span class="kw">const</span> v <span class="kw">of</span> votos) {
+  cuenta[v] = (cuenta[v] ?? <span class="nm">0</span>) + <span class="nm">1</span>;
+}
+console.log(cuenta);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> o = { a: <span class="nm">1</span>, b: <span class="nm">2</span>, c: <span class="nm">3</span> };
+console.log(Object.values(o).reduce((s, v) =&gt; s + v, <span class="nm">0</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 6</p><p><code>Object.values</code> da [1, 2, 3], y reduce los suma.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-objetos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-ordenar/"><small>Lección anterior</small>Ordenar, buscar y unir</a><a class="pc-sig" href="../js-listas-objetos/"><small>Lección siguiente</small>Listas de objetos, desestructuración y ...</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

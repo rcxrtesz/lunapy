@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Prepara un progreso de ejemplo (alumna «Luna») y abre la app: lo usa tools/capturas_landing.py.
+     Solo en local (tools/ no se publica). -->
+<script>
+  const p = new URLSearchParams(location.search);
+  const dia = (n) => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+  const ahora = Date.now();
+  const daily = {};
+  [0, 1, 2, 3, 4, 5, 6, 8, 9, 11].forEach((n, i) => { daily[dia(n)] = { xp: 20 + ((i * 17) % 45), seconds: 900 + i * 120, activities: 2 + (i % 3), labRuns: i % 4, reviews: i % 3 }; });
+  const hechas = ['algoritmos', 'calculadora', 'primer-programa', 'variables', 'expresiones', 'entrada', 'llamar-funciones', 'definir-funciones'];
+  const lessons = Object.fromEntries(hechas.map((id, i) => [id, { step: 6, maxStep: 6, completed: true, completedAt: ahora - (hechas.length - i) * 86400000 }]));
+  lessons.parametros = { step: 2, maxStep: 2, completed: false };
+  const conc = ['asignacion', 'reasignacion', 'tipos', 'print', 'input', 'errores', 'descomponer', 'algoritmo', 'operadores', 'expresiones', 'funciones', 'modulos'];
+  const concepts = Object.fromEntries(conc.map((c, i) => [c, { seen: true, attempts: 6 + i, good: 5 + i, wrong: 1 + (i % 3), box: 1 + (i % 5), next: ahora + ((i % 4) - 1) * 86400000, lastPromoted: ahora - 86400000, history: [1, 1, 0, 1], errors: {} }]));
+  const acts = ['var-predict', 'var-complete', 'var-order', 'var-fix', 'var-build'];
+  const activities = Object.fromEntries(acts.map((a) => [a, { attempts: 2, fails: 1, completed: true, hintsMax: 1, solutionViewed: false, xpEarned: 20, firstTry: false, completedAt: ahora - 3 * 86400000 }]));
+  const estado = {
+    version: 1, createdAt: ahora - 14 * 86400000, updatedAt: ahora,
+    profile: { name: 'Luna', dailyGoal: 30, onboarded: true, avatar: 'kuromi', birthday: '', gender: '', bio: '' },
+    theme: p.get('tema') || 'light', palette: 'kuromi', lang: p.get('lang') || 'es', dayOffset: 0,
+    xp: 345, daily, activities, concepts, lessons, checks: {}, errors: { NameError: 2, TypeError: 1 }, log: [], achievements: {}, drafts: {}, plans: {},
+    lab: p.get('lab') || null,
+  };
+  localStorage.setItem('lunapy.v1', JSON.stringify(estado));
+  localStorage.setItem('lunapy.curso', p.get('curso') || 'python');
+  sessionStorage.setItem('lunapy.invitada-dentro', '1');
+  location.replace('../app/' + (p.get('r') || '#/'));
+</script>

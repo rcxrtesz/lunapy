@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diseño de interfaces en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Una función bien diseñada se entiende con solo ver su cabecera. Hoy aprendes a diseñar esa «cara visible». Explicar qué es la interfaz de una función y por qué importa · Dar valores por defecto a los parámetros" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/interfaces/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/interfaces/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/interfaces/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/interfaces/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/interfaces/" />
+  <meta property="og:title" content="Diseño de interfaces en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Una función bien diseñada se entiende con solo ver su cabecera. Hoy aprendes a diseñar esa «cara visible». Explicar qué es la interfaz de una función y por qué importa · Dar valores por defecto a los parámetros" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Diseño de interfaces"}]},{"@type":"LearningResource","name":"Diseño de interfaces en Python","description":"Una función bien diseñada se entiende con solo ver su cabecera. Hoy aprendes a diseñar esa «cara visible». Explicar qué es la interfaz de una función y por qué importa · Dar valores por defecto a los parámetros","url":"https://moonix.lunadev.es/curso-python/interfaces/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explicar qué es la interfaz de una función y por qué importa","Dar valores por defecto a los parámetros","Llamar a funciones con argumentos por nombre","Preferir devolver a mostrar para que la función sea reutilizable","Documentar una función con un docstring"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/interfaces/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/interfaces">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Diseño de interfaces</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones, interfaces y organización de programas</p>
+        <h1>Diseño de interfaces en Python</h1>
+        <p class="pc-entradilla">Una función bien diseñada se entiende con solo ver su cabecera. Hoy aprendes a diseñar esa «cara visible».</p>
+        <p class="pc-meta">4.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es la interfaz de una función y por qué importa</li><li>Dar valores por defecto a los parámetros</li><li>Llamar a funciones con argumentos por nombre</li><li>Preferir devolver a mostrar para que la función sea reutilizable</li><li>Documentar una función con un docstring</li></ul></section>
+      <section class="pc-paso"><h2>La interfaz: lo que ve quien usa la función</h2><p>La <strong>interfaz</strong> de una función es lo que necesitas saber para usarla sin mirar por dentro: su <strong>nombre</strong>, qué <strong>parámetros</strong> recibe y qué <strong>devuelve</strong>. Es un contrato: «dame esto y te devuelvo aquello».</p><p>Compara dos versiones de la misma idea:</p><p class="pc-titulo-codigo">Interfaz pobre</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area():
+    base = float(input(<span class="st">&quot;Base: &quot;</span>))
+    altura = float(input(<span class="st">&quot;Altura: &quot;</span>))
+    print(base * altura)</code></pre><p class="pc-titulo-codigo">Interfaz clara</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(base, altura):
+    <span class="kw">return</span> base * altura
+
+print(area(<span class="nm">3</span>, <span class="nm">4</span>))
+print(area(<span class="nm">2</span>, <span class="nm">5</span>) + area(<span class="nm">1</span>, <span class="nm">1</span>))</code></pre><aside class="pc-aviso pc-tip"><strong>Los datos entran y salen por la interfaz</strong><p>La primera solo sirve si una persona escribe los datos y solo muestra el resultado. La segunda sirve en cualquier contexto: con datos de input, de un cálculo o de otra función, y su resultado se puede reutilizar.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Necesitas sumar las áreas de tres habitaciones. ¿Qué versión te sirve?</p><ul class="pc-opciones"><li>area(base, altura) con return</li><li>area() con input y print</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> area(base, altura) con return</p></details></div></section><section class="pc-paso"><h2>Valores por defecto</h2><p>Un parámetro puede tener un <strong>valor por defecto</strong>: se usa cuando la llamada no da ese argumento. Así el caso habitual es corto y el especial sigue siendo posible.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> saludar(nombre, saludo=<span class="st">&quot;Hola&quot;</span>):
+    print(f<span class="st">&quot;{saludo}, {nombre}&quot;</span>)
+
+saludar(<span class="st">&quot;Ana&quot;</span>)
+saludar(<span class="st">&quot;Ana&quot;</span>, <span class="st">&quot;Buenas noches&quot;</span>)</code></pre><aside class="pc-aviso pc-warn"><strong>Los parámetros con valor por defecto van al final</strong><p><code>def saludar(saludo=&quot;Hola&quot;, nombre):</code> es un SyntaxError: Python no sabría a qué parámetro asignar un único argumento.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> precio(base, iva=<span class="nm">21</span>):
+    <span class="kw">return</span> base + base * iva // <span class="nm">100</span>
+
+print(precio(<span class="nm">200</span>), precio(<span class="nm">200</span>, <span class="nm">10</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 242 220</p><p>Sin segundo argumento, iva vale 21: 200 + 42 = 242. Con 10: 200 + 20 = 220.</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> saludar(saludo=<span class="st">&quot;Hola&quot;</span>, nombre):
+    print(saludo, nombre)</code></pre><ul class="pc-opciones"><li>SyntaxError: el parámetro sin valor por defecto va después</li><li>Nada: la función se define sin problemas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> SyntaxError: el parámetro sin valor por defecto va después</p></details></div></section><section class="pc-paso"><h2>Argumentos por nombre</h2><p>Puedes indicar a qué parámetro va cada argumento escribiendo su <strong>nombre</strong>. Así el orden da igual y la llamada se lee mejor. ¡Ya lo usabas con <code>print(..., sep=&quot;-&quot;)</code>!</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> rectangulo(ancho, alto, simbolo=<span class="st">&quot;#&quot;</span>):
+    print(((simbolo * ancho) + <span class="st">&quot;\n&quot;</span>) * alto, end=<span class="st">&quot;&quot;</span>)
+
+rectangulo(<span class="nm">4</span>, <span class="nm">2</span>)
+rectangulo(alto=<span class="nm">1</span>, ancho=<span class="nm">6</span>, simbolo=<span class="st">&quot;*&quot;</span>)
+rectangulo(<span class="nm">3</span>, <span class="nm">2</span>, simbolo=<span class="st">&quot;o&quot;</span>)</code></pre><aside class="pc-aviso pc-info"><strong>Primero por posición, después por nombre</strong><p>Puedes mezclar ambos, pero los argumentos por posición van primero: <code>rectangulo(3, 2, simbolo=&quot;o&quot;)</code> sí; <code>rectangulo(simbolo=&quot;o&quot;, 3, 2)</code> no.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> resta(a, b):
+    <span class="kw">return</span> a - b
+
+print(resta(b=<span class="nm">10</span>, a=<span class="nm">3</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> -7</p><p>Con nombres, el orden de escritura no importa: a = 3 y b = 10, así que 3 − 10 = −7.</p></details></div></section><section class="pc-paso"><h2>Devolver da más juego que mostrar</h2><p>Una función que <strong>devuelve</strong> un texto en lugar de mostrarlo es más flexible: puedes mostrarlo, unirlo con otros o guardarlo.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> linea(n, simbolo=<span class="st">&quot;-&quot;</span>):
+    <span class="kw">return</span> simbolo * n
+
+print(linea(<span class="nm">10</span>))
+titulo = linea(<span class="nm">3</span>, <span class="st">&quot;=&quot;</span>) + <span class="st">&quot; Menú &quot;</span> + linea(<span class="nm">3</span>, <span class="st">&quot;=&quot;</span>)
+print(titulo)
+print(len(linea(<span class="nm">7</span>)))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> eco(texto, veces=<span class="nm">2</span>):
+    <span class="kw">return</span> texto * veces
+
+print(eco(<span class="st">&quot;bo&quot;</span>) + eco(<span class="st">&quot;!&quot;</span>, <span class="nm">3</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> bobo!!!</p><p><code>eco(&quot;bo&quot;)</code> devuelve &quot;bobo&quot; (veces = 2 por defecto) y <code>eco(&quot;!&quot;, 3)</code> devuelve &quot;!!!&quot;.</p></details></div></section><section class="pc-paso"><h2>Documentar con docstrings</h2><p>Un <strong>docstring</strong> es un texto entre triples comillas justo debajo del <code>def</code>. Explica qué hace la función, qué recibe y qué devuelve. Python lo guarda en <code>__doc__</code>, y los editores lo muestran al escribir el nombre de la función:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> area(base, altura):
+    <span class="st">&quot;&quot;</span><span class="st">&quot;Devuelve el área de un rectángulo de base y altura dadas.&quot;</span><span class="st">&quot;&quot;</span>
+    <span class="kw">return</span> base * altura
+
+print(area.__doc__)</code></pre><aside class="pc-aviso pc-tip"><strong>Un buen docstring</strong><p>Empieza con un verbo y dice el <strong>qué</strong>, no el cómo: «Devuelve el precio con IVA del precio dado». Si un parámetro tiene una unidad o una condición (en euros, mayor que 0…), dilo.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál es el mejor docstring para <code>def iva(precio):</code> que devuelve <code>precio * 0.21</code>?</p><ul class="pc-opciones"><li>&quot;&quot;&quot;Devuelve el IVA (21 %) del precio dado, en euros.&quot;&quot;&quot;</li><li>&quot;&quot;&quot;Multiplica precio por 0.21.&quot;&quot;&quot;</li><li>&quot;&quot;&quot;Función iva.&quot;&quot;&quot;</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> &quot;&quot;&quot;Devuelve el IVA (21 %) del precio dado, en euros.&quot;&quot;&quot;</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/interfaces">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../encapsular/"><small>Lección anterior</small>Encapsulación y generalización</a><a class="pc-sig" href="../refactorizar/"><small>Lección siguiente</small>Refactorización</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

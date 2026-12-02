@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Python como calculadora · Curso de Python · Moonix</title>
+  <meta name="description" content="Hoy conviertes Python en tu calculadora: operaciones, tres formas de dividir, el orden de las operaciones y los redondeos. Escribir expresiones con + −  / y mostrar su resultado · Distinguir la división normal (/), la entera (//) y el resto (%)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/calculadora/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/calculadora/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/calculadora/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/calculadora/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/calculadora/" />
+  <meta property="og:title" content="Python como calculadora · Curso de Python · Moonix" />
+  <meta property="og:description" content="Hoy conviertes Python en tu calculadora: operaciones, tres formas de dividir, el orden de las operaciones y los redondeos. Escribir expresiones con + −  / y mostrar su resultado · Distinguir la división normal (/), la entera (//) y el resto (%)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Python como calculadora"}]},{"@type":"LearningResource","name":"Python como calculadora","description":"Hoy conviertes Python en tu calculadora: operaciones, tres formas de dividir, el orden de las operaciones y los redondeos. Escribir expresiones con + −  / y mostrar su resultado · Distinguir la división normal (/), la entera (//) y el resto (%)","url":"https://moonix.lunadev.es/curso-python/calculadora/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Escribir expresiones con + −  / y mostrar su resultado","Distinguir la división normal (/), la entera (//) y el resto (%)","Aplicar el orden de las operaciones y usar paréntesis","Usar round() y abs(), y reconocer los errores más comunes al calcular"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/calculadora/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/calculadora">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Python como calculadora</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Pensamiento computacional y Python</p>
+        <h1>Python como calculadora</h1>
+        <p class="pc-entradilla">Hoy conviertes Python en tu calculadora: operaciones, tres formas de dividir, el orden de las operaciones y los redondeos.</p>
+        <p class="pc-meta">1.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir expresiones con + − * / y mostrar su resultado</li><li>Distinguir la división normal (/), la entera (//) y el resto (%)</li><li>Aplicar el orden de las operaciones y usar paréntesis</li><li>Usar round() y abs(), y reconocer los errores más comunes al calcular</li></ul></section>
+      <section class="pc-paso"><h2>Python sabe calcular</h2><p>Una <strong>expresión</strong> es una combinación de valores y operadores que Python puede calcular: <code>2 + 3</code> es una expresión y su resultado es <code>5</code>.</p><p>Para ver el resultado, pídele a Python que lo muestre con <code>print()</code>:</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">2</span> + <span class="nm">3</span>)
+print(<span class="nm">10</span> - <span class="nm">4</span>)
+print(<span class="nm">6</span> * <span class="nm">7</span>)
+print(<span class="nm">20</span> / <span class="nm">4</span>)</code></pre><aside class="pc-aviso pc-warn"><strong>La división siempre da decimal</strong><p>Fíjate en la última línea: <code>20 / 4</code> da <code>5.0</code>, no <code>5</code>. El operador <code>/</code> siempre devuelve un número decimal (<strong>float</strong>), aunque la división sea exacta.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué símbolo usa Python para multiplicar?</p><ul class="pc-opciones"><li><code>*</code> (asterisco)</li><li><code>x</code></li><li><code>·</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>*</code> (asterisco)</p></details></div></section><section class="pc-paso"><h2>Repartir: /, // y %</h2><p>Imagina que repartes 17 caramelos entre 5 personas. Puedes hacerte tres preguntas distintas, y Python tiene un operador para cada una:</p><dl class="pc-cinco"><div><dt>/  división</dt><dd><code>17 / 5</code> → <code>3.4</code>: el reparto exacto, con decimales.</dd></div><div><dt>//  división entera</dt><dd><code>17 // 5</code> → <code>3</code>: cuántos caramelos enteros recibe cada persona.</dd></div><div><dt>%  resto</dt><dd><code>17 % 5</code> → <code>2</code>: cuántos caramelos sobran.</dd></div></dl><pre class="pc-codigo"><code class="language-python">print(<span class="nm">17</span> / <span class="nm">5</span>)
+print(<span class="nm">17</span> // <span class="nm">5</span>)
+print(<span class="nm">17</span> % <span class="nm">5</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">23</span> % <span class="nm">4</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3</p><p>23 entre 4 cabe 5 veces (5 × 4 = 20) y sobran 3.</p></details></div><details class="pc-mas"><summary>¿Para qué sirve el resto?</summary><ul><li>Saber si un número es par: <code>n % 2</code> da 0 cuando es par.</li><li>Pasar minutos a horas y minutos: <code>135 // 60</code> horas y <code>135 % 60</code> minutos.</li><li>Repartir cosas en grupos y saber cuántas sobran.</li></ul></details></section><section class="pc-paso"><h2>Potencias y orden de las operaciones</h2><p><code><strong></code> eleva a una potencia: <code>2 </strong> 3</code> es 2 × 2 × 2 = 8.</p><p>Cuando hay varios operadores, Python sigue las reglas de las matemáticas: primero los <strong>paréntesis</strong>, después las <strong>potencias</strong>, luego <strong>multiplicaciones y divisiones</strong> y, por último, <strong>sumas y restas</strong>. Con la misma prioridad, de izquierda a derecha.</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">2</span> ** <span class="nm">3</span>)
+print(<span class="nm">2</span> + <span class="nm">3</span> * <span class="nm">4</span>)
+print((<span class="nm">2</span> + <span class="nm">3</span>) * <span class="nm">4</span>)
+print(<span class="nm">10</span> - <span class="nm">4</span> - <span class="nm">3</span>)
+print(<span class="nm">10</span> - (<span class="nm">4</span> - <span class="nm">3</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">10</span> - <span class="nm">2</span> * <span class="nm">3</span>)</code></pre><ul class="pc-opciones"><li>4</li><li>24</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print((<span class="nm">1</span> + <span class="nm">2</span>) ** <span class="nm">2</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 9</p><p>Primero el paréntesis (1 + 2 = 3) y después la potencia: 3 × 3 = 9.</p></details></div></section><section class="pc-paso"><h2>Redondear y valor absoluto</h2><p>Python trae <strong>funciones</strong> ya hechas para cálculos frecuentes. Se usan escribiendo su nombre y, entre paréntesis, los valores con los que trabajan:</p><pre class="pc-codigo"><code class="language-python">print(round(<span class="nm">3.14159</span>, <span class="nm">2</span>))
+print(round(<span class="nm">7.4</span>))
+print(abs(-<span class="nm">12</span>))</code></pre><aside class="pc-aviso pc-tip"><strong>Dos funciones muy útiles</strong><p><code>round(x, 2)</code> redondea a 2 decimales: perfecto para dinero. <code>abs(x)</code> da el valor absoluto, es decir, la distancia al cero, siempre positiva.</p></aside><details class="pc-mas"><summary>Un detalle curioso de round()</summary><ul><li><code>round(7.5)</code> da <code>8</code>, pero <code>round(6.5)</code> da <code>6</code>: Python redondea los empates (.5) al número <strong>par</strong> más cercano. Es una norma estadística para no inflar los resultados al redondear muchos números.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(round(<span class="nm">2.678</span>, <span class="nm">1</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2.7</p><p>Con un decimal, 2.678 se queda en 2.7 (el 7 de las centésimas hace subir las décimas).</p></details></div></section><section class="pc-paso"><h2>Errores al calcular</h2><p>Ejecuta cada ejemplo y lee la explicación. El tercero es el más traicionero: <strong>no da error</strong>.</p><p class="pc-titulo-codigo">Dividir entre cero</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">10</span> / <span class="nm">0</span>)</code></pre><p class="pc-titulo-codigo">Olvidar un número</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">5</span> + )</code></pre><p class="pc-titulo-codigo">Usar coma decimal</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">3</span>,<span class="nm">5</span> + <span class="nm">1</span>)</code></pre><p class="pc-pie">Python usa el <strong>punto</strong> para los decimales. Con coma entiende dos valores distintos: 3 y 5 + 1.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-python">print(<span class="nm">2</span>,<span class="nm">5</span> * <span class="nm">2</span>)</code></pre><ul class="pc-opciones"><li>2 10</li><li>5.0</li><li>Un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2 10</p><p>La coma separa valores en print(). Por eso los decimales siempre se escriben con punto: <code>2.5</code>.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/calculadora">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../algoritmos/"><small>Lección anterior</small>Qué es programar: de la receta al algoritmo</a><a class="pc-sig" href="../primer-programa/"><small>Lección siguiente</small>Tu primer programa con print()</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

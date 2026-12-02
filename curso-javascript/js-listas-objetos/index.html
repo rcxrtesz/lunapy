@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Listas de objetos, desestructuración y ... en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Casi todos los datos reales son listas de objetos: alumnas, productos, mensajes. Hoy combinarás todo lo que sabes de arrays y objetos. Filtrar, transformar y ordenar listas de objetos · Sacar propiedades con desestructuración" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-listas-objetos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-listas-objetos/" />
+  <meta property="og:title" content="Listas de objetos, desestructuración y ... en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Casi todos los datos reales son listas de objetos: alumnas, productos, mensajes. Hoy combinarás todo lo que sabes de arrays y objetos. Filtrar, transformar y ordenar listas de objetos · Sacar propiedades con desestructuración" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Listas de objetos, desestructuración y ..."}]},{"@type":"LearningResource","name":"Listas de objetos, desestructuración y ... en JavaScript","description":"Casi todos los datos reales son listas de objetos: alumnas, productos, mensajes. Hoy combinarás todo lo que sabes de arrays y objetos. Filtrar, transformar y ordenar listas de objetos · Sacar propiedades con desestructuración","url":"https://moonix.lunadev.es/curso-javascript/js-listas-objetos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Filtrar, transformar y ordenar listas de objetos","Sacar propiedades con desestructuración","Copiar y combinar objetos con ...","Leer con seguridad con ?."],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-listas-objetos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Listas de objetos, desestructuración y ...</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Objetos y JSON</p>
+        <h1>Listas de objetos, desestructuración y ... en JavaScript</h1>
+        <p class="pc-entradilla">Casi todos los datos reales son listas de objetos: alumnas, productos, mensajes. Hoy combinarás todo lo que sabes de arrays y objetos.</p>
+        <p class="pc-meta">6.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Filtrar, transformar y ordenar listas de objetos</li><li>Sacar propiedades con desestructuración</li><li>Copiar y combinar objetos con ...</li><li>Leer con seguridad con ?.</li></ul></section>
+      <section class="pc-paso"><h2>Arrays de objetos</h2><p>Con una lista de objetos, <code>map</code>, <code>filter</code>, <code>find</code>, <code>sort</code> y <code>reduce</code> reciben <strong>un objeto</strong> en cada vuelta: usa sus propiedades.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> alumnas = [
+  { nombre: <span class="st">&quot;Ada&quot;</span>, nota: <span class="nm">9</span> },
+  { nombre: <span class="st">&quot;Grace&quot;</span>, nota: <span class="nm">4</span> },
+  { nombre: <span class="st">&quot;Hedy&quot;</span>, nota: <span class="nm">7.5</span> },
+];
+console.log(alumnas.map((a) =&gt; a.nombre));
+console.log(alumnas.filter((a) =&gt; a.nota &gt;= <span class="nm">5</span>).length);
+console.log(alumnas.find((a) =&gt; a.nombre === <span class="st">&quot;Hedy&quot;</span>));
+<span class="kw">const</span> media = alumnas.reduce((s, a) =&gt; s + a.nota, <span class="nm">0</span>) / alumnas.length;
+console.log(media.toFixed(<span class="nm">2</span>));
+<span class="kw">const</span> ranking = [...alumnas].sort((a, b) =&gt; b.nota - a.nota);
+console.log(ranking.map((a) =&gt; <span class="st">`${a.nombre} (${a.nota})`</span>).join(<span class="st">&quot;, &quot;</span>));</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> p = [{ n: <span class="st">&quot;a&quot;</span>, v: <span class="nm">3</span> }, { n: <span class="st">&quot;b&quot;</span>, v: <span class="nm">8</span> }];
+console.log(p.filter((x) =&gt; x.v &gt; <span class="nm">5</span>).map((x) =&gt; x.n));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> [&#x27;b&#x27;]</p><p>Solo el segundo cumple v &gt; 5, y de él nos quedamos con <code>n</code>.</p></details></div></section><section class="pc-paso"><h2>Desestructuración</h2><p>La <strong>desestructuración</strong> saca propiedades de un objeto (o elementos de un array) a variables en una sola línea. Muy útil en los parámetros de las funciones y en los bucles.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> peli = { titulo: <span class="st">&quot;Coco&quot;</span>, anio: <span class="nm">2017</span>, nota: <span class="nm">8.4</span> };
+<span class="kw">const</span> { titulo, anio } = peli;
+console.log(titulo, anio);
+<span class="kw">const</span> [primero, segundo] = [<span class="st">&quot;oro&quot;</span>, <span class="st">&quot;plata&quot;</span>, <span class="st">&quot;bronce&quot;</span>];
+console.log(primero, segundo);
+<span class="kw">const</span> ficha = ({ titulo, nota }) =&gt; <span class="st">`${titulo}: ${nota}`</span>;
+console.log(ficha(peli));</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> precios = { pan: <span class="nm">1.2</span>, leche: <span class="nm">0.9</span> };
+<span class="kw">for</span> (<span class="kw">const</span> [producto, precio] <span class="kw">of</span> Object.entries(precios)) {
+  console.log(producto, precio);
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> { x, z } = { x: <span class="nm">1</span>, y: <span class="nm">2</span>, z: <span class="nm">3</span> };
+console.log(x + z);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p>Se sacan <code>x</code> (1) y <code>z</code> (3); <code>y</code> se ignora.</p></details></div></section><section class="pc-paso"><h2>Copiar y combinar con ...</h2><p>Igual que con los arrays, <code>const b = a</code> <strong>no</strong> copia un objeto: las dos variables son el mismo. <code>{ ...a }</code> crea una copia, y puedes cambiar o añadir propiedades a la vez.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> original = { nombre: <span class="st">&quot;Luna&quot;</span>, nivel: <span class="nm">1</span> };
+<span class="kw">const</span> mismo = original;
+mismo.nivel = <span class="nm">2</span>;
+<span class="kw">const</span> mejorada = { ...original, nivel: <span class="nm">3</span>, vidas: <span class="nm">5</span> };
+console.log(original);
+console.log(mejorada);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><details class="pc-mas"><summary>Leer con seguridad: ?.</summary><ul><li><code>usuaria.direccion.ciudad</code> da error si <code>direccion</code> no existe (no se puede leer de undefined).</li><li><code>usuaria.direccion?.ciudad</code> da <code>undefined</code> en ese caso, sin error.</li><li>Combinado con <code>??</code>: <code>usuaria.direccion?.ciudad ?? &quot;Desconocida&quot;</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> a = { v: <span class="nm">1</span> };
+<span class="kw">const</span> b = { ...a };
+b.v = <span class="nm">2</span>;
+console.log(a.v, b.v);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 1 2</p><p><code>{ ...a }</code> es otro objeto: cambiarlo no afecta al original.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-listas-objetos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-objetos/"><small>Lección anterior</small>Objetos, propiedades y métodos</a><a class="pc-sig" href="../js-json/"><small>Lección siguiente</small>JSON</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

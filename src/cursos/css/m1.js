@@ -209,6 +209,7 @@ const L_COLOR = {
       ],
     },
     { id: 'a1', activity: 'css-color-build' },
+    { id: 'a2', activity: 'css-color-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -372,6 +373,19 @@ export const ACTIVITIES_M1 = conPaginas({
       { level: 'Ayuda técnica', text: 'Si pones `font-size: 14px` en `footer`, su párrafo lo hereda.' },
     ],
     solution: { code: 'body {\n  font-family: Arial, sans-serif;\n  color: #1f2937;\n}\n\nheader {\n  background-color: #4c1d95;\n}\n\nh1 {\n  color: white;\n}\n\n.subtitulo {\n  color: #ddd6fe;\n  font-style: italic;\n}\n\nh2 {\n  color: #6d28d9;\n}\n\nfooter {\n  text-align: right;\n  font-size: 14px;\n}', explanation: 'Lo general en `body`; cada zona con su regla. Lo que pones en un elemento lo heredan sus hijos.' },
+  },
+  'css-color-predict': {
+    id: 'css-color-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: '¿De qué color sale?', difficulty: 2, xp: 10, concepts: ['css-color', 'css-herencia'],
+    prompt: '¿De qué color se ve el párrafo «Mañana hay excursión.»?',
+    pagina: P_NOTICIAS,
+    code: 'body {\n  color: navy;\n}\n\n.aviso {\n  color: crimson;\n}\n\nh1 {\n  color: teal;\n}',
+    options: [
+      { text: 'Azul marino (navy)', correct: true },
+      { text: 'Carmesí (crimson)', concept: 'css-color', why: 'Ese párrafo no tiene la clase `aviso`.' },
+      { text: 'Negro', concept: 'css-color', why: 'El color se **hereda**: el párrafo está dentro de `body`, que es azul marino.' },
+    ],
+    explain: ['Ninguna regla elige directamente ese párrafo.', '`color` se hereda del padre: el `body` es azul marino.'],
   },
 });
 

@@ -50,6 +50,8 @@ const L_FLUJO = {
         },
       ],
     },
+    { id: 'a1', activity: 'css-flujo-predict' },
+    { id: 'a2', activity: 'css-flujo-build' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -145,6 +147,7 @@ const L_GRID = {
       ],
     },
     { id: 'a1', activity: 'css-grid-build' },
+    { id: 'a2', activity: 'css-grid-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -189,6 +192,7 @@ const L_POSICION = {
       ],
     },
     { id: 'a1', activity: 'css-pos-complete' },
+    { id: 'a2', activity: 'css-pos-predict' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -318,6 +322,70 @@ export const ACTIVITIES_M6 = conPaginas({
       { level: 'Ayuda técnica', text: 'Reúne tus soluciones de la cabecera del club, la galería y la insignia.' },
     ],
     solution: { code: '.cabecera {\n  position: sticky;\n  top: 0;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  padding: 0 1rem;\n  background-color: white;\n}\n\n.menu {\n  display: flex;\n  gap: 1rem;\n}\n\n.talleres {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 1rem;\n}\n\n.taller {\n  position: relative;\n  padding: 1rem;\n  border: 1px solid #c4b5fd;\n}\n\n.insignia {\n  position: absolute;\n  top: 0;\n  right: 0;\n  padding: 0.2rem 0.5rem;\n  background-color: #db2777;\n  color: white;\n}', explanation: 'Cada herramienta para su caso: Flexbox para la cabecera, Grid para la rejilla y `position` para la insignia y la cabecera pegada.' },
+  },
+  'css-flujo-predict': {
+    id: 'css-flujo-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: 'none o hidden', difficulty: 2, xp: 10, concepts: ['css-flujo'],
+    prompt: '¿Qué se ve en la fila de la página?',
+    pagina: P_FILA,
+    code: '.item {\n  display: inline-block;\n  width: 100px;\n  background-color: #ddd6fe;\n}\n\n.item:nth-child(2) {\n  visibility: hidden;\n}',
+    options: [
+      { text: '«Uno», un hueco vacío del tamaño de una caja y «Tres», en la misma línea', correct: true },
+      { text: '«Uno» y «Tres» juntas', concept: 'css-flujo', why: 'Eso pasaría con `display: none`: `visibility: hidden` oculta, pero **mantiene el sitio**.' },
+      { text: 'Las tres cajas, una debajo de otra', concept: 'css-flujo', why: '`inline-block` las coloca una al lado de otra, como palabras.' },
+    ],
+    explain: ['`inline-block`: en línea, pero con ancho propio.', '`visibility: hidden` la hace invisible sin quitarle su espacio.'],
+  },
+  'css-flujo-build': {
+    id: 'css-flujo-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: T,
+    title: 'Sin Flexbox', difficulty: 2, xp: 20, concepts: ['css-flujo'],
+    statement: 'Sin usar Flexbox ni Grid, coloca las cajas una al lado de otra con `display: inline-block`, de `120px` de ancho cada una, y haz **desaparecer** la segunda (que no ocupe sitio).',
+    pagina: P_FILA,
+    starter: ESTILO_ITEMS,
+    spec: {
+      dom: [
+        { label: 'La segunda desaparece', selector: '.item:nth-child(2)', style: { display: 'none' }, msg: 'La segunda caja no debe ocupar sitio: `display: none`.' },
+        { label: 'Las otras, en fila', selector: '.item:not(:nth-child(2))', enFila: true, msg: 'Las cajas, una al lado de otra: `display: inline-block`.' },
+        { label: 'De 120px', selector: '.item:not(:nth-child(2))', style: { display: 'inline-block' }, ancho: 120, msg: '`width: 120px` con `box-sizing: border-box` (o el ancho que dé 120px en total).' },
+      ],
+      must: [{ re: '^(?![\\s\\S]*display\\s*:\\s*(flex|grid))', msg: 'Hazlo sin Flexbox ni Grid: con `inline-block`.', title: 'Sin Flexbox', category: 'comprension' }],
+    },
+    hints: [
+      { level: 'Orientación', text: 'Dos reglas: todas las cajas y la segunda.' },
+      { level: 'Razonamiento', text: '`inline-block` va en línea como una palabra, pero acepta `width`. Y la caja mide el ancho más relleno y borde.' },
+      { level: 'Pseudocódigo', text: '.item { inline-block; border-box; width 120px }\n.item:nth-child(2) { display none }', pre: true },
+      { level: 'Ayuda técnica', text: 'Para que mida 120px en total, añade `box-sizing: border-box`.' },
+    ],
+    solution: { code: ESTILO_ITEMS + '.item {\n  display: inline-block;\n  box-sizing: border-box;\n  width: 120px;\n}\n\n.item:nth-child(2) {\n  display: none;\n}', explanation: '`inline-block` coloca en línea con ancho propio; `display: none` quita la caja del todo.' },
+    wrongs: [{ code: ESTILO_ITEMS + '.item {\n  display: inline-block;\n  box-sizing: border-box;\n  width: 120px;\n}\n\n.item:nth-child(2) {\n  visibility: hidden;\n}', category: 'logica' }],
+  },
+
+  'css-grid-predict': {
+    id: 'css-grid-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: '¿Cuántas columnas caben?', difficulty: 3, xp: 15, concepts: ['css-grid'],
+    prompt: 'El contenedor mide **500px** de ancho y no tiene huecos (`gap`). ¿Cuántas columnas tiene la rejilla?',
+    pagina: P_GALERIA,
+    code: '.galeria {\n  width: 500px;\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));\n}',
+    options: [
+      { text: '3 columnas, de unos 166px cada una', correct: true },
+      { text: '6 columnas, una por foto', concept: 'css-grid', why: 'Cada columna mide **al menos** 150px: en 500px solo caben 3.' },
+      { text: '3 columnas de 150px y un hueco de 50px', concept: 'css-grid', why: 'El máximo es `1fr`: las columnas crecen para repartirse el espacio sobrante.' },
+    ],
+    explain: ['Caben 3 columnas de 150px (450px); una cuarta no.', 'Con `1fr` como máximo, se reparten los 500px: unos 166px cada una.'],
+  },
+
+  'css-pos-predict': {
+    id: 'css-pos-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: T,
+    title: '¿Cuál va delante?', difficulty: 2, xp: 10, concepts: ['css-posicion'],
+    prompt: 'Las tres cajas se solapan. ¿Cuál se ve **delante**?',
+    pagina: P_FILA,
+    code: '.fila {\n  position: relative;\n  height: 120px;\n}\n\n.item {\n  position: absolute;\n  width: 100px;\n  height: 60px;\n  background-color: #ddd6fe;\n  border: 1px solid #7c3aed;\n}\n\n.item:nth-child(1) { top: 0;    left: 0;    z-index: 3; }\n.item:nth-child(2) { top: 20px; left: 30px; z-index: 1; }\n.item:nth-child(3) { top: 40px; left: 60px; }',
+    options: [
+      { text: '«Uno»', correct: true },
+      { text: '«Tres», porque está la última en el HTML', concept: 'css-posicion', why: 'El orden del HTML solo decide si **no** hay `z-index`. «Uno» tiene el más alto.' },
+      { text: '«Dos»', concept: 'css-posicion', why: 'Tiene `z-index: 1`, menos que «Uno» (3).' },
+    ],
+    explain: ['Con `z-index`, el número más alto va delante: «Uno» (3).', '«Tres» no tiene `z-index` (vale `auto`): queda por debajo de las que sí tienen uno positivo.'],
   },
 });
 

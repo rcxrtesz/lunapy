@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cascada, especificidad y herencia en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Dos reglas dicen colores distintos para el mismo párrafo: ¿cuál gana? Hoy aprenderás las reglas del juego, la «C» de CSS. Aplicar el orden de la cascada · Comparar la especificidad de dos selectores" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-cascada/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-cascada/" />
+  <meta property="og:title" content="Cascada, especificidad y herencia en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Dos reglas dicen colores distintos para el mismo párrafo: ¿cuál gana? Hoy aprenderás las reglas del juego, la «C» de CSS. Aplicar el orden de la cascada · Comparar la especificidad de dos selectores" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Cascada, especificidad y herencia"}]},{"@type":"LearningResource","name":"Cascada, especificidad y herencia en CSS","description":"Dos reglas dicen colores distintos para el mismo párrafo: ¿cuál gana? Hoy aprenderás las reglas del juego, la «C» de CSS. Aplicar el orden de la cascada · Comparar la especificidad de dos selectores","url":"https://moonix.lunadev.es/curso-css/css-cascada/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Aplicar el orden de la cascada","Comparar la especificidad de dos selectores","Distinguir propiedades que se heredan de las que no","Usar inherit e identificar por qué evitar !important"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-cascada">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Cascada, especificidad y herencia</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · El modelo de caja y la cascada</p>
+        <h1>Cascada, especificidad y herencia en CSS</h1>
+        <p class="pc-entradilla">Dos reglas dicen colores distintos para el mismo párrafo: ¿cuál gana? Hoy aprenderás las reglas del juego, la «C» de CSS.</p>
+        <p class="pc-meta">3.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Aplicar el orden de la cascada</li><li>Comparar la especificidad de dos selectores</li><li>Distinguir propiedades que se heredan de las que no</li><li>Usar <code>inherit</code> e identificar por qué evitar <code>!important</code></li></ul></section>
+      <section class="pc-paso"><h2>Si empatan, gana la última</h2><p>Cuando dos reglas con el <strong>mismo</strong> selector chocan, gana la que va <strong>después</strong>. Por eso se llama cascada: lo de abajo cae sobre lo de arriba.</p><pre class="pc-codigo"><code class="language-css">p {
+  color: blue;
+}
+
+p {
+  color: green;
+}</code></pre></section><section class="pc-paso"><h2>Especificidad: el selector más concreto gana</h2><p>Si los selectores son <strong>distintos</strong>, antes del orden cuenta la <strong>especificidad</strong>: cuanto más concreto es el selector, más pesa. De menos a más: <strong>etiqueta</strong> (<code>p</code>) &lt; <strong>clase</strong> (<code>.aviso</code>, también pseudoclases y atributos) &lt; <strong>id</strong> (<code>#urgente</code>).</p><pre class="pc-codigo"><code class="language-css">#urgente {
+  color: red;
+}
+
+.aviso {
+  color: orange;
+}
+
+p {
+  color: gray;
+}</code></pre><p>Aunque <code>p</code> va la última, cada párrafo se queda con el color de su selector <strong>más específico</strong>. Recórrelo paso a paso: verás que la regla <code>p</code> marca los tres, pero solo cambia el primero.</p><pre class="pc-codigo"><code class="language-css">#urgente {
+  color: red;
+}
+
+.aviso {
+  color: orange;
+}
+
+p {
+  color: gray;
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><details class="pc-mas"><summary>Cómo se cuenta (para selectores combinados)</summary><ul><li>Se cuentan tres cifras: (ids, clases, etiquetas). <code>p</code> = (0,0,1); <code>.aviso</code> = (0,1,0); <code>#urgente</code> = (1,0,0).</li><li><code>nav a</code> = (0,0,2); <code>nav .activo</code> = (0,1,1); <code>#menu a:hover</code> = (1,1,1).</li><li>Se compara cifra a cifra, de izquierda a derecha: un solo id gana a cualquier número de clases.</li><li>El atributo <code>style</code> en el HTML gana a todo eso; <code>!important</code> lo gana todo… y por eso se evita: rompe la cascada y obliga a usar más <code>!important</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué selector es más específico?</p><ul class="pc-opciones"><li><code>.menu a</code></li><li><code>nav ul li a</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>.menu a</code></p></details></div></section><section class="pc-paso"><h2>Herencia</h2><p>Algunas propiedades se <strong>heredan</strong>: si se las pones a un elemento, la reciben sus descendientes. Son, sobre todo, las del <strong>texto</strong>: <code>color</code>, <code>font-family</code>, <code>font-size</code>, <code>line-height</code>, <code>text-align</code>… Las de la <strong>caja</strong> <strong>no</strong> se heredan: <code>padding</code>, <code>margin</code>, <code>border</code>, <code>width</code>, <code>background</code>.</p><pre class="pc-codigo"><code class="language-css">.contenido {
+  color: #334155;
+  font-family: Georgia, serif;
+  border: 2px solid gray;
+  padding: 10px;
+}</code></pre><p>El texto de dentro hereda el color y la letra; el borde solo lo tiene <code>main</code>. Pero el <strong>enlace</strong> no hereda el color: el navegador le da su propio azul (y una regla propia gana a lo heredado). Para que lo herede: <code>a { color: inherit; }</code>.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-cascada">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-caja/"><small>Lección anterior</small>El modelo de caja</a><a class="pc-sig" href="../css-unidades/"><small>Lección siguiente</small>Valores y unidades</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

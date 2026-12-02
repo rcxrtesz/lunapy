@@ -26,7 +26,7 @@ export function MapView() {
       <span class="demo-note"><${Icon} name="check" size=${13} /> ${t('Curso completo: los 13 módulos están disponibles', 'Full course: all 13 modules are available')}</span>`}
     </div>
     <div class="path">
-      ${MODULES.map((m) => {
+      ${MODULES.map((m, idx) => {
         const available = OPEN_MODULES.has(m.id);
         const lessons = m.lessons.filter((l) => l.id && LESSONS[l.id]);
         const progress = lessons.map((l) => lessonProgress(s, l.id));
@@ -35,12 +35,12 @@ export function MapView() {
         const isCurrent = current.moduleId === m.id;
         const state = !available ? 'locked' : done ? 'done' : isCurrent ? 'current' : '';
         const expanded = open[m.id];
-        return html`<div class=${`module-card ${state}`} key=${m.id}>
+        const tarjeta = html`<div class=${`module-card ${state}${m.ampliacion ? ' ampliacion' : ''}`} key=${m.id}>
           <div class="module-node"><div class="module-badge">${!available ? html`<${Icon} name="lock" size=${20} />` : done ? html`<${Icon} name="check" size=${22} stroke=${3} />` : m.num}</div></div>
           <div class="card module-body">
             <div class="row between wrap" style="align-items:flex-start">
               <div style="min-width:0;flex:1">
-                <div class="tiny faint" style="font-weight:700;letter-spacing:.05em">${t('MÓDULO', 'MODULE')} ${m.num}</div>
+                <div class="tiny faint" style="font-weight:700;letter-spacing:.05em">${m.ampliacion ? t('AMPLIACIÓN', 'EXTENSION') : t('MÓDULO', 'MODULE')} ${m.num}</div>
                 <h3 style="margin:2px 0 4px">${m.title}</h3>
                 <div class="book-ref"><${Icon} name="book" size=${13} /> ${m.book.join(' · ')}${m.cisco && html` <span class="faint">· ${m.cisco}</span>`}</div>
               </div>
@@ -71,7 +71,7 @@ export function MapView() {
                       <span class="tag ${lp.completed ? 'ok' : 'accent'}">${lp.completed ? t('Completada', 'Completed') : `${lp.activitiesDone}/${lp.activitiesTotal} ${t('actividades', 'activities')}`}</span>
                     </a>`;
                   }
-                  if (l.challenge) {
+                  if (l.challenge && ACTIVITIES[l.challenge]) {
                     const a = ACTIVITIES[l.challenge];
                     const ok = isUnlocked(a, s);
                     const comp = s.activities[a.id]?.completed;
@@ -86,6 +86,12 @@ export function MapView() {
             </div>`}
           </div>
         </div>`;
+        // La Ampliación (teoría y retos avanzados para después del curso) va tras un separador.
+        if (!m.ampliacion || MODULES[idx - 1]?.ampliacion) return tarjeta;
+        return [html`<div class="ampliacion-sep" key="ampliacion-sep">
+          <div class="eyebrow"><${Icon} name="star" size=${14} /> ${t('Ampliación', 'Extension')}</div>
+          <p class="small muted">${t('Para cuando termines el curso: teoría avanzada y retos más difíciles. No hace falta para completarlo.', "For when you finish the course: advanced theory and harder challenges. You don't need it to complete the course.")}</p>
+        </div>`, tarjeta];
       })}
     </div>
   </div>`;

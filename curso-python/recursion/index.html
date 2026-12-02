@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Recursión en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Una función que se llama a sí misma suena a trampa, pero es una forma muy elegante de repetir. Hoy descubres cómo funciona sin perderte. Explicar qué es una función recursiva · Identificar el caso base y el paso recursivo" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/recursion/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/recursion/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/recursion/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/recursion/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/recursion/" />
+  <meta property="og:title" content="Recursión en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Una función que se llama a sí misma suena a trampa, pero es una forma muy elegante de repetir. Hoy descubres cómo funciona sin perderte. Explicar qué es una función recursiva · Identificar el caso base y el paso recursivo" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Recursión"}]},{"@type":"LearningResource","name":"Recursión en Python","description":"Una función que se llama a sí misma suena a trampa, pero es una forma muy elegante de repetir. Hoy descubres cómo funciona sin perderte. Explicar qué es una función recursiva · Identificar el caso base y el paso recursivo","url":"https://moonix.lunadev.es/curso-python/recursion/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Explicar qué es una función recursiva","Identificar el caso base y el paso recursivo","Seguir la pila de llamadas de una función recursiva","Reconocer y corregir una recursión infinita","Escribir funciones recursivas que devuelven un resultado"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/recursion/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/recursion">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Recursión</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Condicionales, lógica booleana y recursión</p>
+        <h1>Recursión en Python</h1>
+        <p class="pc-entradilla">Una función que se llama a sí misma suena a trampa, pero es una forma muy elegante de repetir. Hoy descubres cómo funciona sin perderte.</p>
+        <p class="pc-meta">5.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es una función recursiva</li><li>Identificar el caso base y el paso recursivo</li><li>Seguir la pila de llamadas de una función recursiva</li><li>Reconocer y corregir una recursión infinita</li><li>Escribir funciones recursivas que devuelven un resultado</li></ul></section>
+      <section class="pc-paso"><h2>Una función que se llama a sí misma</h2><p>Una función puede llamar a otras… y también <strong>a sí misma</strong>. Eso es la <strong>recursión</strong>. Para no repetirse para siempre necesita dos partes:</p><dl class="pc-cinco"><div><dt>Caso base</dt><dd>La situación en la que la función <strong>ya no</strong> se llama a sí misma y termina.</dd></div><div><dt>Paso recursivo</dt><dd>La función se llama a sí misma con un problema <strong>más pequeño</strong>, que se acerca al caso base.</dd></div></dl><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> cuenta_atras(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:              <span class="cm"># caso base</span>
+        print(<span class="st">&quot;¡Despegue!&quot;</span>)
+    <span class="kw">else</span>:
+        print(n)
+        cuenta_atras(n - <span class="nm">1</span>)  <span class="cm"># paso recursivo: un número menos</span>
+
+cuenta_atras(<span class="nm">3</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>cuenta_atras</code>, ¿qué garantiza que la función acabe terminando?</p><ul class="pc-opciones"><li>Que cada llamada usa n - 1 y llega a 0, el caso base</li><li>El print</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Que cada llamada usa n - 1 y llega a 0, el caso base</p></details></div></section><section class="pc-paso"><h2>La pila de llamadas</h2><p>Cada llamada recursiva abre un <strong>marco nuevo</strong>, con su propia <code>n</code>. Los marcos se apilan y se van cerrando cuando las llamadas terminan, en orden inverso. Avanza paso a paso y observa la memoria:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> cuenta_atras(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        print(<span class="st">&quot;¡Despegue!&quot;</span>)
+    <span class="kw">else</span>:
+        print(n)
+        cuenta_atras(n - <span class="nm">1</span>)
+
+cuenta_atras(<span class="nm">2</span>)</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><aside class="pc-aviso pc-info"><strong>Cada n es distinta</strong><p>Cuando <code>cuenta_atras(2)</code> llama a <code>cuenta_atras(1)</code>, hay dos variables <code>n</code> a la vez, una en cada marco (2 y 1). Son locales: no se pisan.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>cuenta_atras(2)</code>, ¿cuántos marcos de cuenta_atras llega a haber a la vez como máximo?</p><ul class="pc-opciones"><li>3: con n = 2, n = 1 y n = 0</li><li>1: el anterior se borra al llamar al siguiente</li><li>2</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 3: con n = 2, n = 1 y n = 0</p></details></div></section><section class="pc-paso"><h2>Recursión que devuelve un resultado</h2><p>El ejemplo clásico es el <strong>factorial</strong>: 4! = 4 × 3 × 2 × 1. Fíjate en que 4! = 4 × 3!, y 3! = 3 × 2!… Cada factorial se define con el anterior, hasta llegar a 0! = 1:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> factorial(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="nm">1</span>
+    <span class="kw">else</span>:
+        <span class="kw">return</span> n * factorial(n - <span class="nm">1</span>)
+
+print(factorial(<span class="nm">4</span>))
+print(factorial(<span class="nm">10</span>))</code></pre><p>Las llamadas bajan hasta el caso base y los resultados <strong>suben</strong>: factorial(0) devuelve 1, factorial(1) devuelve 1 × 1, factorial(2) devuelve 2 × 1… hasta 4 × 6 = 24.</p><aside class="pc-aviso pc-tip"><strong>El salto de fe</strong><p>Al escribir el paso recursivo, <strong>confía</strong> en que la llamada más pequeña devuelve lo correcto. Solo tienes que pensar: «si ya tuviera factorial(n - 1), ¿cómo obtengo factorial(n)?».</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> suma(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">return</span> n + suma(n - <span class="nm">1</span>)
+
+print(suma(<span class="nm">4</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10</p><p>4 + 3 + 2 + 1 + 0 = 10.</p></details></div></section><section class="pc-paso"><h2>Recursión infinita</h2><p>Si falta el caso base, o si el paso recursivo no se acerca a él, la función se llama a sí misma sin parar. Python la detiene al llegar a unas mil llamadas con un <strong>RecursionError</strong>:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> cuenta_atras(n):
+    print(n)
+    cuenta_atras(n - <span class="nm">1</span>)   <span class="cm"># ¡no hay caso base!</span>
+
+cuenta_atras(<span class="nm">3</span>)</code></pre><dl class="pc-cinco"><div><dt>Falta el caso base</dt><dd>Ninguna rama termina sin volver a llamar.</dd></div><div><dt>No se acerca al caso base</dt><dd>Por ejemplo, <code>cuenta_atras(n + 1)</code> cuando el caso base es 0.</dd></div><div><dt>El caso base no se alcanza</dt><dd><code>if n == 0</code> con n que empieza en 2.5 y baja de 1 en 1: salta del 0.5 al -0.5.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> f(n):
+    <span class="kw">if</span> n == <span class="nm">0</span>:
+        <span class="kw">return</span> <span class="nm">0</span>
+    <span class="kw">return</span> f(n + <span class="nm">1</span>)
+
+print(f(<span class="nm">3</span>))</code></pre><ul class="pc-opciones"><li>RecursionError: n se aleja del caso base</li><li>Muestra 0</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> RecursionError: n se aleja del caso base</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/recursion">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../condicionales/"><small>Lección anterior</small>if, elif y else</a><a class="pc-sig" href="../retorno/"><small>Lección siguiente</small>return a fondo</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Índices y porciones en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Empiezas el Módulo 8: un texto es una fila de caracteres numerados. Hoy aprendes a coger justo los que necesitas. Acceder a un carácter por su posición, desde el principio o desde el final · Evitar el IndexError al salirte del texto" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/indices/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/indices/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/indices/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/indices/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/indices/" />
+  <meta property="og:title" content="Índices y porciones en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Empiezas el Módulo 8: un texto es una fila de caracteres numerados. Hoy aprendes a coger justo los que necesitas. Acceder a un carácter por su posición, desde el principio o desde el final · Evitar el IndexError al salirte del texto" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Índices y porciones"}]},{"@type":"LearningResource","name":"Índices y porciones en Python","description":"Empiezas el Módulo 8: un texto es una fila de caracteres numerados. Hoy aprendes a coger justo los que necesitas. Acceder a un carácter por su posición, desde el principio o desde el final · Evitar el IndexError al salirte del texto","url":"https://moonix.lunadev.es/curso-python/indices/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Acceder a un carácter por su posición, desde el principio o desde el final","Evitar el IndexError al salirte del texto","Extraer partes de un texto con porciones [inicio:fin:paso]","Explicar por qué un texto no se puede modificar y cómo crear otro nuevo","Recorrer un texto por posiciones con range(len(texto))"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/indices/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/indices">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Índices y porciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Cadenas de texto</p>
+        <h1>Índices y porciones en Python</h1>
+        <p class="pc-entradilla">Empiezas el Módulo 8: un texto es una fila de caracteres numerados. Hoy aprendes a coger justo los que necesitas.</p>
+        <p class="pc-meta">8.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Acceder a un carácter por su posición, desde el principio o desde el final</li><li>Evitar el IndexError al salirte del texto</li><li>Extraer partes de un texto con porciones [inicio:fin:paso]</li><li>Explicar por qué un texto no se puede modificar y cómo crear otro nuevo</li><li>Recorrer un texto por posiciones con range(len(texto))</li></ul></section>
+      <section class="pc-paso"><h2>Cada carácter tiene una posición</h2><p>Un texto es una <strong>secuencia</strong> de caracteres. Cada uno tiene un <strong>índice</strong> (su posición), que empieza en <strong>0</strong>. Se accede con corchetes:</p><pre class="pc-codigo"><code class="language-python">palabra = <span class="st">&quot;Python&quot;</span>
+print(palabra[<span class="nm">0</span>])    <span class="cm"># primera</span>
+print(palabra[<span class="nm">3</span>])
+print(palabra[-<span class="nm">1</span>])   <span class="cm"># última</span>
+print(palabra[-<span class="nm">2</span>])   <span class="cm"># penúltima</span>
+print(len(palabra))</code></pre><dl class="pc-cinco"><div><dt>Desde el principio</dt><dd>P=0, y=1, t=2, h=3, o=4, n=5</dd></div><div><dt>Desde el final</dt><dd>n=−1, o=−2, h=−3, t=−4, y=−5, P=−6</dd></div><div><dt>La última</dt><dd>Siempre <code>texto[-1]</code> o <code>texto[len(texto) - 1]</code>.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;Moonix&quot;</span>
+print(s[<span class="nm">2</span>], s[-<span class="nm">3</span>])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> o n</p><p>M=0, o=1, o=2. Desde el final: x=−1, i=−2, n=−3.</p></details></div></section><section class="pc-paso"><h2>Salirse del texto</h2><p>Si pides una posición que no existe, Python se detiene con un <strong>IndexError</strong>. El caso más frecuente: usar <code>len(texto)</code> como índice.</p><pre class="pc-codigo"><code class="language-python">palabra = <span class="st">&quot;sol&quot;</span>
+print(len(palabra))
+print(palabra[len(palabra)])</code></pre><aside class="pc-aviso pc-warn"><strong>El último índice es len − 1</strong><p>&quot;sol&quot; tiene 3 caracteres, en las posiciones 0, 1 y 2. La posición 3 no existe.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">nombre = <span class="st">&quot;Ana&quot;</span>
+print(nombre[<span class="nm">3</span>])</code></pre><ul class="pc-opciones"><li>IndexError: la posición 3 no existe</li><li>Muestra a</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> IndexError: la posición 3 no existe</p></details></div></section><section class="pc-paso"><h2>Porciones</h2><p>Una <strong>porción</strong> (*slice*) extrae un trozo: <code>texto[inicio:fin]</code>, del inicio <strong>incluido</strong> al fin <strong>excluido</strong>, igual que range. Si omites un extremo, llega hasta el borde.</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;Programación&quot;</span>
+print(s[<span class="nm">0</span>:<span class="nm">3</span>])
+print(s[:<span class="nm">7</span>])
+print(s[<span class="nm">7</span>:])
+print(s[-<span class="nm">4</span>:])
+print(s[::<span class="nm">2</span>])    <span class="cm"># de 2 en 2</span>
+print(s[::-<span class="nm">1</span>])   <span class="cm"># al revés</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;Barcelona&quot;</span>
+print(s[<span class="nm">3</span>:<span class="nm">6</span>], s[:<span class="nm">3</span>], s[-<span class="nm">4</span>:])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> cel Bar lona</p><p>Posiciones 3, 4 y 5: «cel». Las tres primeras: «Bar». Las cuatro últimas: «lona».</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;roma&quot;</span>[::-<span class="nm">1</span>])</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> amor</p><p>Con paso −1 la porción recorre el texto de atrás hacia delante.</p></details></div></section><section class="pc-paso"><h2>Los textos no se pueden cambiar</h2><p>Los textos son <strong>inmutables</strong>: no se puede cambiar un carácter. Para «modificarlo», se construye un texto <strong>nuevo</strong> con porciones y se guarda:</p><p class="pc-titulo-codigo">Esto falla</p><pre class="pc-codigo"><code class="language-python">saludo = <span class="st">&quot;hola&quot;</span>
+saludo[<span class="nm">0</span>] = <span class="st">&quot;H&quot;</span></code></pre><p class="pc-titulo-codigo">Esto funciona</p><pre class="pc-codigo"><code class="language-python">saludo = <span class="st">&quot;hola&quot;</span>
+saludo = <span class="st">&quot;H&quot;</span> + saludo[<span class="nm">1</span>:]
+print(saludo)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ocurre?</p><pre class="pc-codigo"><code class="language-python">palabra = <span class="st">&quot;gato&quot;</span>
+palabra[<span class="nm">0</span>] = <span class="st">&quot;p&quot;</span></code></pre><ul class="pc-opciones"><li>TypeError: un texto no admite cambiar caracteres</li><li>palabra pasa a ser &quot;pato&quot;</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TypeError: un texto no admite cambiar caracteres</p></details></div></section><section class="pc-paso"><h2>Recorrer por posiciones</h2><p>Con <code>for letra in texto</code> recorres los caracteres. Si además necesitas la <strong>posición</strong>, recorre los índices con <code>range(len(texto))</code>:</p><pre class="pc-codigo"><code class="language-python">texto = <span class="st">&quot;casa&quot;</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(texto)):
+    print(i, texto[i])</code></pre><p>Es útil para comparar cada carácter con el de al lado o con el del extremo opuesto:</p><pre class="pc-codigo"><code class="language-python">texto = <span class="st">&quot;llamar&quot;</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(texto) - <span class="nm">1</span>):
+    <span class="kw">if</span> texto[i] == texto[i + <span class="nm">1</span>]:
+        print(<span class="st">&quot;Letra doble en la posición&quot;</span>, i)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice (en una línea):</p><pre class="pc-codigo"><code class="language-python">s = <span class="st">&quot;hola&quot;</span>
+<span class="kw">for</span> i <span class="kw">in</span> range(len(s)):
+    print(s[len(s) - <span class="nm">1</span> - i], end=<span class="st">&quot;&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> aloh</p><p>len(s) − 1 − i recorre las posiciones 3, 2, 1 y 0: el texto al revés.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/indices">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../busqueda/"><small>Lección anterior</small>Patrones de búsqueda</a><a class="pc-sig" href="../metodos/"><small>Lección siguiente</small>Métodos de cadena</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

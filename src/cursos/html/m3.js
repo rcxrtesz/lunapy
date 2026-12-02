@@ -216,6 +216,7 @@ const L_MULTIMEDIA = {
       ],
     },
     { id: 'a1', activity: 'html-media-build' },
+    { id: 'a2', activity: 'html-media-fix' },
     { id: 'fin', title: 'Resumen', summary: true },
   ],
   summary: [
@@ -404,6 +405,27 @@ export const ACTIVITIES_M3 = {
       code: '<!DOCTYPE html>\n<html lang="es">\n  <head>\n    <meta charset="utf-8">\n    <title>Luna · Presentación</title>\n  </head>\n  <body>\n    <h1>Luna</h1>\n    <ul>\n      <li><a href="#sobre-mi">Sobre mí</a></li>\n      <li><a href="#contacto">Contacto</a></li>\n    </ul>\n    <h2 id="sobre-mi">Sobre mí</h2>\n    <img src="yo.jpg" alt="Luna sonriendo con el casco de la moto en la mano" width="300" height="300">\n    <p>Estudio programación y me encantan las motos.</p>\n    <h2 id="contacto">Contacto</h2>\n    <p><a href="mailto:hola@ejemplo.com">Escríbeme un correo</a></p>\n  </body>\n</html>',
       explanation: 'Enlaces internos con `#` hacia los `id`, una imagen accesible y un enlace de correo con `mailto:`.',
     },
+  },
+  'html-media-fix': {
+    id: 'html-media-fix', type: 'code', variant: 'fix', kindLabel: 'Detecta y corrige el error', topic: T,
+    title: 'El vídeo mudo', difficulty: 2, xp: 20, concepts: ['html-multimedia'],
+    statement: 'Este vídeo tiene tres problemas: no se ven los botones para reproducirlo, los subtítulos no se cargan como subtítulos y no hay texto para los navegadores que no lo puedan mostrar. Corrígelos.',
+    starter: '<video width="400">\n  <source src="ruta.webm" type="video/webm">\n  <source src="ruta.mp4" type="video/mp4">\n  <track src="ruta.vtt" srclang="es" label="Español">\n</video>',
+    spec: {
+      dom: [
+        { label: 'Con controles', selector: 'video[controls]', msg: 'Sin `controls`, no hay botones: añádelo al `video`.' },
+        { label: 'Subtítulos', selector: 'video track[kind="subtitles"][srclang="es"]', msg: 'El `track` necesita `kind="subtitles"`.' },
+        { label: 'Texto alternativo', selector: 'video', textoPropio: true, msg: 'Escribe, dentro del `video` (después de los `source` y el `track`), un texto para quien no pueda verlo, con un enlace para descargarlo.' },
+        { label: 'Dos formatos', selector: 'video source[type]', min: 2, msg: 'Mantén los dos `source`.' },
+      ],
+    },
+    hints: [
+      { level: 'Orientación', text: 'Un atributo en el `video`, otro en el `track` y un texto dentro del `video`.' },
+      { level: 'Razonamiento', text: 'Sin `kind`, el navegador trata el `track` como subtítulos… pero conviene decirlo siempre; y sin `controls`, nadie puede darle al play.' },
+      { level: 'Pseudocódigo', text: 'video controls\n  source ×2\n  track kind="subtitles"\n  texto + enlace de descarga', pre: true },
+      { level: 'Ayuda técnica', text: 'Repasa el ejemplo de vídeo de la lección.' },
+    ],
+    solution: { code: '<video width="400" controls>\n  <source src="ruta.webm" type="video/webm">\n  <source src="ruta.mp4" type="video/mp4">\n  <track kind="subtitles" src="ruta.vtt" srclang="es" label="Español">\n  Tu navegador no puede mostrar el vídeo. <a href="ruta.mp4">Descárgalo</a>.\n</video>', explanation: 'Botones, subtítulos y una alternativa: el vídeo funciona para todo el mundo.' },
   },
 };
 

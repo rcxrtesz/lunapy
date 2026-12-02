@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Fondos y bordes en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Esquinas redondeadas, degradados, sombras… Con unas pocas propiedades una caja plana pasa a parecer una tarjeta. Usar degradados con linear-gradient() · Redondear esquinas con border-radius" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-decoracion/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-decoracion/" />
+  <meta property="og:title" content="Fondos y bordes en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Esquinas redondeadas, degradados, sombras… Con unas pocas propiedades una caja plana pasa a parecer una tarjeta. Usar degradados con linear-gradient() · Redondear esquinas con border-radius" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Fondos y bordes"}]},{"@type":"LearningResource","name":"Fondos y bordes en CSS","description":"Esquinas redondeadas, degradados, sombras… Con unas pocas propiedades una caja plana pasa a parecer una tarjeta. Usar degradados con linear-gradient() · Redondear esquinas con border-radius","url":"https://moonix.lunadev.es/curso-css/css-decoracion/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Usar degradados con linear-gradient()","Redondear esquinas con border-radius","Añadir sombras con box-shadow","Dar bordes distintos a cada lado"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-decoracion">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Fondos y bordes</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Valores, tamaños y decoración</p>
+        <h1>Fondos y bordes en CSS</h1>
+        <p class="pc-entradilla">Esquinas redondeadas, degradados, sombras… Con unas pocas propiedades una caja plana pasa a parecer una tarjeta.</p>
+        <p class="pc-meta">4.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar degradados con <code>linear-gradient()</code></li><li>Redondear esquinas con <code>border-radius</code></li><li>Añadir sombras con <code>box-shadow</code></li><li>Dar bordes distintos a cada lado</li></ul></section>
+      <section class="pc-paso"><h2>Fondos</h2><p><code>background-color</code> es un color liso. <code>background-image</code> puede ser una imagen (<code>url(&quot;foto.jpg&quot;)</code>) o un <strong>degradado</strong>: <code>linear-gradient(dirección, color1, color2)</code>. La abreviatura <code>background</code> acepta cualquiera de los dos.</p><pre class="pc-codigo"><code class="language-css">.panel {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  color: white;
+  padding: 1.5rem;
+}</code></pre></section><section class="pc-paso"><h2>Bordes, esquinas y sombras</h2><p><code>border-radius</code> redondea las esquinas (con <code>50%</code> en una caja cuadrada sale un círculo). <code>box-shadow: desplazamientoX desplazamientoY difuminado color</code> añade una sombra. Y cada lado puede tener su borde: <code>border-left: 6px solid gold</code>.</p><pre class="pc-codigo"><code class="language-css">.panel {
+  max-width: 320px;
+  padding: 1rem 1.25rem;
+  border-left: 6px solid #a855f7;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.15);
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>box-shadow: 0 8px 16px gray</code>, ¿qué indica <code>8px</code>?</p><ul class="pc-opciones"><li>Cuánto baja la sombra (desplazamiento vertical)</li><li>Cuánto se difumina</li><li>El grosor del borde</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Cuánto baja la sombra (desplazamiento vertical)</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-decoracion">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-tamanos/"><small>Lección anterior</small>Tamaños</a><a class="pc-sig" href="../css-overflow/"><small>Lección siguiente</small>Desbordamiento</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

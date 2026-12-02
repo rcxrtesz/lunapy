@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Encapsulation and generalisation in Python · Python course · Moonix</title>
+  <meta name="description" content="You&#x27;re starting Module 4: today you turn code that only works for one case into functions that work for all of them. Encapsulate: wrap a piece of code in a named function · Generalise: replace fixed values with parameters" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/encapsular/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/encapsular/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/encapsular/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/encapsular/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/encapsular/" />
+  <meta property="og:title" content="Encapsulation and generalisation in Python · Python course · Moonix" />
+  <meta property="og:description" content="You&#x27;re starting Module 4: today you turn code that only works for one case into functions that work for all of them. Encapsulate: wrap a piece of code in a named function · Generalise: replace fixed values with parameters" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Encapsulation and generalisation"}]},{"@type":"LearningResource","name":"Encapsulation and generalisation in Python","description":"You're starting Module 4: today you turn code that only works for one case into functions that work for all of them. Encapsulate: wrap a piece of code in a named function · Generalise: replace fixed values with parameters","url":"https://moonix.lunadev.es/en/python-course/encapsular/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Encapsulate: wrap a piece of code in a named function","Generalise: replace fixed values with parameters","Build big functions out of small ones","Spot a function that ignores its parameters"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/encapsular/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/encapsular">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Encapsulation and generalisation</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 4 · Functions, interfaces and organising programs</p>
+        <h1>Encapsulation and generalisation in Python</h1>
+        <p class="pc-entradilla">You&#x27;re starting Module 4: today you turn code that only works for one case into functions that work for all of them.</p>
+        <p class="pc-meta">4.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Encapsulate: wrap a piece of code in a named function</li><li>Generalise: replace fixed values with parameters</li><li>Build big functions out of small ones</li><li>Spot a function that ignores its parameters</li></ul></section>
+      <section class="pc-paso"><h2>Encapsulating: giving a piece of code a name</h2><p>This program draws a line of 10 hash signs. It works, but if you need the line in several places you&#x27;ll have to repeat it.</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;#&quot;</span> * <span class="nm">10</span>)</code></pre><p><strong>Encapsulating</strong> is wrapping that code in a function with a name that says what it does. You already did it in Module 3; now we give the technique a name:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line_of_10():
+    print(<span class="st">&quot;#&quot;</span> * <span class="nm">10</span>)
+
+line_of_10()
+print(<span class="st">&quot;Title&quot;</span>)
+line_of_10()</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What do you gain by encapsulating?</p><ul class="pc-opciones"><li>A name that explains the code and the ability to reuse it</li><li>The program runs faster</li><li>Nothing: it just adds lines</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> A name that explains the code and the ability to reuse it</p></details></div></section><section class="pc-paso"><h2>Generalising: from one case to all</h2><p><code>line_of_10()</code> only knows how to make lines of 10. What if you need one of 25? <strong>Generalising</strong> is changing the fixed value into a parameter:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line(n):
+    print(<span class="st">&quot;#&quot;</span> * n)
+
+line(<span class="nm">3</span>)
+line(<span class="nm">8</span>)</code></pre><p>You can keep generalising: why always hash signs? Another parameter for the symbol:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line(n, symbol):
+    print(symbol * n)
+
+line(<span class="nm">5</span>, <span class="st">&quot;*&quot;</span>)
+line(<span class="nm">3</span>, <span class="st">&quot;=-&quot;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Ask yourself what could change</strong><p>Look for values typed in by hand in your function. If another use could need a different value, turn it into a parameter. Without overdoing it: a function with ten parameters is hard to use.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line(n, symbol):
+    print(symbol * n)
+
+line(<span class="nm">4</span>, <span class="st">&quot;ab&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> abababab</p><p>The text &quot;ab&quot; is repeated 4 times.</p></details></div></section><section class="pc-paso"><h2>Functions made of functions</h2><p>With a line you can build a rectangle: a row repeated several times. The trick: <code>&quot;\n&quot;</code> is the <strong>line break</strong> inside a text, so <code>(row + &quot;\n&quot;) * height</code> repeats the row on separate lines.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> rectangle(width, height, symbol):
+    row = symbol * width
+    print((row + <span class="st">&quot;\n&quot;</span>) * height, end=<span class="st">&quot;&quot;</span>)
+
+rectangle(<span class="nm">6</span>, <span class="nm">3</span>, <span class="st">&quot;#&quot;</span>)
+rectangle(<span class="nm">2</span>, <span class="nm">2</span>, <span class="st">&quot;o&quot;</span>)</code></pre><p class="pc-pie"><code>end=&quot;&quot;</code> avoids the extra blank line: the text already ends with a line break.</p><p>And with small functions you can put together bigger ones. Each piece is tested separately:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line(n, symbol):
+    print(symbol * n)
+
+<span class="kw">def</span> title(text):
+    line(len(text), <span class="st">&quot;=&quot;</span>)
+    print(text)
+    line(len(text), <span class="st">&quot;=&quot;</span>)
+
+title(<span class="st">&quot;Menu&quot;</span>)
+title(<span class="st">&quot;Settings&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> rectangle(width, height, symbol):
+    row = symbol * width
+    print((row + <span class="st">&quot;\n&quot;</span>) * height, end=<span class="st">&quot;&quot;</span>)
+
+rectangle(<span class="nm">3</span>, <span class="nm">2</span>, <span class="st">&quot;*&quot;</span>)</code></pre><ul class="pc-opciones"><li>Two rows of three asterisks</li><li>Three rows of two asterisks</li><li>One row of six asterisks</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Two rows of three asterisks</p></details></div></section><section class="pc-paso"><h2>Watch out for half-done generalising</h2><p>A common mistake when generalising: adding the parameter… and still using the fixed value inside. The program gives no error, but the function always does the same thing:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> line(n):
+    print(<span class="st">&quot;#&quot;</span> * <span class="nm">10</span>)   <span class="cm"># it ignores n!</span>
+
+line(<span class="nm">3</span>)
+line(<span class="nm">15</span>)</code></pre><aside class="pc-aviso pc-warn"><strong>Test it with different values</strong><p>If a function with parameters gives the same result with different arguments, it&#x27;s probably ignoring one. Test it with at least two very different values.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What&#x27;s wrong with this function?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> greet(name):
+    print(<span class="st">&quot;Hello, Ana&quot;</span>)
+
+greet(<span class="st">&quot;Luis&quot;</span>)</code></pre><ul class="pc-opciones"><li>It ignores its parameter: it always greets Ana</li><li>It gives an error because it doesn&#x27;t use name</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> It ignores its parameter: it always greets Ana</p><p>The right version uses the parameter: <code>print(&quot;Hello,&quot;, name)</code>.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/encapsular">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../parametros/"><small>Previous lesson</small>Parameters and local variables</a><a class="pc-sig" href="../interfaces/"><small>Next lesson</small>Interface design</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

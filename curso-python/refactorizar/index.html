@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Refactorización en Python · Curso de Python · Moonix</title>
+  <meta name="description" content="Un programa que funciona no siempre está bien escrito. Hoy aprendes a mejorarlo sin romperlo. Explicar qué es refactorizar y cuándo conviene hacerlo · Eliminar código duplicado extrayendo una función" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-python/refactorizar/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/refactorizar/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/refactorizar/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/refactorizar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-python/refactorizar/" />
+  <meta property="og:title" content="Refactorización en Python · Curso de Python · Moonix" />
+  <meta property="og:description" content="Un programa que funciona no siempre está bien escrito. Hoy aprendes a mejorarlo sin romperlo. Explicar qué es refactorizar y cuándo conviene hacerlo · Eliminar código duplicado extrayendo una función" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de Python desde cero","item":"https://moonix.lunadev.es/curso-python/"},{"@type":"ListItem","position":3,"name":"Refactorización"}]},{"@type":"LearningResource","name":"Refactorización en Python","description":"Un programa que funciona no siempre está bien escrito. Hoy aprendes a mejorarlo sin romperlo. Explicar qué es refactorizar y cuándo conviene hacerlo · Eliminar código duplicado extrayendo una función","url":"https://moonix.lunadev.es/curso-python/refactorizar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explicar qué es refactorizar y cuándo conviene hacerlo","Eliminar código duplicado extrayendo una función","Mejorar nombres y sustituir números mágicos por constantes","Seguir un plan de desarrollo incremental","Comprobar que una refactorización no cambia el resultado"],"isPartOf":{"@type":"Course","name":"Curso de Python desde cero","url":"https://moonix.lunadev.es/curso-python/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/python-course/refactorizar/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/#/leccion/refactorizar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de Python desde cero</a></li><li aria-current="page">Refactorización</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones, interfaces y organización de programas</p>
+        <h1>Refactorización en Python</h1>
+        <p class="pc-entradilla">Un programa que funciona no siempre está bien escrito. Hoy aprendes a mejorarlo sin romperlo.</p>
+        <p class="pc-meta">4.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es refactorizar y cuándo conviene hacerlo</li><li>Eliminar código duplicado extrayendo una función</li><li>Mejorar nombres y sustituir números mágicos por constantes</li><li>Seguir un plan de desarrollo incremental</li><li>Comprobar que una refactorización no cambia el resultado</li></ul></section>
+      <section class="pc-paso"><h2>¿Qué es refactorizar?</h2><p><strong>Refactorizar</strong> es cambiar cómo está escrito un programa <strong>sin cambiar lo que hace</strong>. El objetivo es que sea más fácil de leer, de reutilizar y de modificar.</p><dl class="pc-cinco"><div><dt>Código repetido</dt><dd>Las mismas líneas en varios sitios: extrae una función.</dd></div><div><dt>Nombres que no dicen nada</dt><dd><code>x</code>, <code>f2</code>, <code>dato</code>: cámbialos por nombres que expliquen.</dd></div><div><dt>Números mágicos</dt><dd>Un <code>0.21</code> suelto: ¿qué es? Ponle nombre con una constante.</dd></div><div><dt>Funciones que hacen demasiado</dt><dd>Si cuesta ponerle nombre, divídela en funciones más pequeñas.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Después de refactorizar un programa, su salida…</p><ul class="pc-opciones"><li>Debe ser exactamente la misma</li><li>Debe ser mejor</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Debe ser exactamente la misma</p></details></div></section><section class="pc-paso"><h2>Extraer una función</h2><p>Mira este programa: las mismas tres líneas se repiten con datos distintos.</p><p class="pc-titulo-codigo">Antes</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Producto:&quot;</span>, <span class="st">&quot;Lápiz&quot;</span>)
+print(<span class="st">&quot;Total:&quot;</span>, <span class="nm">4</span> * <span class="nm">1.5</span>)
+print(<span class="st">&quot;-&quot;</span> * <span class="nm">15</span>)
+print(<span class="st">&quot;Producto:&quot;</span>, <span class="st">&quot;Goma&quot;</span>)
+print(<span class="st">&quot;Total:&quot;</span>, <span class="nm">2</span> * <span class="nm">0.75</span>)
+print(<span class="st">&quot;-&quot;</span> * <span class="nm">15</span>)</code></pre><p>Lo que cambia entre repeticiones se convierte en <strong>parámetros</strong>; lo que se repite, en el <strong>cuerpo</strong> de la función:</p><p class="pc-titulo-codigo">Después</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> mostrar_linea(producto, unidades, precio):
+    print(<span class="st">&quot;Producto:&quot;</span>, producto)
+    print(<span class="st">&quot;Total:&quot;</span>, unidades * precio)
+    print(<span class="st">&quot;-&quot;</span> * <span class="nm">15</span>)
+
+mostrar_linea(<span class="st">&quot;Lápiz&quot;</span>, <span class="nm">4</span>, <span class="nm">1.5</span>)
+mostrar_linea(<span class="st">&quot;Goma&quot;</span>, <span class="nm">2</span>, <span class="nm">0.75</span>)</code></pre><p class="pc-pie">La salida es idéntica. Pero ahora, para cambiar el separador, tocas una sola línea.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Al extraer una función de código repetido, ¿qué se convierte en parámetros?</p><ul class="pc-opciones"><li>Los datos que cambian de una repetición a otra</li><li>Todo lo que aparece en las líneas repetidas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Los datos que cambian de una repetición a otra</p></details></div></section><section class="pc-paso"><h2>Nombres claros y constantes</h2><p>Compara estas dos versiones. Hacen exactamente lo mismo:</p><p class="pc-titulo-codigo">Antes</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> f(x):
+    <span class="kw">return</span> x + x * <span class="nm">0.21</span></code></pre><p class="pc-titulo-codigo">Después</p><pre class="pc-codigo"><code class="language-python">IVA = <span class="nm">0.21</span>
+
+<span class="kw">def</span> precio_con_iva(precio):
+    <span class="kw">return</span> precio + precio * IVA
+
+print(precio_con_iva(<span class="nm">100</span>))</code></pre><aside class="pc-aviso pc-info"><strong>Constantes en MAYÚSCULAS</strong><p>Por convención, un valor que no debe cambiar durante el programa se escribe en mayúsculas al principio: <code>IVA = 0.21</code>. Si el IVA cambia, lo modificas en un solo sitio.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mejora más este código? <code>total = horas * 12.5</code></p><ul class="pc-opciones"><li>PRECIO_HORA = 12.5 y total = horas * PRECIO_HORA</li><li>Escribir 12.50 en lugar de 12.5</li><li>Cambiar total por t</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> PRECIO_HORA = 12.5 y total = horas * PRECIO_HORA</p></details></div></section><section class="pc-paso"><h2>Un plan de desarrollo incremental</h2><p>Los programadores con experiencia no escriben cien líneas y después ejecutan. Avanzan en <strong>pasos pequeños</strong>, comprobando cada uno:</p><dl class="pc-cinco"><div><dt>1 · Empieza pequeño</dt><dd>Escribe unas pocas líneas que resuelvan una parte, sin funciones si quieres.</dd></div><div><dt>2 · Ejecuta y comprueba</dt><dd>Con datos cuyo resultado conoces. Si falla, el error está en lo último que añadiste.</dd></div><div><dt>3 · Encapsula y generaliza</dt><dd>Cuando funcione, conviértelo en una función con parámetros.</dd></div><div><dt>4 · Repite y refactoriza</dt><dd>Añade la siguiente parte y, de vez en cuando, mejora lo que ya funciona.</dd></div></dl><aside class="pc-aviso pc-tip"><strong>print temporales</strong><p>Mientras desarrollas, un <code>print</code> que muestre un valor intermedio te dice si vas bien. Cuando la función funcione, quítalo: es un andamio, no parte del edificio.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Has añadido tres funciones nuevas y el programa da un error que no entiendes. ¿Qué hubiera ayudado más?</p><ul class="pc-opciones"><li>Ejecutar después de añadir cada función</li><li>Escribir las tres funciones más deprisa</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Ejecutar después de añadir cada función</p></details></div></section><section class="pc-paso"><h2>Refactorizar sin romper nada</h2><p>El riesgo de refactorizar es cambiar el comportamiento sin querer. El error más típico al extraer una función: seguir usando una variable <strong>de fuera</strong> en lugar del parámetro.</p><pre class="pc-codigo"><code class="language-python">precio = <span class="nm">80</span>
+
+<span class="kw">def</span> con_descuento(precio_base, porcentaje):
+    <span class="kw">return</span> precio - precio * porcentaje / <span class="nm">100</span>   <span class="cm"># usa precio, no precio_base</span>
+
+print(con_descuento(<span class="nm">80</span>, <span class="nm">25</span>))   <span class="cm"># 60.0: parece que funciona</span>
+print(con_descuento(<span class="nm">40</span>, <span class="nm">50</span>))   <span class="cm"># 40.0: ¡debería ser 20.0!</span></code></pre><p class="pc-pie">Con el primer ejemplo coincide por casualidad. Por eso hay que comprobar con varios datos.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Predice:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">5</span>
+
+<span class="kw">def</span> doble(x):
+    <span class="kw">return</span> n * <span class="nm">2</span>
+
+print(doble(<span class="nm">10</span>))</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10</p><p>La función ignora su parámetro x y usa la n de fuera (5): 5 × 2 = 10, no 20.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/#/leccion/refactorizar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../interfaces/"><small>Lección anterior</small>Diseño de interfaces</a><a class="pc-sig" href="../booleanas/"><small>Lección siguiente</small>Expresiones booleanas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Variables CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Tu web usa el mismo morado en 20 sitios. Mañana quieres cambiarlo… ¿en 20 sitios? Con una variable, lo cambias en uno. Declarar variables en :root y usarlas con var() · Dar un valor de reserva" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-variables/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-variables/" />
+  <meta property="og:title" content="Variables CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Tu web usa el mismo morado en 20 sitios. Mañana quieres cambiarlo… ¿en 20 sitios? Con una variable, lo cambias en uno. Declarar variables en :root y usarlas con var() · Dar un valor de reserva" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Variables CSS"}]},{"@type":"LearningResource","name":"Variables CSS","description":"Tu web usa el mismo morado en 20 sitios. Mañana quieres cambiarlo… ¿en 20 sitios? Con una variable, lo cambias en uno. Declarar variables en :root y usarlas con var() · Dar un valor de reserva","url":"https://moonix.lunadev.es/curso-css/css-variables/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Declarar variables en :root y usarlas con var()","Dar un valor de reserva","Redefinir variables en una parte de la página (temas)"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-variables">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Variables CSS</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Variables, funciones y efectos</p>
+        <h1>Variables CSS</h1>
+        <p class="pc-entradilla">Tu web usa el mismo morado en 20 sitios. Mañana quieres cambiarlo… ¿en 20 sitios? Con una variable, lo cambias en uno.</p>
+        <p class="pc-meta">7.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Declarar variables en <code>:root</code> y usarlas con <code>var()</code></li><li>Dar un valor de reserva</li><li>Redefinir variables en una parte de la página (temas)</li></ul></section>
+      <section class="pc-paso"><h2>Declarar y usar</h2><p>Una <strong>variable CSS</strong> (en MDN, *custom property*) es una propiedad que inventas tú: su nombre empieza por <strong>dos guiones</strong> (<code>--color-principal</code>) y se lee con <code>var(--color-principal)</code>. Se suelen declarar en <code>:root</code>, que es el elemento <code>html</code>: así todo el documento las hereda.</p><pre class="pc-codigo"><code class="language-css">:root {
+  --color-principal: #7c3aed;
+  --radio: 8px;
+}
+
+h1 {
+  color: var(--color-principal);
+}
+
+.boton {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--radio);
+  background-color: var(--color-principal);
+  color: white;
+}</code></pre><p>Cambia <code>#7c3aed</code> por <code>teal</code> y ejecuta: el título y los botones cambian a la vez. Esa es la gracia: <strong>un único sitio</strong> para cada decisión de diseño.</p><aside class="pc-aviso pc-info"><strong>Se heredan</strong><p>Las variables se heredan como <code>color</code>: si la declaras en <code>:root</code>, llega a todos los elementos; si la declaras en <code>.tarjeta</code>, solo a esa tarjeta y lo que tenga dentro.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál es una declaración de variable correcta?</p><ul class="pc-opciones"><li><code>--fondo: #faf5ff;</code></li><li><code>$fondo: #faf5ff;</code></li><li><code>var(--fondo): #faf5ff;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>--fondo: #faf5ff;</code></p></details></div></section><section class="pc-paso"><h2>Valor de reserva y temas</h2><p><code>var(--acento, hotpink)</code> usa <code>hotpink</code> si la variable no existe. Y lo más potente: puedes <strong>redefinir</strong> una variable en una clase. Todo lo que esté dentro usará el nuevo valor sin tocar ninguna otra regla. Así se hacen los <strong>temas</strong> (claro y oscuro).</p><pre class="pc-codigo"><code class="language-css">:root {
+  --fondo: #faf5ff;
+  --texto: #1f2937;
+}
+
+.oscura {
+  --fondo: #1f1235;
+  --texto: #f5f3ff;
+}
+
+.tarjeta {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background-color: var(--fondo);
+  color: var(--texto);
+}</code></pre><p>Fíjate: la regla <code>.tarjeta</code> es <strong>una sola</strong>. La tarjeta oscura se ve distinta porque, dentro de ella, las variables valen otra cosa.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con el código anterior, añades <code>&lt;p&gt;</code> dentro de la tarjeta oscura con <code>p { color: var(--texto); }</code>. ¿De qué color sale?</p><ul class="pc-opciones"><li>Claro (<code>#f5f3ff</code>): dentro de <code>.oscura</code>, <code>--texto</code> vale eso</li><li>Oscuro (<code>#1f2937</code>): es el valor de <code>:root</code></li><li>Negro: las variables no funcionan en <code>p</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Claro (<code>#f5f3ff</code>): dentro de <code>.oscura</code>, <code>--texto</code> vale eso</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-variables">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-posicion/"><small>Lección anterior</small>Posicionamiento</a><a class="pc-sig" href="../css-funciones/"><small>Lección siguiente</small>Calcular: calc, min, max y clamp</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

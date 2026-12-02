@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Qué es CSS y cómo se aplica · Curso de CSS · Moonix</title>
+  <meta name="description" content="Con HTML dijiste qué es cada cosa. Ahora decidirás cómo se ve: colores, tamaños, posiciones. Ese es el trabajo de CSS. Explicar qué hace CSS y por qué va separado del HTML · Escribir una regla: selector, propiedad y valor" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-que-es/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-que-es/" />
+  <meta property="og:title" content="Qué es CSS y cómo se aplica · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Con HTML dijiste qué es cada cosa. Ahora decidirás cómo se ve: colores, tamaños, posiciones. Ese es el trabajo de CSS. Explicar qué hace CSS y por qué va separado del HTML · Escribir una regla: selector, propiedad y valor" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Qué es CSS y cómo se aplica"}]},{"@type":"LearningResource","name":"Qué es CSS y cómo se aplica","description":"Con HTML dijiste qué es cada cosa. Ahora decidirás cómo se ve: colores, tamaños, posiciones. Ese es el trabajo de CSS. Explicar qué hace CSS y por qué va separado del HTML · Escribir una regla: selector, propiedad y valor","url":"https://moonix.lunadev.es/curso-css/css-que-es/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Explicar qué hace CSS y por qué va separado del HTML","Escribir una regla: selector, propiedad y valor","Saber dónde se escribe el CSS de una página","Entender qué hace el navegador con una declaración que no entiende"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-que-es">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Qué es CSS y cómo se aplica</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Primeros pasos con CSS</p>
+        <h1>Qué es CSS y cómo se aplica</h1>
+        <p class="pc-entradilla">Con HTML dijiste qué es cada cosa. Ahora decidirás cómo se ve: colores, tamaños, posiciones. Ese es el trabajo de CSS.</p>
+        <p class="pc-meta">1.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué hace CSS y por qué va separado del HTML</li><li>Escribir una regla: selector, propiedad y valor</li><li>Saber dónde se escribe el CSS de una página</li><li>Entender qué hace el navegador con una declaración que no entiende</li></ul></section>
+      <section class="pc-paso"><h2>El aspecto, aparte</h2><p><strong>CSS</strong> (*Cascading Style Sheets*, hojas de estilo en cascada) es el lenguaje que dice <strong>cómo se ve</strong> el HTML: colores, letras, tamaños, márgenes, dónde va cada caja…</p><p>En este curso trabajarás como en una web real: la <strong>página HTML</strong> ya está escrita (la verás arriba, en solo lectura) y tú escribes <strong>solo el CSS</strong>. Ejecuta este ejemplo y luego cambia el color.</p><pre class="pc-codigo"><code class="language-css">h1 {
+  color: rebeccapurple;
+}
+
+p {
+  color: gray;
+}</code></pre><dl class="pc-cinco"><div><dt>Qué es</dt><dd>Un lenguaje que describe la presentación de un documento HTML.</dd></div><div><dt>Para qué sirve</dt><dd>Para dar aspecto a una página sin tocar su contenido.</dd></div><div><dt>Cómo funciona</dt><dd>Eliges elementos con un selector y les das valores a sus propiedades.</dd></div><div><dt>Cuándo usarlo</dt><dd>Siempre que quieras cambiar cómo se ve algo.</dd></div><div><dt>Errores típicos</dt><dd>Olvidar el punto y coma o las llaves, o escribir mal una propiedad.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué conviene tener el CSS separado del HTML?</p><ul class="pc-opciones"><li>Porque así puedes cambiar el aspecto de toda la web sin tocar el contenido</li><li>Porque el navegador no puede leerlos juntos</li><li>Porque el CSS hace que la página cargue el HTML</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque así puedes cambiar el aspecto de toda la web sin tocar el contenido</p></details></div></section><section class="pc-paso"><h2>Anatomía de una regla</h2><pre class="pc-codigo"><code class="language-css">h1 {
+  color: rebeccapurple;
+  font-size: 40px;
+}</code></pre><p class="pc-pie">selector { propiedad: valor; } — cada declaración acaba en punto y coma</p><p>Una <strong>regla</strong> tiene un <strong>selector</strong> (a qué elementos afecta) y, entre llaves, una o varias <strong>declaraciones</strong> <code>propiedad: valor;</code>. Los comentarios se escriben entre <code>/*</code> y <code>*/</code>.</p><p>Recórrelo paso a paso: el navegador empieza con la página <strong>sin tus estilos</strong> y aplica las reglas en orden, marcando los elementos que elige cada una.</p><pre class="pc-codigo"><code class="language-css">/* Títulos en morado y grandes */
+h1 {
+  color: rebeccapurple;
+  font-size: 40px;
+}
+
+p {
+  color: gray;
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>p { color: red; }</code>, ¿qué es <code>color</code>?</p><ul class="pc-opciones"><li>La propiedad</li><li>El selector</li><li>El valor</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> La propiedad</p></details></div></section><section class="pc-paso"><h2>Dónde se escribe el CSS</h2><details class="pc-mas"><summary>Tres sitios posibles (y cuál usar)</summary><ul><li><strong>Archivo externo</strong> (lo recomendado): el CSS va en <code>estilos.css</code> y la página lo enlaza en el <code>&lt;head&gt;</code> con <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code>. Un solo archivo da estilo a todas las páginas de la web.</li><li><strong>Elemento <code>&lt;style&gt;</code></strong> dentro del <code>&lt;head&gt;</code>: vale para una página suelta.</li><li><strong>Atributo <code>style</code></strong> en un elemento (<code>&lt;p style=&quot;color: red&quot;&gt;</code>): mezcla aspecto y contenido. Evítalo.</li></ul></details><pre class="pc-codigo"><code class="language-css">&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;title&gt;Mi web&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+&lt;/head&gt;</code></pre><p class="pc-pie">Así enlaza una página su hoja de estilos</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Tu web tiene 10 páginas y quieres que todas usen los mismos estilos. ¿Qué haces?</p><ul class="pc-opciones"><li>Un archivo <code>estilos.css</code> enlazado con <code>&lt;link&gt;</code> desde las 10</li><li>Copiar un <code>&lt;style&gt;</code> en cada página</li><li>Usar el atributo <code>style</code> en cada elemento</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Un archivo <code>estilos.css</code> enlazado con <code>&lt;link&gt;</code> desde las 10</p></details></div></section><section class="pc-paso"><h2>Cuando el navegador no entiende</h2><p>Como con el HTML, el navegador <strong>no muestra errores de CSS</strong>: si no entiende una declaración, la <strong>ignora</strong> y sigue con la siguiente. La Vista previa de Moonix te avisa de las que ignora.</p><p class="pc-titulo-codigo">Ejecuta y lee los avisos</p><pre class="pc-codigo"><code class="language-css">h1 {
+  colour: red;
+  font-size: grande;
+}
+
+p {
+  color: green
+  font-size: 20px;
+}</code></pre><aside class="pc-aviso pc-warn"><strong>El punto y coma que falta</strong><p>Sin <code>;</code> tras <code>green</code>, el navegador lee <code>green font-size: 20px</code> como un único valor de <code>color</code>, que no tiene sentido… y pierde las <strong>dos</strong> declaraciones. (En la <strong>última</strong> declaración de una regla el <code>;</code> es opcional, pero ponlo siempre: así, si añades otra detrás, no se rompe nada.)</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-que-es">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><span></span><a class="pc-sig" href="../css-selectores/"><small>Lección siguiente</small>Selectores de etiqueta, clase e id</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

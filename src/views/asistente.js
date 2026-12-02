@@ -12,7 +12,7 @@ export function AsistenteView() {
   const convs = datos.conversaciones.filter((c) => c.mensajes.length);
   return html`<div class="asis-vista">
     <div class="page-head asis-vista-cabecera">
-      <img class="asis-vista-kuromi" src="./img/kuromi_motera.png" alt="" width="62" height="89" />
+      <img class="asis-vista-kuromi" src="../img/kuromi_motera.png" alt="" width="62" height="89" />
       <div>
         <h1 style="margin:0">Lunakiri</h1>
         <p class="muted" style="margin:4px 0 0">${t('Tu asistente de Python. Pregúntale tus dudas: te explica el porqué y te guía con pistas.', 'Your Python assistant. Ask her your questions: she explains the why and guides you with hints.')}</p>

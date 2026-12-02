@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Tipos, conversiones y comparaciones en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="En JavaScript, &quot;42&quot; y 42 se parecen mucho pero no son lo mismo. Hoy aprenderás a saber qué tipo tiene cada valor, a convertirlo y a compararlo sin sorpresas. Conocer los tipos básicos y usar typeof · Convertir con Number, String y parseInt" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-conversiones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-conversiones/" />
+  <meta property="og:title" content="Tipos, conversiones y comparaciones en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="En JavaScript, &quot;42&quot; y 42 se parecen mucho pero no son lo mismo. Hoy aprenderás a saber qué tipo tiene cada valor, a convertirlo y a compararlo sin sorpresas. Conocer los tipos básicos y usar typeof · Convertir con Number, String y parseInt" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Tipos, conversiones y comparaciones"}]},{"@type":"LearningResource","name":"Tipos, conversiones y comparaciones en JavaScript","description":"En JavaScript, \"42\" y 42 se parecen mucho pero no son lo mismo. Hoy aprenderás a saber qué tipo tiene cada valor, a convertirlo y a compararlo sin sorpresas. Conocer los tipos básicos y usar typeof · Convertir con Number, String y parseInt","url":"https://moonix.lunadev.es/curso-javascript/js-conversiones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Conocer los tipos básicos y usar typeof","Convertir con Number, String y parseInt","Comparar con <, >, === y !==","Evitar las trampas de =="],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-conversiones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Tipos, conversiones y comparaciones</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Textos y tipos</p>
+        <h1>Tipos, conversiones y comparaciones en JavaScript</h1>
+        <p class="pc-entradilla">En JavaScript, &quot;42&quot; y 42 se parecen mucho pero no son lo mismo. Hoy aprenderás a saber qué tipo tiene cada valor, a convertirlo y a compararlo sin sorpresas.</p>
+        <p class="pc-meta">2.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Conocer los tipos básicos y usar typeof</li><li>Convertir con Number, String y parseInt</li><li>Comparar con &lt;, &gt;, === y !==</li><li>Evitar las trampas de ==</li></ul></section>
+      <section class="pc-paso"><h2>Los tipos básicos</h2><p>Cada valor tiene un <strong>tipo</strong>. Los básicos son: <code>number</code> (números), <code>string</code> (textos), <code>boolean</code> (<code>true</code> o <code>false</code>), <code>undefined</code> (algo que aún no tiene valor) y <code>null</code> (vacío a propósito). <code>typeof</code> te dice el tipo de un valor.</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="kw">typeof</span> <span class="nm">42</span>);
+console.log(<span class="kw">typeof</span> <span class="st">&quot;42&quot;</span>);
+console.log(<span class="kw">typeof</span> <span class="kw">true</span>);
+<span class="kw">let</span> sinValor;
+console.log(sinValor, <span class="kw">typeof</span> sinValor);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="kw">typeof</span> <span class="st">&quot;false&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> string</p><p>Va entre comillas: es un texto, aunque ponga false.</p></details></div></section><section class="pc-paso"><h2>Convertir</h2><p><code>Number(x)</code> convierte en número (o da <code>NaN</code> si no puede); <code>String(x)</code>, en texto. <code>parseInt</code> y <code>parseFloat</code> leen el número <strong>del principio</strong> de un texto y descartan lo que sobra.</p><pre class="pc-codigo"><code class="language-javascript">console.log(Number(<span class="st">&quot;3.5&quot;</span>) + <span class="nm">1</span>);
+console.log(Number(<span class="st">&quot;12 kg&quot;</span>));
+console.log(parseInt(<span class="st">&quot;12 kg&quot;</span>));
+console.log(parseFloat(<span class="st">&quot;1.75 m&quot;</span>));
+console.log(Number(<span class="st">&quot;&quot;</span>), Number(<span class="st">&quot;  7  &quot;</span>));
+console.log(String(<span class="nm">99</span>) + <span class="nm">1</span>);</code></pre><aside class="pc-aviso pc-warn"><strong>Conversiones automáticas</strong><p>JavaScript convierte por su cuenta en muchas operaciones: <code>&quot;6&quot; * 2</code> da 12, pero <code>&quot;6&quot; + 2</code> da <code>&quot;62&quot;</code>. No te fíes: convierte tú, siempre, lo que llegue de <code>prompt()</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(parseInt(<span class="st">&quot;25 años&quot;</span>) + <span class="nm">5</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 30</p><p><code>parseInt</code> lee el 25 del principio y descarta « años».</p></details></div></section><section class="pc-paso"><h2>Comparar</h2><p>Las comparaciones dan un <strong>booleano</strong>: <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>===</code> (igual) y <code>!==</code> (distinto). Los textos se comparan <strong>alfabéticamente</strong>, carácter a carácter (y las mayúsculas van antes que las minúsculas).</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="nm">5</span> &gt; <span class="nm">3</span>, <span class="nm">5</span> &lt;= <span class="nm">3</span>);
+console.log(<span class="nm">7</span> === <span class="nm">7</span>, <span class="nm">7</span> !== <span class="nm">7</span>);
+console.log(<span class="st">&quot;ana&quot;</span> &lt; <span class="st">&quot;luis&quot;</span>);
+console.log(<span class="st">&quot;Zoe&quot;</span> &lt; <span class="st">&quot;ana&quot;</span>);
+console.log(<span class="st">&quot;10&quot;</span> &lt; <span class="st">&quot;9&quot;</span>);</code></pre><p>Fíjate en la última: como <strong>textos</strong>, <code>&quot;10&quot;</code> va antes que <code>&quot;9&quot;</code> (se compara el <code>&quot;1&quot;</code> con el <code>&quot;9&quot;</code>). Por eso los números que llegan como texto hay que convertirlos antes de comparar.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;abeja&quot;</span> &lt; <span class="st">&quot;abaco&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> false</p><p>Se compara letra a letra: a = a, b = b, y en la tercera «e» va <strong>después</strong> de «a».</p></details></div></section><section class="pc-paso"><h2>=== frente a ==</h2><p>JavaScript tiene dos igualdades. <code>===</code> (<strong>estricta</strong>) es <code>true</code> solo si el tipo y el valor coinciden. <code>==</code> convierte los tipos antes de comparar, y eso produce resultados extraños.</p><pre class="pc-codigo"><code class="language-javascript">console.log(<span class="st">&quot;42&quot;</span> === <span class="nm">42</span>);
+console.log(<span class="st">&quot;42&quot;</span> == <span class="nm">42</span>);
+console.log(<span class="nm">0</span> == <span class="st">&quot;&quot;</span>);
+console.log(<span class="kw">null</span> == <span class="kw">undefined</span>);
+console.log(NaN === NaN);</code></pre><aside class="pc-aviso pc-tip"><strong>La norma</strong><p>Usa <strong>siempre</strong> <code>===</code> y <code>!==</code>. Si necesitas comparar un texto con un número, convierte tú primero: <code>Number(respuesta) === 42</code>. (Y para saber si algo es NaN: <code>Number.isNaN(x)</code>, porque NaN no es igual ni a sí mismo.)</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-conversiones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-metodos-texto/"><small>Lección anterior</small>Métodos de texto</a><a class="pc-sig" href="../js-condicionales/"><small>Lección siguiente</small>if, else y condiciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

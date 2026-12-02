@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Funciones como valores en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Si una función es un valor, se puede pasar a otra función… o devolver desde ella. Esta idea está en el corazón de JavaScript: la usarás con las listas, los eventos y las peticiones. Pasar una función como argumento (callback) · Llamar a la función recibida" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-callbacks/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-callbacks/" />
+  <meta property="og:title" content="Funciones como valores en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Si una función es un valor, se puede pasar a otra función… o devolver desde ella. Esta idea está en el corazón de JavaScript: la usarás con las listas, los eventos y las peticiones. Pasar una función como argumento (callback) · Llamar a la función recibida" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Funciones como valores"}]},{"@type":"LearningResource","name":"Funciones como valores en JavaScript","description":"Si una función es un valor, se puede pasar a otra función… o devolver desde ella. Esta idea está en el corazón de JavaScript: la usarás con las listas, los eventos y las peticiones. Pasar una función como argumento (callback) · Llamar a la función recibida","url":"https://moonix.lunadev.es/curso-javascript/js-callbacks/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Pasar una función como argumento (callback)","Llamar a la función recibida","Devolver una función desde otra","Entender que una función recuerda las variables de donde se creó"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-callbacks">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Funciones como valores</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones</p>
+        <h1>Funciones como valores en JavaScript</h1>
+        <p class="pc-entradilla">Si una función es un valor, se puede pasar a otra función… o devolver desde ella. Esta idea está en el corazón de JavaScript: la usarás con las listas, los eventos y las peticiones.</p>
+        <p class="pc-meta">4.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Pasar una función como argumento (callback)</li><li>Llamar a la función recibida</li><li>Devolver una función desde otra</li><li>Entender que una función recuerda las variables de donde se creó</li></ul></section>
+      <section class="pc-paso"><h2>Pasar una función a otra</h2><p>Una función que recibe otra función se encarga del «cuándo» o del «cuántas veces», y la función recibida (el <strong>callback</strong>) decide el «qué». Fíjate: se pasa <strong>sin paréntesis</strong>, porque no la llamamos nosotras, la llama la otra función.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> tresVeces(accion) {
+  accion();
+  accion();
+  accion();
+}
+
+<span class="kw">const</span> aplaudir = () =&gt; console.log(<span class="st">&quot;👏&quot;</span>);
+tresVeces(aplaudir);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> operar = (a, b, operacion) =&gt; operacion(a, b);
+
+console.log(operar(<span class="nm">6</span>, <span class="nm">3</span>, (x, y) =&gt; x + y));
+console.log(operar(<span class="nm">6</span>, <span class="nm">3</span>, (x, y) =&gt; x * y));
+console.log(operar(<span class="nm">6</span>, <span class="nm">3</span>, Math.max));</code></pre><p>Es muy habitual escribir el callback <strong>directamente</strong> dentro de la llamada, como función flecha, sin darle nombre.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Quieres que <code>tresVeces</code> ejecute <code>aplaudir</code>. ¿Qué escribes?</p><ul class="pc-opciones"><li><code>tresVeces(aplaudir)</code></li><li><code>tresVeces(aplaudir())</code></li><li><code>tresVeces(&quot;aplaudir&quot;)</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>tresVeces(aplaudir)</code></p></details></div></section><section class="pc-paso"><h2>Callbacks con datos</h2><p>La función que recibe el callback puede pasarle datos al llamarlo. Así, una misma función sirve para cosas muy distintas.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> contarHasta(n, alContar) {
+  <span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">1</span>; i &lt;= n; i++) {
+    alContar(i);
+  }
+}
+
+contarHasta(<span class="nm">3</span>, (i) =&gt; console.log(<span class="st">&quot;Número&quot;</span>, i));
+contarHasta(<span class="nm">3</span>, (i) =&gt; console.log(<span class="st">&quot;*&quot;</span>.repeat(i)));</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> dosVeces(f) {
+  <span class="kw">return</span> f(f(<span class="nm">1</span>));
+}
+console.log(dosVeces((n) =&gt; n + <span class="nm">10</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 21</p><p>f(1) = 11, y f(11) = 21.</p></details></div></section><section class="pc-paso"><h2>Funciones que fabrican funciones</h2><p>Una función también puede <strong>devolver</strong> otra función. La función devuelta <strong>recuerda</strong> las variables del sitio donde se creó (esto se llama *clausura*).</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> multiplicador(factor) {
+  <span class="kw">return</span> (n) =&gt; n * factor;
+}
+
+<span class="kw">const</span> doble = multiplicador(<span class="nm">2</span>);
+<span class="kw">const</span> triple = multiplicador(<span class="nm">3</span>);
+console.log(doble(<span class="nm">10</span>), triple(<span class="nm">10</span>));</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><details class="pc-mas"><summary>Un contador que recuerda</summary><ul><li><code>function crearContador() { let n = 0; return () =&gt; { n++; return n; }; }</code></li><li>Cada llamada a <code>crearContador()</code> crea su propia <code>n</code>, que solo puede cambiar la función devuelta.</li><li><code>const c = crearContador(); c(); c();</code> → la segunda llamada devuelve 2.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> sumador = (a) =&gt; (b) =&gt; a + b;
+<span class="kw">const</span> mas5 = sumador(<span class="nm">5</span>);
+console.log(mas5(<span class="nm">1</span>), sumador(<span class="nm">2</span>)(<span class="nm">2</span>));</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 6 4</p><p><code>mas5</code> recuerda a = 5. <code>sumador(2)</code> crea otra función que recuerda a = 2, y se llama con 2.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-callbacks">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-flecha/"><small>Lección anterior</small>Funciones flecha y ámbito</a><a class="pc-sig" href="../js-arrays/"><small>Lección siguiente</small>Arrays: crear, leer y recorrer</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>while loops in Python · Python course · Moonix</title>
+  <meta name="description" content="Sometimes you don&#x27;t know how many laps you need: «keep asking until the answer is valid». That&#x27;s what while is for. Repeat while a condition is met with while · Make sure the loop ends and recognise an infinite loop" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/bucle-while/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/bucle-while/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/bucle-while/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/bucle-while/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/bucle-while/" />
+  <meta property="og:title" content="while loops in Python · Python course · Moonix" />
+  <meta property="og:description" content="Sometimes you don&#x27;t know how many laps you need: «keep asking until the answer is valid». That&#x27;s what while is for. Repeat while a condition is met with while · Make sure the loop ends and recognise an infinite loop" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"while loops"}]},{"@type":"LearningResource","name":"while loops in Python","description":"Sometimes you don't know how many laps you need: «keep asking until the answer is valid». That's what while is for. Repeat while a condition is met with while · Make sure the loop ends and recognise an infinite loop","url":"https://moonix.lunadev.es/en/python-course/bucle-while/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Repeat while a condition is met with while","Make sure the loop ends and recognise an infinite loop","Choose between for (known number of laps) and while (unknown)","Validate user input by asking again","Leave a loop with break"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/bucle-while/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/bucle-while">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">while loops</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 7 · Loops, iteration and search</p>
+        <h1>while loops in Python</h1>
+        <p class="pc-entradilla">Sometimes you don&#x27;t know how many laps you need: «keep asking until the answer is valid». That&#x27;s what while is for.</p>
+        <p class="pc-meta">7.2 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Repeat while a condition is met with while</li><li>Make sure the loop ends and recognise an infinite loop</li><li>Choose between for (known number of laps) and while (unknown)</li><li>Validate user input by asking again</li><li>Leave a loop with break</li></ul></section>
+      <section class="pc-paso"><h2>Repeating while…</h2><p><code>while condition:</code> repeats its block <strong>while</strong> the condition is true. Before each lap, Python checks it again.</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">3</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    print(n)
+    n -= <span class="nm">1</span>
+print(<span class="st">&quot;Lift-off!&quot;</span>)</code></pre><pre class="pc-codigo"><code class="language-python">n = <span class="nm">3</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    print(n)
+    n -= <span class="nm">1</span>
+print(<span class="st">&quot;Lift-off!&quot;</span>)</code></pre><p class="pc-pie">In Moonix you can run this code step by step and watch every variable change.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">x = <span class="nm">1</span>
+<span class="kw">while</span> x &lt; <span class="nm">50</span>:
+    x *= <span class="nm">3</span>
+print(x)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 81</p><p>1 → 3 → 9 → 27 → 81. With 81 the condition x &lt; 50 is already false and the loop ends.</p></details></div></section><section class="pc-paso"><h2>Making the loop end</h2><p>Something inside the block has to bring the condition closer to being <strong>false</strong>. Otherwise the loop never ends: an <strong>infinite loop</strong>.</p><p class="pc-titulo-codigo">Infinite loop (don&#x27;t run it)</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">3</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    print(n)
+<span class="cm"># n -= 1 is missing: n is always 3</span></code></pre><aside class="pc-aviso pc-info"><strong>If it happens to you in Moonix</strong><p>Moonix stops the program after a few seconds and warns you. Check which variable should change on each lap and whether it really gets closer to making the condition false.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Which of these loops ends?</p><ul class="pc-opciones"><li>i = 0 / while i &lt; 5: / i += 1</li><li>i = 0 / while i &lt; 5: / i -= 1</li><li>i = 0 / while i != 5: / i += 2</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> i = 0 / while i &lt; 5: / i += 1</p></details></div></section><section class="pc-paso"><h2>for or while?</h2><dl class="pc-cinco"><div><dt>for</dt><dd>When you know <strong>how many</strong> laps or what to go through: from 1 to 10, each letter of a text.</dd></div><div><dt>while</dt><dd>When it depends on a <strong>condition</strong> and you don&#x27;t know when it will be met: until the savings reach 1000 €, until the data is valid.</dd></div></dl><pre class="pc-codigo"><code class="language-python"><span class="cm"># How many years does it take for savings to double at 5 % a year?</span>
+savings = <span class="nm">1000</span>
+years = <span class="nm">0</span>
+<span class="kw">while</span> savings &lt; <span class="nm">2000</span>:
+    savings *= <span class="nm">1.05</span>
+    years += <span class="nm">1</span>
+print(years, <span class="st">&quot;years:&quot;</span>, round(savings, <span class="nm">2</span>), <span class="st">&quot;€&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict: how many digits does 2026 have?</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">2026</span>
+digits = <span class="nm">0</span>
+<span class="kw">while</span> n &gt; <span class="nm">0</span>:
+    n //= <span class="nm">10</span>
+    digits += <span class="nm">1</span>
+print(digits)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 4</p><p>Each lap removes the last digit: 2026 → 202 → 20 → 2 → 0. Four laps.</p></details></div></section><section class="pc-paso"><h2>Validating input</h2><p>A classic use of while: <strong>asking again</strong> while the data isn&#x27;t valid.</p><pre class="pc-codigo"><code class="language-python">age = int(input(<span class="st">&quot;Age: &quot;</span>))
+<span class="kw">while</span> age &lt; <span class="nm">0</span> <span class="kw">or</span> age &gt; <span class="nm">120</span>:
+    print(<span class="st">&quot;That age isn&#x27;t valid.&quot;</span>)
+    age = int(input(<span class="st">&quot;Age: &quot;</span>))
+print(<span class="st">&quot;Age saved:&quot;</span>, age)</code></pre><p class="pc-pie">Try typing -5 or 200 before a correct age.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">If the user types 150 and then 30, how many times is «That age isn&#x27;t valid.» shown?</p><ul class="pc-opciones"><li>Once</li><li>Never</li><li>Twice</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Once</p></details></div></section><section class="pc-paso"><h2>Leaving with break</h2><p><code>break</code> leaves the loop <strong>immediately</strong>, even if the condition is still true. It&#x27;s often used with <code>while True:</code> when the exit condition is only known inside the loop:</p><pre class="pc-codigo"><code class="language-python">total = <span class="nm">0</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    data = input(<span class="st">&quot;Number (or «end»): &quot;</span>)
+    <span class="kw">if</span> data == <span class="st">&quot;end&quot;</span>:
+        <span class="kw">break</span>
+    total += float(data)
+print(<span class="st">&quot;Total:&quot;</span>, total)</code></pre><p class="pc-pie">Type a few numbers and then «end».</p><aside class="pc-aviso pc-tip"><strong>In moderation</strong><p><code>while True</code> with <code>break</code> is useful when you have to read before deciding. If the condition can be written at the top, the normal while reads better.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">n = <span class="nm">0</span>
+<span class="kw">while</span> <span class="kw">True</span>:
+    n += <span class="nm">7</span>
+    <span class="kw">if</span> n &gt; <span class="nm">30</span>:
+        <span class="kw">break</span>
+print(n)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 35</p><p>7, 14, 21, 28, 35: with 35, n &gt; 30 is met and break leaves the loop.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/bucle-while">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../bucle-for/"><small>Previous lesson</small>for loops</a><a class="pc-sig" href="../busqueda/"><small>Next lesson</small>Search patterns</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

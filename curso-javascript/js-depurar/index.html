@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Errores y depuración en JavaScript · Curso de JavaScript · Moonix</title>
+  <meta name="description" content="Todo programa falla alguna vez. La diferencia está en saber encontrar el fallo… y en que tu programa sepa qué hacer cuando algo sale mal. Capturar errores con try/catch/finally · Lanzar tus propios errores con throw" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-javascript/js-depurar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-javascript/js-depurar/" />
+  <meta property="og:title" content="Errores y depuración en JavaScript · Curso de JavaScript · Moonix" />
+  <meta property="og:description" content="Todo programa falla alguna vez. La diferencia está en saber encontrar el fallo… y en que tu programa sepa qué hacer cuando algo sale mal. Capturar errores con try/catch/finally · Lanzar tus propios errores con throw" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de JavaScript desde cero","item":"https://moonix.lunadev.es/curso-javascript/"},{"@type":"ListItem","position":3,"name":"Errores y depuración"}]},{"@type":"LearningResource","name":"Errores y depuración en JavaScript","description":"Todo programa falla alguna vez. La diferencia está en saber encontrar el fallo… y en que tu programa sepa qué hacer cuando algo sale mal. Capturar errores con try/catch/finally · Lanzar tus propios errores con throw","url":"https://moonix.lunadev.es/curso-javascript/js-depurar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Capturar errores con try/catch/finally","Lanzar tus propios errores con throw","Validar datos antes de usarlos","Seguir un método para depurar"],"isPartOf":{"@type":"Course","name":"Curso de JavaScript desde cero","url":"https://moonix.lunadev.es/curso-javascript/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=js#/leccion/js-depurar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de JavaScript desde cero</a></li><li aria-current="page">Errores y depuración</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Asincronía, errores y proyecto final</p>
+        <h1>Errores y depuración en JavaScript</h1>
+        <p class="pc-entradilla">Todo programa falla alguna vez. La diferencia está en saber encontrar el fallo… y en que tu programa sepa qué hacer cuando algo sale mal.</p>
+        <p class="pc-meta">8.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Capturar errores con try/catch/finally</li><li>Lanzar tus propios errores con throw</li><li>Validar datos antes de usarlos</li><li>Seguir un método para depurar</li></ul></section>
+      <section class="pc-paso"><h2>try, catch y finally</h2><p>Si algo dentro de <code>try { … }</code> lanza un error, el programa no se detiene: salta al bloque <code>catch (e) { … }</code>, donde <code>e</code> es el error (<code>e.message</code> es su mensaje). <code>finally { … }</code> se ejecuta siempre, haya error o no.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">try</span> {
+  console.log(<span class="st">&quot;Antes&quot;</span>);
+  <span class="kw">const</span> datos = JSON.parse(<span class="st">&quot;esto no es JSON&quot;</span>);
+  console.log(<span class="st">&quot;Esto no se verá&quot;</span>);
+} <span class="kw">catch</span> (e) {
+  console.log(<span class="st">&quot;Algo ha fallado:&quot;</span>, e.name);
+} <span class="kw">finally</span> {
+  console.log(<span class="st">&quot;Fin&quot;</span>);
+}
+console.log(<span class="st">&quot;El programa sigue&quot;</span>);</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué mostrará?</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">try</span> {
+  console.log(<span class="st">&quot;a&quot;</span>);
+  noExiste();
+  console.log(<span class="st">&quot;b&quot;</span>);
+} <span class="kw">catch</span> (e) {
+  console.log(<span class="st">&quot;c&quot;</span>);
+}
+console.log(<span class="st">&quot;d&quot;</span>);</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> a
+c
+d</p><p><code>noExiste()</code> lanza un error: se salta «b», se ejecuta el catch y el programa sigue.</p></details></div></section><section class="pc-paso"><h2>Lanzar tus propios errores</h2><p>Con <code>throw new Error(&quot;mensaje&quot;)</code> lanzas un error tú misma. Es la forma de que una función diga «con estos datos no puedo trabajar»: quien la llama decide qué hacer con <code>try</code>/<code>catch</code>.</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">function</span> sacarDinero(saldo, cantidad) {
+  <span class="kw">if</span> (cantidad &lt;= <span class="nm">0</span>) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="st">&quot;La cantidad debe ser positiva&quot;</span>);
+  <span class="kw">if</span> (cantidad &gt; saldo) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="st">&quot;Saldo insuficiente&quot;</span>);
+  <span class="kw">return</span> saldo - cantidad;
+}
+
+<span class="kw">for</span> (<span class="kw">const</span> c <span class="kw">of</span> [<span class="nm">20</span>, <span class="nm">500</span>, -<span class="nm">5</span>]) {
+  <span class="kw">try</span> {
+    console.log(<span class="st">`Sacas ${c} € → quedan ${sacarDinero(100, c)} €`</span>);
+  } <span class="kw">catch</span> (e) {
+    console.log(<span class="st">`Sacas ${c} € → ${e.message}`</span>);
+  }
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué pasa si una función lanza un error con <code>throw</code> y nadie lo captura?</p><ul class="pc-opciones"><li>El programa se detiene y se muestra el error</li><li>La función devuelve undefined y sigue</li><li>Se ignora</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> El programa se detiene y se muestra el error</p></details></div></section><section class="pc-paso"><h2>Un método para depurar</h2><details class="pc-mas"><summary>Cuando algo no funciona</summary><ul><li>1. <strong>Lee el error</strong>: título, mensaje y línea. Muchas veces ya dice qué pasa.</li><li>2. <strong>Reprodúcelo</strong>: encuentra unos datos con los que siempre falla.</li><li>3. <strong>Mira los valores</strong>: pon <code>console.log</code> antes de la línea que falla (o usa el paso a paso) y comprueba que cada variable vale lo que crees.</li><li>4. <strong>Divide</strong>: comenta la mitad del código. ¿Sigue fallando? El fallo está en la otra mitad.</li><li>5. <strong>Cambia una sola cosa</strong> cada vez y vuelve a probar.</li><li>6. Si nada funciona, <strong>explícaselo a alguien</strong> (o a Lunakiri): al contarlo en voz alta, muchas veces lo ves.</li></ul></details><p>En el navegador de verdad, la tecla <strong>F12</strong> abre las herramientas de desarrollo: una consola donde salen los <code>console.log</code> y los errores de cualquier web, y un depurador donde puedes parar el programa en una línea (con la palabra <code>debugger;</code>).</p><p class="pc-titulo-codigo">Encuentra el fallo con console.log</p><pre class="pc-codigo"><code class="language-javascript"><span class="kw">const</span> precios = [<span class="nm">10</span>, <span class="nm">20</span>, <span class="nm">30</span>];
+<span class="kw">let</span> total = <span class="nm">0</span>;
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="nm">0</span>; i &lt;= precios.length; i++) {
+  total += precios[i];
+}
+console.log(<span class="st">&quot;Total:&quot;</span>, total);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">El ejemplo muestra «Total: NaN». ¿Cuál es el fallo?</p><ul class="pc-opciones"><li>Con <code>&lt;=</code> el bucle da una vuelta de más y suma <code>precios[3]</code>, que es undefined</li><li><code>total</code> debería empezar en 1</li><li>Los precios deberían ser textos</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Con <code>&lt;=</code> el bucle da una vuelta de más y suma <code>precios[3]</code>, que es undefined</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=js#/leccion/js-depurar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../js-fetch/"><small>Lección anterior</small>Pedir datos con fetch</a><a class="pc-sig" href="../js-proyecto/"><small>Lección siguiente</small>Proyecto final: la lista de tareas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

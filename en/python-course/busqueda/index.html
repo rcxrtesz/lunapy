@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Search patterns in Python · Python course · Moonix</title>
+  <meta name="description" content="Searching is one of the most common jobs a program does: is it there?, where?, which is the biggest? Today you learn the patterns that solve it. Check whether a text contains another with the in operator · Look for the first item that meets a condition and leave as soon as it appears" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/busqueda/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/busqueda/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/busqueda/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/busqueda/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/busqueda/" />
+  <meta property="og:title" content="Search patterns in Python · Python course · Moonix" />
+  <meta property="og:description" content="Searching is one of the most common jobs a program does: is it there?, where?, which is the biggest? Today you learn the patterns that solve it. Check whether a text contains another with the in operator · Look for the first item that meets a condition and leave as soon as it appears" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Search patterns"}]},{"@type":"LearningResource","name":"Search patterns in Python","description":"Searching is one of the most common jobs a program does: is it there?, where?, which is the biggest? Today you learn the patterns that solve it. Check whether a text contains another with the in operator · Look for the first item that meets a condition and leave as soon as it appears","url":"https://moonix.lunadev.es/en/python-course/busqueda/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Check whether a text contains another with the in operator","Look for the first item that meets a condition and leave as soon as it appears","Decide «yes or no» by going through every case (as in is_prime)","Find the maximum or minimum with a loop","Avoid the mistake of returning inside the loop's else"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/busqueda/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/busqueda">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Search patterns</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 7 · Loops, iteration and search</p>
+        <h1>Search patterns in Python</h1>
+        <p class="pc-entradilla">Searching is one of the most common jobs a program does: is it there?, where?, which is the biggest? Today you learn the patterns that solve it.</p>
+        <p class="pc-meta">7.3 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Check whether a text contains another with the in operator</li><li>Look for the first item that meets a condition and leave as soon as it appears</li><li>Decide «yes or no» by going through every case (as in is_prime)</li><li>Find the maximum or minimum with a loop</li><li>Avoid the mistake of returning inside the loop&#x27;s else</li></ul></section>
+      <section class="pc-paso"><h2>The in operator</h2><p><code>a in b</code> asks whether the text <code>a</code> appears inside <code>b</code>. It returns True or False:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;a&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)
+print(<span class="st">&quot;nan&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)
+print(<span class="st">&quot;x&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)
+print(<span class="st">&quot;A&quot;</span> <span class="kw">in</span> <span class="st">&quot;banana&quot;</span>)   <span class="cm"># case-sensitive</span></code></pre><p>It&#x27;s perfect for asking whether a letter belongs to a group:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_vowel(letter):
+    <span class="kw">return</span> letter <span class="kw">in</span> <span class="st">&quot;aeiou&quot;</span>
+
+print(is_vowel(<span class="st">&quot;e&quot;</span>), is_vowel(<span class="st">&quot;z&quot;</span>))</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;py&quot;</span> <span class="kw">in</span> <span class="st">&quot;Python&quot;</span>, <span class="st">&quot;Py&quot;</span> <span class="kw">in</span> <span class="st">&quot;Python&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> False True</p><p>&quot;py&quot; in lower case doesn&#x27;t appear; &quot;Py&quot; does, at the start.</p></details></div></section><section class="pc-paso"><h2>Finding the first one and leaving</h2><p>To find the <strong>first</strong> value that meets something, go through them and <strong>return as soon as you find it</strong>. If the loop ends without finding it, return a value that says so (like <code>None</code> or <code>-1</code>).</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> first_divisor(n):
+    <span class="st">&quot;&quot;</span><span class="st">&quot;Return the smallest divisor of n greater than 1.&quot;</span><span class="st">&quot;&quot;</span>
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">2</span>, n + <span class="nm">1</span>):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            <span class="kw">return</span> d      <span class="cm"># found: leave now</span>
+    <span class="kw">return</span> <span class="kw">None</span>          <span class="cm"># only if n &lt; 2</span>
+
+print(first_divisor(<span class="nm">35</span>), first_divisor(<span class="nm">13</span>))</code></pre><p>To know <strong>where</strong> a character is in a text, keep count of the position:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> position(text, wanted):
+    pos = <span class="nm">0</span>
+    <span class="kw">for</span> letter <span class="kw">in</span> text:
+        <span class="kw">if</span> letter == wanted:
+            <span class="kw">return</span> pos
+        pos += <span class="nm">1</span>
+    <span class="kw">return</span> -<span class="nm">1</span>
+
+print(position(<span class="st">&quot;Python&quot;</span>, <span class="st">&quot;h&quot;</span>), position(<span class="st">&quot;Python&quot;</span>, <span class="st">&quot;z&quot;</span>))</code></pre><p class="pc-pie">Positions start at 0, just like range. -1 means «it isn&#x27;t there».</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> first_multiple(start, of):
+    n = start
+    <span class="kw">while</span> n % of != <span class="nm">0</span>:
+        n += <span class="nm">1</span>
+    <span class="kw">return</span> n
+
+print(first_multiple(<span class="nm">20</span>, <span class="nm">7</span>))</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 21</p><p>20 isn&#x27;t a multiple of 7; 21 is: the loop stops there.</p></details></div></section><section class="pc-paso"><h2>Checking every case</h2><p>To answer «no divisors?» you have to look at <strong>all</strong> the candidates. If one fails, you can return False straight away; but True can only be returned <strong>after the loop</strong>, once you&#x27;ve checked them all.</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_prime(n):
+    <span class="kw">if</span> n &lt; <span class="nm">2</span>:
+        <span class="kw">return</span> <span class="kw">False</span>
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">2</span>, n):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            <span class="kw">return</span> <span class="kw">False</span>   <span class="cm"># one divisor is enough to say no</span>
+    <span class="kw">return</span> <span class="kw">True</span>            <span class="cm"># none of them was</span>
+
+print(is_prime(<span class="nm">13</span>), is_prime(<span class="nm">15</span>), is_prime(<span class="nm">2</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>The most typical mistake</strong><p>Putting <code>else: return True</code> <strong>inside</strong> the loop makes the function decide by looking only at the first candidate. With 15: 15 % 2 isn&#x27;t 0 → it would return True, and 15 isn&#x27;t prime!</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What does this version return with 9?</p><pre class="pc-codigo"><code class="language-python"><span class="kw">def</span> is_prime(n):
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">2</span>, n):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            <span class="kw">return</span> <span class="kw">False</span>
+        <span class="kw">else</span>:
+            <span class="kw">return</span> <span class="kw">True</span>
+
+print(is_prime(<span class="nm">9</span>))</code></pre><ul class="pc-opciones"><li>True (wrong: 9 = 3 × 3!)</li><li>False</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> True (wrong: 9 = 3 × 3!)</p><p>The return True has to go outside the loop, once all the divisors have been tried.</p></details></div></section><section class="pc-paso"><h2>The largest (or the smallest)</h2><p>To find the maximum, keep the <strong>best so far</strong> and update it when a better one appears:</p><pre class="pc-codigo"><code class="language-python"><span class="cm"># Which number from 1 to 30 has the most divisors?</span>
+<span class="kw">def</span> num_divisors(n):
+    count = <span class="nm">0</span>
+    <span class="kw">for</span> d <span class="kw">in</span> range(<span class="nm">1</span>, n + <span class="nm">1</span>):
+        <span class="kw">if</span> n % d == <span class="nm">0</span>:
+            count += <span class="nm">1</span>
+    <span class="kw">return</span> count
+
+best = <span class="nm">1</span>
+<span class="kw">for</span> n <span class="kw">in</span> range(<span class="nm">1</span>, <span class="nm">31</span>):
+    <span class="kw">if</span> num_divisors(n) &gt; num_divisors(best):
+        best = n
+print(best, <span class="st">&quot;has&quot;</span>, num_divisors(best), <span class="st">&quot;divisors&quot;</span>)</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict: which letter of the text comes latest in the alphabet?</p><pre class="pc-codigo"><code class="language-python">largest = <span class="st">&quot;a&quot;</span>
+<span class="kw">for</span> letter <span class="kw">in</span> <span class="st">&quot;python&quot;</span>:
+    <span class="kw">if</span> letter &gt; largest:
+        largest = letter
+print(largest)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> y</p><p>Each letter is compared with the largest found so far: p, then t, then y. None of the following ones beats y.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/busqueda">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../bucle-while/"><small>Previous lesson</small>while loops</a><a class="pc-sig" href="../indices/"><small>Next lesson</small>Indexes and slices</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

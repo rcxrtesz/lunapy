@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Selectores de etiqueta, clase e id en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="El selector es la mitad de cada regla: decide a quién le afecta. Hoy aprenderás los tres básicos y a combinarlos. Seleccionar por etiqueta, clase e id · Agrupar selectores con comas" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-selectores/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-selectores/" />
+  <meta property="og:title" content="Selectores de etiqueta, clase e id en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="El selector es la mitad de cada regla: decide a quién le afecta. Hoy aprenderás los tres básicos y a combinarlos. Seleccionar por etiqueta, clase e id · Agrupar selectores con comas" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Selectores de etiqueta, clase e id"}]},{"@type":"LearningResource","name":"Selectores de etiqueta, clase e id en CSS","description":"El selector es la mitad de cada regla: decide a quién le afecta. Hoy aprenderás los tres básicos y a combinarlos. Seleccionar por etiqueta, clase e id · Agrupar selectores con comas","url":"https://moonix.lunadev.es/curso-css/css-selectores/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Seleccionar por etiqueta, clase e id","Agrupar selectores con comas","Combinar etiqueta y clase","Predecir qué elementos elige un selector"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-selectores">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Selectores de etiqueta, clase e id</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Primeros pasos con CSS</p>
+        <h1>Selectores de etiqueta, clase e id en CSS</h1>
+        <p class="pc-entradilla">El selector es la mitad de cada regla: decide a quién le afecta. Hoy aprenderás los tres básicos y a combinarlos.</p>
+        <p class="pc-meta">1.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Seleccionar por etiqueta, clase e id</li><li>Agrupar selectores con comas</li><li>Combinar etiqueta y clase</li><li>Predecir qué elementos elige un selector</li></ul></section>
+      <section class="pc-paso"><h2>Etiqueta, clase e id</h2><p>Con una <strong>etiqueta</strong> (<code>p</code>) eliges todos los párrafos. Con una <strong>clase</strong> (<code>.aviso</code>, con punto) solo los elementos con <code>class=&quot;aviso&quot;</code>. Con un <strong>id</strong> (<code>#portada</code>, con almohadilla), el único elemento con ese <code>id</code>.</p><pre class="pc-codigo"><code class="language-css">p {
+  color: gray;
+}
+
+.aviso {
+  color: crimson;
+}
+
+#portada {
+  background-color: gold;
+}</code></pre><p>Fíjate en la página: el último párrafo tiene <strong>dos clases</strong> (<code>aviso destacado</code>), así que <code>.aviso</code> también lo elige.</p><aside class="pc-aviso pc-tip"><strong>Clase mejor que id</strong><p>Una clase se puede reutilizar; un id es único. Para dar estilo, casi siempre conviene una clase (el id lo reservamos para enlaces internos y JavaScript).</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué selector elige los elementos con <code>class=&quot;destacado&quot;</code>?</p><ul class="pc-opciones"><li><code>.destacado</code></li><li><code>#destacado</code></li><li><code>destacado</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>.destacado</code></p></details></div></section><section class="pc-paso"><h2>Agrupar y combinar</h2><p>Con <strong>comas</strong> aplicas la misma regla a varios selectores: <code>h1, h2 { … }</code>. Pegando etiqueta y clase <strong>sin espacio</strong> eliges solo esa etiqueta con esa clase: <code>p.aviso</code>.</p><pre class="pc-codigo"><code class="language-css">h1, .destacado {
+  font-family: Georgia, serif;
+}
+
+p.aviso {
+  font-weight: bold;
+}</code></pre><details class="pc-mas"><summary>El selector universal</summary><ul><li><code>*</code> elige <strong>todos</strong> los elementos. Se usa poco y con cuidado, por ejemplo para quitar márgenes a todo.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué hace <code>h1, p { color: navy; }</code>?</p><ul class="pc-opciones"><li>Pone en azul marino todos los <code>h1</code> y todos los <code>p</code></li><li>Solo los <code>p</code> que están dentro de un <code>h1</code></li><li>Nada: es un error de sintaxis</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Pone en azul marino todos los <code>h1</code> y todos los <code>p</code></p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-selectores">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-que-es/"><small>Lección anterior</small>Qué es CSS y cómo se aplica</a><a class="pc-sig" href="../css-color-texto/"><small>Lección siguiente</small>Color, fondo y texto básico</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

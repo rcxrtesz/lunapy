@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Una página lista para publicar: el head completo en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Lo que pone Google debajo de tu título, el iconito de la pestaña, la tarjeta que sale al compartir el enlace por WhatsApp… Todo sale del &lt;head&gt;. Escribir una buena descripción para los buscadores · Poner el icono de la pestaña (favicon)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-head-pro/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-head-pro/" />
+  <meta property="og:title" content="Una página lista para publicar: el head completo en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Lo que pone Google debajo de tu título, el iconito de la pestaña, la tarjeta que sale al compartir el enlace por WhatsApp… Todo sale del &lt;head&gt;. Escribir una buena descripción para los buscadores · Poner el icono de la pestaña (favicon)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Una página lista para publicar: el head completo"}]},{"@type":"LearningResource","name":"Una página lista para publicar: el head completo en HTML","description":"Lo que pone Google debajo de tu título, el iconito de la pestaña, la tarjeta que sale al compartir el enlace por WhatsApp… Todo sale del <head>. Escribir una buena descripción para los buscadores · Poner el icono de la pestaña (favicon)","url":"https://moonix.lunadev.es/curso-html/html-head-pro/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Escribir una buena descripción para los buscadores","Poner el icono de la pestaña (favicon)","Enlazar una hoja de estilos y un programa de JavaScript","Preparar la tarjeta que se ve al compartir el enlace"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-head-pro">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Una página lista para publicar: el head completo</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Publicar, depurar y proyecto final</p>
+        <h1>Una página lista para publicar: el head completo en HTML</h1>
+        <p class="pc-entradilla">Lo que pone Google debajo de tu título, el iconito de la pestaña, la tarjeta que sale al compartir el enlace por WhatsApp… Todo sale del &lt;head&gt;.</p>
+        <p class="pc-meta">7.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir una buena descripción para los buscadores</li><li>Poner el icono de la pestaña (favicon)</li><li>Enlazar una hoja de estilos y un programa de JavaScript</li><li>Preparar la tarjeta que se ve al compartir el enlace</li></ul></section>
+      <section class="pc-paso"><h2>Título y descripción</h2><p>En los resultados de un buscador, el texto azul suele ser tu <code>&lt;title&gt;</code> y el gris de debajo, tu <strong>descripción</strong>: <code>&lt;meta name=&quot;description&quot; content=&quot;…&quot;&gt;</code>. Que sea una frase que invite a entrar, de unos 150 caracteres. Y que cada página tenga <strong>su propio</strong> título y descripción.</p><pre class="pc-codigo"><code class="language-html">&lt;title&gt;Rutas en moto por Asturias · Moto Club&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;Cada sábado salimos a recorrer las carreteras de montaña de Asturias. Rutas para todos los niveles, con paradas para comer.&quot;&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál es el mejor <code>&lt;title&gt;</code> para la página de rutas de un club?</p><ul class="pc-opciones"><li>«Rutas en moto por Asturias · Moto Club»</li><li>«Inicio»</li><li>«Moto Club Moto Club rutas motos moto Asturias»</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> «Rutas en moto por Asturias · Moto Club»</p></details></div></section><section class="pc-paso"><h2>Icono, CSS y JavaScript</h2><p>El elemento <code>&lt;link&gt;</code> enlaza <strong>otros archivos</strong> con la página. Con <code>rel=&quot;icon&quot;</code>, el icono de la pestaña (el *favicon*); con <code>rel=&quot;stylesheet&quot;</code>, una hoja de estilos (el curso de CSS). Y <code>&lt;script src=&quot;…&quot;&gt;</code> carga un programa de JavaScript (el curso de JS); con <code>defer</code>, espera a que la página esté leída antes de ejecutarse, así que puede ir en el <code>head</code> sin frenar nada.</p><pre class="pc-codigo"><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+    &lt;title&gt;Rutas · Moto Club&lt;/title&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;Rutas en moto cada sábado.&quot;&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;favicon.png&quot;&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;
+    &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Rutas&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre><p>La vista previa no cambia (los archivos no existen aquí), pero así es el <code>head</code> de casi cualquier web. Fíjate: <code>&lt;link&gt;</code> es <strong>vacío</strong> (sin cierre) y <code>&lt;script&gt;</code> <strong>sí</strong> se cierra, aunque esté vacío.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Para qué sirve <code>defer</code> en <code>&lt;script src=&quot;app.js&quot; defer&gt;</code>?</p><ul class="pc-opciones"><li>Para que el programa espere a que se haya leído toda la página</li><li>Para que el programa no se ejecute nunca</li><li>Para que se descargue más rápido</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Para que el programa espere a que se haya leído toda la página</p></details></div></section><section class="pc-paso"><h2>La tarjeta al compartir</h2><p>Cuando compartes un enlace en WhatsApp o en una red social, aparece una <strong>tarjeta</strong> con imagen, título y descripción. Sale de las etiquetas <strong>Open Graph</strong>, que son <code>meta</code> con <code>property</code> en vez de <code>name</code>:</p><pre class="pc-codigo"><code class="language-html">&lt;meta property=&quot;og:title&quot; content=&quot;Rutas en moto por Asturias&quot;&gt;
+&lt;meta property=&quot;og:description&quot; content=&quot;Cada sábado, rutas para todos los niveles.&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;https://motoclub.es/img/portada.jpg&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://motoclub.es/rutas.html&quot;&gt;</code></pre><aside class="pc-aviso pc-info"><strong>Rutas completas</strong><p>En <code>og:image</code> y <code>og:url</code>, la dirección debe ser <strong>absoluta</strong> (con <code>https://</code>): la lee otra web, que no sabe dónde está tu página.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-head-pro">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-form-pro/"><small>Lección anterior</small>Formularios cómodos y bien validados</a><a class="pc-sig" href="../html-depurar/"><small>Lección siguiente</small>Depurar HTML</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calcular: calc, min, max y clamp en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="«El ancho de la pantalla menos 2rem», «grande, pero nunca más de 3rem». CSS sabe hacer cuentas, y eso ahorra muchas media queries. Mezclar unidades con calc() · Poner límites con min() y max()" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-funciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-funciones/" />
+  <meta property="og:title" content="Calcular: calc, min, max y clamp en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="«El ancho de la pantalla menos 2rem», «grande, pero nunca más de 3rem». CSS sabe hacer cuentas, y eso ahorra muchas media queries. Mezclar unidades con calc() · Poner límites con min() y max()" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Calcular: calc, min, max y clamp"}]},{"@type":"LearningResource","name":"Calcular: calc, min, max y clamp en CSS","description":"«El ancho de la pantalla menos 2rem», «grande, pero nunca más de 3rem». CSS sabe hacer cuentas, y eso ahorra muchas media queries. Mezclar unidades con calc() · Poner límites con min() y max()","url":"https://moonix.lunadev.es/curso-css/css-funciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Mezclar unidades con calc()","Poner límites con min() y max()","Crear tamaños fluidos con clamp()"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-funciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Calcular: calc, min, max y clamp</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Variables, funciones y efectos</p>
+        <h1>Calcular: calc, min, max y clamp en CSS</h1>
+        <p class="pc-entradilla">«El ancho de la pantalla menos 2rem», «grande, pero nunca más de 3rem». CSS sabe hacer cuentas, y eso ahorra muchas media queries.</p>
+        <p class="pc-meta">7.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Mezclar unidades con <code>calc()</code></li><li>Poner límites con <code>min()</code> y <code>max()</code></li><li>Crear tamaños fluidos con <code>clamp()</code></li></ul></section>
+      <section class="pc-paso"><h2>calc()</h2><p><code>calc()</code> hace cuentas con <code>+</code>, <code>-</code>, <code>*</code> y <code>/</code>, y puede <strong>mezclar unidades</strong>: <code>calc(100% - 2rem)</code> es «todo el ancho menos 32px». Los signos <code>+</code> y <code>-</code> necesitan <strong>espacios</strong> a los lados.</p><pre class="pc-codigo"><code class="language-css">.tarjeta {
+  width: calc(100% - 4rem);
+  margin: 0 auto;
+  padding: 1rem;
+  box-sizing: border-box;
+  background-color: #ede9fe;
+}</code></pre><p>Combina muy bien con las variables: <code>calc(var(--espacio) * 2)</code> es «el doble del espacio».</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuál de estas declaraciones <strong>no</strong> funciona?</p><ul class="pc-opciones"><li><code>width: calc(100%-2rem);</code></li><li><code>width: calc(100% - 2rem);</code></li><li><code>padding: calc(1rem * 2);</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>width: calc(100%-2rem);</code></p></details></div></section><section class="pc-paso"><h2>min(), max() y clamp()</h2><p><code>min(a, b)</code> elige el <strong>menor</strong>: <code>width: min(100%, 600px)</code> ocupa todo el ancho pero nunca más de 600px (igual que <code>width: 100%</code> + <code>max-width: 600px</code>, en una línea). <code>max(a, b)</code> elige el <strong>mayor</strong>.</p><p><code>clamp(mínimo, ideal, máximo)</code> usa el valor ideal, pero lo «sujeta» entre los dos límites. Con <code>vw</code> en el ideal, el tamaño <strong>crece con la pantalla</strong>: es la <strong>tipografía fluida</strong>.</p><pre class="pc-codigo"><code class="language-css">.portada {
+  width: min(100%, 600px);
+  margin: 0 auto;
+}
+
+.titular {
+  /* nunca menos de 1.5rem, nunca más de 3rem; en medio, el 5% del ancho */
+  font-size: clamp(1.5rem, 5vw, 3rem);
+}</code></pre><p>Pulsa el botón <strong>📱 Móvil</strong> de la vista previa: el título se hace pequeño <strong>sin media queries</strong>.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>font-size: clamp(16px, 5vw, 32px)</code> en una pantalla de 1000px de ancho, ¿cuántos píxeles mide la letra? (solo el número)</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 32</p><p>5vw = 50px, que pasa del máximo: se queda en 32px.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-funciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-variables/"><small>Lección anterior</small>Variables CSS</a><a class="pc-sig" href="../css-transiciones/"><small>Lección siguiente</small>Transformaciones y transiciones</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

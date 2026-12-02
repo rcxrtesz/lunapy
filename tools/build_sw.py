@@ -18,7 +18,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUTPUT = os.path.join(ROOT, "sw-assets.js")
 
-ROOT_FILES = ["index.html", "manifest.webmanifest"]
+ROOT_FILES = ["app/index.html", "manifest.webmanifest"]
 DIRS = {"src": (".js", ".css", ".py"), "icons": (".png", ".svg"), "img": (".png",), "vendor": (".js", ".css", ".wasm", ".zip", ".json", ".woff2")}
 
 
@@ -41,7 +41,7 @@ def render():
             # Normaliza saltos de línea: el mismo contenido da la misma versión en Windows y en Linux.
             h.update(f.read().replace(b"\r\n", b"\n"))
     version = h.hexdigest()[:12]
-    assets = ["./"] + [f"./{rel}" for rel in files]
+    assets = ["./app/"] + [f"./{rel}" for rel in files]
     return (
         "// Generado por tools/build_sw.py — no editar a mano.\n"
         f"self.LUNAPY_VERSION = {json.dumps(version)};\n"

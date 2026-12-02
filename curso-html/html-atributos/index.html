@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Atributos: información extra para un elemento en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Los elementos pueden llevar datos extra: a dónde lleva un enlace, en qué idioma está un texto… Esos datos se escriben como atributos. Escribir atributos con la forma nombre=&quot;valor&quot; · Poner varios atributos en un elemento" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-atributos/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-atributos/" />
+  <meta property="og:title" content="Atributos: información extra para un elemento en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Los elementos pueden llevar datos extra: a dónde lleva un enlace, en qué idioma está un texto… Esos datos se escriben como atributos. Escribir atributos con la forma nombre=&quot;valor&quot; · Poner varios atributos en un elemento" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Atributos: información extra para un elemento"}]},{"@type":"LearningResource","name":"Atributos: información extra para un elemento en HTML","description":"Los elementos pueden llevar datos extra: a dónde lleva un enlace, en qué idioma está un texto… Esos datos se escriben como atributos. Escribir atributos con la forma nombre=\"valor\" · Poner varios atributos en un elemento","url":"https://moonix.lunadev.es/curso-html/html-atributos/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT20M","teaches":["Escribir atributos con la forma nombre=\"valor\"","Poner varios atributos en un elemento","Reconocer los errores de sintaxis más comunes"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-atributos">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Atributos: información extra para un elemento</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Fundamentos: elementos, atributos y documento</p>
+        <h1>Atributos: información extra para un elemento en HTML</h1>
+        <p class="pc-entradilla">Los elementos pueden llevar datos extra: a dónde lleva un enlace, en qué idioma está un texto… Esos datos se escriben como atributos.</p>
+        <p class="pc-meta">1.2 · 20 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Escribir atributos con la forma nombre=&quot;valor&quot;</li><li>Poner varios atributos en un elemento</li><li>Reconocer los errores de sintaxis más comunes</li></ul></section>
+      <section class="pc-paso"><h2>¿Qué es un atributo?</h2><p>Un <strong>atributo</strong> da información extra sobre un elemento. Se escribe <strong>dentro de la etiqueta de apertura</strong>, con la forma <code>nombre=&quot;valor&quot;</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;p title=&quot;Nota del autor&quot;&gt;Pasa el ratón por encima de este párrafo.&lt;/p&gt;</code></pre><p class="pc-pie">title es el nombre del atributo · &quot;Nota del autor&quot; es su valor</p><pre class="pc-codigo"><code class="language-html">&lt;p title=&quot;Nota del autor&quot;&gt;Pasa el ratón por encima de este párrafo.&lt;/p&gt;</code></pre><p>Algunos elementos <strong>necesitan</strong> atributos para funcionar. Un enlace <code>&lt;a&gt;</code> sin <code>href</code> no lleva a ningún sitio (los verás a fondo en el módulo 3):</p><pre class="pc-codigo"><code class="language-html">&lt;p&gt;Aprende más en &lt;a href=&quot;https://developer.mozilla.org/es/&quot;&gt;MDN&lt;/a&gt;.&lt;/p&gt;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Dónde se escriben los atributos?</p><ul class="pc-opciones"><li>En la etiqueta de apertura</li><li>En la etiqueta de cierre</li><li>Entre las dos, junto al contenido</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> En la etiqueta de apertura</p></details></div></section><section class="pc-paso"><h2>Reglas de escritura</h2><p>Las reglas son pocas pero estrictas: un <strong>espacio</strong> entre el nombre de la etiqueta y cada atributo, <code>=</code> sin espacios alrededor (por costumbre) y el valor <strong>entre comillas</strong>.</p><pre class="pc-codigo"><code class="language-html">&lt;p lang=&quot;en&quot; title=&quot;Saludo en inglés&quot;&gt;Hello!&lt;/p&gt;</code></pre><p class="pc-pie">Dos atributos, separados por un espacio</p><details class="pc-mas"><summary>Atributos booleanos</summary><ul><li>Algunos atributos no necesitan valor: basta con escribirlos. Por ejemplo, <code>&lt;input disabled&gt;</code> crea un campo desactivado.</li><li>Si están, cuentan como «sí»; si no están, como «no».</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-atributos">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-etiquetas/"><small>Lección anterior</small>Etiquetas, elementos y anidamiento</a><a class="pc-sig" href="../html-documento/"><small>Lección siguiente</small>La estructura de un documento</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

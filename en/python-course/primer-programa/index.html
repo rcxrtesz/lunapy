@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Your first program with print() in Python · Python course · Moonix</title>
+  <meta name="description" content="Today you write, run and debug your first complete programs: text, comments, types and errors. Show text and numbers with print(), on their own or combined · Write useful comments" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/en/python-course/primer-programa/" />
+  <link rel="alternate" hreflang="en" href="https://moonix.lunadev.es/en/python-course/primer-programa/" />
+  <link rel="alternate" hreflang="es" href="https://moonix.lunadev.es/curso-python/primer-programa/" />
+  <link rel="alternate" hreflang="x-default" href="https://moonix.lunadev.es/curso-python/primer-programa/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://moonix.lunadev.es/en/python-course/primer-programa/" />
+  <meta property="og:title" content="Your first program with print() in Python · Python course · Moonix" />
+  <meta property="og:description" content="Today you write, run and debug your first complete programs: text, comments, types and errors. Show text and numbers with print(), on their own or combined · Write useful comments" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../../landing/landing.css" />
+  <link rel="stylesheet" href="../../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://moonix.lunadev.es/en/"},{"@type":"ListItem","position":2,"name":"Python course from scratch","item":"https://moonix.lunadev.es/en/python-course/"},{"@type":"ListItem","position":3,"name":"Your first program with print()"}]},{"@type":"LearningResource","name":"Your first program with print() in Python","description":"Today you write, run and debug your first complete programs: text, comments, types and errors. Show text and numbers with print(), on their own or combined · Write useful comments","url":"https://moonix.lunadev.es/en/python-course/primer-programa/","inLanguage":"en","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Show text and numbers with print(), on their own or combined","Write useful comments","Recognise the types int, float and str with type()","Read an error message and fix the program step by step"],"isPartOf":{"@type":"Course","name":"Python course from scratch","url":"https://moonix.lunadev.es/en/python-course/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../../en/" aria-label="Moonix"><img src="../../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Learn to code by thinking</span></span></a>
+    <nav class="nav-enlaces" aria-label="Sections"><a href="../../../en/#app">See Moonix</a><a href="../../../en/#cursos">Courses</a><a href="../../../en/#metodo">Method</a><a href="../../../en/#preguntas">FAQ</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../../curso-python/primer-programa/" hreflang="es" lang="es">ES</a>
+      <a class="btn primary" href="../../../app/#/leccion/primer-programa">Open Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../../en/">Home</a></li><li><a href="../">Python course from scratch</a></li><li aria-current="page">Your first program with print()</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Module 1 · Computational thinking and Python</p>
+        <h1>Your first program with print() in Python</h1>
+        <p class="pc-entradilla">Today you write, run and debug your first complete programs: text, comments, types and errors.</p>
+        <p class="pc-meta">1.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>By the end you&#x27;ll know</h2><ul><li>Show text and numbers with print(), on their own or combined</li><li>Write useful comments</li><li>Recognise the types int, float and str with type()</li><li>Read an error message and fix the program step by step</li></ul></section>
+      <section class="pc-paso"><h2>Text in quotes</h2><p><code>print()</code> shows on the screen whatever you put between its brackets. If it&#x27;s <strong>text</strong>, it goes in quotes: double <code>&quot;…&quot;</code> or single <code>&#x27;…&#x27;</code>, both work the same.</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Hello, world!&quot;</span>)
+print(<span class="st">&#x27;Moonix speaks other languages too: ñ, á, ü&#x27;</span>)</code></pre><aside class="pc-aviso pc-tip"><strong>Quotes inside a text</strong><p>If your text contains double quotes, wrap it in single ones, and vice versa: <code>print(&#x27;She said &quot;hello&quot;&#x27;)</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Which of these lines is correct?</p><ul class="pc-opciones"><li><code>print(&quot;My name is Ana&quot;)</code></li><li><code>print(My name is Ana)</code></li><li><code>print(&quot;My name is Ana&#x27;)</code></li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> <code>print(&quot;My name is Ana&quot;)</code></p></details></div></section><section class="pc-paso"><h2>Showing several things at once</h2><p>You can pass <strong>several values</strong> to <code>print()</code> by separating them with commas: it shows them on the same line, with a space between them. They can be text, numbers or calculations.</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;I have&quot;</span>, <span class="nm">3</span>, <span class="st">&quot;cats&quot;</span>)
+print(<span class="st">&quot;2 + 2 =&quot;</span>, <span class="nm">2</span> + <span class="nm">2</span>)
+print()
+print(<span class="st">&quot;After a blank line&quot;</span>)</code></pre><aside class="pc-aviso pc-info"><strong>Empty print()</strong><p>It writes a blank line: handy for separating parts of the output.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What will it show?</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;3 + 4&quot;</span>)</code></pre><ul class="pc-opciones"><li>3 + 4</li><li>7</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> 3 + 4</p></details></div><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict (careful with the spaces):</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Total:&quot;</span>, <span class="nm">5</span> * <span class="nm">4</span>, <span class="st">&quot;€&quot;</span>)</code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> Total: 20 €</p><p>print separates each value with a space: «Total:», the result 20 and «€».</p></details></div></section><section class="pc-paso"><h2>Comments: notes for people</h2><p>Everything after <code>#</code> is a <strong>comment</strong>: Python ignores it. It&#x27;s for explaining the code to whoever reads it, including you a month from now.</p><pre class="pc-codigo"><code class="language-python"><span class="cm"># Program that works out the seconds in an hour</span>
+print(<span class="nm">60</span> * <span class="nm">60</span>)  <span class="cm"># 60 minutes of 60 seconds</span></code></pre><aside class="pc-aviso pc-tip"><strong>Good comments</strong><p>Explain <strong>why</strong> you do something, not what can already be seen. <code># 60 minutes of 60 seconds</code> helps; <code># I multiply</code> adds nothing.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">Predict:</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;A&quot;</span>)  <span class="cm"># print(&quot;B&quot;)</span></code></pre><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> A</p><p>Everything after # is ignored, even if it&#x27;s on the same line.</p></details></div></section><section class="pc-paso"><h2>Types of values</h2><p>Every value has a <strong>type</strong>. For now three are enough: <code>int</code> (whole numbers, like 7), <code>float</code> (decimals, like 2.5) and <code>str</code> (text, like &quot;hello&quot;). The <code>type()</code> function tells you the type of any value:</p><pre class="pc-codigo"><code class="language-python">print(type(<span class="nm">7</span>))
+print(type(<span class="nm">2.5</span>))
+print(type(<span class="st">&quot;hello&quot;</span>))
+print(type(<span class="st">&quot;7&quot;</span>))</code></pre><aside class="pc-aviso pc-warn"><strong>&quot;7&quot; is not 7</strong><p>With quotes it&#x27;s text, even if it looks like a number. You&#x27;ll see this in depth in the variables lesson.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What type is the result of <code>10 / 2</code>?</p><pre class="pc-codigo"><code class="language-python">print(type(<span class="nm">10</span> / <span class="nm">2</span>))</code></pre><ul class="pc-opciones"><li><code>float</code> (decimal)</li><li><code>int</code> (whole number)</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> <code>float</code> (decimal)</p></details></div></section><section class="pc-paso"><h2>Debugging: reading errors</h2><p>An error in a program (a *bug*) is something that stops it working the way you expect. <strong>Debugging</strong> is finding and fixing it, like a detective: you observe, form a hypothesis and test it.</p><p class="pc-titulo-codigo">Capital letters</p><pre class="pc-codigo"><code class="language-python">Print(<span class="st">&quot;Hello&quot;</span>)</code></pre><p class="pc-titulo-codigo">Unclosed quotes</p><pre class="pc-codigo"><code class="language-python">print(&quot;Hello)</code></pre><p class="pc-titulo-codigo">Unclosed bracket</p><pre class="pc-codigo"><code class="language-python">print(<span class="st">&quot;Hello&quot;</span></code></pre><p>Every error message gives you three clues: the <strong>type</strong> of error, the <strong>line</strong> and an <strong>explanation</strong>. Always start with the line it points to.</p><div class="pc-pregunta"><p class="pc-etiqueta">Question</p><p class="pc-enunciado">What happens when you run this program?</p><pre class="pc-codigo"><code class="language-python">Print(<span class="st">&quot;Hello&quot;</span>)</code></pre><ul class="pc-opciones"><li>NameError: Python doesn&#x27;t know <code>Print</code></li><li>SyntaxError</li><li>It shows Hello</li></ul><details class="pc-respuesta"><summary>Show the answer</summary><p><strong>Answer:</strong> NameError: Python doesn&#x27;t know <code>Print</code></p><p>Python is case-sensitive: the function is called <code>print</code>, in lower case.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practise this lesson in Moonix</h2><p>Run the examples, answer the questions and solve exercises with instant feedback. No sign-up.</p></div><a class="btn lg primary" href="../../../app/#/leccion/primer-programa">Open the lesson</a></aside>
+      <nav class="pc-navegacion" aria-label="Syllabus"><a href="../calculadora/"><small>Previous lesson</small>Python as a calculator</a><a class="pc-sig" href="../variables/"><small>Next lesson</small>Variables: giving data a name</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../../en/"><img src="../../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Courses"><a href="../../../en/python-course/">Python course</a></nav>
+      <p>Made by <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Listas y enlaces en CSS · Curso de CSS · Moonix</title>
+  <meta name="description" content="Casi todos los menús de navegación son una lista de enlaces con estilo. Hoy construirás uno. Cambiar o quitar las viñetas de una lista · Dar estilo a los estados de un enlace en el orden correcto" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-css/css-listas-enlaces/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-css/css-listas-enlaces/" />
+  <meta property="og:title" content="Listas y enlaces en CSS · Curso de CSS · Moonix" />
+  <meta property="og:description" content="Casi todos los menús de navegación son una lista de enlaces con estilo. Hoy construirás uno. Cambiar o quitar las viñetas de una lista · Dar estilo a los estados de un enlace en el orden correcto" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de CSS desde cero","item":"https://moonix.lunadev.es/curso-css/"},{"@type":"ListItem","position":3,"name":"Listas y enlaces"}]},{"@type":"LearningResource","name":"Listas y enlaces en CSS","description":"Casi todos los menús de navegación son una lista de enlaces con estilo. Hoy construirás uno. Cambiar o quitar las viñetas de una lista · Dar estilo a los estados de un enlace en el orden correcto","url":"https://moonix.lunadev.es/curso-css/css-listas-enlaces/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Cambiar o quitar las viñetas de una lista","Dar estilo a los estados de un enlace en el orden correcto","Convertir una lista de enlaces en un menú horizontal"],"isPartOf":{"@type":"Course","name":"Curso de CSS desde cero","url":"https://moonix.lunadev.es/curso-css/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=css#/leccion/css-listas-enlaces">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de CSS desde cero</a></li><li aria-current="page">Listas y enlaces</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Texto</p>
+        <h1>Listas y enlaces en CSS</h1>
+        <p class="pc-entradilla">Casi todos los menús de navegación son una lista de enlaces con estilo. Hoy construirás uno.</p>
+        <p class="pc-meta">5.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Cambiar o quitar las viñetas de una lista</li><li>Dar estilo a los estados de un enlace en el orden correcto</li><li>Convertir una lista de enlaces en un menú horizontal</li></ul></section>
+      <section class="pc-paso"><h2>Viñetas</h2><p><code>list-style-type</code> cambia la viñeta (<code>disc</code>, <code>circle</code>, <code>square</code>, <code>decimal</code>, <code>none</code>…). Con <code>::marker</code> puedes cambiar su color. Las listas tienen un relleno a la izquierda por defecto, que se quita con <code>padding-left: 0</code>.</p><pre class="pc-codigo"><code class="language-css">.talleres {
+  list-style-type: square;
+}
+
+.talleres li::marker {
+  color: #db2777;
+}</code></pre></section><section class="pc-paso"><h2>Los estados de un enlace</h2><p>Un enlace tiene varios estados: <code>:link</code> (sin visitar), <code>:visited</code> (visitado), <code>:hover</code> (ratón encima), <code>:focus</code> (foco del teclado) y <code>:active</code> (mientras se pulsa). Como todos tienen la misma especificidad, el <strong>orden importa</strong>: se escriben en ese orden (truco: *LoVe HAte*).</p><pre class="pc-codigo"><code class="language-css">a:link {
+  color: #6d28d9;
+}
+
+a:visited {
+  color: #9333ea;
+}
+
+a:hover,
+a:focus {
+  text-decoration: none;
+  background-color: #ede9fe;
+}
+
+a:active {
+  color: #db2777;
+}</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Si escribes <code>a:hover</code> <strong>antes</strong> que <code>a:visited</code>, ¿qué pasa al pasar el ratón por un enlace visitado?</p><ul class="pc-opciones"><li>No cambia de color: <code>a:visited</code> va después y gana</li><li>Funciona igual: el orden no importa</li><li>Da un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> No cambia de color: <code>a:visited</code> va después y gana</p></details></div></section><section class="pc-paso"><h2>Un menú horizontal</h2><p>Receta clásica: quitar viñetas y relleno a la lista, poner los <code>li</code> en línea y convertir los enlaces en botones con <code>inline-block</code> y relleno (en el módulo 6 lo harás aún mejor con Flexbox).</p><pre class="pc-codigo"><code class="language-css">.menu {
+  list-style: none;
+  padding-left: 0;
+}
+
+.menu li {
+  display: inline;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  color: #4c1d95;
+}
+
+.menu a:hover,
+.menu a:focus {
+  background-color: #ede9fe;
+}</code></pre><pre class="pc-codigo"><code class="language-css">.menu {
+  list-style: none;
+  padding-left: 0;
+}
+
+.menu li {
+  display: inline;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+}</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=css#/leccion/css-listas-enlaces">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../css-tipografia/"><small>Lección anterior</small>Fuentes y texto</a><a class="pc-sig" href="../css-flujo/"><small>Lección siguiente</small>Flujo normal y display</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

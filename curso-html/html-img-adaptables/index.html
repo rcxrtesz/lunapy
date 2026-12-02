@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Imágenes adaptables en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="Una foto de 2000px se ve genial en un monitor grande… y en un móvil gasta datos para nada. HTML permite ofrecer varias versiones y que el navegador elija la mejor. Ofrecer varias resoluciones con srcset y sizes · Cambiar de imagen según la pantalla con &lt;picture&gt;" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-img-adaptables/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-img-adaptables/" />
+  <meta property="og:title" content="Imágenes adaptables en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="Una foto de 2000px se ve genial en un monitor grande… y en un móvil gasta datos para nada. HTML permite ofrecer varias versiones y que el navegador elija la mejor. Ofrecer varias resoluciones con srcset y sizes · Cambiar de imagen según la pantalla con &lt;picture&gt;" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Imágenes adaptables"}]},{"@type":"LearningResource","name":"Imágenes adaptables en HTML","description":"Una foto de 2000px se ve genial en un monitor grande… y en un móvil gasta datos para nada. HTML permite ofrecer varias versiones y que el navegador elija la mejor. Ofrecer varias resoluciones con srcset y sizes · Cambiar de imagen según la pantalla con <picture>","url":"https://moonix.lunadev.es/curso-html/html-img-adaptables/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT35M","teaches":["Ofrecer varias resoluciones con srcset y sizes","Cambiar de imagen según la pantalla con <picture>","Ofrecer formatos modernos con alternativa","Retrasar la carga con loading=\"lazy\""],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-img-adaptables">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Imágenes adaptables</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Enlaces, imágenes y multimedia</p>
+        <h1>Imágenes adaptables en HTML</h1>
+        <p class="pc-entradilla">Una foto de 2000px se ve genial en un monitor grande… y en un móvil gasta datos para nada. HTML permite ofrecer varias versiones y que el navegador elija la mejor.</p>
+        <p class="pc-meta">3.4 · 35 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Ofrecer varias resoluciones con <code>srcset</code> y <code>sizes</code></li><li>Cambiar de imagen según la pantalla con <code>&lt;picture&gt;</code></li><li>Ofrecer formatos modernos con alternativa</li><li>Retrasar la carga con <code>loading=&quot;lazy&quot;</code></li></ul></section>
+      <section class="pc-paso"><h2>Varias resoluciones: srcset</h2><p><code>srcset</code> da al navegador una <strong>lista de versiones</strong> de la misma imagen con su ancho real en píxeles (<code>400w</code> = 400 píxeles de ancho). <code>sizes</code> le dice <strong>cuánto ocupará</strong> la imagen en la página. Con eso, el navegador calcula y descarga solo la versión que necesita (teniendo en cuenta incluso si la pantalla es de alta densidad).</p><pre class="pc-codigo"><code class="language-html">&lt;img
+  src=&quot;playa-800.jpg&quot;
+  srcset=&quot;playa-400.jpg 400w,
+          playa-800.jpg 800w,
+          playa-1600.jpg 1600w&quot;
+  sizes=&quot;(min-width: 700px) 50vw, 100vw&quot;
+  alt=&quot;Playa de arena blanca con el mar en calma&quot;
+  width=&quot;800&quot; height=&quot;533&quot;&gt;</code></pre><p>Léelo así: «en pantallas de 700px o más, la imagen ocupa la mitad del ancho (<code>50vw</code>); si no, todo el ancho (<code>100vw</code>)». <code>src</code> sigue siendo obligatorio: es la imagen para navegadores muy antiguos.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En un móvil de 400px de ancho (densidad normal) y con <code>sizes=&quot;100vw&quot;</code>, ¿qué versión descargará?</p><ul class="pc-opciones"><li><code>playa-400.jpg</code></li><li><code>playa-1600.jpg</code>, la mejor</li><li>Las tres</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>playa-400.jpg</code></p></details></div></section><section class="pc-paso"><h2>Otra imagen según la pantalla: picture</h2><p>A veces no basta con cambiar el tamaño: en el móvil quieres un <strong>recorte distinto</strong> (la persona en primer plano, en vez de todo el paisaje). <code>&lt;picture&gt;</code> agrupa varios <code>&lt;source&gt;</code> con su condición (<code>media</code>); el navegador usa el <strong>primero que cumple</strong> y, si ninguno, el <code>&lt;img&gt;</code> del final, que es obligatorio y lleva el <code>alt</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;picture&gt;
+  &lt;source media=&quot;(min-width: 700px)&quot; srcset=&quot;img/kuromi_kawasaki.png&quot;&gt;
+  &lt;img src=&quot;img/kuromi_motera.png&quot; alt=&quot;Kuromi con su moto&quot; width=&quot;178&quot; height=&quot;256&quot;&gt;
+&lt;/picture&gt;</code></pre><p>Ensancha y estrecha la vista previa (o pulsa <strong>📱 Móvil</strong>): cambia la imagen. El mismo truco sirve para <strong>formatos modernos</strong>: <code>&lt;source type=&quot;image/avif&quot; srcset=&quot;foto.avif&quot;&gt;</code> antes del <code>&lt;img&gt;</code> con un JPG. Si el navegador entiende AVIF (más ligero), lo usa; si no, el JPG.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En un <code>&lt;picture&gt;</code>, ¿dónde va el <code>alt</code>?</p><ul class="pc-opciones"><li>En el <code>&lt;img&gt;</code> del final</li><li>En cada <code>&lt;source&gt;</code></li><li>En <code>&lt;picture&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> En el <code>&lt;img&gt;</code> del final</p></details></div></section><section class="pc-paso"><h2>Carga diferida</h2><p><code>loading=&quot;lazy&quot;</code> le dice al navegador: «no descargues esta imagen hasta que la persona se acerque a ella». En una página larga con muchas fotos, ahorra datos y hace que cargue antes. <strong>No</strong> la uses en la imagen principal de arriba del todo: esa debe cargar cuanto antes.</p><pre class="pc-codigo"><code class="language-html">&lt;!-- Arriba del todo: carga normal --&gt;
+&lt;img src=&quot;portada.jpg&quot; alt=&quot;…&quot; width=&quot;1200&quot; height=&quot;600&quot;&gt;
+
+&lt;!-- Más abajo: carga diferida --&gt;
+&lt;img src=&quot;galeria-1.jpg&quot; alt=&quot;…&quot; width=&quot;400&quot; height=&quot;300&quot; loading=&quot;lazy&quot;&gt;</code></pre><aside class="pc-aviso pc-tip"><strong>width y height, siempre</strong><p>Con la carga diferida es aún más importante poner <code>width</code> y <code>height</code>: así el navegador reserva el hueco y la página no salta cuando la imagen llega.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-img-adaptables">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-multimedia/"><small>Lección anterior</small>Audio y vídeo</a><a class="pc-sig" href="../html-incrustar/"><small>Lección siguiente</small>Incrustar mapas y vídeos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

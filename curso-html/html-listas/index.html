@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Listas en HTML · Curso de HTML · Moonix</title>
+  <meta name="description" content="La lista de la compra, los pasos de una receta, un glosario… Hay tres tipos de lista en HTML y cada una dice algo distinto. Elegir entre &lt;ul&gt; y &lt;ol&gt; según importe el orden · Anidar una lista dentro de un elemento de otra" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-html/html-listas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-html/html-listas/" />
+  <meta property="og:title" content="Listas en HTML · Curso de HTML · Moonix" />
+  <meta property="og:description" content="La lista de la compra, los pasos de una receta, un glosario… Hay tres tipos de lista en HTML y cada una dice algo distinto. Elegir entre &lt;ul&gt; y &lt;ol&gt; según importe el orden · Anidar una lista dentro de un elemento de otra" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de HTML desde cero","item":"https://moonix.lunadev.es/curso-html/"},{"@type":"ListItem","position":3,"name":"Listas"}]},{"@type":"LearningResource","name":"Listas en HTML","description":"La lista de la compra, los pasos de una receta, un glosario… Hay tres tipos de lista en HTML y cada una dice algo distinto. Elegir entre <ul> y <ol> según importe el orden · Anidar una lista dentro de un elemento de otra","url":"https://moonix.lunadev.es/curso-html/html-listas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Elegir entre <ul> y <ol> según importe el orden","Anidar una lista dentro de un elemento de otra","Escribir una lista de descripción con <dl>"],"isPartOf":{"@type":"Course","name":"Curso de HTML desde cero","url":"https://moonix.lunadev.es/curso-html/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=html#/leccion/html-listas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de HTML desde cero</a></li><li aria-current="page">Listas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Texto con significado</p>
+        <h1>Listas en HTML</h1>
+        <p class="pc-entradilla">La lista de la compra, los pasos de una receta, un glosario… Hay tres tipos de lista en HTML y cada una dice algo distinto.</p>
+        <p class="pc-meta">2.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Elegir entre <code>&lt;ul&gt;</code> y <code>&lt;ol&gt;</code> según importe el orden</li><li>Anidar una lista dentro de un elemento de otra</li><li>Escribir una lista de descripción con <code>&lt;dl&gt;</code></li></ul></section>
+      <section class="pc-paso"><h2>Con orden y sin orden</h2><p><code>&lt;ul&gt;</code> (*unordered list*) es una lista donde el orden <strong>no importa</strong>: la lista de la compra. <code>&lt;ol&gt;</code> (*ordered list*) es una lista donde el orden <strong>sí importa</strong>: los pasos de una receta. Cada elemento va en un <code>&lt;li&gt;</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;h2&gt;Ingredientes&lt;/h2&gt;
+&lt;ul&gt;
+  &lt;li&gt;Huevos&lt;/li&gt;
+  &lt;li&gt;Patatas&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Pasos&lt;/h2&gt;
+&lt;ol&gt;
+  &lt;li&gt;Pelar las patatas&lt;/li&gt;
+  &lt;li&gt;Freírlas&lt;/li&gt;
+  &lt;li&gt;Mezclar con el huevo&lt;/li&gt;
+&lt;/ol&gt;</code></pre><aside class="pc-aviso pc-warn"><strong>Dentro de una lista solo van <code>&lt;li&gt;</code></strong><p>Los hijos directos de <code>&lt;ul&gt;</code> y <code>&lt;ol&gt;</code> son siempre <code>&lt;li&gt;</code>. El texto, los enlaces o lo que sea van <strong>dentro</strong> de cada <code>&lt;li&gt;</code>.</p></aside><details class="pc-mas"><summary>Atributos útiles de <code>&lt;ol&gt;</code></summary><ul><li><code>start=&quot;5&quot;</code>: empieza a contar en 5.</li><li><code>reversed</code>: cuenta hacia atrás (un top 10).</li><li><code>type=&quot;a&quot;</code> o <code>type=&quot;I&quot;</code>: letras o números romanos.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué lista usarías para las instrucciones de montaje de un mueble?</p><ul class="pc-opciones"><li><code>&lt;ol&gt;</code>: el orden de los pasos importa</li><li><code>&lt;ul&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>&lt;ol&gt;</code>: el orden de los pasos importa</p></details></div></section><section class="pc-paso"><h2>Listas dentro de listas</h2><p>Una lista puede ir dentro de otra, pero <strong>dentro de un <code>&lt;li&gt;</code></strong>, nunca suelta dentro de <code>&lt;ul&gt;</code>. Recórrelo paso a paso y mira el árbol:</p><pre class="pc-codigo"><code class="language-html">&lt;ul&gt;
+  &lt;li&gt;Fruta
+    &lt;ul&gt;
+      &lt;li&gt;Manzanas&lt;/li&gt;
+      &lt;li&gt;Peras&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Pan&lt;/li&gt;
+&lt;/ul&gt;</code></pre><p class="pc-pie">En Moonix puedes ejecutar este código paso a paso y ver cómo cambia cada variable.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Dónde va la sublista de «Fruta»?</p><ul class="pc-opciones"><li>Dentro del <code>&lt;li&gt;</code> de «Fruta», antes de su <code>&lt;/li&gt;</code></li><li>Después del <code>&lt;/li&gt;</code> de «Fruta», dentro del <code>&lt;ul&gt;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Dentro del <code>&lt;li&gt;</code> de «Fruta», antes de su <code>&lt;/li&gt;</code></p></details></div></section><section class="pc-paso"><h2>Listas de descripción</h2><p><code>&lt;dl&gt;</code> sirve para pares <strong>término → descripción</strong>: un glosario, una ficha técnica. Cada término va en <code>&lt;dt&gt;</code> y su descripción en <code>&lt;dd&gt;</code>.</p><pre class="pc-codigo"><code class="language-html">&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje para estructurar el contenido.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje para darle estilo.&lt;/dd&gt;
+&lt;/dl&gt;</code></pre></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=html#/leccion/html-listas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../html-enfasis/"><small>Lección anterior</small>Énfasis e importancia</a><a class="pc-sig" href="../html-texto-avanzado/"><small>Lección siguiente</small>Citas, código y otros textos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>
