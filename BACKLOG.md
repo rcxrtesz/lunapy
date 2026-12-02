@@ -17,6 +17,20 @@ La app ya no es solo de Python, así que pasa a llamarse **Moonix**, con el lema
 
 > Publicar o tocar el hosting solo con confirmación expresa.
 
+## SEO de Moonix: lo que queda
+*Añadida el 02/12/2026.*
+
+Ya está hecho y publicado (02/12/2026): la landing en `/` y `/en/` (la app pasa a `/app/`), una página por curso y por lección (`/curso-python/…`, 168 páginas), `robots.txt`, `sitemap.xml` con 170 direcciones, Open Graph y datos estructurados. Todo se regenera con `python tools/landing.py`.
+
+Queda, por orden:
+
+1. **Google Search Console** (y Bing Webmaster Tools): verificar la propiedad con la cuenta de Google de la usuaria y enviar el sitemap. Siguiente paso acordado.
+2. **Páginas legales**: aviso legal y política de privacidad (las exige la LSSI en España). Hacen falta los datos del titular: nombre, NIF y correo de contacto.
+3. **Analítica sin cookies** (sin banner de consentimiento): por ejemplo Matomo en el propio hosting (PHP + MySQL) o Plausible (de pago).
+4. **Dominio**: decidir si Moonix sigue en `moonix.lunadev.es` o pasa a un dominio propio. Si se cambia, cuanto antes, antes de ganar posiciones.
+5. **Enlazar Moonix desde `lunadev.es`**: la portada «en construcción» lleva `noindex` y no enlaza a Moonix.
+6. **Traducir al inglés** los cursos de HTML, CSS y JavaScript: así tendrían también páginas en `/en/`.
+
 ## Curso de Java
 *Añadida el 28/11/2026.*
 
