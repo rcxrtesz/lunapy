@@ -470,6 +470,29 @@ a.lesson-item:hover { border-color: var(--accent); background: var(--accent-soft
 .console-head { display: flex; align-items: center; gap: 8px; padding: 7px 12px; background: var(--code-bg-2); border-bottom: 1px solid var(--code-border); color: var(--code-muted); font-family: var(--font); font-size: .76rem; font-weight: 600; }
 .console-head .spacer { flex: 1; }
 .console-body { padding: 12px 14px; white-space: pre-wrap; word-break: break-word; min-height: 64px; max-height: 320px; overflow: auto; line-height: 1.6; }
+/* Curso de SQL: resultados en tabla dentro de la consola y esquema de la base de datos */
+.sql-resultado { white-space: normal; margin: 4px 0 10px; }
+.sql-tabla-scroll { overflow-x: auto; border: 1px solid var(--code-border); border-radius: 10px; }
+.sql-tabla { border-collapse: collapse; font: .82rem/1.45 var(--mono); width: max-content; min-width: 100%; }
+.sql-tabla th { text-align: left; font-weight: 700; color: var(--code-accent, #c9a2f5); background: var(--code-bg-2); padding: 6px 12px; border-bottom: 1px solid var(--code-border); position: sticky; top: 0; }
+.sql-tabla td { padding: 5px 12px; border-bottom: 1px solid color-mix(in srgb, var(--code-border) 60%, transparent); color: var(--code-text); white-space: nowrap; }
+.sql-tabla td.num { text-align: right; color: #f9a95b; }
+.sql-tabla tr:last-child td { border-bottom: 0; }
+.sql-tabla tbody tr:hover td { background: color-mix(in srgb, var(--code-accent, #c9a2f5) 8%, transparent); }
+.sql-null { color: var(--code-muted); font-style: italic; }
+.sql-pie { font-size: .74rem; color: var(--code-muted); margin-top: 4px; font-family: var(--font); }
+.console-body .sql-tabla-scroll { max-height: 260px; overflow: auto; }
+.esquema-bd .esquema-tablas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
+.esquema-tabla { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.esquema-tabla:has(.sql-resultado) { grid-column: 1 / -1; }
+.esquema-nombre { display: flex; align-items: center; gap: 6px; width: 100%; background: none; border: 0; padding: 0; cursor: pointer; color: var(--text); font: inherit; text-align: left; }
+.esquema-nombre .tiny { margin-left: auto; }
+.esquema-columnas { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 3px; font-size: .84rem; }
+.esquema-columnas code { font-size: .82rem; }
+.esquema-clave { font-size: .68rem; font-weight: 700; padding: 1px 6px; border-radius: 99px; background: var(--xp-soft); color: var(--xp-text); }
+.esquema-clave.fk { background: var(--accent-soft); color: var(--accent); }
+.esquema-tabla .sql-resultado { margin-top: 10px; }
+.esquema-tabla .sql-tabla-scroll { background: var(--code-bg); }
 .console-body .seg-in { color: #ffcf5c; }
 .console-body .seg-err { color: #ff8a8e; }
 .console-body .placeholder { color: var(--code-muted); font-style: italic; }

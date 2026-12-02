@@ -1,7 +1,7 @@
 import { html, useEffect, useState } from '../lib/ui.js';
 import { Icon } from '../lib/icons.js';
 import { EngineLoading, useEngine } from '../components/common.js';
-import { Editor, Console, ErrorCard, useRunner } from '../components/code.js';
+import { Editor, Console, ErrorCard, useRunner, EsquemaBD } from '../components/code.js';
 import { Tracer } from '../components/tracer.js';
 import { actions, getState } from '../state/store.js';
 import { t, EN } from '../lib/i18n.js';
@@ -33,10 +33,16 @@ const CON_PAGINA = CURSO.id === 'css';
 const CLAVE_PAGINA = `${CLAVE_LAB}.pagina`;
 const leerPagina = () => { try { return localStorage.getItem(CLAVE_PAGINA); } catch { return null; } };
 
+// Curso de SQL: el laboratorio trabaja sobre una base de datos de ejemplo que se elige aquí.
+const CON_BD = CURSO.motor === 'sql';
+const BASES_SQL = CON_BD ? PAQUETE_CURSO.BASES : {};
+const CLAVE_BD = `${CLAVE_LAB}.bd`;
+const leerBD = () => { try { const b = localStorage.getItem(CLAVE_BD); return b && BASES_SQL[b] ? b : null; } catch { return null; } };
+
 export function Lab() {
   const eng = useEngine();
   const [code, setCode] = useState(() => leerLab() ?? EXAMPLES[0].code);
-  const [pagina, setPagina] = useState(() => (CON_PAGINA ? leerPagina() ?? EXAMPLES[0].pagina : undefined));
+  const [pagina, setPagina] = useState(() => (CON_PAGINA ? leerPagina() ?? EXAMPLES[0].pagina : CON_BD ? leerBD() ?? EXAMPLES[0].pagina ?? 'tienda' : undefined));
   const [trace, setTrace] = useState(null);
   const runner = useRunner({ onRun: () => actions.labRun(), pagina });
 
@@ -45,6 +51,7 @@ export function Lab() {
     return () => clearTimeout(tm);
   }, [code]);
   useEffect(() => {
+    if (CON_BD) { try { localStorage.setItem(CLAVE_BD, pagina); } catch { /* */ } }
     if (!CON_PAGINA) return undefined;
     const tm = setTimeout(() => { try { localStorage.setItem(CLAVE_PAGINA, pagina); } catch { /* */ } }, 500);
     return () => clearTimeout(tm);
@@ -64,10 +71,14 @@ export function Lab() {
           <div class="editor-toolbar">
             <span class="label"><${Icon} name="code" size=${14} /> ${PYTHON ? t('laboratorio.py', 'lab.py') : CURSO.archivo}</span>
             <select class="input sm" style="padding:5px 8px;font-size:.82rem;background:var(--code-bg);color:var(--code-text);border-color:var(--code-border)"
-              aria-label=${t('Cargar un ejemplo', 'Load an example')} onChange=${(e) => { const ex = EXAMPLES[e.target.value]; if (ex) { setCode(ex.code); if (CON_PAGINA && ex.pagina) setPagina(ex.pagina); runner.clear(); setTrace(null); } e.target.value = ''; }}>
+              aria-label=${t('Cargar un ejemplo', 'Load an example')} onChange=${(e) => { const ex = EXAMPLES[e.target.value]; if (ex) { setCode(ex.code); if ((CON_PAGINA || CON_BD) && ex.pagina) setPagina(ex.pagina); runner.clear(); setTrace(null); } e.target.value = ''; }}>
               <option value="">${t('Ejemplos…', 'Examples…')}</option>
               ${EXAMPLES.map((ex, i) => html`<option value=${i}>${ex.name}</option>`)}
             </select>
+            ${CON_BD && html`<select class="input sm" style="padding:5px 8px;font-size:.82rem;background:var(--code-bg);color:var(--code-text);border-color:var(--code-border)"
+              aria-label=${t('Base de datos', 'Database')} value=${pagina} onChange=${(e) => { setPagina(e.target.value); runner.clear(); }}>
+              ${Object.entries(BASES_SQL).map(([id, b]) => html`<option value=${id}>${t('Base:', 'Database:')} ${b.nombre}</option>`)}
+            </select>`}
             <button class="btn sm" onClick=${() => { setCode(''); runner.clear(); setTrace(null); }} title=${t('Vaciar el editor', 'Clear the editor')}><${Icon} name="trash" size=${14} /></button>
             ${engine.puedeTrazar && html`<button class="btn sm" onClick=${() => setTrace(code)}><${Icon} name="footsteps" size=${14} /> <span class="hide-mobile">${t('Paso a paso', 'Step by step')}</span></button>`}
             <button class="btn sm run" onClick=${run} disabled=${runner.status === 'running'}><${Icon} name="play" size=${14} /> ${t('Ejecutar', 'Run')}</button>
@@ -78,6 +89,7 @@ export function Lab() {
           <div class="editor-toolbar"><span class="label"><${Icon} name="code" size=${14} /> index.html <span class="tiny">· ${t('la página a la que se aplica el CSS', 'the page the CSS applies to')}</span></span></div>
           <${Editor} value=${pagina} onChange=${setPagina} onRun=${run} minLines=${8} modo="luna-html" label=${t('Página HTML del laboratorio', 'Lab HTML page')} />
         </div>`}
+        ${CON_BD && html`<${EsquemaBD} bd=${pagina} abierta=${true} />`}
         <div class="tiny faint">${t(html`<kbd>Ctrl</kbd>+<kbd>Intro</kbd> ejecuta · <kbd>Tab</kbd> sangra · <kbd>Esc</kbd> sale del editor`, html`<kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs · <kbd>Tab</kbd> indents · <kbd>Esc</kbd> leaves the editor`)}</div>
       </div>
       <div class="stack">

@@ -285,7 +285,7 @@ export function CodeActivity({ activity, onComplete }) {
         <${Editor} value=${code} onChange=${(v) => { setCode(v); mark('Programar'); }} onRun=${run} errorLine=${errLine} minLines=${6} label=${`${t('Editor de', 'Editor for')} ${activity.title}`} />
       </div>
       <${EngineLoading} />
-      <div class="small muted">${WEB ? t(html`<b>Ejecutar</b> muestra tu página en la vista previa. <b>Comprobar</b> revisa que cumple cada requisito del enunciado.`, html`<b>Run</b> shows your page in the preview. <b>Check</b> verifies every requirement in the task.`) : t(html`<b>Ejecutar</b> prueba tu programa como quieras (si usa input(), la consola te pedirá los datos). <b>Comprobar</b> lo pone a prueba con varios casos, incluidos casos límite.`, html`<b>Run</b> tries your program however you like (if it uses input(), the console will ask you for the values). <b>Check</b> tests it with several cases, including edge cases.`)}</div>
+      <div class="small muted">${CURSO.motor === 'sql' ? t(html`<b>Ejecutar</b> te enseña el resultado de tu consulta. <b>Comprobar</b> lo compara con el resultado esperado, con los datos del ejercicio y con otros distintos.`, html`<b>Run</b> shows your query's result. <b>Check</b> compares it with the expected result, using the exercise data and different data too.`) : WEB ? t(html`<b>Ejecutar</b> muestra tu página en la vista previa. <b>Comprobar</b> revisa que cumple cada requisito del enunciado.`, html`<b>Run</b> shows your page in the preview. <b>Check</b> verifies every requirement in the task.`) : t(html`<b>Ejecutar</b> prueba tu programa como quieras (si usa input(), la consola te pedirá los datos). <b>Comprobar</b> lo pone a prueba con varios casos, incluidos casos límite.`, html`<b>Run</b> tries your program however you like (if it uses input(), the console will ask you for the values). <b>Check</b> tests it with several cases, including edge cases.`)}</div>
       ${runner.status !== 'idle' && html`<${Console} runner=${runner} />`}
       ${runner.error && !result && html`<${ErrorCard} error=${runner.error} />`}
       ${tracing && html`<${Tracer} code=${tracing} pagina=${activity.pagina} />`}
@@ -296,7 +296,7 @@ export function CodeActivity({ activity, onComplete }) {
         ${result.case && html`<div class="small muted" style="margin-top:6px">${t('Ha fallado en el caso:', 'It failed on the case:')} <b>${result.case}</b></div>`}
         ${result.detail && html`<div class="diff">
           <div><div class="lbl">${t('Se esperaba', 'Expected')}</div><pre>${result.detail.expected}</pre></div>
-          <div><div class="lbl">${t('Tu programa muestra', 'Your program shows')}</div><pre>${result.detail.got || t('(nada)', '(nothing)')}</pre></div>
+          <div><div class="lbl">${CURSO.motor === 'sql' ? t('Tu consulta devuelve', 'Your query returns') : t('Tu programa muestra', 'Your program shows')}</div><pre>${result.detail.got || t('(nada)', '(nothing)')}</pre></div>
         </div>`}
         ${result.cases && result.cases.length > 0 && html`<div class="cases" aria-label=${t('Casos de prueba', 'Test cases')}>
           ${result.cases.map((c) => html`<span class=${`case ${c.ok ? 'ok' : 'bad'}`}><${Icon} name=${c.ok ? 'check' : 'x'} size=${12} /> ${c.label}</span>`)}

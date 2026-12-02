@@ -19,6 +19,7 @@ CODEMIRROR = "5.65.16"
 HTM = "3.1.1"
 ACORN = "8.14.0"
 FONTS = "5.3.0"
+SQLJS = "1.17.0"
 JSD = "https://cdn.jsdelivr.net"
 
 FILES = [
@@ -50,6 +51,10 @@ FILES = [
     # Analizador de JavaScript (Acorn), para el paso a paso de JavaScript — MIT
     (f"{JSD}/npm/acorn@{ACORN}/dist/acorn.mjs", "acorn/acorn.js"),
     (f"{JSD}/npm/acorn@{ACORN}/LICENSE", "acorn/LICENSE"),
+    # SQLite en el navegador (sql.js), para el curso de SQL — MIT
+    (f"{JSD}/npm/sql.js@{SQLJS}/dist/sql-wasm.js", "sqljs/sql-wasm.js"),
+    (f"{JSD}/npm/sql.js@{SQLJS}/dist/sql-wasm.wasm", "sqljs/sql-wasm.wasm"),
+    (f"{JSD}/npm/sql.js@{SQLJS}/LICENSE", "sqljs/LICENSE"),
     # Compilador de Java de Eclipse (ECJ), para el curso de Java (prototipo) — EPL-2.0
     ("https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.26.0.jar", "java/ecj-3.26.0.jar"),
 ]

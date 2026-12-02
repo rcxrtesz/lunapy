@@ -27,6 +27,9 @@ Generado por `python tools/vendor.py`. Se incluyen en el repositorio para que Mo
 | `fonts/LICENSE-jetbrains-mono` | 4 KB | `403581b69dac5cff…` | https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/LICENSE |
 | `acorn/acorn.js` | 221 KB | `402f6759c744ea2c…` | https://cdn.jsdelivr.net/npm/acorn@8.14.0/dist/acorn.mjs |
 | `acorn/LICENSE` | 1 KB | `76a876cf886ff9be…` | https://cdn.jsdelivr.net/npm/acorn@8.14.0/LICENSE |
+| `sqljs/sql-wasm.js` | 62 KB | `d6a9cc234ef1104c…` | https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.js |
+| `sqljs/sql-wasm.wasm` | 672 KB | `6918fd54c1192011…` | https://cdn.jsdelivr.net/npm/sql.js@1.17.0/dist/sql-wasm.wasm |
+| `sqljs/LICENSE` | 2 KB | `60a3f6e4d7b29b43…` | https://cdn.jsdelivr.net/npm/sql.js@1.17.0/LICENSE |
 | `java/ecj-3.26.0.jar` | 3,060 KB | `ac0ba5876eaf7ebb…` | https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.26.0/ecj-3.26.0.jar |
 
-**Total:** 16.8 MB
+**Total:** 17.5 MB

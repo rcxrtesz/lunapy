@@ -166,7 +166,50 @@ export function Console(props) {
   return props.runner.preview != null ? html`<${VistaPrevia} runner=${props.runner} />` : html`<${ConsolaTexto} ...${props} />`;
 }
 
-function ConsolaTexto({ runner, title = t('Consola', 'Console'), placeholder = t('Pulsa Ejecutar para ver aquí la salida del programa.', "Press Run to see the program's output here.") }) {
+// ---------- Curso de SQL: resultados en tabla y esquema de la base de datos ----------
+const SQL_CURSO = CURSO.motor === 'sql';
+
+/** Una tabla de resultados de SQL (segmento 'tabla' de la consola). */
+function TablaResultado({ tabla }) {
+  const { columnas, filas, total } = tabla;
+  if (!columnas.length) return null;
+  const celda = (v) => (v === null ? html`<span class="sql-null">NULL</span>` : typeof v === 'number' && !Number.isInteger(v) ? String(Math.round(v * 1e6) / 1e6) : String(v));
+  return html`<div class="sql-resultado">
+    <div class="sql-tabla-scroll"><table class="sql-tabla">
+      <thead><tr>${columnas.map((c) => html`<th>${c}</th>`)}</tr></thead>
+      <tbody>${filas.map((f) => html`<tr>${f.map((v) => html`<td class=${typeof v === 'number' ? 'num' : ''}>${celda(v)}</td>`)}</tr>`)}</tbody>
+    </table></div>
+    <div class="sql-pie">${total === 0 ? t('Ninguna fila', 'No rows') : t(`${total} ${total === 1 ? 'fila' : 'filas'}`, `${total} ${total === 1 ? 'row' : 'rows'}`)}${total > filas.length ? t(` · se muestran las ${filas.length} primeras`, ` · showing the first ${filas.length}`) : ''}</div>
+  </div>`;
+}
+
+/** Las tablas de una base de datos de ejemplo: columnas (con claves) y unas filas de muestra. */
+export function EsquemaBD({ bd, abierta = false }) {
+  const [esquema, setEsquema] = useState(null);
+  const [abiertas, setAbiertas] = useState({});
+  useEffect(() => {
+    let vivo = true;
+    if (engine.esquema) engine.esquema(bd).then((e) => { if (vivo) setEsquema(e); });
+    return () => { vivo = false; };
+  }, [bd]);
+  const nombreBD = { tienda: t('Tienda', 'Shop'), biblioteca: t('Biblioteca', 'Library'), motos: t('Club de motos', 'Motorbike club') }[bd] || bd;
+  return html`<details class="more pagina-fija esquema-bd" open=${abierta}>
+    <summary><span class="chev"><${Icon} name="chevRight" size=${14} /></span> ${t('Las tablas de la base de datos', 'The database tables')} <span class="tiny muted">· ${nombreBD} · ${t('cada ejecución parte de los datos originales', 'every run starts from the original data')}</span></summary>
+    ${!esquema ? html`<div class="small muted" style="margin-top:8px">${t('Cargando…', 'Loading…')}</div>` : html`<div class="esquema-tablas">
+      ${esquema.map((tb) => html`<div class="esquema-tabla">
+        <button class="esquema-nombre" onClick=${() => setAbiertas({ ...abiertas, [tb.nombre]: !abiertas[tb.nombre] })} aria-expanded=${!!abiertas[tb.nombre]}>
+          <${Icon} name="table" size=${14} /> <b>${tb.nombre}</b> <span class="tiny muted">${tb.filas} ${t('filas', 'rows')}</span></button>
+        <ul class="esquema-columnas">${tb.columnas.map((c) => html`<li>
+          <code>${c.col}</code> <span class="tiny muted">${(c.tipo || '').toLowerCase()}</span>
+          ${c.pk && html`<span class="esquema-clave" title=${t('Clave primaria', 'Primary key')}>PK</span>`}
+          ${c.fk && html`<span class="esquema-clave fk" title=${t(`Apunta a ${c.fk}`, `Points to ${c.fk}`)}>→ ${c.fk}</span>`}</li>`)}</ul>
+        ${abiertas[tb.nombre] && html`<${TablaResultado} tabla=${{ columnas: tb.columnas.map((c) => c.col), filas: tb.muestra, total: tb.filas }} />`}
+      </div>`)}
+    </div>`}
+  </details>`;
+}
+
+function ConsolaTexto({ runner, title = SQL_CURSO ? t('Resultado', 'Result') : t('Consola', 'Console'), placeholder = SQL_CURSO ? t('Pulsa Ejecutar para ver aquí el resultado de la consulta.', 'Press Run to see the query result here.') : t('Pulsa Ejecutar para ver aquí la salida del programa.', "Press Run to see the program's output here.") }) {
   const [val, setVal] = useState('');
   const inputRef = useRef(null);
   const bodyRef = useRef(null);
@@ -180,17 +223,17 @@ function ConsolaTexto({ runner, title = t('Consola', 'Console'), placeholder = t
     <div class="console-head"><${Icon} name="terminal" size=${14} /> ${title}
       <span class="spacer" />
       ${runner.status === 'running' && html`<span>${t('Ejecutando…', 'Running…')}</span>`}
-      ${runner.status === 'done' && html`<span style="color:#3ccf8e">✓ ${t('Programa terminado', 'Program finished')}</span>`}
-      ${runner.status === 'error' && html`<span style="color:#ff8a8e">✗ ${t('Terminado con error', 'Finished with an error')}</span>`}
+      ${runner.status === 'done' && html`<span style="color:#3ccf8e">✓ ${SQL_CURSO ? t('Consulta ejecutada', 'Query executed') : t('Programa terminado', 'Program finished')}</span>`}
+      ${runner.status === 'error' && html`<span style="color:#ff8a8e">✗ ${SQL_CURSO ? t('La consulta tiene un error', 'The query has an error') : t('Terminado con error', 'Finished with an error')}</span>`}
       ${runner.status === 'input' && html`<span style="color:#ffcf5c">${t('Esperando un dato…', 'Waiting for input…')}</span>`}
     </div>
     <div class="console-body" ref=${bodyRef} aria-live="polite">
       ${empty && runner.status !== 'input' ? html`<span class="placeholder">${{
           running: t('Ejecutando…', 'Running…'),
           done: t('(El programa ha terminado sin mostrar nada. ¿Falta un print?)', '(The program finished without showing anything. Missing a print?)'),
-          error: t('(El programa se ha detenido por un error antes de mostrar nada.)', '(The program stopped with an error before showing anything.)'),
+          error: SQL_CURSO ? t('(La consulta no se ha podido ejecutar: mira el error.)', "(The query couldn't run: see the error.)") : t('(El programa se ha detenido por un error antes de mostrar nada.)', '(The program stopped with an error before showing anything.)'),
         }[runner.status] || placeholder}</span>`
-        : runner.segs.map(([k, s]) => html`<span class=${`seg-${k}`}>${s}</span>`)}
+        : runner.segs.map(([k, s]) => (k === 'tabla' ? html`<${TablaResultado} tabla=${s} />` : html`<span class=${`seg-${k}`}>${s}</span>`))}
     </div>
     ${runner.status === 'input' && html`<form class="console-input" onSubmit=${send}>
       <input ref=${inputRef} value=${val} onInput=${(e) => setVal(e.target.value)} aria-label=${`${PYTHON ? t('Dato para input()', 'Value for input()') : t('Dato para el programa', 'Value for the program')}: ${runner.prompt || ''}`} placeholder=${t('Escribe y pulsa Intro', 'Type and press Enter')} />
@@ -220,6 +263,7 @@ export function ErrorCard({ error, compact = false }) {
 /** Bloque de código de la lección: editable y ejecutable con Python real. */
 /** Curso de CSS: la página HTML a la que se aplica el CSS, en solo lectura. */
 export function PaginaFija({ pagina, abierta = false }) {
+  if (SQL_CURSO) return html`<${EsquemaBD} bd=${pagina || 'tienda'} abierta=${abierta} />`;
   if (!pagina) return null;
   return html`<details class="more pagina-fija" open=${abierta}>
     <summary><span class="chev"><${Icon} name="chevRight" size=${14} /></span> ${JS_PAGINA ? t('La página HTML que maneja tu programa', 'The HTML page your program works with') : t('La página HTML a la que se aplica tu CSS', 'The HTML page your CSS applies to')} <span class="tiny muted">· index.html · ${t('solo lectura', 'read-only')}</span></summary>

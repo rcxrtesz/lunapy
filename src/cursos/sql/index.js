@@ -1,0 +1,71 @@
+// Curso de SQL. Cada módulo vive en su archivo (m1.js, m2.js…) y aquí se reúnen.
+//
+// Dos partes, como CSS con su Ampliación:
+//   · Consultas (el curso): todo lo que sirve para consultar datos, siguiendo W3Schools SQL
+//     (SELECT, DISTINCT, WHERE, AND/OR/NOT, ORDER BY, NULL, LIMIT, MIN/MAX, COUNT/SUM/AVG,
+//     LIKE y comodines, IN, BETWEEN, alias, JOIN de todo tipo, autouniones, UNION, GROUP BY,
+//     HAVING, EXISTS, ANY/ALL, CASE, funciones para NULL, comentarios y operadores) y lo que
+//     falta para trabajar de verdad: funciones de texto, números y fechas, subconsultas, WITH
+//     (también recursivo), INTERSECT y EXCEPT, funciones de ventana y el orden en que se
+//     ejecuta una consulta.
+//       1 Bases de datos y SELECT · 2 Filtrar con WHERE · 3 Ordenar y limitar ·
+//       4 Funciones (texto, números, fechas, CASE y NULL) · 5 Agrupar y resumir ·
+//       6 Unir tablas (JOIN) · 7 Subconsultas, WITH y conjuntos · 8 Análisis con funciones de
+//       ventana y proyecto final.
+//   · Más allá de las consultas (Ampliación): A1 modificar datos (INSERT, UPDATE, DELETE,
+//     transacciones) · A2 crear tablas (tipos, restricciones, claves, ALTER, DROP) ·
+//     A3 diseñar una base de datos (relaciones, normalización, vistas, índices).
+//
+// El SQL se ejecuta con SQLite (sql.js) en un proceso aparte, sobre una copia nueva de una de
+// las bases de datos de ejemplo (datos.js) en cada ejecución. Los ejercicios se comprueban
+// comparando el resultado con el de una consulta de referencia, también con otros datos
+// (engine/sql.js).
+import { CONCEPTS_M1, LESSONS_M1, ACTIVITIES_M1, REVIEW_M1 } from './m1.js';
+
+export { BASES } from './datos.js';
+
+export const CONCEPTS = { ...CONCEPTS_M1 };
+
+export const MODULES = [
+  {
+    id: 'sql-m1', num: 1, title: 'Bases de datos y SELECT', book: ['W3Schools · SQL Intro · Syntax · SELECT · SELECT DISTINCT · Aliases · Comments'], cisco: '',
+    objectives: ['Entender cómo se organizan los datos en tablas', 'Consultar tablas con SELECT … FROM', 'Elegir, calcular y renombrar columnas', 'Quitar filas repetidas con DISTINCT'],
+    prerequisites: ['Ninguno'],
+    lessons: [
+      { id: 'sql-que-es', title: 'Qué es una base de datos y SQL' },
+      { id: 'sql-columnas', title: 'Elegir columnas' },
+      { id: 'sql-calcular', title: 'Calcular, renombrar y quitar repetidos' },
+      { title: 'Reto del módulo: el catálogo con IVA', challenge: 'sql-reto-catalogo' },
+    ],
+  },
+];
+
+export const LESSONS = [...LESSONS_M1];
+export const ACTIVITIES = { ...ACTIVITIES_M1 };
+export const REVIEW_ITEMS = [...REVIEW_M1];
+
+export const MAPA = {
+  intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
+  estado: 'En preparación: módulo 1 de 8.',
+};
+
+export const LAB = {
+  intro: 'SQLite real ejecutándose en tu navegador, aislado en un proceso independiente y con límite de tiempo. Elige una base de datos de ejemplo: cada ejecución parte de sus datos originales, así que puedes probar lo que quieras sin miedo a estropear nada. Tu código se guarda automáticamente.',
+  ejemplos: [
+    { name: 'Todos los clientes', code: '-- Escribe tu consulta y pulsa Ejecutar (o Ctrl+Intro)\nSELECT * FROM clientes;\n', pagina: 'tienda' },
+    { name: 'Precios con IVA', code: 'SELECT nombre, precio, precio * 1.21 AS precio_con_iva\nFROM productos;\n', pagina: 'tienda' },
+    { name: 'Libros y autores', code: 'SELECT libros.titulo, autores.nombre AS autor\nFROM libros\nJOIN autores ON autores.id = libros.autor_id;\n', pagina: 'biblioteca' },
+    { name: 'Motos por marca', code: 'SELECT marca, COUNT(*) AS motos, AVG(cc) AS cc_media\nFROM motos\nGROUP BY marca\nORDER BY motos DESC;\n', pagina: 'motos' },
+    { name: 'Provoca un error', code: '-- Ejecuta y lee cómo se explica el error.\nSELECT nombre, precio, FROM productos;\n', pagina: 'tienda' },
+  ],
+  chuleta: [
+    ['SELECT a, b FROM t;', 'columnas a y b de la tabla t'],
+    ['SELECT * FROM t;', 'todas las columnas'],
+    ['SELECT DISTINCT a FROM t;', 'sin filas repetidas'],
+    ['precio * 1.21 AS con_iva', 'columna calculada con nombre'],
+    ["nombre || ' ' || ciudad", 'unir textos'],
+    ['WHERE a > 5 AND b = \'x\'', 'filtrar filas'],
+    ['ORDER BY a DESC LIMIT 5', 'ordenar y quedarse con 5'],
+    ['-- comentario', 'no se ejecuta'],
+  ],
+};

@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "de55db8a1b7a";
+self.LUNAPY_VERSION = "331e71601416";
 self.LUNAPY_ASSETS = [
   "./app/",
   "./app/index.html",
@@ -156,6 +156,10 @@ self.LUNAPY_ASSETS = [
   "./src/cursos/js/m6.js",
   "./src/cursos/js/m7.js",
   "./src/cursos/js/m8.js",
+  "./src/cursos/sql/comun.js",
+  "./src/cursos/sql/datos.js",
+  "./src/cursos/sql/index.js",
+  "./src/cursos/sql/m1.js",
   "./src/engine/comprobar.js",
   "./src/engine/java.js",
   "./src/engine/js-pagina.js",
@@ -164,6 +168,8 @@ self.LUNAPY_ASSETS = [
   "./src/engine/js.js",
   "./src/engine/python.js",
   "./src/engine/runtime.py",
+  "./src/engine/sql-worker.js",
+  "./src/engine/sql.js",
   "./src/engine/web-traza.js",
   "./src/engine/web.js",
   "./src/engine/worker.js",
@@ -214,5 +220,7 @@ self.LUNAPY_ASSETS = [
   "./vendor/pyodide/pyodide.asm.js",
   "./vendor/pyodide/pyodide.asm.wasm",
   "./vendor/pyodide/pyodide.js",
-  "./vendor/pyodide/python_stdlib.zip"
+  "./vendor/pyodide/python_stdlib.zip",
+  "./vendor/sqljs/sql-wasm.js",
+  "./vendor/sqljs/sql-wasm.wasm"
 ];

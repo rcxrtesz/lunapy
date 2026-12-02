@@ -123,7 +123,7 @@ function timeoutResult(op) {
 }
 
 // Con otro curso, el motor es el de ese lenguaje (misma interfaz: start, run, check, trace).
-const MOTORES = { js: () => import('./js.js'), web: () => import('./web.js'), java: () => import('./java.js') };
+const MOTORES = { js: () => import('./js.js'), web: () => import('./web.js'), sql: () => import('./sql.js'), java: () => import('./java.js') };
 export const engine = PYTHON ? new PythonEngine() : (await MOTORES[CURSO.motor]()).crearMotor();
 if (PYTHON) Object.assign(engine, { nombre: 'Python', puedeTrazar: true });
 

@@ -14,7 +14,7 @@
   </style>
 </head>
 <body>
-  <h1>Tests de los cursos de HTML, CSS y JavaScript</h1>
+  <h1>Tests de los cursos de HTML, CSS, JavaScript y SQL</h1>
   <div>Estructura de cada curso, validadores (la solución pasa, el código inicial y los errores típicos fallan con la categoría adecuada), salidas esperadas de JavaScript y paso a paso de todos los ejemplos.</div>
   <div id="summary">Ejecutando…</div>
   <input type="checkbox" id="solo-fallos" /> <label for="solo-fallos">Ver solo los fallos</label>
@@ -22,6 +22,7 @@
   <script type="module">
     import { crearMotor as motorWeb } from './src/engine/web.js';
     import { crearMotor as motorJS } from './src/engine/js.js';
+    import { crearMotor as motorSQL } from './src/engine/sql.js';
     import { trazaHTML, trazaCSS } from './src/engine/web-traza.js';
     import { normalizar } from './src/engine/comprobar.js';
     import { ACTIVITIES_ORIGINAL as ACT_PY } from './src/content/activities.js';
@@ -39,7 +40,7 @@
     const titulo = (s) => { const h = document.createElement('h2'); h.textContent = s; out.appendChild(h); };
     const salida = (segs) => normalizar(segs.filter(([k]) => k === 'out').map(([, s]) => s).join(''));
 
-    const CURSOS = { html: { motor: motorWeb(), traza: trazaHTML }, css: { motor: motorWeb(), traza: trazaCSS }, js: { motor: motorJS() } };
+    const CURSOS = { html: { motor: motorWeb(), traza: trazaHTML }, css: { motor: motorWeb(), traza: trazaCSS }, js: { motor: motorJS() }, sql: { motor: motorSQL() } };
     const idsVistos = new Set([...Object.keys(ACT_PY), ...Object.keys(LES_PY)]);
 
     // ?curso=css prueba solo ese curso (más rápido mientras se escribe uno).
@@ -126,6 +127,14 @@
       } });
       P.LAB.ejemplos.forEach((e) => ejemplos.push([`lab/${e.name}`, e.code, e.pagina]));
       for (const [nombre, code, pagina] of ejemplos) {
+        // SQL no tiene paso a paso (todavía): cada ejemplo tiene que ejecutarse sin errores,
+        // salvo los que están pensados para darlo (los que provocan un error a propósito).
+        if (id === 'sql') {
+          const r = await motor.run(code, [], 0, { pagina });
+          const aproposito = /cliente;|Provoca un error|SELEC /.test(nombre + code);
+          log(aproposito ? r.status === 'error' : r.status === 'done', `${id} · ejecuta · ${nombre}`, r.error ? r.error.title : `${(r.segs || []).length} resultado(s)`);
+          continue;
+        }
         // JavaScript con página (DOM): se ejecuta dentro de la página, sin paso a paso.
         if (id === 'js' && pagina) continue;
         try {
