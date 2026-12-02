@@ -26,10 +26,11 @@ import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
+import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7 };
 
 export const MODULES = [
   {
@@ -99,15 +100,27 @@ export const MODULES = [
       { title: 'Reto del módulo: los mejores clientes', challenge: 'sql-reto-clientes' },
     ],
   },
+  {
+    id: 'sql-m7', num: 7, title: 'Subconsultas, WITH y conjuntos', book: ['W3Schools · EXISTS · ANY / ALL · UNION · UNION ALL'], cisco: '',
+    objectives: ['Filtrar con subconsultas (comparar, IN, EXISTS) y evitar la trampa de NOT IN', 'Usar subconsultas en FROM y en SELECT', 'Escribir consultas por pasos con WITH (y RECURSIVE)', 'Combinar resultados con UNION, INTERSECT y EXCEPT'],
+    prerequisites: ['Módulo 6'],
+    lessons: [
+      { id: 'sql-subconsultas', title: 'Subconsultas en WHERE' },
+      { id: 'sql-sub-from', title: 'Subconsultas en FROM y en SELECT' },
+      { id: 'sql-with', title: 'WITH: consultas con nombre' },
+      { id: 'sql-conjuntos', title: 'Juntar resultados: UNION, INTERSECT y EXCEPT' },
+      { title: 'Reto del módulo: por encima de la media', challenge: 'sql-reto-por-encima' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: módulos 1 a 6 de 8.',
+  estado: 'En preparación: módulos 1 a 7 de 8.',
 };
 
 export const LAB = {
