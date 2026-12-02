@@ -62,7 +62,6 @@ T = {
         "nav": [("#app", "Así es Moonix"), ("#cursos", "Cursos"), ("#metodo", "Método"), ("#preguntas", "Preguntas")],
         "otro_idioma": ("en/", "EN", "English", "en"),
         "abrir": "Abrir Moonix", "continuar": "Continuar donde lo dejaste",
-        "splash": "Arrancando motores",
         "hero_mod": "Aprende a programar desde cero",
         "h1": 'Entiende.<br> <span class="h1-luego">Luego programa.</span>',
         "sub": "Lecciones cortas, ejercicios que se corrigen al momento y tu código ejecutándose línea a línea. Para aprender a programar desde la primera línea, a tu ritmo.",
@@ -142,7 +141,6 @@ T = {
         "nav": [("#app", "See Moonix"), ("#cursos", "Courses"), ("#metodo", "Method"), ("#preguntas", "FAQ")],
         "otro_idioma": ("../", "ES", "Español", "es"),
         "abrir": "Open Moonix", "continuar": "Pick up where you left off",
-        "splash": "Starting engines",
         "hero_mod": "Learn to code from scratch",
         "h1": 'Understand.<br> <span class="h1-luego">Then code.</span>',
         "sub": "Short lessons, exercises with instant feedback and your code running line by line. To learn to code from your very first line, at your own pace.",
@@ -363,16 +361,6 @@ def pagina(t):
 <body>
   <a class="saltar" href="#contenido">{e(t['saltar'])}</a>
 
-  <!-- La misma pantalla de carga que la app: Kuromi arranca la moto -->
-  <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash-escena">
-      <div class="splash-moto"><img src="{p}img/kuromi_kawasaki.png" alt="" width="250" height="256" />
-        <span class="splash-humo h1"></span><span class="splash-humo h2"></span><span class="splash-humo h3"></span></div>
-      <div class="splash-suelo"></div>
-    </div>
-    <div class="splash-nombre">Moonix</div>
-    <div class="splash-texto">{e(t['splash'])}<span class="splash-puntos"><i>.</i><i>.</i><i>.</i></span></div>
-  </div>
 
   <header class="nav" id="nav">
     <a class="marca" href="#contenido" aria-label="Moonix">{marca}</a>

@@ -14,30 +14,11 @@
     if (s && s.profile && s.profile.onboarded) $$('[data-cta-continuar]').forEach((a) => { a.textContent = a.dataset.ctaContinuar; });
   } catch { /* sin almacenamiento */ }
 
-  // ---------- Pantalla de carga de la app: una vez por sesión ----------
-  const splash = $('#splash');
+  // ---------- Sin pantalla de carga: la portada aparece directamente ----------
+  // (el temporizador, por si la pestaña está en segundo plano y no llegan fotogramas)
   const listo = () => root.classList.add('listo');
-  let vista = false;
-  try { vista = !!sessionStorage.getItem('moonix:intro'); sessionStorage.setItem('moonix:intro', '1'); } catch { /* sin almacenamiento */ }
-  if (!splash || reduce || vista) {
-    splash && splash.remove();
-    requestAnimationFrame(listo);
-  } else {
-    let fuera = false;
-    const salir = () => {
-      if (fuera) return;
-      fuera = true;
-      splash.classList.add('salir'); // Kuromi se va en moto hacia la derecha
-      setTimeout(listo, 700);
-      setTimeout(() => splash.remove(), 1300);
-    };
-    const minimo = new Promise((r) => setTimeout(r, 1300));
-    const cargada = new Promise((r) => (document.readyState === 'complete' ? r() : addEventListener('load', r, { once: true })));
-    Promise.all([minimo, cargada]).then(salir);
-    setTimeout(salir, 3500);
-    splash.addEventListener('click', salir);
-    addEventListener('keydown', salir, { once: true });
-  }
+  requestAnimationFrame(listo);
+  setTimeout(listo, 120);
 
   // ---------- Portada: código escondido que el ratón descubre como una linterna ----------
   const hero = $('[data-hero]');
