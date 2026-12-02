@@ -25,10 +25,11 @@ import { CONCEPTS_M2, LESSONS_M2, ACTIVITIES_M2, REVIEW_M2 } from './m2.js';
 import { CONCEPTS_M3, LESSONS_M3, ACTIVITIES_M3, REVIEW_M3 } from './m3.js';
 import { CONCEPTS_M4, LESSONS_M4, ACTIVITIES_M4, REVIEW_M4 } from './m4.js';
 import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
+import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6 };
 
 export const MODULES = [
   {
@@ -87,15 +88,26 @@ export const MODULES = [
       { title: 'Reto del módulo: el informe por categorías', challenge: 'sql-reto-categorias' },
     ],
   },
+  {
+    id: 'sql-m6', num: 6, title: 'Unir tablas (JOIN)', book: ['W3Schools · Joins · INNER JOIN · LEFT JOIN · RIGHT JOIN · FULL JOIN · Self Join'], cisco: '',
+    objectives: ['Entender las relaciones entre tablas (claves foráneas)', 'Unir tablas con JOIN, LEFT, RIGHT y FULL JOIN', 'Encontrar lo que falta', 'Unir varias tablas y resumir sin contar de más'],
+    prerequisites: ['Módulo 5'],
+    lessons: [
+      { id: 'sql-join', title: 'Relaciones y JOIN' },
+      { id: 'sql-left-join', title: 'LEFT, RIGHT y FULL JOIN' },
+      { id: 'sql-varias-tablas', title: 'Varias tablas y resúmenes' },
+      { title: 'Reto del módulo: los mejores clientes', challenge: 'sql-reto-clientes' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: módulos 1 a 5 de 8.',
+  estado: 'En preparación: módulos 1 a 6 de 8.',
 };
 
 export const LAB = {
