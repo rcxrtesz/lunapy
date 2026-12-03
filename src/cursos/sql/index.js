@@ -29,10 +29,11 @@ import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
 import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
 import { CONCEPTS_M8, LESSONS_M8, ACTIVITIES_M8, REVIEW_M8 } from './m8.js';
 import { CONCEPTS_X1, LESSONS_X1, ACTIVITIES_X1, REVIEW_X1 } from './x1.js';
+import { CONCEPTS_X2, LESSONS_X2, ACTIVITIES_X2, REVIEW_X2 } from './x2.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8, ...CONCEPTS_X1 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8, ...CONCEPTS_X1, ...CONCEPTS_X2 };
 
 export const MODULES = [
   {
@@ -136,15 +137,26 @@ export const MODULES = [
       { title: 'Reto de ampliación: registrar un pedido completo', challenge: 'sql-reto-pedido-nuevo' },
     ],
   },
+  {
+    id: 'sql-x2', num: 'A2', ampliacion: true, title: 'Crear tablas', book: ['W3Schools · CREATE TABLE · Data Types · Constraints · PRIMARY KEY · FOREIGN KEY · CHECK · DEFAULT · Auto Increment · ALTER TABLE · DROP TABLE'], cisco: '',
+    objectives: ['Crear tablas con CREATE TABLE y elegir los tipos de datos', 'Proteger los datos con NOT NULL, UNIQUE, DEFAULT y CHECK', 'Enlazar tablas con claves primarias y ajenas (y ON DELETE)', 'Cambiar y borrar tablas con ALTER TABLE y DROP TABLE'],
+    prerequisites: ['Ampliación A1'],
+    lessons: [
+      { id: 'sql-amp-crear', title: 'Crear tablas y tipos de datos' },
+      { id: 'sql-amp-claves', title: 'Restricciones y claves' },
+      { id: 'sql-amp-alter', title: 'Cambiar y borrar tablas' },
+      { title: 'Reto de ampliación: el cuaderno del taller', challenge: 'sql-reto-revisiones' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8, ...LESSONS_X1];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8, ...ACTIVITIES_X1 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8, ...REVIEW_X1];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8, ...LESSONS_X1, ...LESSONS_X2];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8, ...ACTIVITIES_X1, ...ACTIVITIES_X2 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8, ...REVIEW_X1, ...REVIEW_X2];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: Consultas completo (módulos 1 a 8) y Ampliación A1 de 3.',
+  estado: 'En preparación: Consultas completo (módulos 1 a 8) y Ampliación A1 y A2 de 3.',
 };
 
 export const LAB = {

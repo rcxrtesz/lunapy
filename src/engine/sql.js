@@ -13,7 +13,7 @@
 //     orden: true | false,               // ¿importa el orden de las filas? (por defecto, si la solución tiene ORDER BY)
 //     nombres: true,                     // los nombres de las columnas también cuentan (alias)
 //     variantes: [{ label, sql }],       // otros datos (SQL que se aplica antes) para que no valga escribir el resultado a mano
-//     blanks: true, must: [...],          // como en los otros cursos
+//     blanks: true, must: [...],          // como en los otros cursos (una regla con `antes: true` se mira antes de ejecutar)
 //     misconceptions: [{ sql, title, msg, category }], // si el resultado coincide con el de esta consulta equivocada…
 //   }
 import { t } from '../lib/i18n.js';
@@ -122,6 +122,10 @@ export function explicarErrorSQL(err, code, bd) {
     r = { title: t('Ya hay una transacción abierta', 'A transaction is already open'), explanation: t('Has escrito BEGIN dos veces sin cerrar la primera transacción.', 'You wrote BEGIN twice without closing the first transaction.'), suggestion: t('Cierra la transacción con COMMIT (o ROLLBACK) antes de empezar otra.', 'Close the transaction with COMMIT (or ROLLBACK) before starting another.') };
   } else if ((x = /cannot (commit|rollback) - no transaction is active/.exec(m))) {
     r = { title: t(`${x[1].toUpperCase()} sin transacción`, `${x[1].toUpperCase()} without a transaction`), explanation: t(`No hay ninguna transacción abierta que ${x[1] === 'commit' ? 'confirmar' : 'deshacer'}.`, `There is no open transaction to ${x[1]}.`), suggestion: t('Empieza la transacción con BEGIN antes de los cambios.', 'Start the transaction with BEGIN before the changes.') };
+  } else if (/Cannot add a NOT NULL column with default value NULL/.test(m)) {
+    r = { title: t('Columna obligatoria sin valor por defecto', 'Required column without a default'), explanation: t('Al añadir una columna NOT NULL a una tabla que ya tiene filas, esas filas necesitan un valor para la columna nueva.', 'When you add a NOT NULL column to a table that already has rows, those rows need a value for the new column.'), suggestion: t('Añade un DEFAULT: ADD COLUMN col INTEGER NOT NULL DEFAULT 0.', 'Add a DEFAULT: ADD COLUMN col INTEGER NOT NULL DEFAULT 0.') };
+  } else if ((x = /cannot store (\w+) value in (\w+) column (\S+)/.exec(m))) {
+    r = { title: t('Tipo de dato equivocado', 'Wrong data type'), explanation: t(`La tabla es STRICT y la columna ${x[3]} es ${x[2]}: no admite un valor ${x[1]}.`, `The table is STRICT and column ${x[3]} is ${x[2]}: it doesn't accept a ${x[1]} value.`), suggestion: t('Guarda un valor del tipo de la columna (los números, sin comillas).', 'Store a value of the column type (numbers without quotes).') };
   } else if ((x = /table (\S+) already exists/.exec(m))) {
     r = { title: t(`La tabla «${x[1]}» ya existe`, `The table «${x[1]}» already exists`), explanation: t('No se pueden crear dos tablas con el mismo nombre.', "Two tables can't have the same name."), suggestion: t('Usa otro nombre o escribe CREATE TABLE IF NOT EXISTS.', 'Use another name or write CREATE TABLE IF NOT EXISTS.') };
   } else if ((x = /no such function: (\S+)/.exec(m))) {
@@ -248,7 +252,7 @@ class MotorSQL extends MotorBase {
   check(code, spec) {
     this.start();
     return this._enCola(async () => {
-      const previo = revisarCodigo(code, spec);
+      const previo = revisarCodigo(code, spec) || revisarReglas(code, { must: (spec.must || []).filter((r) => r.antes) }, []);
       if (previo) return previo;
       const bd = spec.bd || spec.pagina || BASE_INICIAL;
       const casos = [{ label: t('Con los datos del ejercicio', 'With the exercise data'), extra: '' },
@@ -268,7 +272,10 @@ class MotorSQL extends MotorBase {
           resultados.push({ label: caso.label, ok: false });
           if (!fallo) {
             const err = explicarErrorSQL(alumna.error, code, bd);
-            fallo = { status: 'fail', category: err.kind, title: err.title, message: err.explanation, error: err, case: caso.label };
+            fallo = alumna.error.enComprobacion
+              // El error salta en la consulta de comprobación (filas de prueba sobre la tabla de la alumna).
+              ? { status: 'fail', category: 'logica', title: t(`Al probar tu tabla: ${err.title.charAt(0).toLowerCase()}${err.title.slice(1)}`, `When testing your table: ${err.title}`), message: t(`La comprobación prueba tu tabla con unas filas de ejemplo y SQLite ha dado este error. ${err.explanation} ${err.suggestion || ''}`, `The check tries your table with some sample rows and SQLite gave this error. ${err.explanation} ${err.suggestion || ''}`).trim(), case: caso.label }
+              : { status: 'fail', category: err.kind, title: err.title, message: err.explanation, error: err, case: caso.label };
           }
           continue;
         }
