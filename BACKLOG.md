@@ -42,9 +42,9 @@ Se implementará con **CheerpJ**: la app es de uso no comercial. Debe avisar de 
 Decidido: motor **sql.js** (SQLite 3.54 en el navegador, sin red), bases de ejemplo variadas (tienda, biblioteca y club de motos de Lunakiri) y dos partes, como CSS con su Ampliación:
 
 - **Consultas** (el curso): todo lo de W3Schools para consultar y algo más. 1 Bases de datos y SELECT ✅ · 2 Filtrar con WHERE ✅ · 3 Ordenar y limitar ✅ · 4 Funciones (texto, números, fechas, CASE y NULL) ✅ · 5 Agrupar y resumir ✅ · 6 Unir tablas (JOIN) ✅ · 7 Subconsultas, WITH y conjuntos ✅ · 8 Funciones de ventana y proyecto final ✅.
-- **Más allá de las consultas** (Ampliación): A1 modificar datos (INSERT, UPDATE, DELETE, transacciones) ✅ · A2 crear tablas (tipos, restricciones, claves) ✅ · A3 diseñar una base de datos (relaciones, normalización, vistas, índices).
+- **Más allá de las consultas** (Ampliación): A1 modificar datos (INSERT, UPDATE, DELETE, transacciones) ✅ · A2 crear tablas (tipos, restricciones, claves) ✅ · A3 diseñar una base de datos (relaciones, normalización, vistas, índices, inyección SQL) ✅.
 
-Hecho: motor, interfaz (tablas, esquema, laboratorio con selector de base) y módulos 1 a 7. Solo visible en local con `?curso=sql` hasta terminarlo. Pendiente también: paso a paso del orden lógico de una consulta (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT), traducción al inglés, y añadirlo a la landing y a las páginas de cursos al publicarlo.
+Hecho (03/12/2026): motor, interfaz (tablas, esquema, laboratorio con selector de base), los 8 módulos y la Ampliación completa, con una cuarta base («Hoja de cálculo del club») para normalizar. Solo visible en local con `?curso=sql` hasta publicarlo. Pendiente: paso a paso del orden lógico de una consulta (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT), traducción al inglés, y añadirlo a la landing y a las páginas de cursos al publicarlo.
 
 ## ✅ Curso de JavaScript (terminado y publicado el 30/11/2026)
 *Añadida el 28/11/2026.*

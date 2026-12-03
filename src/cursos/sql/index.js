@@ -30,10 +30,11 @@ import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
 import { CONCEPTS_M8, LESSONS_M8, ACTIVITIES_M8, REVIEW_M8 } from './m8.js';
 import { CONCEPTS_X1, LESSONS_X1, ACTIVITIES_X1, REVIEW_X1 } from './x1.js';
 import { CONCEPTS_X2, LESSONS_X2, ACTIVITIES_X2, REVIEW_X2 } from './x2.js';
+import { CONCEPTS_X3, LESSONS_X3, ACTIVITIES_X3, REVIEW_X3 } from './x3.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8, ...CONCEPTS_X1, ...CONCEPTS_X2 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8, ...CONCEPTS_X1, ...CONCEPTS_X2, ...CONCEPTS_X3 };
 
 export const MODULES = [
   {
@@ -148,15 +149,26 @@ export const MODULES = [
       { title: 'Reto de ampliación: el cuaderno del taller', challenge: 'sql-reto-revisiones' },
     ],
   },
+  {
+    id: 'sql-x3', num: 'A3', ampliacion: true, title: 'Diseñar una base de datos', book: ['W3Schools · Views · CREATE INDEX · SQL Injection · Prepared Statements', 'Más: relaciones y normalización'], cisco: '',
+    objectives: ['Representar relaciones uno a muchos y muchos a muchos', 'Normalizar: repartir los datos para evitar anomalías', 'Guardar consultas como vistas y acelerar búsquedas con índices', 'Protegerte de la inyección SQL'],
+    prerequisites: ['Ampliación A2'],
+    lessons: [
+      { id: 'sql-amp-relaciones', title: 'Relaciones entre tablas' },
+      { id: 'sql-amp-normalizar', title: 'Normalizar: cada dato en su sitio' },
+      { id: 'sql-amp-vistas', title: 'Vistas, índices y seguridad' },
+      { title: 'Reto de ampliación: adiós a la hoja de cálculo', challenge: 'sql-reto-normalizar' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8, ...LESSONS_X1, ...LESSONS_X2];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8, ...ACTIVITIES_X1, ...ACTIVITIES_X2 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8, ...REVIEW_X1, ...REVIEW_X2];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8, ...LESSONS_X1, ...LESSONS_X2, ...LESSONS_X3];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8, ...ACTIVITIES_X1, ...ACTIVITIES_X2, ...ACTIVITIES_X3 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8, ...REVIEW_X1, ...REVIEW_X2, ...REVIEW_X3];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: Consultas completo (módulos 1 a 8) y Ampliación A1 y A2 de 3.',
+  estado: 'En preparación: Consultas (8 módulos) y Ampliación (3 módulos) completos; falta el inglés.',
 };
 
 export const LAB = {

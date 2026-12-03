@@ -2,7 +2,7 @@
 // (se crea en memoria con estos scripts), así que nada de lo que se haga en un ejercicio
 // afecta a otro. Los datos son inventados.
 //
-// Los ejemplos y actividades eligen su base con `pagina: 'tienda' | 'biblioteca' | 'motos'`
+// Los ejemplos y actividades eligen su base con `pagina: 'tienda' | 'biblioteca' | 'motos' | 'hoja'`
 // (el mismo campo que usan HTML, CSS y JavaScript para su página fija).
 
 export const BASES = {
@@ -224,6 +224,34 @@ INSERT INTO salidas VALUES
   (4, 5, '2025-07-05'), (4, 1, '2025-07-05'), (4, 3, '2025-07-05'),
   (5, 6, '2025-09-13'), (5, 4, '2025-09-13'),
   (1, 1, '2025-10-04');`,
+  },
+
+  // Una sola tabla «de hoja de cálculo», con datos repetidos: para practicar la normalización (Ampliación A3).
+  hoja: {
+    nombre: 'Hoja de cálculo del club',
+    descripcion: 'Cómo apuntaba el club sus salidas antes de tener base de datos: todo en una sola tabla, con datos repetidos.',
+    sql: `CREATE TABLE hoja_salidas (
+  fecha TEXT,
+  ruta TEXT,
+  km INTEGER,
+  socia TEXT,
+  ciudad TEXT,
+  carnet TEXT
+);
+INSERT INTO hoja_salidas VALUES
+  ('2025-04-12', 'Puerto de Navacerrada', 120, 'Lunakiri', 'Madrid', 'A'),
+  ('2025-04-12', 'Puerto de Navacerrada', 120, 'Carmen', 'Madrid', 'A'),
+  ('2025-04-12', 'Puerto de Navacerrada', 120, 'Iris', 'Madrid', 'A1'),
+  ('2025-05-24', 'Costa Vasca', 210, 'Nerea', 'Bilbao', 'A2'),
+  ('2025-05-24', 'Costa Vasca', 210, 'Lunakiri', 'Madrid', 'A'),
+  ('2025-06-21', 'Sierra Nevada', 180, 'Valeria', 'Granada', 'A2'),
+  ('2025-06-21', 'Sierra Nevada', 180, 'Rocío', 'Sevilla', 'A'),
+  ('2025-07-05', 'Vuelta al embalse', 60, 'Iris', 'Madrid', 'A1'),
+  ('2025-07-05', 'Vuelta al embalse', 60, 'Lunakiri', 'Madrid', 'A'),
+  ('2025-07-05', 'Vuelta al embalse', 60, 'Carmen', 'Madrid', 'A'),
+  ('2025-09-13', 'Ruta de los pueblos blancos', 150, 'Rocío', 'Sevilla', 'A'),
+  ('2025-09-13', 'Ruta de los pueblos blancos', 150, 'Valeria', 'Granada', 'A2'),
+  ('2025-10-04', 'Puerto de Navacerrada', 120, 'Lunakiri', 'Madrid', 'A');`,
   },
 };
 
