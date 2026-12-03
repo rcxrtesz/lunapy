@@ -28,10 +28,11 @@ import { CONCEPTS_M5, LESSONS_M5, ACTIVITIES_M5, REVIEW_M5 } from './m5.js';
 import { CONCEPTS_M6, LESSONS_M6, ACTIVITIES_M6, REVIEW_M6 } from './m6.js';
 import { CONCEPTS_M7, LESSONS_M7, ACTIVITIES_M7, REVIEW_M7 } from './m7.js';
 import { CONCEPTS_M8, LESSONS_M8, ACTIVITIES_M8, REVIEW_M8 } from './m8.js';
+import { CONCEPTS_X1, LESSONS_X1, ACTIVITIES_X1, REVIEW_X1 } from './x1.js';
 
 export { BASES } from './datos.js';
 
-export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8 };
+export const CONCEPTS = { ...CONCEPTS_M1, ...CONCEPTS_M2, ...CONCEPTS_M3, ...CONCEPTS_M4, ...CONCEPTS_M5, ...CONCEPTS_M6, ...CONCEPTS_M7, ...CONCEPTS_M8, ...CONCEPTS_X1 };
 
 export const MODULES = [
   {
@@ -123,15 +124,27 @@ export const MODULES = [
       { id: 'sql-proyecto', title: 'Proyecto final: el informe de ventas' },
     ],
   },
+  // ---------- Ampliación: modificar datos, crear tablas y diseño ----------
+  {
+    id: 'sql-x1', num: 'A1', ampliacion: true, title: 'Modificar datos', book: ['W3Schools · INSERT INTO · NULL Values · UPDATE · DELETE · INSERT INTO SELECT · SELECT INTO'], cisco: '',
+    objectives: ['Añadir filas con INSERT INTO (una, varias o desde una consulta)', 'Cambiar y borrar filas con UPDATE y DELETE sin llevarte sustos', 'Entender las restricciones que protegen los datos', 'Agrupar cambios en transacciones con BEGIN, COMMIT y ROLLBACK'],
+    prerequisites: ['Parte de Consultas (módulos 1 a 8)'],
+    lessons: [
+      { id: 'sql-amp-insertar', title: 'Insertar filas: INSERT INTO' },
+      { id: 'sql-amp-modificar', title: 'Modificar y borrar: UPDATE y DELETE' },
+      { id: 'sql-amp-transacciones', title: 'Transacciones: todo o nada' },
+      { title: 'Reto de ampliación: registrar un pedido completo', challenge: 'sql-reto-pedido-nuevo' },
+    ],
+  },
 ];
 
-export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8];
-export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8 };
-export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8];
+export const LESSONS = [...LESSONS_M1, ...LESSONS_M2, ...LESSONS_M3, ...LESSONS_M4, ...LESSONS_M5, ...LESSONS_M6, ...LESSONS_M7, ...LESSONS_M8, ...LESSONS_X1];
+export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3, ...ACTIVITIES_M4, ...ACTIVITIES_M5, ...ACTIVITIES_M6, ...ACTIVITIES_M7, ...ACTIVITIES_M8, ...ACTIVITIES_X1 };
+export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8, ...REVIEW_X1];
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: Consultas completo (módulos 1 a 8); falta la Ampliación.',
+  estado: 'En preparación: Consultas completo (módulos 1 a 8) y Ampliación A1 de 3.',
 };
 
 export const LAB = {
