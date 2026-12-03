@@ -50,8 +50,8 @@
 <span class="kw">JOIN</span> rutas r   <span class="kw">ON</span> r.id = sa.ruta_id
 <span class="kw">JOIN</span> socias so <span class="kw">ON</span> so.id = sa.socia_id
 <span class="kw">ORDER</span> <span class="kw">BY</span> sa.fecha, so.nombre;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En un instituto, cada alumna cursa varias asignaturas y en cada asignatura hay muchas alumnas. ¿Qué relación es?</p><ul class="pc-opciones"><li>Muchos a muchos: hace falta una tabla intermedia (matrículas)</li><li>Uno a muchos: una columna asignatura_id en alumnas</li><li>Uno a muchos: una columna alumna_id en asignaturas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Muchos a muchos: hace falta una tabla intermedia (matrículas)</p></details></div></section><section class="pc-paso"><h2>La tabla intermedia</h2><p>En la biblioteca, cada libro tiene <strong>un</strong> autor (<code>libros.autor_id</code>). Pero hay libros escritos a cuatro manos: es una relación N:M. La solución es una tabla intermedia con <strong>dos claves ajenas</strong> y, como clave primaria, la <strong>pareja</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> libros_autores (
-  libro_id <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> libros(id),
-  autor_id <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> autores(id),
+  libro_id INT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> libros(id),
+  autor_id INT <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> autores(id),
   <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (libro_id, autor_id)
 );
 

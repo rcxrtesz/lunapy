@@ -1,6 +1,6 @@
 // SQL · Ampliación · A1 · Modificar datos.
-// W3Schools: INSERT INTO, INSERT INTO SELECT, UPDATE, DELETE (y SELECT INTO, que en SQLite es
-// CREATE TABLE … AS). Más: restricciones que protegen los datos, transacciones (BEGIN, COMMIT,
+// W3Schools: INSERT INTO, INSERT INTO SELECT, UPDATE, DELETE (y SELECT INTO, que en MariaDB es
+// CREATE TABLE … AS SELECT). Más: restricciones que protegen los datos, transacciones (BEGIN, COMMIT,
 // ROLLBACK), RETURNING y UPSERT.
 // Requisito: la parte de Consultas (módulos 1 a 8).
 import { conBase, OTROS_DATOS } from './comun.js';
@@ -13,7 +13,7 @@ export const CONCEPTS_X1 = {
 };
 
 const TRANSACCION = [
-  { re: '\\bbegin\\b', flags: 'i', msg: 'El enunciado pide hacerlo en una transacción: empieza con BEGIN.', title: 'Falta BEGIN', category: 'comprension' },
+  { re: '\\b(begin|start\\s+transaction)\\b', flags: 'i', msg: 'El enunciado pide hacerlo en una transacción: empieza con BEGIN (o START TRANSACTION).', title: 'Falta BEGIN', category: 'comprension' },
   { re: '\\bcommit\\b', flags: 'i', msg: 'Termina la transacción con COMMIT para confirmar los cambios.', title: 'Falta COMMIT', category: 'comprension' },
 ];
 
@@ -22,7 +22,7 @@ const L_INSERT = {
   id: 'sql-amp-insertar', moduleId: 'sql-x1', code: 'A1.1', title: 'Insertar filas: INSERT INTO', minutes: 25, bonusXp: 25,
   teaser: 'Hasta ahora solo has preguntado. Ahora vas a escribir en la base de datos: añadir clientes, productos y motos, y ver cómo las reglas de cada tabla protegen los datos.',
   celebration: 'Ya añades filas con INSERT INTO (una, varias o copiadas de una consulta) y entiendes los errores de las restricciones.',
-  objectives: ['Añadir filas con INSERT INTO … VALUES', 'Dejar que SQLite ponga el id y los valores por defecto', 'Entender los errores de claves, NOT NULL, UNIQUE y CHECK', 'Copiar filas con INSERT INTO … SELECT'],
+  objectives: ['Añadir filas con INSERT INTO … VALUES', 'Dejar que MariaDB ponga el id (AUTO_INCREMENT) y los valores por defecto', 'Entender los errores de claves, NOT NULL, UNIQUE y CHECK', 'Copiar filas con INSERT INTO … SELECT'],
   prerequisites: ['Parte de Consultas (módulos 1 a 8)'],
   steps: [
     {
@@ -32,19 +32,19 @@ const L_INSERT = {
         { type: 'code', run: true, code: "INSERT INTO clientes (nombre, ciudad, email, fecha_alta)\nVALUES ('Noa Lara', 'Madrid', 'noa.lara@correo.es', '2025-12-01');\n\nSELECT * FROM clientes WHERE id >= 9;", pagina: 'tienda' },
         {
           type: 'five', items: {
-            'El id': 'No lo hemos escrito: una columna `INTEGER PRIMARY KEY` se rellena sola con el siguiente número.',
+            'El id': 'No lo hemos escrito: la columna `id` es `AUTO_INCREMENT`, así que se rellena sola con el siguiente número.',
             'Columnas que faltan': 'Se quedan en NULL, o con su valor por defecto si la tabla tiene `DEFAULT` (el stock de productos es 0 por defecto).',
             'Sin lista de columnas': '`INSERT INTO clientes VALUES (…)` también funciona, pero hay que dar todas las columnas en orden. Con la lista es más claro y no se rompe si la tabla cambia.',
           },
         },
         { type: 'p', text: 'Se pueden insertar **varias filas** a la vez, separando los paréntesis con comas:' },
         { type: 'code', run: true, code: "INSERT INTO productos (nombre, categoria, precio, stock) VALUES\n  ('Webcam HD', 'Electrónica', 42.00, 15),\n  ('Archivador', 'Papelería', 9.50, 30);\n\nSELECT id, nombre, stock FROM productos WHERE id > 11;", pagina: 'tienda' },
-        { type: 'p', text: 'Para usar el id de la fila que acabas de insertar (por ejemplo, para darle una moto a una socia nueva), búscalo con una subconsulta, `(SELECT id FROM socias WHERE nombre = \'Alba\')`, o con `last_insert_rowid()`, que da el id de la **última** fila insertada.' },
+        { type: 'p', text: 'Para usar el id de la fila que acabas de insertar (por ejemplo, para darle una moto a una socia nueva), búscalo con una subconsulta, `(SELECT id FROM socias WHERE nombre = \'Alba\')`, o con `LAST_INSERT_ID()`, que da el id que AUTO_INCREMENT puso en la **última** fila insertada.' },
         { type: 'code', run: true, code: "INSERT INTO socias (nombre, ciudad, carnet, alta)\nVALUES ('Alba', 'Bilbao', 'A2', 2025);\n\nINSERT INTO motos (socia_id, marca, modelo, cc, anio, color)\nVALUES ((SELECT id FROM socias WHERE nombre = 'Alba'), 'BMW', 'G 310 R', 313, 2025, 'blanco');\n\nSELECT s.id, s.nombre, m.modelo\nFROM socias s JOIN motos m ON m.socia_id = s.id\nWHERE s.nombre = 'Alba';", pagina: 'motos' },
         {
           type: 'check', id: 'sql-q-amp-id', concept: 'sql-insert', mode: 'text',
           question: 'La tabla clientes tiene los ids del 1 al 10. ¿Qué id recibe Noa Lara?', answer: '11',
-          explain: 'Una columna INTEGER PRIMARY KEY sin valor recibe el siguiente al mayor que hay.',
+          explain: 'Una columna AUTO_INCREMENT sin valor recibe el siguiente al mayor que hay.',
         },
       ],
     },
@@ -55,10 +55,10 @@ const L_INSERT = {
         { type: 'code', run: true, code: "INSERT INTO clientes (nombre, email, fecha_alta)\nVALUES ('Ana bis', 'ana.torres@correo.es', '2025-12-01');", pagina: 'tienda', error: true },
         {
           type: 'five', items: {
-            'PRIMARY KEY': 'El id no se puede repetir: «UNIQUE constraint failed: clientes.id».',
+            'PRIMARY KEY': 'El id no se puede repetir: «Duplicate entry \'1\' for key \'PRIMARY\'». Tampoco puede ser NULL.',
             UNIQUE: 'Ese valor no se puede repetir (en la tienda, el email).',
             'NOT NULL': 'El dato es obligatorio (por ejemplo, la fecha de alta).',
-            'FOREIGN KEY': 'Un pedido tiene que ser de un cliente que exista: `cliente_id = 99` da «FOREIGN KEY constraint failed».',
+            'FOREIGN KEY': 'Un pedido tiene que ser de un cliente que exista: `cliente_id = 99` da «Cannot add or update a child row: a foreign key constraint fails».',
             CHECK: 'Una condición propia: el precio no puede ser negativo (`CHECK (precio >= 0)`).',
           },
         },
@@ -80,14 +80,14 @@ const L_INSERT = {
       id: 'insert-select', title: 'INSERT INTO … SELECT', concepts: ['sql-insert'],
       blocks: [
         { type: 'p', text: 'En lugar de VALUES, un **SELECT** puede dar las filas que se insertan. La tienda crea un «pack de 2» de cada producto de Papelería, con un 10 % de descuento sobre el doble del precio y sin stock todavía:' },
-        { type: 'code', run: true, code: "INSERT INTO productos (nombre, categoria, precio, stock)\nSELECT nombre || ' (pack de 2)', categoria, ROUND(precio * 1.8, 2), 0\nFROM productos\nWHERE categoria = 'Papelería';\n\nSELECT id, nombre, precio FROM productos WHERE id > 12;", pagina: 'tienda' },
+        { type: 'code', run: true, code: "INSERT INTO productos (nombre, categoria, precio, stock)\nSELECT CONCAT(nombre, ' (pack de 2)'), categoria, ROUND(precio * 1.8, 2), 0\nFROM productos\nWHERE categoria = 'Papelería';\n\nSELECT id, nombre, precio FROM productos WHERE id > 12;", pagina: 'tienda' },
         { type: 'p', text: 'Las columnas del SELECT se emparejan **por orden** con la lista de columnas del INSERT, no por nombre.' },
         {
           type: 'more', summary: 'Más formas de insertar', items: [
-            '`RETURNING`: al final de un INSERT (o UPDATE, DELETE) devuelve las filas tocadas: `INSERT INTO clientes (…) VALUES (…) RETURNING id;`',
-            '`INSERT OR IGNORE`: si la fila rompe una restricción, la salta sin error (es de SQLite; en MySQL, `INSERT IGNORE`).',
-            '**UPSERT**: `INSERT … ON CONFLICT(id) DO UPDATE SET stock = stock + excluded.stock` inserta o, si ya existe, actualiza. `excluded` es la fila que intentabas insertar.',
-            '`SELECT … INTO nueva_tabla` (de W3Schools) no existe en SQLite: se escribe `CREATE TABLE nueva_tabla AS SELECT …`.',
+            '`RETURNING`: al final de un INSERT (o de un DELETE) devuelve las filas tocadas: `INSERT INTO clientes (…) VALUES (…) RETURNING id;` (MariaDB 10.5+).',
+            '`INSERT IGNORE`: si una fila rompe una restricción, la salta sin error (en SQLite se escribe `INSERT OR IGNORE`).',
+            '`INSERT … ON DUPLICATE KEY UPDATE stock = stock + VALUES(stock)` inserta o, si la clave ya existe, actualiza. `VALUES(stock)` es el valor que intentabas insertar. (En PostgreSQL y SQLite: `ON CONFLICT … DO UPDATE`.)',
+            '`SELECT … INTO nueva_tabla` (de W3Schools, para SQL Server) no existe en MariaDB: se escribe `CREATE TABLE nueva_tabla AS SELECT …`.',
           ],
         },
         {
@@ -104,7 +104,7 @@ const L_INSERT = {
   ],
   summary: [
     '`INSERT INTO tabla (col1, col2) VALUES (v1, v2), (…);` añade una o varias filas.',
-    'El id INTEGER PRIMARY KEY se pone solo; las columnas que faltan quedan en NULL o con su DEFAULT.',
+    'El id AUTO_INCREMENT se pone solo (`LAST_INSERT_ID()` lo devuelve); las columnas que faltan quedan en NULL o con su DEFAULT.',
     'PRIMARY KEY, UNIQUE, NOT NULL, FOREIGN KEY y CHECK impiden datos imposibles: si se rompen, la sentencia entera no se aplica.',
     '`INSERT INTO tabla (…) SELECT …` inserta las filas que devuelve una consulta.',
   ],
@@ -161,7 +161,7 @@ const L_UPDATE = {
         { type: 'code', run: true, code: 'DELETE FROM lineas_pedido WHERE pedido_id = 4;\nDELETE FROM pedidos WHERE id = 4;\n\nSELECT COUNT(*) AS pedidos FROM pedidos;', pagina: 'tienda' },
         {
           type: 'more', summary: 'Más sobre UPDATE y DELETE', items: [
-            '`TRUNCATE TABLE` (vaciar una tabla) no existe en SQLite: se escribe `DELETE FROM tabla;`.',
+            '`TRUNCATE TABLE tabla` vacía una tabla entera de golpe (más rápido que `DELETE FROM tabla;`). No funciona si otras tablas tienen claves ajenas que apuntan a ella.',
             'Con `ON DELETE CASCADE` en la clave ajena, borrar el pedido borraría también sus líneas. Lo verás al crear tablas (A2).',
             'El SET puede usar una subconsulta correlacionada: `UPDATE productos SET stock = stock - (SELECT …) WHERE …`.',
             'En la vida real muchas apps no borran: marcan la fila (`estado = \'cancelado\'`, `activo = 0`). Se llama **borrado lógico** y permite deshacer.',
@@ -215,7 +215,7 @@ const L_TRANSACCIONES = {
         { type: 'p', text: 'En una aplicación real, el programa hace ROLLBACK cuando algo sale mal a mitad (un error, un producto sin stock…) y COMMIT cuando todo ha ido bien.' },
         {
           type: 'more', summary: 'Transacciones en otras bases de datos', items: [
-            'También se escribe `BEGIN TRANSACTION` o `START TRANSACTION` (MySQL).',
+            'En MariaDB también se escribe `START TRANSACTION` (la forma estándar) o `BEGIN WORK`. En SQL Server y SQLite, `BEGIN TRANSACTION`.',
             'Sin BEGIN, cada sentencia es su propia transacción (por eso un INSERT de varias filas es «todo o nada»).',
             '`SAVEPOINT nombre` y `ROLLBACK TO nombre` deshacen solo una parte de la transacción.',
           ],
@@ -246,14 +246,14 @@ export const ACTIVITIES_X1 = conBase({
   'sql-amp-default-predict': {
     id: 'sql-amp-default-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: 'INSERT',
     title: 'Un producto sin stock', difficulty: 1, xp: 10, concepts: ['sql-insert'], pagina: 'tienda',
-    prompt: 'La tabla productos se creó con `stock INTEGER NOT NULL DEFAULT 0`. Este INSERT no da el stock. **¿Qué stock tiene el producto nuevo?**',
+    prompt: 'La tabla productos se creó con `stock INT NOT NULL DEFAULT 0`. Este INSERT no da el stock. **¿Qué stock tiene el producto nuevo?**',
     code: "INSERT INTO productos (nombre, categoria, precio)\nVALUES ('Posavasos', 'Hogar', 3.00);\n\nSELECT * FROM productos WHERE nombre = 'Posavasos';",
     options: [
       { text: '0', correct: true },
       { text: 'NULL', concept: 'sql-insert', why: 'Quedaría en NULL si la columna no tuviera DEFAULT. Aquí tiene DEFAULT 0.' },
       { text: 'Da error: stock es NOT NULL', concept: 'sql-restricciones', why: 'Daría error si no hubiera DEFAULT. El valor por defecto rellena la columna y cumple el NOT NULL.' },
     ],
-    explain: ['El INSERT no da el stock.', 'La columna tiene DEFAULT 0, así que SQLite pone 0.', 'NOT NULL se cumple: 0 no es NULL.'],
+    explain: ['El INSERT no da el stock.', 'La columna tiene DEFAULT 0, así que MariaDB pone 0.', 'NOT NULL se cumple: 0 no es NULL.'],
   },
   'sql-amp-socia-build': {
     id: 'sql-amp-socia-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: 'INSERT',
@@ -272,24 +272,24 @@ export const ACTIVITIES_X1 = conBase({
       { level: 'Pseudocódigo', text: "INSERTAR EN socias (nombre, ciudad, carnet, alta) LOS VALORES de Maite\nINSERTAR EN motos (socia_id, marca, modelo, cc, anio, color)\n  LOS VALORES (id de Maite buscado con SELECT, 'Royal Enfield', …)", pre: true },
       { level: 'Ayuda técnica', text: "`INSERT INTO motos (socia_id, marca, modelo, cc, anio, color) VALUES ((SELECT id FROM socias WHERE nombre = 'Maite'), 'Royal Enfield', 'Hunter 350', 349, 2025, 'gris');`" },
     ],
-    solution: { code: "INSERT INTO socias (nombre, ciudad, carnet, alta)\nVALUES ('Maite', 'Valencia', 'A2', 2025);\n\nINSERT INTO motos (socia_id, marca, modelo, cc, anio, color)\nVALUES ((SELECT id FROM socias WHERE nombre = 'Maite'),\n        'Royal Enfield', 'Hunter 350', 349, 2025, 'gris');", explanation: 'El id de Maite lo pone SQLite. Para la moto se busca con una subconsulta, así funciona aunque en la tabla haya más socias.' },
-    reference: ["INSERT INTO socias (nombre, ciudad, carnet, alta) VALUES ('Maite', 'Valencia', 'A2', 2025); INSERT INTO motos (socia_id, marca, modelo, cc, anio, color) VALUES (last_insert_rowid(), 'Royal Enfield', 'Hunter 350', 349, 2025, 'gris');"],
+    solution: { code: "INSERT INTO socias (nombre, ciudad, carnet, alta)\nVALUES ('Maite', 'Valencia', 'A2', 2025);\n\nINSERT INTO motos (socia_id, marca, modelo, cc, anio, color)\nVALUES ((SELECT id FROM socias WHERE nombre = 'Maite'),\n        'Royal Enfield', 'Hunter 350', 349, 2025, 'gris');", explanation: 'El id de Maite lo pone MariaDB (AUTO_INCREMENT). Para la moto se busca con una subconsulta, así funciona aunque en la tabla haya más socias.' },
+    reference: ["INSERT INTO socias (nombre, ciudad, carnet, alta) VALUES ('Maite', 'Valencia', 'A2', 2025); INSERT INTO motos (socia_id, marca, modelo, cc, anio, color) VALUES (LAST_INSERT_ID(), 'Royal Enfield', 'Hunter 350', 349, 2025, 'gris');"],
     wrongs: [{ code: "INSERT INTO socias (nombre, ciudad, carnet, alta) VALUES ('Maite', 'Valencia', 'A2', 2025); INSERT INTO motos (socia_id, marca, modelo, cc, anio, color) VALUES (7, 'Royal Enfield', 'Hunter 350', 349, 2025, 'gris');", category: 'logica' }],
   },
   'sql-amp-pack-complete': {
     id: 'sql-amp-pack-complete', type: 'code', variant: 'complete', kindLabel: 'Completa el código', topic: 'INSERT … SELECT',
     title: 'Packs de Papelería', difficulty: 2, xp: 20, concepts: ['sql-insert'], pagina: 'tienda',
     statement: 'Completa la sentencia para crear un «pack de 2» de **cada producto de Papelería**: nombre con « (pack de 2)» al final, la misma categoría, el precio de dos unidades con un 10 % de descuento (`precio * 1.8`, redondeado a 2 decimales) y stock 0.',
-    starter: "INSERT INTO productos (nombre, categoria, precio, stock)\n___ nombre || ' (pack de 2)', categoria, ROUND(precio * 1.8, 2), 0\n___ productos\n___ categoria = 'Papelería';",
-    spec: { blanks: true, solucion: "INSERT INTO productos (nombre, categoria, precio, stock) SELECT nombre || ' (pack de 2)', categoria, ROUND(precio * 1.8, 2), 0 FROM productos WHERE categoria = 'Papelería';", despues: 'SELECT nombre, categoria, precio, stock FROM productos;', variantes: [OTROS_DATOS.tienda] },
+    starter: "INSERT INTO productos (nombre, categoria, precio, stock)\n___ CONCAT(nombre, ' (pack de 2)'), categoria, ROUND(precio * 1.8, 2), 0\n___ productos\n___ categoria = 'Papelería';",
+    spec: { blanks: true, solucion: "INSERT INTO productos (nombre, categoria, precio, stock) SELECT CONCAT(nombre, ' (pack de 2)'), categoria, ROUND(precio * 1.8, 2), 0 FROM productos WHERE categoria = 'Papelería';", despues: 'SELECT nombre, categoria, precio, stock FROM productos;', variantes: [OTROS_DATOS.tienda] },
     hints: [
       { level: 'Orientación', text: 'Las filas que se insertan salen de una consulta.' },
       { level: 'Razonamiento', text: 'Faltan las tres palabras clave de una consulta: la que elige columnas, la que dice de qué tabla y la que filtra.' },
       { level: 'Pseudocódigo', text: 'INSERTAR EN productos (…)\nSELECCIONAR … DE productos DONDE categoria = Papelería', pre: true },
       { level: 'Ayuda técnica', text: '`SELECT`, `FROM` y `WHERE`.' },
     ],
-    solution: { code: "INSERT INTO productos (nombre, categoria, precio, stock)\nSELECT nombre || ' (pack de 2)', categoria, ROUND(precio * 1.8, 2), 0\nFROM productos\nWHERE categoria = 'Papelería';", explanation: 'El SELECT devuelve una fila por producto de Papelería y el INSERT las añade, emparejando las columnas por orden.' },
-    wrongs: [{ code: "INSERT INTO productos (nombre, categoria, precio, stock) SELECT nombre || ' (pack de 2)', categoria, ROUND(precio * 1.8, 2), 0 FROM productos;", category: 'logica' }],
+    solution: { code: "INSERT INTO productos (nombre, categoria, precio, stock)\nSELECT CONCAT(nombre, ' (pack de 2)'), categoria, ROUND(precio * 1.8, 2), 0\nFROM productos\nWHERE categoria = 'Papelería';", explanation: 'El SELECT devuelve una fila por producto de Papelería y el INSERT las añade, emparejando las columnas por orden.' },
+    wrongs: [{ code: "INSERT INTO productos (nombre, categoria, precio, stock) SELECT CONCAT(nombre, ' (pack de 2)'), categoria, ROUND(precio * 1.8, 2), 0 FROM productos;", category: 'logica' }],
   },
 
   // ---------- A1.2
@@ -347,7 +347,7 @@ export const ACTIVITIES_X1 = conBase({
       { text: 'Borra los dos', concept: 'sql-restricciones', why: 'La Alfombrilla está en una línea de pedido: la clave ajena impide borrarla.' },
       { text: 'Borra la Agenda y da error con la Alfombrilla', concept: 'sql-restricciones', why: 'Una sentencia es «todo o nada»: si falla con una fila, no se aplica a ninguna.' },
     ],
-    explain: ['La Alfombrilla (id 12) aparece en lineas_pedido.', 'Borrarla dejaría una línea huérfana: FOREIGN KEY constraint failed.', 'La sentencia falla entera, así que la Agenda tampoco se borra.'],
+    explain: ['La Alfombrilla (id 12) aparece en lineas_pedido.', 'Borrarla dejaría una línea huérfana: «Cannot delete or update a parent row: a foreign key constraint fails».', 'La sentencia falla entera, así que la Agenda tampoco se borra.'],
   },
 
   // ---------- A1.3
@@ -376,7 +376,7 @@ export const ACTIVITIES_X1 = conBase({
   'sql-reto-pedido-nuevo': {
     id: 'sql-reto-pedido-nuevo', type: 'code', variant: 'build', kindLabel: 'Reto de ampliación', topic: 'Reto',
     title: 'Registrar un pedido completo', difficulty: 3, xp: 60, concepts: ['sql-transacciones', 'sql-insert', 'sql-update-delete'], pagina: 'tienda',
-    statement: "Hugo (cliente 10) compra hoy, **2025-12-02**: **1 ratón ergonómico** (producto 3) y **3 tazas térmicas** (producto 10). Regístralo **en una transacción**:\n\n- El pedido, en estado `'pendiente'` (sin escribir el id: lo pone SQLite).\n- Sus dos líneas, con el **precio actual** de cada producto (búscalo en `productos`, no lo escribas a mano).\n- Descuenta las unidades del stock.",
+    statement: "Hugo (cliente 10) compra hoy, **2025-12-02**: **1 ratón ergonómico** (producto 3) y **3 tazas térmicas** (producto 10). Regístralo **en una transacción**:\n\n- El pedido, en estado `'pendiente'` (sin escribir el id: lo pone MariaDB).\n- Sus dos líneas, con el **precio actual** de cada producto (búscalo en `productos`, no lo escribas a mano).\n- Descuenta las unidades del stock.",
     starter: 'BEGIN;\n\n-- 1) El pedido\n\n-- 2) Las líneas (con el precio actual)\n\n-- 3) El stock\n\nCOMMIT;',
     spec: {
       must: TRANSACCION,
@@ -405,7 +405,7 @@ export const ACTIVITIES_X1 = conBase({
 
 export const REVIEW_X1 = [
   { id: 'sql-r-amp-insert', concept: 'sql-insert', mode: 'choice', question: 'Si un INSERT no da valor a una columna sin DEFAULT que admite NULL…', options: [{ text: 'queda en NULL', correct: true }, { text: 'da error' }, { text: 'queda en 0' }], explain: 'Con DEFAULT tomaría ese valor; con NOT NULL y sin DEFAULT daría error.' },
-  { id: 'sql-r-amp-fk', concept: 'sql-restricciones', mode: 'choice', question: '«FOREIGN KEY constraint failed» al borrar un cliente significa…', options: [{ text: 'que hay filas (sus pedidos) que apuntan a él', correct: true }, { text: 'que el cliente no existe' }, { text: 'que falta el WHERE' }], explain: 'Primero hay que borrar (o reasignar) lo que depende de él.' },
+  { id: 'sql-r-amp-fk', concept: 'sql-restricciones', mode: 'choice', question: '«Cannot delete or update a parent row: a foreign key constraint fails» al borrar un cliente significa…', options: [{ text: 'que hay filas (sus pedidos) que apuntan a él', correct: true }, { text: 'que el cliente no existe' }, { text: 'que falta el WHERE' }], explain: 'Primero hay que borrar (o reasignar) lo que depende de él.' },
   { id: 'sql-r-amp-where', concept: 'sql-update-delete', mode: 'choice', question: 'Antes de un UPDATE o un DELETE conviene…', options: [{ text: 'ejecutar un SELECT con el mismo WHERE', correct: true }, { text: 'quitar el WHERE para que vaya más rápido' }, { text: 'hacer un ROLLBACK' }], explain: 'Así ves exactamente qué filas vas a cambiar.' },
   { id: 'sql-r-amp-rollback', concept: 'sql-transacciones', mode: 'text', question: '¿Qué sentencia deshace los cambios de una transacción?', answer: 'ROLLBACK', explain: 'COMMIT los confirma; ROLLBACK los deshace.' },
   { id: 'sql-r-amp-acid', concept: 'sql-transacciones', mode: 'choice', question: 'La «A» de ACID (atomicidad) significa que una transacción…', options: [{ text: 'se aplica entera o no se aplica', correct: true }, { text: 'es muy rápida' }, { text: 'solo cambia una tabla' }], explain: 'Todo o nada.' },

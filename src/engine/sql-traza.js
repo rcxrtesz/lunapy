@@ -439,8 +439,8 @@
    * Recorre el código sentencia a sentencia: { pasos: [...], error: { message, desde } | null, limitado }.
    * Cada paso: { fase, desde (inicio de la sentencia), ini, fin (dentro de la sentencia), tabla?, marcas?, info?, final? }.
    */
-  function trazar(SQL, datos, codigo) {
-    const db = new SQL.Database();
+  function trazar(SQL, datos, codigo, capa = {}) {
+    const db = capa.nuevaBase ? capa.nuevaBase() : new SQL.Database();
     try {
       db.run(datos);
     } catch (e) {
@@ -461,6 +461,22 @@
         const primera = sinBlancos(fichas(sentencia))[0];
         const verbo = P(primera);
         const columnas = stmt.getColumnNames();
+        if (columnas[0] === '__mdb' && capa.especial) {
+          // Sentencia especial de la capa de MariaDB (SHOW, DESCRIBE, ALTER … MODIFY, SET…).
+          stmt.step();
+          const d = JSON.parse(stmt.get()[1]);
+          stmt.free();
+          const r = capa.especial(db, d);
+          if (r.tabla) pasos.push({ fase: 'RESULTADO', desde, ini: 0, fin: sentencia.length, tabla: { columnas: r.tabla.columnas, filas: r.tabla.filas.slice(0, MAX_FILAS_PASO).map((f) => f.map(valor)), total: r.tabla.filas.length }, final: true, info: { verbo: d.orden } });
+          else {
+            const despues = r.tablaCambiada ? foto(db, r.tablaCambiada) : null;
+            const cmp = despues ? compararFotos(null, despues) : null;
+            pasos.push({ fase: 'CAMBIO', desde, ini: 0, fin: sentencia.length, tabla: cmp && cmp.tabla, marcas: null, info: { verbo: r.verbo, n: null, tabla: r.tablaCambiada || null, borradas: 0 } });
+          }
+          desde = codigo.length - resto.length;
+          if (pasos.length >= MAX_PASOS) { limitado = true; break; }
+          continue;
+        }
         if (columnas.length) {
           const filas = [];
           let total = 0;
@@ -486,7 +502,7 @@
     } catch (e) {
       const resto = it.getRemainingSQL ? it.getRemainingSQL() : '';
       if (resto && codigo.endsWith(resto)) desde = Math.max(desde, codigo.length - resto.length);
-      error = { message: e.message, desde };
+      error = { message: e.message, desde, mdb: e.mdb };
     }
     db.close();
     return { pasos, error, limitado };

@@ -16,7 +16,7 @@ const L_WHERE = {
   id: 'sql-where', moduleId: 'sql-m2', code: '2.1', title: 'Elegir filas con WHERE', minutes: 25, bonusXp: 25,
   teaser: 'Hasta ahora salían todas las filas. Con WHERE te quedas solo con las que cumplen una condición: los productos baratos, los clientes de Madrid, los pedidos pendientes.',
   celebration: 'Ya filtras filas con WHERE comparando números, textos y fechas.',
-  objectives: ['Filtrar filas con WHERE', 'Comparar con =, <>, <, >, <= y >=', 'Comparar textos (entre comillas simples) y fechas', 'Saber que = distingue mayúsculas en los textos'],
+  objectives: ['Filtrar filas con WHERE', 'Comparar con =, <>, <, >, <= y >=', 'Comparar textos (entre comillas simples) y fechas', 'Saber cómo trata = las mayúsculas en MariaDB'],
   prerequisites: ['Módulo 1'],
   steps: [
     {
@@ -31,7 +31,7 @@ const L_WHERE = {
             '<= y >=': 'Menor o igual y mayor o igual.',
           },
         },
-        { type: 'callout', tone: 'info', title: 'Un solo signo igual', text: 'En SQL, comparar es `=` (uno solo), no `==` como en Python o JavaScript. SQLite acepta también `==`, pero el estándar es `=`.' },
+        { type: 'callout', tone: 'info', title: 'Un solo signo igual', text: 'En SQL, comparar es `=` (uno solo), no `==` como en Python o JavaScript: `==` da error de sintaxis.' },
         {
           type: 'check', id: 'sql-q-sinstock', concept: 'sql-where', mode: 'text',
           question: '¿Cuántas filas devuelve esta consulta?', code: 'SELECT nombre FROM productos WHERE stock = 0;', answer: '2',
@@ -44,16 +44,17 @@ const L_WHERE = {
       blocks: [
         { type: 'p', text: 'Para comparar con un texto, el texto va entre **comillas simples**:' },
         { type: 'code', run: true, code: "SELECT nombre, ciudad\nFROM clientes\nWHERE ciudad = 'Madrid';", pagina: 'tienda' },
-        { type: 'p', text: 'Cambia `\'Madrid\'` por `\'madrid\'` y ejecuta: no sale nadie. Con `=`, los textos tienen que coincidir **exactamente**, mayúsculas incluidas.' },
-        { type: 'p', text: 'Las fechas se guardan como texto con el formato `AAAA-MM-DD`. Así, el orden de los textos es el de las fechas y se pueden comparar con `<` y `>`. Clientes dados de alta desde junio de 2025:' },
+        { type: 'p', text: 'Cambia `\'Madrid\'` por `\'madrid\'` y ejecuta: salen los mismos. En MariaDB, con la configuración habitual (una *collation* acabada en `_ci`, de *case insensitive*), `=` **no distingue mayúsculas**: «madrid» y «Madrid» son iguales. Normalmente tampoco distingue tildes.' },
+        { type: 'more', summary: 'En otras bases de datos', items: ['En PostgreSQL y SQLite, `=` sí distingue mayúsculas: `\'madrid\'` no encontraría «Madrid».', 'En MariaDB depende de la collation de la columna: con una acabada en `_bin` o `_cs`, sí las distingue.'] },
+        { type: 'p', text: 'Las fechas (columnas de tipo `DATE`) se escriben entre comillas con el formato `\'AAAA-MM-DD\'`, y se pueden comparar con `<` y `>`. Clientes dados de alta desde junio de 2025:' },
         { type: 'code', run: true, code: "SELECT nombre, fecha_alta\nFROM clientes\nWHERE fecha_alta >= '2025-06-01';", pagina: 'tienda' },
         {
           type: 'check', id: 'sql-q-comilla-texto', concept: 'sql-where', mode: 'choice',
           question: "¿Qué pasa con `SELECT * FROM clientes WHERE ciudad = Madrid;` (sin comillas)?",
           options: [
-            { text: 'Da error: SQLite busca una columna que se llame Madrid', correct: true },
+            { text: 'Da error: MariaDB busca una columna que se llame Madrid', correct: true },
             { text: 'Devuelve los clientes de Madrid', why: 'Sin comillas, Madrid es un **nombre** (de columna), no un texto. Como no existe esa columna, da error.' },
-            { text: 'No devuelve nada, pero no da error', why: 'Da error: «no such column: Madrid».' },
+            { text: 'No devuelve nada, pero no da error', why: "Da error: «Unknown column 'Madrid' in 'where clause'»." },
           ],
         },
         {
@@ -70,8 +71,8 @@ const L_WHERE = {
   summary: [
     '`WHERE condición` va tras FROM y deja solo las filas que la cumplen.',
     'Comparaciones: `=`, `<>` (o `!=`), `<`, `>`, `<=`, `>=`.',
-    'Los textos van entre comillas simples y `=` distingue mayúsculas.',
-    'Las fechas `AAAA-MM-DD` se comparan como textos y el orden es el correcto.',
+    'Los textos van entre comillas simples. En MariaDB (con la collation habitual), `=` no distingue mayúsculas.',
+    "Las fechas se escriben `'AAAA-MM-DD'` y se comparan con `<`, `>`, `=`…",
   ],
 };
 
@@ -185,13 +186,13 @@ const L_PATRONES = {
         },
         { type: 'code', run: true, code: "SELECT nombre FROM productos\nWHERE nombre LIKE '%de%';", pagina: 'tienda' },
         { type: 'code', run: true, code: "SELECT nombre FROM clientes\nWHERE nombre LIKE '_u%';", pagina: 'tienda' },
-        { type: 'callout', tone: 'info', title: 'LIKE no distingue mayúsculas (en SQLite)', text: "En SQLite, `LIKE 'madrid'` encuentra «Madrid», al contrario que `=`. Pero solo con las letras sin tilde: «Á» y «á» sí se consideran distintas. En otras bases de datos depende de cómo esté configurada." },
+        { type: 'callout', tone: 'info', title: 'LIKE y las mayúsculas', text: "Igual que `=`, en MariaDB `LIKE` sigue la collation de la columna: con la habitual (`_ci`), `LIKE 'madrid%'` encuentra «Madrid». En PostgreSQL, en cambio, LIKE sí distingue mayúsculas (allí se usa ILIKE para no distinguirlas)." },
         {
           type: 'more', summary: 'Más sobre los patrones', items: [
             '`NOT LIKE` deja los textos que **no** encajan en el patrón.',
-            'Sin comodines, `LIKE \'Madrid\'` es como `=` pero sin distinguir mayúsculas.',
+            'Sin comodines, `LIKE \'Madrid\'` es lo mismo que `= \'Madrid\'`.',
             'Para buscar un `%` o un `_` de verdad, se usa ESCAPE: `LIKE \'%10!%%\' ESCAPE \'!\'` busca «10%».',
-            'SQL Server admite también `[abc]` (una letra de la lista) dentro de LIKE. SQLite tiene GLOB, que distingue mayúsculas y usa `*` y `?`.',
+            'Para patrones más potentes, MariaDB tiene **REGEXP** (expresiones regulares): `WHERE nombre REGEXP \'^[AEIOU]\'` busca los que empiezan por vocal.',
           ],
         },
         {
@@ -200,7 +201,7 @@ const L_PATRONES = {
           options: [
             { text: 'Los que empiezan por «La » (con espacio), como «La casa de los espíritus»', correct: true },
             { text: 'Los que contienen «la» en cualquier sitio', why: 'Para eso harían falta `%` a los dos lados: `\'%la%\'`.' },
-            { text: 'Ninguno, porque los títulos empiezan por mayúscula', why: 'En SQLite, LIKE no distingue mayúsculas en las letras sin tilde: «la» encaja con «La».' },
+            { text: 'Ninguno, porque los títulos empiezan por mayúscula', why: 'En MariaDB (con la collation habitual), LIKE no distingue mayúsculas: «la» encaja con «La».' },
           ],
         },
       ],
@@ -213,7 +214,7 @@ const L_PATRONES = {
     "`IN ('a', 'b')`: el valor está en la lista. `NOT IN`: no está.",
     '`BETWEEN a AND b`: entre a y b, **incluidos** los dos.',
     "`LIKE` con comodines: `%` (cualquier cantidad de caracteres) y `_` (uno). `'C%'` empieza por C.",
-    'En SQLite, LIKE no distingue mayúsculas (salvo en letras con tilde); `=` sí.',
+    'En MariaDB, con la collation habitual, ni LIKE ni `=` distinguen mayúsculas.',
   ],
 };
 
@@ -278,15 +279,15 @@ export const ACTIVITIES_M2 = conBase({
   'sql-where-predict': {
     id: 'sql-where-predict', type: 'predict', kindLabel: 'Predice el resultado', topic: 'WHERE',
     title: 'Clientes de la capital', difficulty: 1, xp: 10, concepts: ['sql-where'], pagina: 'tienda',
-    prompt: 'Tres clientes son de Madrid (escrito así, con mayúscula). **¿Cuántas filas** devuelve esta consulta?',
+    prompt: 'Tres clientes son de Madrid (escrito así, con mayúscula). **¿Cuántas filas** devuelve esta consulta en MariaDB?',
     code: "SELECT nombre FROM clientes\nWHERE ciudad = 'madrid';",
     options: [
-      { text: 'Ninguna', correct: true },
-      { text: '3', concept: 'sql-where', why: 'Con `=`, los textos tienen que coincidir exactamente: «madrid» no es igual que «Madrid».' },
-      { text: 'Da error', concept: 'sql-where', why: 'No hay error: la consulta es correcta, solo que ningún cliente tiene la ciudad escrita en minúsculas.' },
+      { text: '3', correct: true },
+      { text: 'Ninguna', concept: 'sql-where', why: 'En MariaDB, con la collation habitual (`_ci`), `=` no distingue mayúsculas: «madrid» es igual que «Madrid». (En PostgreSQL o SQLite sí saldría ninguna.)' },
+      { text: 'Da error', concept: 'sql-where', why: 'No hay error: el texto va entre comillas simples, así que es correcto.' },
       { text: '10', concept: 'sql-where', why: 'WHERE solo deja las filas que cumplen la condición.' },
     ],
-    explain: ['`=` compara los textos letra a letra.', '«madrid» y «Madrid» son distintos para `=`.', 'Con `LIKE \'madrid\'` sí saldrían (lo verás en la lección 2.3).'],
+    explain: ['La collation habitual de MariaDB acaba en `_ci` (*case insensitive*).', 'Con ella, `=` compara los textos sin distinguir mayúsculas.', 'Por eso «madrid» encuentra los tres clientes de «Madrid».'],
   },
   'sql-where-build': {
     id: 'sql-where-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: 'WHERE',

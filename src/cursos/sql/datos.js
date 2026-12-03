@@ -9,33 +9,35 @@ export const BASES = {
   tienda: {
     nombre: 'Tienda',
     descripcion: 'Una tienda online: clientes, productos, pedidos y las líneas de cada pedido.',
-    sql: `PRAGMA foreign_keys = ON;
-CREATE TABLE clientes (
-  id INTEGER PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  ciudad TEXT,
-  email TEXT UNIQUE,
-  fecha_alta TEXT NOT NULL
+    sql: `CREATE TABLE clientes (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(60) NOT NULL,
+  ciudad VARCHAR(40),
+  email VARCHAR(80) UNIQUE,
+  fecha_alta DATE NOT NULL
 );
 CREATE TABLE productos (
-  id INTEGER PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  categoria TEXT NOT NULL,
-  precio REAL NOT NULL CHECK (precio >= 0),
-  stock INTEGER NOT NULL DEFAULT 0
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(60) NOT NULL,
+  categoria VARCHAR(30) NOT NULL,
+  precio DECIMAL(8,2) NOT NULL CHECK (precio >= 0),
+  stock INT NOT NULL DEFAULT 0
 );
 CREATE TABLE pedidos (
-  id INTEGER PRIMARY KEY,
-  cliente_id INTEGER NOT NULL REFERENCES clientes(id),
-  fecha TEXT NOT NULL,
-  estado TEXT NOT NULL
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cliente_id INT NOT NULL,
+  fecha DATE NOT NULL,
+  estado VARCHAR(20) NOT NULL,
+  FOREIGN KEY (cliente_id) REFERENCES clientes(id)
 );
 CREATE TABLE lineas_pedido (
-  pedido_id INTEGER NOT NULL REFERENCES pedidos(id),
-  producto_id INTEGER NOT NULL REFERENCES productos(id),
-  cantidad INTEGER NOT NULL,
-  precio_unidad REAL NOT NULL,
-  PRIMARY KEY (pedido_id, producto_id)
+  pedido_id INT NOT NULL,
+  producto_id INT NOT NULL,
+  cantidad INT NOT NULL,
+  precio_unidad DECIMAL(8,2) NOT NULL,
+  PRIMARY KEY (pedido_id, producto_id),
+  FOREIGN KEY (pedido_id) REFERENCES pedidos(id),
+  FOREIGN KEY (producto_id) REFERENCES productos(id)
 );
 INSERT INTO clientes VALUES
   (1, 'Ana Torres', 'Madrid', 'ana.torres@correo.es', '2025-01-14'),
@@ -92,33 +94,35 @@ INSERT INTO lineas_pedido VALUES
   biblioteca: {
     nombre: 'Biblioteca',
     descripcion: 'Una biblioteca de barrio: autores, libros, socios y préstamos.',
-    sql: `PRAGMA foreign_keys = ON;
-CREATE TABLE autores (
-  id INTEGER PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  pais TEXT,
-  nacimiento INTEGER
+    sql: `CREATE TABLE autores (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(60) NOT NULL,
+  pais VARCHAR(40),
+  nacimiento INT
 );
 CREATE TABLE libros (
-  id INTEGER PRIMARY KEY,
-  titulo TEXT NOT NULL,
-  autor_id INTEGER REFERENCES autores(id),
-  anio INTEGER,
-  genero TEXT,
-  paginas INTEGER
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  titulo VARCHAR(100) NOT NULL,
+  autor_id INT,
+  anio INT,
+  genero VARCHAR(30),
+  paginas INT,
+  FOREIGN KEY (autor_id) REFERENCES autores(id)
 );
 CREATE TABLE socios (
-  id INTEGER PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  barrio TEXT,
-  fecha_alta TEXT NOT NULL
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(60) NOT NULL,
+  barrio VARCHAR(40),
+  fecha_alta DATE NOT NULL
 );
 CREATE TABLE prestamos (
-  id INTEGER PRIMARY KEY,
-  libro_id INTEGER NOT NULL REFERENCES libros(id),
-  socio_id INTEGER NOT NULL REFERENCES socios(id),
-  fecha_salida TEXT NOT NULL,
-  fecha_devolucion TEXT
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  libro_id INT NOT NULL,
+  socio_id INT NOT NULL,
+  fecha_salida DATE NOT NULL,
+  fecha_devolucion DATE,
+  FOREIGN KEY (libro_id) REFERENCES libros(id),
+  FOREIGN KEY (socio_id) REFERENCES socios(id)
 );
 INSERT INTO autores VALUES
   (1, 'Gabriel García Márquez', 'Colombia', 1927),
@@ -165,34 +169,36 @@ INSERT INTO prestamos VALUES
   motos: {
     nombre: 'Club de motos',
     descripcion: 'El club de motos de Lunakiri: socias, sus motos, las rutas y las salidas que hacen juntas.',
-    sql: `PRAGMA foreign_keys = ON;
-CREATE TABLE socias (
-  id INTEGER PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  ciudad TEXT,
-  carnet TEXT NOT NULL,
-  alta INTEGER NOT NULL
+    sql: `CREATE TABLE socias (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(40) NOT NULL,
+  ciudad VARCHAR(40),
+  carnet VARCHAR(3) NOT NULL,
+  alta INT NOT NULL
 );
 CREATE TABLE motos (
-  id INTEGER PRIMARY KEY,
-  socia_id INTEGER REFERENCES socias(id),
-  marca TEXT NOT NULL,
-  modelo TEXT NOT NULL,
-  cc INTEGER NOT NULL,
-  anio INTEGER NOT NULL,
-  color TEXT
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  socia_id INT,
+  marca VARCHAR(30) NOT NULL,
+  modelo VARCHAR(40) NOT NULL,
+  cc INT NOT NULL,
+  anio INT NOT NULL,
+  color VARCHAR(20),
+  FOREIGN KEY (socia_id) REFERENCES socias(id)
 );
 CREATE TABLE rutas (
-  id INTEGER PRIMARY KEY,
-  nombre TEXT NOT NULL,
-  km INTEGER NOT NULL,
-  dificultad TEXT NOT NULL
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(60) NOT NULL,
+  km INT NOT NULL,
+  dificultad VARCHAR(20) NOT NULL
 );
 CREATE TABLE salidas (
-  ruta_id INTEGER NOT NULL REFERENCES rutas(id),
-  socia_id INTEGER NOT NULL REFERENCES socias(id),
-  fecha TEXT NOT NULL,
-  PRIMARY KEY (ruta_id, socia_id, fecha)
+  ruta_id INT NOT NULL,
+  socia_id INT NOT NULL,
+  fecha DATE NOT NULL,
+  PRIMARY KEY (ruta_id, socia_id, fecha),
+  FOREIGN KEY (ruta_id) REFERENCES rutas(id),
+  FOREIGN KEY (socia_id) REFERENCES socias(id)
 );
 INSERT INTO socias VALUES
   (1, 'Lunakiri', 'Madrid', 'A', 2020),
@@ -231,12 +237,12 @@ INSERT INTO salidas VALUES
     nombre: 'Hoja de cálculo del club',
     descripcion: 'Cómo apuntaba el club sus salidas antes de tener base de datos: todo en una sola tabla, con datos repetidos.',
     sql: `CREATE TABLE hoja_salidas (
-  fecha TEXT,
-  ruta TEXT,
-  km INTEGER,
-  socia TEXT,
-  ciudad TEXT,
-  carnet TEXT
+  fecha DATE,
+  ruta VARCHAR(60),
+  km INT,
+  socia VARCHAR(40),
+  ciudad VARCHAR(40),
+  carnet VARCHAR(3)
 );
 INSERT INTO hoja_salidas VALUES
   ('2025-04-12', 'Puerto de Navacerrada', 120, 'Lunakiri', 'Madrid', 'A'),

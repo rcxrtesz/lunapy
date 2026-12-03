@@ -49,7 +49,7 @@
 <span class="kw">FROM</span> lineas_pedido
 <span class="kw">GROUP</span> <span class="kw">BY</span> pedido_id
 <span class="kw">HAVING</span> total &gt; <span class="nm">100</span>
-<span class="kw">ORDER</span> <span class="kw">BY</span> total <span class="kw">DESC</span>;</code></pre><p>Si intentas filtrar un agregado en WHERE, SQLite protesta. Ejecuta y lee el error:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria, COUNT(*)
+<span class="kw">ORDER</span> <span class="kw">BY</span> total <span class="kw">DESC</span>;</code></pre><p>Si intentas filtrar un agregado en WHERE, MariaDB protesta («Invalid use of group function»). Ejecuta y lee el error:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria, COUNT(*)
 <span class="kw">FROM</span> productos
 <span class="kw">WHERE</span> COUNT(*) &gt; <span class="nm">2</span>
 <span class="kw">GROUP</span> <span class="kw">BY</span> categoria;</code></pre><p>Los dos juntos: los clientes con <strong>al menos dos pedidos</strong>, sin contar los cancelados.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> cliente_id, COUNT(*) <span class="kw">AS</span> pedidos

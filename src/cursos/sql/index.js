@@ -16,7 +16,8 @@
 //     transacciones) · A2 crear tablas (tipos, restricciones, claves, ALTER, DROP) ·
 //     A3 diseñar una base de datos (relaciones, normalización, vistas, índices).
 //
-// El SQL se ejecuta con SQLite (sql.js) en un proceso aparte, sobre una copia nueva de una de
+// El curso se escribe en MariaDB. Se ejecuta con SQLite (sql.js) a través de una capa que traduce
+// la sintaxis y los tipos de MariaDB (engine/sql-mariadb.js), en un proceso aparte, sobre una copia nueva de una de
 // las bases de datos de ejemplo (datos.js) en cada ejecución. Los ejercicios se comprueban
 // comparando el resultado con el de una consulta de referencia, también con otros datos
 // (engine/sql.js).
@@ -95,7 +96,7 @@ export const MODULES = [
   },
   {
     id: 'sql-m6', num: 6, title: 'Unir tablas (JOIN)', book: ['W3Schools · Joins · INNER JOIN · LEFT JOIN · RIGHT JOIN · FULL JOIN · Self Join'], cisco: '',
-    objectives: ['Entender las relaciones entre tablas (claves foráneas)', 'Unir tablas con JOIN, LEFT, RIGHT y FULL JOIN', 'Encontrar lo que falta', 'Unir varias tablas y resumir sin contar de más'],
+    objectives: ['Entender las relaciones entre tablas (claves foráneas)', 'Unir tablas con JOIN, LEFT y RIGHT JOIN (y simular FULL JOIN)', 'Encontrar lo que falta', 'Unir varias tablas y resumir sin contar de más'],
     prerequisites: ['Módulo 5'],
     lessons: [
       { id: 'sql-join', title: 'Relaciones y JOIN' },
@@ -167,12 +168,12 @@ export const ACTIVITIES = { ...ACTIVITIES_M1, ...ACTIVITIES_M2, ...ACTIVITIES_M3
 export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW_M4, ...REVIEW_M5, ...REVIEW_M6, ...REVIEW_M7, ...REVIEW_M8, ...REVIEW_X1, ...REVIEW_X2, ...REVIEW_X3];
 
 export const MAPA = {
-  intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
+  intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo en MariaDB, la base de datos libre que usan muchísimas webs (y que es casi igual que MySQL).',
   estado: 'Curso completo: Consultas (8 módulos) y Ampliación (3 módulos); de momento solo en español.',
 };
 
 export const LAB = {
-  intro: 'SQLite real ejecutándose en tu navegador, aislado en un proceso independiente y con límite de tiempo. Elige una base de datos de ejemplo: cada ejecución parte de sus datos originales, así que puedes probar lo que quieras sin miedo a estropear nada. Tu código se guarda automáticamente.',
+  intro: 'SQL de MariaDB ejecutándose en tu navegador, sin servidor, aislado en un proceso independiente y con límite de tiempo. Elige una base de datos de ejemplo: cada ejecución parte de sus datos originales, así que puedes probar lo que quieras sin miedo a estropear nada. Tu código se guarda automáticamente.',
   ejemplos: [
     { name: 'Todos los clientes', code: '-- Escribe tu consulta y pulsa Ejecutar (o Ctrl+Intro)\nSELECT * FROM clientes;\n', pagina: 'tienda' },
     { name: 'Precios con IVA', code: 'SELECT nombre, precio, precio * 1.21 AS precio_con_iva\nFROM productos;\n', pagina: 'tienda' },
@@ -185,7 +186,7 @@ export const LAB = {
     ['SELECT * FROM t;', 'todas las columnas'],
     ['SELECT DISTINCT a FROM t;', 'sin filas repetidas'],
     ['precio * 1.21 AS con_iva', 'columna calculada con nombre'],
-    ["nombre || ' ' || ciudad", 'unir textos'],
+    ["CONCAT(nombre, ' ', ciudad)", 'unir textos'],
     ['WHERE a > 5 AND b = \'x\'', 'filtrar filas'],
     ['ORDER BY a DESC LIMIT 5', 'ordenar y quedarse con 5'],
     ['-- comentario', 'no se ejecuta'],

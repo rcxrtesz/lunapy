@@ -11,7 +11,7 @@ export const CONCEPTS_X3 = {
   'sql-vistas-indices': { name: 'Vistas, índices e inyección SQL', short: 'Vistas e índices' },
 };
 
-const NORMALIZADA = "CREATE TABLE socias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE, ciudad TEXT, carnet TEXT); CREATE TABLE rutas (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE, km INTEGER); CREATE TABLE salidas (ruta_id INTEGER NOT NULL REFERENCES rutas(id), socia_id INTEGER NOT NULL REFERENCES socias(id), fecha TEXT NOT NULL, PRIMARY KEY (ruta_id, socia_id, fecha));";
+const NORMALIZADA = "CREATE TABLE socias (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE, ciudad VARCHAR(40), carnet VARCHAR(3)); CREATE TABLE rutas (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE, km INT); CREATE TABLE salidas (ruta_id INT NOT NULL REFERENCES rutas(id), socia_id INT NOT NULL REFERENCES socias(id), fecha DATE NOT NULL, PRIMARY KEY (ruta_id, socia_id, fecha));";
 
 // ===================================================================== A3.1
 const L_RELACIONES = {
@@ -49,7 +49,7 @@ const L_RELACIONES = {
       id: 'intermedia', title: 'La tabla intermedia', concepts: ['sql-diseno', 'sql-claves'],
       blocks: [
         { type: 'p', text: 'En la biblioteca, cada libro tiene **un** autor (`libros.autor_id`). Pero hay libros escritos a cuatro manos: es una relación N:M. La solución es una tabla intermedia con **dos claves ajenas** y, como clave primaria, la **pareja**:' },
-        { type: 'code', run: true, code: "CREATE TABLE libros_autores (\n  libro_id INTEGER NOT NULL REFERENCES libros(id),\n  autor_id INTEGER NOT NULL REFERENCES autores(id),\n  PRIMARY KEY (libro_id, autor_id)\n);\n\n-- Cada libro con su autor de siempre…\nINSERT INTO libros_autores SELECT id, autor_id FROM libros WHERE autor_id IS NOT NULL;\n-- …y la antología, escrita por dos autoras\nINSERT INTO libros_autores VALUES (12, 7), (12, 8);\n\nSELECT l.titulo, a.nombre\nFROM libros_autores la\nJOIN libros l  ON l.id = la.libro_id\nJOIN autores a ON a.id = la.autor_id\nWHERE l.id = 12;", pagina: 'biblioteca' },
+        { type: 'code', run: true, code: "CREATE TABLE libros_autores (\n  libro_id INT NOT NULL REFERENCES libros(id),\n  autor_id INT NOT NULL REFERENCES autores(id),\n  PRIMARY KEY (libro_id, autor_id)\n);\n\n-- Cada libro con su autor de siempre…\nINSERT INTO libros_autores SELECT id, autor_id FROM libros WHERE autor_id IS NOT NULL;\n-- …y la antología, escrita por dos autoras\nINSERT INTO libros_autores VALUES (12, 7), (12, 8);\n\nSELECT l.titulo, a.nombre\nFROM libros_autores la\nJOIN libros l  ON l.id = la.libro_id\nJOIN autores a ON a.id = la.autor_id\nWHERE l.id = 12;", pagina: 'biblioteca' },
         { type: 'p', text: 'La tabla intermedia puede guardar datos **de la relación**: la cantidad y el precio de cada producto en un pedido (`lineas_pedido`) o la fecha de cada salida. No son datos del pedido ni del producto, sino de los dos juntos.' },
         {
           type: 'check', id: 'sql-q-amp-intermedia', concept: 'sql-diseno', mode: 'choice',
@@ -110,7 +110,7 @@ const L_NORMALIZAR = {
           },
         },
         { type: 'p', text: 'Se suele resumir así: cada dato depende **de la clave, de toda la clave y nada más que de la clave**. Una lista en una celda (1FN rota) obliga a buscar con LIKE, que falla con nombres parecidos y no permite contar ni unir:' },
-        { type: 'code', run: true, code: "CREATE TABLE pedidos_lista (id INTEGER PRIMARY KEY, cliente TEXT, productos TEXT);\nINSERT INTO pedidos_lista VALUES (1, 'Ana Torres', 'Auriculares, Cuaderno, Cuaderno');\n\n-- ¿Cuántos cuadernos ha pedido? Con una lista no hay forma limpia de saberlo.\nSELECT * FROM pedidos_lista WHERE productos LIKE '%Cuaderno%';", pagina: 'tienda' },
+        { type: 'code', run: true, code: "CREATE TABLE pedidos_lista (id INT AUTO_INCREMENT PRIMARY KEY, cliente VARCHAR(60), productos TEXT);\nINSERT INTO pedidos_lista VALUES (1, 'Ana Torres', 'Auriculares, Cuaderno, Cuaderno');\n\n-- ¿Cuántos cuadernos ha pedido? Con una lista no hay forma limpia de saberlo.\nSELECT * FROM pedidos_lista WHERE productos LIKE '%Cuaderno%';", pagina: 'tienda' },
         {
           type: 'check', id: 'sql-q-amp-3fn', concept: 'sql-normalizar', mode: 'choice',
           question: 'Una tabla `pedidos` tiene las columnas id, cliente_id, fecha y **ciudad_cliente**. ¿Qué falla?',
@@ -126,7 +126,7 @@ const L_NORMALIZAR = {
       id: 'dividir', title: 'Repartir la hoja en tablas', concepts: ['sql-normalizar'],
       blocks: [
         { type: 'p', text: 'La receta: **1)** crear las tablas nuevas con sus claves; **2)** llenarlas con `INSERT … SELECT DISTINCT` (sin repetidos); **3)** llenar la tabla de la relación buscando los ids con JOIN por el nombre. Así queda la tabla de socias:' },
-        { type: 'code', run: true, code: 'CREATE TABLE socias (\n  id     INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  ciudad TEXT,\n  carnet TEXT\n);\n\nINSERT INTO socias (nombre, ciudad, carnet)\nSELECT DISTINCT socia, ciudad, carnet FROM hoja_salidas;\n\nSELECT * FROM socias;', pagina: 'hoja' },
+        { type: 'code', run: true, code: 'CREATE TABLE socias (\n  id     INT AUTO_INCREMENT PRIMARY KEY,\n  nombre VARCHAR(60) NOT NULL UNIQUE,\n  ciudad VARCHAR(40),\n  carnet VARCHAR(3)\n);\n\nINSERT INTO socias (nombre, ciudad, carnet)\nSELECT DISTINCT socia, ciudad, carnet FROM hoja_salidas;\n\nSELECT * FROM socias;', pagina: 'hoja' },
         { type: 'p', text: 'De 13 filas con datos repetidos a 6 socias: ahora la ciudad de Carmen está en **un** sitio. Las rutas y las salidas se hacen igual; las terminarás en el reto.' },
         {
           type: 'more', summary: '¿Repetir datos está siempre mal?', items: [
@@ -154,7 +154,7 @@ const L_VISTAS = {
   id: 'sql-amp-vistas', moduleId: 'sql-x3', code: 'A3.3', title: 'Vistas, índices y seguridad', minutes: 30, bonusXp: 30,
   teaser: 'Tres herramientas de una base de datos de verdad: vistas para guardar consultas, índices para que las búsquedas vuelen y parámetros para que nadie pueda colarte SQL.',
   celebration: 'Ya creas vistas e índices, lees un plan de consulta y sabes por qué nunca se mete lo que escribe un usuario dentro de una consulta.',
-  objectives: ['Guardar una consulta como vista', 'Acelerar búsquedas con índices y comprobarlo con EXPLAIN QUERY PLAN', 'Saber cuándo un índice no compensa', 'Entender la inyección SQL y cómo se evita'],
+  objectives: ['Guardar una consulta como vista', 'Acelerar búsquedas con índices y comprobarlo con EXPLAIN', 'Saber cuándo un índice no compensa', 'Entender la inyección SQL y cómo se evita'],
   prerequisites: ['Lección A3.2'],
   steps: [
     {
@@ -174,15 +174,16 @@ const L_VISTAS = {
     {
       id: 'indices', title: 'Índices', concepts: ['sql-vistas-indices'],
       blocks: [
-        { type: 'p', text: 'Para buscar los pedidos de un cliente, SQLite recorre **toda** la tabla. `EXPLAIN QUERY PLAN` lo cuenta: **SCAN** significa «mirar fila a fila».' },
-        { type: 'code', run: true, code: 'EXPLAIN QUERY PLAN\nSELECT * FROM pedidos WHERE cliente_id = 1;', pagina: 'tienda' },
-        { type: 'p', text: 'Un **índice** es como el índice de un libro: una lista ordenada de los valores de una columna con dónde está cada fila. Con él, la búsqueda pasa a **SEARCH … USING INDEX**:' },
-        { type: 'code', run: true, code: 'CREATE INDEX idx_pedidos_cliente ON pedidos(cliente_id);\n\nEXPLAIN QUERY PLAN\nSELECT * FROM pedidos WHERE cliente_id = 1;', pagina: 'tienda' },
+        { type: 'p', text: 'Para buscar los pedidos de un cliente, MariaDB recorre **toda** la tabla. `EXPLAIN` delante de un SELECT cuenta cómo lo va a hacer: `type` **ALL** significa «mirar fila a fila», y `rows`, cuántas filas calcula que tendrá que mirar.' },
+        { type: 'code', run: true, code: 'EXPLAIN\nSELECT * FROM pedidos WHERE cliente_id = 1;', pagina: 'tienda' },
+        { type: 'p', text: 'Un **índice** es como el índice de un libro: una lista ordenada de los valores de una columna con dónde está cada fila. Con él, `type` pasa a **ref** (buscar con un índice), `key` dice qué índice usa y `rows` baja:' },
+        { type: 'code', run: true, code: 'CREATE INDEX idx_pedidos_cliente ON pedidos(cliente_id);\n\nEXPLAIN\nSELECT * FROM pedidos WHERE cliente_id = 1;', pagina: 'tienda' },
+        { type: 'p', text: 'Buscando por la clave primaria, `type` es **const**: como mucho hay una fila. `SHOW INDEX FROM tabla` lista los índices de una tabla.' },
         {
           type: 'five', items: {
             'Cuándo ponerlos': 'En columnas por las que se busca, se une (las claves ajenas) o se ordena mucho, en tablas grandes.',
             'Lo que cuestan': 'Ocupan espacio y cada INSERT, UPDATE o DELETE tiene que actualizarlos. Un índice que no se usa solo estorba.',
-            'Los automáticos': 'PRIMARY KEY y UNIQUE ya crean su índice (el email de clientes tiene uno).',
+            'Los automáticos': 'PRIMARY KEY, UNIQUE y las claves ajenas ya crean su índice (el email de clientes tiene uno).',
             'CREATE UNIQUE INDEX': 'Un índice que, además, impide repetidos.',
           },
         },
@@ -215,7 +216,7 @@ const L_VISTAS = {
   summary: [
     '`CREATE VIEW nombre AS SELECT …`: una consulta guardada que se usa como una tabla y no guarda filas.',
     '`CREATE INDEX nombre ON tabla(columna)`: búsquedas más rápidas a cambio de espacio y escrituras más lentas.',
-    '`EXPLAIN QUERY PLAN`: SCAN recorre la tabla; SEARCH … USING INDEX usa un índice.',
+    '`EXPLAIN SELECT …`: `type` ALL recorre la tabla; ref usa un índice; const, la clave primaria.',
     'Contra la inyección SQL: parámetros, nunca texto pegado.',
   ],
 };
@@ -257,25 +258,25 @@ export const ACTIVITIES_X3 = conBase({
     statement: 'El club organiza grupos (las «Madrugadoras», las de «Off-road»…). Cada socia puede estar en **varios** grupos y cada grupo tiene **varias** socias. Crea:\n\n- `grupos`: `id` (entero, clave primaria) y `nombre` (texto, obligatorio, **sin repetirse**)\n- `miembros`: `grupo_id` y `socia_id`, obligatorios y con su clave ajena; la **pareja** es la clave primaria',
     starter: '-- 1) La tabla de grupos\n\n-- 2) La tabla intermedia\n',
     spec: {
-      solucion: 'CREATE TABLE grupos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE); CREATE TABLE miembros (grupo_id INTEGER NOT NULL REFERENCES grupos(id), socia_id INTEGER NOT NULL REFERENCES socias(id), PRIMARY KEY (grupo_id, socia_id));',
+      solucion: 'CREATE TABLE grupos (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE); CREATE TABLE miembros (grupo_id INT NOT NULL REFERENCES grupos(id), socia_id INT NOT NULL REFERENCES socias(id), PRIMARY KEY (grupo_id, socia_id));',
       despues: "INSERT INTO grupos (nombre) VALUES ('Madrugadoras'), ('Off-road');\nINSERT OR IGNORE INTO grupos (nombre) VALUES ('Madrugadoras');\nINSERT OR IGNORE INTO grupos (nombre) VALUES (NULL);\nINSERT OR IGNORE INTO miembros (grupo_id, socia_id) VALUES (1, 1);\nINSERT OR IGNORE INTO miembros (grupo_id, socia_id) VALUES (1, 3);\nINSERT OR IGNORE INTO miembros (grupo_id, socia_id) VALUES (2, 1);\nINSERT OR IGNORE INTO miembros (grupo_id, socia_id) VALUES (1, 1);\nSELECT (SELECT COUNT(*) FROM grupos) AS grupos, (SELECT COUNT(*) FROM miembros) AS miembros, g.nombre AS grupo, s.nombre AS socia FROM miembros m JOIN grupos g ON g.id = m.grupo_id JOIN socias s ON s.id = m.socia_id ORDER BY 3, 4;",
       must: [
         { re: 'references\\s+grupos\\s*\\(\\s*id\\s*\\)', flags: 'i', msg: 'grupo_id tiene que apuntar a grupos: `REFERENCES grupos(id)`.', title: 'Falta la clave ajena a grupos', category: 'comprension' },
         { re: 'references\\s+socias\\s*\\(\\s*id\\s*\\)', flags: 'i', msg: 'socia_id tiene que apuntar a socias: `REFERENCES socias(id)`.', title: 'Falta la clave ajena a socias', category: 'comprension' },
       ],
       misconceptions: [
-        { sql: 'CREATE TABLE grupos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE); CREATE TABLE miembros (grupo_id INTEGER NOT NULL REFERENCES grupos(id), socia_id INTEGER NOT NULL REFERENCES socias(id));', title: 'Una socia puede apuntarse dos veces al mismo grupo', msg: 'Falta la clave primaria de la tabla intermedia: la pareja, `PRIMARY KEY (grupo_id, socia_id)`.', category: 'logica' },
-        { sql: 'CREATE TABLE grupos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL); CREATE TABLE miembros (grupo_id INTEGER NOT NULL REFERENCES grupos(id), socia_id INTEGER NOT NULL REFERENCES socias(id), PRIMARY KEY (grupo_id, socia_id));', title: 'Puede haber dos grupos con el mismo nombre', msg: 'El nombre del grupo no se repite: `nombre TEXT NOT NULL UNIQUE`.', category: 'logica' },
+        { sql: 'CREATE TABLE grupos (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE); CREATE TABLE miembros (grupo_id INT NOT NULL REFERENCES grupos(id), socia_id INT NOT NULL REFERENCES socias(id));', title: 'Una socia puede apuntarse dos veces al mismo grupo', msg: 'Falta la clave primaria de la tabla intermedia: la pareja, `PRIMARY KEY (grupo_id, socia_id)`.', category: 'logica' },
+        { sql: 'CREATE TABLE grupos (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL); CREATE TABLE miembros (grupo_id INT NOT NULL REFERENCES grupos(id), socia_id INT NOT NULL REFERENCES socias(id), PRIMARY KEY (grupo_id, socia_id));', title: 'Puede haber dos grupos con el mismo nombre', msg: 'El nombre del grupo no se repite: `nombre VARCHAR(60) NOT NULL UNIQUE`.', category: 'logica' },
       ],
     },
     hints: [
       { level: 'Orientación', text: 'Es una relación muchos a muchos: una tabla para los grupos y una intermedia con dos claves ajenas.' },
       { level: 'Razonamiento', text: 'La clave primaria de la intermedia es la pareja, y se escribe al final: `PRIMARY KEY (grupo_id, socia_id)`.' },
       { level: 'Pseudocódigo', text: 'grupos (id CLAVE, nombre TEXTO NO NULO ÚNICO)\nmiembros (\n  grupo_id NO NULO → grupos(id),\n  socia_id NO NULO → socias(id),\n  CLAVE (grupo_id, socia_id)\n)', pre: true },
-      { level: 'Ayuda técnica', text: '`CREATE TABLE miembros (grupo_id INTEGER NOT NULL REFERENCES grupos(id), socia_id INTEGER NOT NULL REFERENCES socias(id), PRIMARY KEY (grupo_id, socia_id));`' },
+      { level: 'Ayuda técnica', text: '`CREATE TABLE miembros (grupo_id INT NOT NULL REFERENCES grupos(id), socia_id INT NOT NULL REFERENCES socias(id), PRIMARY KEY (grupo_id, socia_id));`' },
     ],
-    solution: { code: 'CREATE TABLE grupos (\n  id     INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE\n);\n\nCREATE TABLE miembros (\n  grupo_id INTEGER NOT NULL REFERENCES grupos(id),\n  socia_id INTEGER NOT NULL REFERENCES socias(id),\n  PRIMARY KEY (grupo_id, socia_id)\n);', explanation: 'grupos va primero porque miembros apunta a ella. La clave compuesta deja a una socia en muchos grupos, pero solo una vez en cada uno.' },
-    wrongs: [{ code: 'CREATE TABLE grupos (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE); CREATE TABLE miembros (grupo_id INTEGER NOT NULL REFERENCES grupos(id), socia_id INTEGER NOT NULL REFERENCES socias(id));', category: 'logica' }],
+    solution: { code: 'CREATE TABLE grupos (\n  id     INT AUTO_INCREMENT PRIMARY KEY,\n  nombre VARCHAR(60) NOT NULL UNIQUE\n);\n\nCREATE TABLE miembros (\n  grupo_id INT NOT NULL REFERENCES grupos(id),\n  socia_id INT NOT NULL REFERENCES socias(id),\n  PRIMARY KEY (grupo_id, socia_id)\n);', explanation: 'grupos va primero porque miembros apunta a ella. La clave compuesta deja a una socia en muchos grupos, pero solo una vez en cada uno.' },
+    wrongs: [{ code: 'CREATE TABLE grupos (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE); CREATE TABLE miembros (grupo_id INT NOT NULL REFERENCES grupos(id), socia_id INT NOT NULL REFERENCES socias(id));', category: 'logica' }],
   },
 
   // ---------- A3.2
@@ -295,16 +296,16 @@ export const ACTIVITIES_X3 = conBase({
     id: 'sql-amp-rutas-complete', type: 'code', variant: 'complete', kindLabel: 'Completa el código', topic: 'Normalización',
     title: 'Sacar las rutas de la hoja', difficulty: 2, xp: 20, concepts: ['sql-normalizar'], pagina: 'hoja',
     statement: 'Completa el código para crear la tabla `rutas` y llenarla con las rutas de la hoja, **cada una una sola vez**.',
-    starter: 'CREATE TABLE rutas (\n  id     INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  km     INTEGER\n);\n\nINSERT INTO rutas (nombre, km)\n___ ___ ruta, km\nFROM hoja_salidas;',
-    spec: { blanks: true, solucion: 'CREATE TABLE rutas (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE, km INTEGER); INSERT INTO rutas (nombre, km) SELECT DISTINCT ruta, km FROM hoja_salidas;', despues: 'SELECT nombre, km FROM rutas ORDER BY nombre;', variantes: [OTROS_DATOS.hoja] },
+    starter: 'CREATE TABLE rutas (\n  id     INT AUTO_INCREMENT PRIMARY KEY,\n  nombre VARCHAR(60) NOT NULL UNIQUE,\n  km     INT\n);\n\nINSERT INTO rutas (nombre, km)\n___ ___ ruta, km\nFROM hoja_salidas;',
+    spec: { blanks: true, solucion: 'CREATE TABLE rutas (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE, km INT); INSERT INTO rutas (nombre, km) SELECT DISTINCT ruta, km FROM hoja_salidas;', despues: 'SELECT nombre, km FROM rutas ORDER BY nombre;', variantes: [OTROS_DATOS.hoja] },
     hints: [
       { level: 'Orientación', text: 'Las filas que se insertan salen de una consulta sobre la hoja, sin repetidos.' },
       { level: 'Razonamiento', text: 'La consulta empieza por SELECT y, para quitar repetidos, lleva una palabra justo detrás.' },
       { level: 'Pseudocódigo', text: 'INSERTAR EN rutas SELECCIONAR SIN REPETIDOS ruta, km DE hoja_salidas', pre: true },
       { level: 'Ayuda técnica', text: '`SELECT DISTINCT`' },
     ],
-    solution: { code: 'CREATE TABLE rutas (\n  id     INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  km     INTEGER\n);\n\nINSERT INTO rutas (nombre, km)\nSELECT DISTINCT ruta, km\nFROM hoja_salidas;', explanation: 'Sin DISTINCT, el Puerto de Navacerrada entraría tres veces y el UNIQUE daría error. Con DISTINCT, cada ruta entra una vez.' },
-    wrongs: [{ code: 'CREATE TABLE rutas (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL UNIQUE, km INTEGER); INSERT INTO rutas (nombre, km) SELECT ALL ruta, km FROM hoja_salidas;', category: 'ejecucion' }],
+    solution: { code: 'CREATE TABLE rutas (\n  id     INT AUTO_INCREMENT PRIMARY KEY,\n  nombre VARCHAR(60) NOT NULL UNIQUE,\n  km     INT\n);\n\nINSERT INTO rutas (nombre, km)\nSELECT DISTINCT ruta, km\nFROM hoja_salidas;', explanation: 'Sin DISTINCT, el Puerto de Navacerrada entraría tres veces y el UNIQUE daría error. Con DISTINCT, cada ruta entra una vez.' },
+    wrongs: [{ code: 'CREATE TABLE rutas (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL UNIQUE, km INT); INSERT INTO rutas (nombre, km) SELECT ALL ruta, km FROM hoja_salidas;', category: 'ejecucion' }],
   },
 
   // ---------- A3.3
@@ -338,7 +339,7 @@ export const ACTIVITIES_X3 = conBase({
   'sql-amp-indice-build': {
     id: 'sql-amp-indice-build', type: 'code', variant: 'build', kindLabel: 'Construye desde cero', topic: 'Índices',
     title: 'Préstamos más rápidos', difficulty: 2, xp: 20, concepts: ['sql-vistas-indices'], pagina: 'biblioteca',
-    statement: 'En la biblioteca se busca constantemente qué préstamos tiene cada socio. Crea un índice llamado `idx_prestamos_socio` sobre la columna `socio_id` de `prestamos`. Si quieres, comprueba con `EXPLAIN QUERY PLAN` que se usa.',
+    statement: 'En la biblioteca se busca constantemente qué préstamos tiene cada socio. Crea un índice llamado `idx_prestamos_socio` sobre la columna `socio_id` de `prestamos`. Si quieres, comprueba con `EXPLAIN` que se usa.',
     starter: '-- Escribe aquí tu CREATE INDEX\n',
     spec: { solucion: 'CREATE INDEX idx_prestamos_socio ON prestamos(socio_id);', despues: "SELECT il.name AS indice, ii.name AS columna, il.\"unique\" AS unico FROM pragma_index_list('prestamos') il JOIN pragma_index_info(il.name) ii ORDER BY il.name, ii.seqno;" },
     hints: [
@@ -347,7 +348,7 @@ export const ACTIVITIES_X3 = conBase({
       { level: 'Pseudocódigo', text: 'CREAR ÍNDICE idx_prestamos_socio SOBRE prestamos(socio_id)', pre: true },
       { level: 'Ayuda técnica', text: '`CREATE INDEX idx_prestamos_socio ON prestamos(socio_id);`' },
     ],
-    solution: { code: 'CREATE INDEX idx_prestamos_socio ON prestamos(socio_id);\n\nEXPLAIN QUERY PLAN\nSELECT * FROM prestamos WHERE socio_id = 1;', explanation: 'Con el índice, buscar los préstamos de un socio pasa de SCAN (toda la tabla) a SEARCH … USING INDEX.' },
+    solution: { code: 'CREATE INDEX idx_prestamos_socio ON prestamos(socio_id);\n\nEXPLAIN\nSELECT * FROM prestamos WHERE socio_id = 1;', explanation: 'Con el índice, buscar los préstamos de un socio pasa de `type` ALL (toda la tabla) a ref, con `key` idx_prestamos_socio.' },
     wrongs: [
       { code: 'CREATE INDEX idx_prestamos_socio ON prestamos(libro_id);', category: 'logica' },
       { code: 'CREATE UNIQUE INDEX idx_prestamos_socio ON prestamos(socio_id);', category: 'ejecucion' },
@@ -368,7 +369,7 @@ export const ACTIVITIES_X3 = conBase({
         { re: 'references\\s+rutas\\s*\\(\\s*id\\s*\\)', flags: 'i', msg: 'ruta_id tiene que apuntar a rutas: `REFERENCES rutas(id)`.', title: 'Falta la clave ajena a rutas', category: 'comprension' },
         { re: 'references\\s+socias\\s*\\(\\s*id\\s*\\)', flags: 'i', msg: 'socia_id tiene que apuntar a socias: `REFERENCES socias(id)`.', title: 'Falta la clave ajena a socias', category: 'comprension' },
       ],
-      misconceptions: [{ sql: "CREATE TABLE socias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, ciudad TEXT, carnet TEXT); CREATE TABLE rutas (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, km INTEGER); CREATE TABLE salidas (ruta_id INTEGER NOT NULL REFERENCES rutas(id), socia_id INTEGER NOT NULL REFERENCES socias(id), fecha TEXT NOT NULL); INSERT INTO socias (nombre, ciudad, carnet) SELECT socia, ciudad, carnet FROM hoja_salidas; INSERT INTO rutas (nombre, km) SELECT ruta, km FROM hoja_salidas; INSERT INTO salidas (ruta_id, socia_id, fecha) SELECT r.id, s.id, h.fecha FROM hoja_salidas h JOIN rutas r ON r.nombre = h.ruta JOIN socias s ON s.nombre = h.socia;", title: 'Socias y rutas repetidas', msg: 'Cada socia y cada ruta tienen que entrar una sola vez: `SELECT DISTINCT` al llenarlas (y UNIQUE en el nombre, para que la base lo impida).', category: 'logica' }],
+      misconceptions: [{ sql: "CREATE TABLE socias (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL, ciudad VARCHAR(40), carnet VARCHAR(3)); CREATE TABLE rutas (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL, km INT); CREATE TABLE salidas (ruta_id INT NOT NULL REFERENCES rutas(id), socia_id INT NOT NULL REFERENCES socias(id), fecha DATE NOT NULL); INSERT INTO socias (nombre, ciudad, carnet) SELECT socia, ciudad, carnet FROM hoja_salidas; INSERT INTO rutas (nombre, km) SELECT ruta, km FROM hoja_salidas; INSERT INTO salidas (ruta_id, socia_id, fecha) SELECT r.id, s.id, h.fecha FROM hoja_salidas h JOIN rutas r ON r.nombre = h.ruta JOIN socias s ON s.nombre = h.socia;", title: 'Socias y rutas repetidas', msg: 'Cada socia y cada ruta tienen que entrar una sola vez: `SELECT DISTINCT` al llenarlas (y UNIQUE en el nombre, para que la base lo impida).', category: 'logica' }],
     },
     hints: [
       { level: 'Orientación', text: 'Tres pasos, como en la lección: crear las tablas, llenar socias y rutas sin repetidos y, al final, salidas con los ids.' },
@@ -376,15 +377,15 @@ export const ACTIVITIES_X3 = conBase({
       { level: 'Pseudocódigo', text: 'CREAR socias, rutas, salidas (con sus claves)\nINSERTAR EN socias SIN REPETIDOS (socia, ciudad, carnet) de la hoja\nINSERTAR EN rutas SIN REPETIDOS (ruta, km) de la hoja\nINSERTAR EN salidas (id de la ruta, id de la socia, fecha)\n  uniendo la hoja con rutas y socias por el nombre', pre: true },
       { level: 'Ayuda técnica', text: '`INSERT INTO salidas (ruta_id, socia_id, fecha) SELECT r.id, s.id, h.fecha FROM hoja_salidas h JOIN rutas r ON r.nombre = h.ruta JOIN socias s ON s.nombre = h.socia;`' },
     ],
-    solution: { code: "CREATE TABLE socias (\n  id     INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  ciudad TEXT,\n  carnet TEXT\n);\nCREATE TABLE rutas (\n  id     INTEGER PRIMARY KEY,\n  nombre TEXT NOT NULL UNIQUE,\n  km     INTEGER\n);\nCREATE TABLE salidas (\n  ruta_id  INTEGER NOT NULL REFERENCES rutas(id),\n  socia_id INTEGER NOT NULL REFERENCES socias(id),\n  fecha    TEXT NOT NULL,\n  PRIMARY KEY (ruta_id, socia_id, fecha)\n);\n\nINSERT INTO socias (nombre, ciudad, carnet)\nSELECT DISTINCT socia, ciudad, carnet FROM hoja_salidas;\n\nINSERT INTO rutas (nombre, km)\nSELECT DISTINCT ruta, km FROM hoja_salidas;\n\nINSERT INTO salidas (ruta_id, socia_id, fecha)\nSELECT r.id, s.id, h.fecha\nFROM hoja_salidas h\nJOIN rutas r  ON r.nombre = h.ruta\nJOIN socias s ON s.nombre = h.socia;", explanation: 'Cada dato queda en un solo sitio: la ciudad en socias, los km en rutas y, en salidas, solo la relación y su fecha. Uniendo las tres tablas se recupera la hoja original, sin ninguna de sus anomalías.' },
-    wrongs: [{ code: "CREATE TABLE socias (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, ciudad TEXT, carnet TEXT); CREATE TABLE rutas (id INTEGER PRIMARY KEY, nombre TEXT NOT NULL, km INTEGER); CREATE TABLE salidas (ruta_id INTEGER NOT NULL REFERENCES rutas(id), socia_id INTEGER NOT NULL REFERENCES socias(id), fecha TEXT NOT NULL); INSERT INTO socias (nombre, ciudad, carnet) SELECT socia, ciudad, carnet FROM hoja_salidas; INSERT INTO rutas (nombre, km) SELECT ruta, km FROM hoja_salidas; INSERT INTO salidas (ruta_id, socia_id, fecha) SELECT r.id, s.id, h.fecha FROM hoja_salidas h JOIN rutas r ON r.nombre = h.ruta JOIN socias s ON s.nombre = h.socia;", category: 'logica' }],
+    solution: { code: "CREATE TABLE socias (\n  id     INT AUTO_INCREMENT PRIMARY KEY,\n  nombre VARCHAR(60) NOT NULL UNIQUE,\n  ciudad VARCHAR(40),\n  carnet VARCHAR(3)\n);\nCREATE TABLE rutas (\n  id     INT AUTO_INCREMENT PRIMARY KEY,\n  nombre VARCHAR(60) NOT NULL UNIQUE,\n  km     INT\n);\nCREATE TABLE salidas (\n  ruta_id  INT NOT NULL REFERENCES rutas(id),\n  socia_id INT NOT NULL REFERENCES socias(id),\n  fecha    DATE NOT NULL,\n  PRIMARY KEY (ruta_id, socia_id, fecha)\n);\n\nINSERT INTO socias (nombre, ciudad, carnet)\nSELECT DISTINCT socia, ciudad, carnet FROM hoja_salidas;\n\nINSERT INTO rutas (nombre, km)\nSELECT DISTINCT ruta, km FROM hoja_salidas;\n\nINSERT INTO salidas (ruta_id, socia_id, fecha)\nSELECT r.id, s.id, h.fecha\nFROM hoja_salidas h\nJOIN rutas r  ON r.nombre = h.ruta\nJOIN socias s ON s.nombre = h.socia;", explanation: 'Cada dato queda en un solo sitio: la ciudad en socias, los km en rutas y, en salidas, solo la relación y su fecha. Uniendo las tres tablas se recupera la hoja original, sin ninguna de sus anomalías.' },
+    wrongs: [{ code: "CREATE TABLE socias (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL, ciudad VARCHAR(40), carnet VARCHAR(3)); CREATE TABLE rutas (id INT AUTO_INCREMENT PRIMARY KEY, nombre VARCHAR(60) NOT NULL, km INT); CREATE TABLE salidas (ruta_id INT NOT NULL REFERENCES rutas(id), socia_id INT NOT NULL REFERENCES socias(id), fecha DATE NOT NULL); INSERT INTO socias (nombre, ciudad, carnet) SELECT socia, ciudad, carnet FROM hoja_salidas; INSERT INTO rutas (nombre, km) SELECT ruta, km FROM hoja_salidas; INSERT INTO salidas (ruta_id, socia_id, fecha) SELECT r.id, s.id, h.fecha FROM hoja_salidas h JOIN rutas r ON r.nombre = h.ruta JOIN socias s ON s.nombre = h.socia;", category: 'logica' }],
   },
 });
 
 export const REVIEW_X3 = [
   { id: 'sql-r-amp-nm', concept: 'sql-diseno', mode: 'choice', question: 'Una relación muchos a muchos se representa con…', options: [{ text: 'una tabla intermedia con dos claves ajenas', correct: true }, { text: 'una clave ajena en cada tabla' }, { text: 'una columna con una lista de ids' }], explain: 'Una lista de ids en una columna rompe la 1FN.' },
   { id: 'sql-r-amp-1n', concept: 'sql-diseno', mode: 'choice', question: 'En una relación uno a muchos (un cliente, muchos pedidos), la clave ajena va…', options: [{ text: 'en el lado «muchos» (pedidos.cliente_id)', correct: true }, { text: 'en el lado «uno» (clientes.pedido_id)' }, { text: 'en una tabla intermedia' }], explain: 'Cada pedido apunta a su cliente.' },
-  { id: 'sql-r-amp-anomalia', concept: 'sql-normalizar', mode: 'choice', question: 'Si un dato está repetido en muchas filas y se cambia solo en algunas…', options: [{ text: 'es una anomalía de actualización', correct: true }, { text: 'SQLite lo corrige solo' }, { text: 'da error' }], explain: 'Por eso cada dato debe estar en un solo sitio.' },
+  { id: 'sql-r-amp-anomalia', concept: 'sql-normalizar', mode: 'choice', question: 'Si un dato está repetido en muchas filas y se cambia solo en algunas…', options: [{ text: 'es una anomalía de actualización', correct: true }, { text: 'MariaDB lo corrige solo' }, { text: 'da error' }], explain: 'Por eso cada dato debe estar en un solo sitio.' },
   { id: 'sql-r-amp-vista', concept: 'sql-vistas-indices', mode: 'choice', question: 'Una vista…', options: [{ text: 'guarda una consulta y la ejecuta cada vez que se usa', correct: true }, { text: 'guarda una copia de las filas' }, { text: 'acelera las búsquedas como un índice' }], explain: 'Siempre muestra los datos actuales.' },
   { id: 'sql-r-amp-inyeccion', concept: 'sql-vistas-indices', mode: 'choice', question: 'Contra la inyección SQL…', options: [{ text: 'consultas con parámetros', correct: true }, { text: 'concatenar con cuidado' }, { text: 'un índice' }], explain: 'El valor va aparte y nunca se interpreta como SQL.' },
 ];

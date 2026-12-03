@@ -1,5 +1,5 @@
 // SQL · Consultas · Módulo 6 · Unir tablas (JOIN).
-// W3Schools: Joins · INNER JOIN · LEFT JOIN · RIGHT JOIN · FULL JOIN · Self Join. Además: claves
+// W3Schools: Joins · INNER JOIN · LEFT JOIN · RIGHT JOIN · FULL JOIN (que MariaDB simula con UNION) · Self Join. Además: claves
 // foráneas, alias de tabla, encontrar lo que falta, ON frente a WHERE, varias tablas, agrupar
 // tras unir y CROSS JOIN.
 // Requisito: módulo 5.
@@ -47,7 +47,7 @@ const L_JOIN = {
         { type: 'p', text: 'Para cada pedido, se busca el cliente cuyo `id` es igual al `cliente_id` del pedido, y se forma una fila con las columnas de los dos. Como las dos tablas tienen una columna `id`, se escribe **tabla.columna** para que no haya dudas.' },
         { type: 'p', text: 'Escribir el nombre de la tabla cada vez cansa: con un **alias de tabla** (detrás del nombre, con o sin AS) se acorta:' },
         { type: 'code', run: true, code: 'SELECT l.titulo, a.nombre AS autor\nFROM libros AS l\nJOIN autores AS a ON a.id = l.autor_id;', pagina: 'biblioteca' },
-        { type: 'callout', tone: 'warn', title: 'Columna ambigua', text: 'Si una columna existe en las dos tablas (como `id`) y no dices de cuál es, SQLite da el error «ambiguous column name». Ponle siempre delante la tabla o su alias.' },
+        { type: 'callout', tone: 'warn', title: 'Columna ambigua', text: 'Si una columna existe en las dos tablas (como `id`) y no dices de cuál es, MariaDB da el error «Column \'id\' in field list is ambiguous». Ponle siempre delante la tabla o su alias.' },
         { type: 'code', run: true, code: 'SELECT nombre, id\nFROM pedidos\nJOIN clientes ON clientes.id = pedidos.cliente_id;', pagina: 'tienda', error: true },
         {
           type: 'more', summary: 'Otras formas de escribirlo', items: [
@@ -105,12 +105,14 @@ const L_LEFT = {
       id: 'right-full', title: 'RIGHT JOIN y FULL JOIN', concepts: ['sql-outer-join'],
       blocks: [
         { type: 'p', text: '**RIGHT JOIN** es el espejo: conserva todas las filas de la tabla de la **derecha**. `A RIGHT JOIN B` es lo mismo que `B LEFT JOIN A`, así que casi todo el mundo usa LEFT y cambia el orden de las tablas.' },
-        { type: 'p', text: '**FULL JOIN** (o FULL OUTER JOIN) conserva las filas de **las dos** tablas: las que tienen pareja, las de la izquierda sin pareja y las de la derecha sin pareja. En el club hay una moto sin dueña:' },
-        { type: 'code', run: true, code: 'SELECT s.nombre, m.marca, m.modelo\nFROM socias s\nFULL JOIN motos m ON m.socia_id = s.id;', pagina: 'motos' },
+        { type: 'p', text: '**FULL JOIN** (o FULL OUTER JOIN) conservaría las filas de **las dos** tablas: las que tienen pareja, las de la izquierda sin pareja y las de la derecha sin pareja. Pero **MariaDB no tiene FULL JOIN**:' },
+        { type: 'code', run: true, error: true, code: 'SELECT s.nombre, m.marca, m.modelo\nFROM socias s\nFULL JOIN motos m ON m.socia_id = s.id;', pagina: 'motos' },
+        { type: 'p', text: 'Se consigue lo mismo juntando un LEFT JOIN y un RIGHT JOIN con **UNION**, que pone las filas de una consulta debajo de las de otra y quita las repetidas (lo verás a fondo en el módulo 7). En el club hay una socia sin moto y una moto sin dueña, y salen las dos:' },
+        { type: 'code', run: true, code: 'SELECT s.nombre, m.marca, m.modelo\nFROM socias s\nLEFT JOIN motos m ON m.socia_id = s.id\nUNION\nSELECT s.nombre, m.marca, m.modelo\nFROM socias s\nRIGHT JOIN motos m ON m.socia_id = s.id;', pagina: 'motos' },
         {
           type: 'more', summary: 'En otras bases de datos', items: [
-            'SQLite admite RIGHT y FULL JOIN desde la versión 3.39 (2022). Las versiones anteriores solo tenían LEFT.',
-            'MySQL no tiene FULL JOIN: se simula uniendo un LEFT JOIN y un RIGHT JOIN con UNION (lo verás en el módulo 7).',
+            'PostgreSQL, SQL Server, Oracle y SQLite (desde la 3.39) tienen FULL JOIN.',
+            'MariaDB y MySQL no lo tienen: se simula con `LEFT JOIN … UNION … RIGHT JOIN`, como arriba.',
           ],
         },
         {
@@ -149,7 +151,7 @@ const L_LEFT = {
   summary: [
     '`LEFT JOIN` conserva todas las filas de la izquierda; sin pareja, la derecha sale a NULL.',
     'Lo que falta: `LEFT JOIN … WHERE derecha.id IS NULL`.',
-    '`RIGHT JOIN` es el espejo de LEFT; `FULL JOIN` conserva las de las dos tablas.',
+    '`RIGHT JOIN` es el espejo de LEFT. MariaDB no tiene `FULL JOIN`: se simula con `LEFT JOIN … UNION … RIGHT JOIN`.',
     'Con LEFT JOIN, las condiciones sobre la tabla de la derecha van en ON; en WHERE quitan las filas sin pareja.',
   ],
 };

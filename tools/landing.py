@@ -38,8 +38,8 @@ CURSOS = [
      "es": ("Páginas que responden", "Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa."),
      "en": ("Pages that respond", "Logic, functions, arrays, objects, JSON, the DOM, events, async and fetch. You finish with a complete app.")},
     {"id": "sql", "chip": "SQL", "color": "#0f6e8c", "nombre": "SQL", "lecciones": 35, "ejercicios": 83,
-     "es": ("Pregunta a los datos", "Consultas, filtros, JOIN, agrupaciones, subconsultas y funciones de ventana con SQLite real. Y después, crear y diseñar tus propias bases de datos."),
-     "en": ("Ask the data", "Queries, filters, JOINs, grouping, subqueries and window functions with real SQLite. Then, create and design your own databases.")},
+     "es": ("Pregunta a los datos", "Consultas, filtros, JOIN, agrupaciones, subconsultas y funciones de ventana, en MariaDB y desde el navegador. Y después, crear y diseñar tus propias bases de datos."),
+     "en": ("Ask the data", "Queries, filters, JOINs, grouping, subqueries and window functions, in MariaDB, right in your browser. Then, create and design your own databases.")},
 ]
 # Las lecciones se cuentan del contenido real de cada curso; los ejercicios, a mano (arriba).
 for _c in CURSOS:

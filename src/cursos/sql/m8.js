@@ -78,7 +78,7 @@ const L_VENTANA = {
           type: 'more', summary: 'Más funciones de ventana', items: [
             '`NTILE(n)` reparte las filas en n grupos iguales (por ejemplo, tercios de precio).',
             '`FIRST_VALUE(col)` y `LAST_VALUE(col)` dan el primer y el último valor de la ventana.',
-            'Las funciones de ventana existen en SQLite (desde 2018), PostgreSQL, SQL Server, Oracle y MySQL 8.',
+            'Las funciones de ventana existen en MariaDB (desde la 10.2), MySQL 8, PostgreSQL, SQL Server, Oracle y SQLite.',
           ],
         },
         {
@@ -141,8 +141,8 @@ const L_ACUMULADOS = {
       blocks: [
         { type: 'p', text: '`LAG(col)` da el valor de la **fila anterior** de la ventana y `LEAD(col)`, el de la **siguiente** (NULL si no hay). Cada pedido junto a la fecha del pedido anterior **del mismo cliente**:' },
         { type: 'code', run: true, code: 'SELECT cliente_id, id, fecha,\n       LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha) AS pedido_anterior\nFROM pedidos\nORDER BY cliente_id, fecha;', pagina: 'tienda' },
-        { type: 'p', text: 'Con julianday, cuántos días pasan entre un pedido y el anterior:' },
-        { type: 'code', run: true, code: 'SELECT cliente_id, id, fecha,\n       CAST(julianday(fecha) - julianday(LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS INTEGER) AS dias\nFROM pedidos\nWHERE cliente_id = 1\nORDER BY fecha;', pagina: 'tienda' },
+        { type: 'p', text: 'Con DATEDIFF, cuántos días pasan entre un pedido y el anterior:' },
+        { type: 'code', run: true, code: 'SELECT cliente_id, id, fecha,\n       DATEDIFF(fecha, LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS dias\nFROM pedidos\nWHERE cliente_id = 1\nORDER BY fecha;', pagina: 'tienda' },
         { type: 'p', text: '`LAG(col, n)` mira n filas atrás, y `LAG(col, 1, 0)` pone 0 en lugar de NULL cuando no hay fila anterior.' },
         {
           type: 'check', id: 'sql-q-lag', concept: 'sql-acumulados', mode: 'choice',
@@ -202,9 +202,9 @@ const L_PROYECTO = {
       id: 'pasos', title: 'Construir y comprobar cada paso', concepts: ['sql-proyecto'],
       blocks: [
         { type: 'p', text: '**Paso 1.** Ejecuta y comprueba que no hay cancelados y que el mes sale bien:' },
-        { type: 'code', run: true, code: "SELECT p.id, strftime('%Y-%m', p.fecha) AS mes, p.estado,\n       l.cantidad * l.precio_unidad AS importe\nFROM pedidos p\nJOIN lineas_pedido l ON l.pedido_id = p.id\nWHERE p.estado <> 'cancelado'\nORDER BY p.fecha;", pagina: 'tienda' },
+        { type: 'code', run: true, code: "SELECT p.id, DATE_FORMAT(p.fecha, '%Y-%m') AS mes, p.estado,\n       l.cantidad * l.precio_unidad AS importe\nFROM pedidos p\nJOIN lineas_pedido l ON l.pedido_id = p.id\nWHERE p.estado <> 'cancelado'\nORDER BY p.fecha;", pagina: 'tienda' },
         { type: 'p', text: '**Paso 2.** Agrupa por mes. Comprueba un mes a mano: en marzo hubo dos pedidos (83.75 € y 123.50 €).' },
-        { type: 'code', run: true, code: "SELECT strftime('%Y-%m', p.fecha) AS mes,\n       COUNT(DISTINCT p.id) AS pedidos,\n       SUM(l.cantidad * l.precio_unidad) AS ventas\nFROM pedidos p\nJOIN lineas_pedido l ON l.pedido_id = p.id\nWHERE p.estado <> 'cancelado'\nGROUP BY mes\nORDER BY mes;", pagina: 'tienda' },
+        { type: 'code', run: true, code: "SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes,\n       COUNT(DISTINCT p.id) AS pedidos,\n       SUM(l.cantidad * l.precio_unidad) AS ventas\nFROM pedidos p\nJOIN lineas_pedido l ON l.pedido_id = p.id\nWHERE p.estado <> 'cancelado'\nGROUP BY mes\nORDER BY mes;", pagina: 'tienda' },
         { type: 'p', text: '**Paso 3** te toca a ti: mete el paso 2 en un WITH y añade el acumulado. Redondea `ventas` y `acumulado` a 2 decimales.' },
         { type: 'callout', tone: 'tip', title: 'Revisar con ojo crítico', text: 'Cuando termines, comprueba: ¿la última cifra del acumulado es la suma de todas las ventas? ¿Faltan meses (meses sin pedidos)? ¿Has contado bien los pedidos? Un informe que «parece bien» puede estar mal.' },
       ],
@@ -279,17 +279,17 @@ export const ACTIVITIES_M8 = conBase({
     statement: 'Para cada pedido, muestra el `cliente_id`, el `id` del pedido, su `fecha` y los **días desde el pedido anterior del mismo cliente** (`dias`, como número entero; NULL si es su primer pedido). Ordena por cliente y fecha.',
     starter: '-- Escribe aquí tu consulta\n',
     spec: {
-      solucion: 'SELECT cliente_id, id, fecha, CAST(julianday(fecha) - julianday(LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS INTEGER) AS dias FROM pedidos ORDER BY cliente_id, fecha;', nombres: true, variantes: [MAS_PEDIDOS],
-      misconceptions: [{ sql: 'SELECT cliente_id, id, fecha, CAST(julianday(fecha) - julianday(LAG(fecha) OVER (ORDER BY fecha)) AS INTEGER) AS dias FROM pedidos ORDER BY cliente_id, fecha;', title: 'Comparas con el pedido anterior de otro cliente', msg: 'Sin PARTITION BY, LAG mira el pedido anterior de toda la tienda. Para mirar el anterior del mismo cliente: `OVER (PARTITION BY cliente_id ORDER BY fecha)`.', category: 'logica' }],
+      solucion: 'SELECT cliente_id, id, fecha, DATEDIFF(fecha, LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS dias FROM pedidos ORDER BY cliente_id, fecha;', nombres: true, variantes: [MAS_PEDIDOS],
+      misconceptions: [{ sql: 'SELECT cliente_id, id, fecha, DATEDIFF(fecha, LAG(fecha) OVER (ORDER BY fecha)) AS dias FROM pedidos ORDER BY cliente_id, fecha;', title: 'Comparas con el pedido anterior de otro cliente', msg: 'Sin PARTITION BY, LAG mira el pedido anterior de toda la tienda. Para mirar el anterior del mismo cliente: `OVER (PARTITION BY cliente_id ORDER BY fecha)`.', category: 'logica' }],
     },
     hints: [
-      { level: 'Orientación', text: 'LAG da la fecha del pedido anterior; julianday convierte las fechas para poder restarlas.' },
-      { level: 'Razonamiento', text: 'La ventana tiene que separar por cliente (PARTITION BY cliente_id) y recorrer por fecha (ORDER BY fecha). La resta va dentro de CAST(… AS INTEGER).' },
-      { level: 'Pseudocódigo', text: 'dias = entero( julianday(fecha) − julianday(fecha anterior del mismo cliente) )\nORDER BY cliente_id, fecha', pre: true },
-      { level: 'Ayuda técnica', text: '`CAST(julianday(fecha) - julianday(LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS INTEGER) AS dias`' },
+      { level: 'Orientación', text: 'LAG da la fecha del pedido anterior; DATEDIFF cuenta los días entre las dos.' },
+      { level: 'Razonamiento', text: 'La ventana tiene que separar por cliente (PARTITION BY cliente_id) y recorrer por fecha (ORDER BY fecha). La fecha anterior es el segundo valor de DATEDIFF.' },
+      { level: 'Pseudocódigo', text: 'dias = DATEDIFF(fecha, fecha anterior del mismo cliente)\nORDER BY cliente_id, fecha', pre: true },
+      { level: 'Ayuda técnica', text: '`DATEDIFF(fecha, LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS dias`' },
     ],
-    solution: { code: 'SELECT cliente_id, id, fecha,\n       CAST(julianday(fecha)\n            - julianday(LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS INTEGER) AS dias\nFROM pedidos\nORDER BY cliente_id, fecha;', explanation: 'LAG trae la fecha anterior del mismo cliente; en su primer pedido es NULL y la resta también.' },
-    wrongs: [{ code: 'SELECT cliente_id, id, fecha, CAST(julianday(fecha) - julianday(LAG(fecha) OVER (ORDER BY fecha)) AS INTEGER) AS dias FROM pedidos ORDER BY cliente_id, fecha;', category: 'logica' }],
+    solution: { code: 'SELECT cliente_id, id, fecha,\n       DATEDIFF(fecha,\n                LAG(fecha) OVER (PARTITION BY cliente_id ORDER BY fecha)) AS dias\nFROM pedidos\nORDER BY cliente_id, fecha;', explanation: 'LAG trae la fecha anterior del mismo cliente; en su primer pedido es NULL y DATEDIFF también.' },
+    wrongs: [{ code: 'SELECT cliente_id, id, fecha, DATEDIFF(fecha, LAG(fecha) OVER (ORDER BY fecha)) AS dias FROM pedidos ORDER BY cliente_id, fecha;', category: 'logica' }],
   },
 
   // ---------- 8.3 · Proyecto final
@@ -299,24 +299,24 @@ export const ACTIVITIES_M8 = conBase({
     statement: 'Escribe el informe mensual de ventas **sin contar los pedidos cancelados**. Una fila por mes, ordenadas por mes, con:\n\n- `mes`: en formato `AAAA-MM` (por ejemplo, `2025-03`)\n- `pedidos`: cuántos pedidos distintos\n- `ventas`: la suma de `cantidad × precio_unidad`, redondeada a 2 decimales\n- `acumulado`: lo vendido desde el primer mes hasta ese mes, redondeado a 2 decimales',
     starter: "-- Paso 1 y 2 en un WITH; paso 3, el acumulado\nWITH por_mes AS (\n  \n)\nSELECT …",
     spec: {
-      solucion: "WITH por_mes AS (SELECT strftime('%Y-%m', p.fecha) AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;",
+      solucion: "WITH por_mes AS (SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;",
       nombres: true, variantes: [MAS_PEDIDOS, { label: 'Con un año nuevo', sql: "INSERT INTO pedidos VALUES (30, 2, '2026-01-07', 'entregado'); INSERT INTO lineas_pedido VALUES (30, 5, 10, 7.95);" }],
       misconceptions: [
-        { sql: "WITH por_mes AS (SELECT strftime('%Y-%m', p.fecha) AS mes, COUNT(*) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", title: 'Cuentas líneas, no pedidos', msg: 'Tras unir con las líneas, cada pedido sale una vez por línea. Cuenta los pedidos con `COUNT(DISTINCT p.id)`.', category: 'logica' },
-        { sql: "WITH por_mes AS (SELECT strftime('%Y-%m', p.fecha) AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", title: 'Se cuelan los pedidos cancelados', msg: 'El encargo dice que los cancelados no cuentan: `WHERE p.estado <> \'cancelado\'` antes de agrupar.', category: 'comprension' },
+        { sql: "WITH por_mes AS (SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes, COUNT(*) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", title: 'Cuentas líneas, no pedidos', msg: 'Tras unir con las líneas, cada pedido sale una vez por línea. Cuenta los pedidos con `COUNT(DISTINCT p.id)`.', category: 'logica' },
+        { sql: "WITH por_mes AS (SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", title: 'Se cuelan los pedidos cancelados', msg: 'El encargo dice que los cancelados no cuentan: `WHERE p.estado <> \'cancelado\'` antes de agrupar.', category: 'comprension' },
       ],
     },
     hints: [
       { level: 'Orientación', text: 'Sigue el plan de la lección: en el WITH, los pasos 1 y 2 (unir, filtrar y agrupar por mes); fuera, el paso 3 (el acumulado).' },
-      { level: 'Razonamiento', text: "El mes sale de `strftime('%Y-%m', p.fecha)`. Pedidos distintos: `COUNT(DISTINCT p.id)`. El acumulado es `SUM(ventas) OVER (ORDER BY mes)`, calculado sobre las ventas del WITH. Redondea al final." },
+      { level: 'Razonamiento', text: "El mes sale de `DATE_FORMAT(p.fecha, '%Y-%m')`. Pedidos distintos: `COUNT(DISTINCT p.id)`. El acumulado es `SUM(ventas) OVER (ORDER BY mes)`, calculado sobre las ventas del WITH. Redondea al final." },
       { level: 'Pseudocódigo', text: "WITH por_mes = (mes, pedidos distintos, suma de ventas)\n  de pedidos ⨝ líneas, sin cancelados, agrupado por mes\nSELECT mes, pedidos, ventas redondeadas,\n       acumulado de ventas por orden de mes (redondeado)\nFROM por_mes ORDER BY mes", pre: true },
-      { level: 'Ayuda técnica', text: "`WITH por_mes AS (SELECT strftime('%Y-%m', p.fecha) AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;`" },
+      { level: 'Ayuda técnica', text: "`WITH por_mes AS (SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;`" },
     ],
-    solution: { code: "WITH por_mes AS (\n  SELECT strftime('%Y-%m', p.fecha) AS mes,\n         COUNT(DISTINCT p.id) AS pedidos,\n         SUM(l.cantidad * l.precio_unidad) AS ventas\n  FROM pedidos p\n  JOIN lineas_pedido l ON l.pedido_id = p.id\n  WHERE p.estado <> 'cancelado'\n  GROUP BY mes\n)\nSELECT mes,\n       pedidos,\n       ROUND(ventas, 2) AS ventas,\n       ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado\nFROM por_mes\nORDER BY mes;", explanation: 'El WITH junta los pasos 1 y 2: une, quita los cancelados y agrupa por mes contando pedidos distintos. La consulta final añade el acumulado con una función de ventana ordenada por mes. Con `%Y-%m`, enero de 2026 va detrás de diciembre de 2025.' },
+    solution: { code: "WITH por_mes AS (\n  SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes,\n         COUNT(DISTINCT p.id) AS pedidos,\n         SUM(l.cantidad * l.precio_unidad) AS ventas\n  FROM pedidos p\n  JOIN lineas_pedido l ON l.pedido_id = p.id\n  WHERE p.estado <> 'cancelado'\n  GROUP BY mes\n)\nSELECT mes,\n       pedidos,\n       ROUND(ventas, 2) AS ventas,\n       ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado\nFROM por_mes\nORDER BY mes;", explanation: 'El WITH junta los pasos 1 y 2: une, quita los cancelados y agrupa por mes contando pedidos distintos. La consulta final añade el acumulado con una función de ventana ordenada por mes. Con `%Y-%m`, enero de 2026 va detrás de diciembre de 2025.' },
     reference: ["SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM (SELECT substr(p.fecha, 1, 7) AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado != 'cancelado' GROUP BY 1) ORDER BY mes;"],
     wrongs: [
-      { code: "WITH por_mes AS (SELECT strftime('%Y-%m', p.fecha) AS mes, COUNT(*) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", category: 'logica' },
-      { code: "WITH por_mes AS (SELECT strftime('%m', p.fecha) AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", category: 'logica' },
+      { code: "WITH por_mes AS (SELECT DATE_FORMAT(p.fecha, '%Y-%m') AS mes, COUNT(*) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", category: 'logica' },
+      { code: "WITH por_mes AS (SELECT DATE_FORMAT(p.fecha, '%m') AS mes, COUNT(DISTINCT p.id) AS pedidos, SUM(l.cantidad * l.precio_unidad) AS ventas FROM pedidos p JOIN lineas_pedido l ON l.pedido_id = p.id WHERE p.estado <> 'cancelado' GROUP BY mes) SELECT mes, pedidos, ROUND(ventas, 2) AS ventas, ROUND(SUM(ventas) OVER (ORDER BY mes), 2) AS acumulado FROM por_mes ORDER BY mes;", category: 'logica' },
     ],
   },
 });

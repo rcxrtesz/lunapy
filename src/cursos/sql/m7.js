@@ -28,7 +28,7 @@ const L_SUB = {
         { type: 'code', run: true, code: 'SELECT nombre, precio\nFROM productos\nWHERE precio > (SELECT AVG(precio) FROM productos);', pagina: 'tienda' },
         { type: 'p', text: 'Primero se calcula la subconsulta (la media, 50.12 €) y después se compara cada producto con ella. Así se responde, por fin, «¿cuál es el producto más caro?» sin trucos:' },
         { type: 'code', run: true, code: 'SELECT nombre, precio\nFROM productos\nWHERE precio = (SELECT MAX(precio) FROM productos);', pagina: 'tienda' },
-        { type: 'callout', tone: 'warn', title: 'Un solo valor', text: 'Con `=`, `>` o `<`, la subconsulta tiene que devolver **una fila y una columna**. Si devuelve varias, la mayoría de bases de datos dan error; SQLite, en cambio, se queda con la primera sin avisar. Si puede haber varias, usa IN.' },
+        { type: 'callout', tone: 'warn', title: 'Un solo valor', text: 'Con `=`, `>` o `<`, la subconsulta tiene que devolver **una fila y una columna**. Si devuelve varias, MariaDB da el error «Subquery returns more than 1 row» (SQLite, en cambio, se queda con la primera sin avisar). Si puede haber varias, usa IN.' },
         {
           type: 'check', id: 'sql-q-escalar', concept: 'sql-subconsultas', mode: 'choice',
           question: 'En `WHERE precio > (SELECT AVG(precio) FROM productos)`, ¿cuántas veces hace falta calcular la media?',
@@ -48,14 +48,15 @@ const L_SUB = {
         { type: 'p', text: '**EXISTS** pregunta si la subconsulta devuelve **alguna fila**. Suele ser **correlacionada**: usa una columna de la consulta de fuera (`c.id`) y se evalúa para cada fila. Lo mismo, con EXISTS:' },
         { type: 'code', run: true, code: "SELECT c.nombre\nFROM clientes c\nWHERE EXISTS (\n  SELECT 1 FROM pedidos p\n  WHERE p.cliente_id = c.id AND p.estado = 'pendiente'\n);", pagina: 'tienda' },
         { type: 'p', text: 'El `SELECT 1` es una costumbre: a EXISTS solo le importa si hay filas, no qué columnas tienen.' },
+        { type: 'p', text: '**ALL** y **ANY** comparan con una lista: `cc > ALL (…)` es «mayor que **todos**» y `cc > ANY (…)` es «mayor que **alguno**». Las motos con más cilindrada que todas las Honda:' },
+        { type: 'code', run: true, code: "SELECT modelo, cc\nFROM motos\nWHERE cc > ALL (SELECT cc FROM motos WHERE marca = 'Honda');", pagina: 'motos' },
         {
-          type: 'more', summary: 'ANY y ALL (en otras bases de datos)', items: [
-            '`precio > ALL (SELECT precio FROM …)`: mayor que todos los de la lista. `precio > ANY (…)`: mayor que alguno.',
-            'Existen en MySQL, PostgreSQL, SQL Server y Oracle, pero **no en SQLite**.',
-            'Equivalentes que funcionan en todas: `> ALL (…)` es `> (SELECT MAX(…) …)` y `> ANY (…)` es `> (SELECT MIN(…) …)`. `= ANY (…)` es IN.',
+          type: 'more', summary: 'Lo mismo sin ANY ni ALL', items: [
+            '`> ALL (…)` es `> (SELECT MAX(…) …)`: mayor que todos es mayor que el máximo.',
+            '`> ANY (…)` es `> (SELECT MIN(…) …)`, y `= ANY (…)` es lo mismo que IN.',
+            'Estas formas funcionan en todas las bases de datos; SQLite, por ejemplo, no tiene ANY ni ALL.',
           ],
         },
-        { type: 'code', run: true, code: "-- «Más que todas las Honda», sin ALL: más que la mayor\nSELECT modelo, cc\nFROM motos\nWHERE cc > (SELECT MAX(cc) FROM motos WHERE marca = 'Honda');", pagina: 'motos' },
         {
           type: 'check', id: 'sql-q-exists', concept: 'sql-subconsultas', mode: 'choice',
           question: '¿Qué hace `WHERE NOT EXISTS (SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id)`?',
@@ -95,7 +96,7 @@ const L_SUB = {
     'Con `=`, `>`, `<`: tiene que devolver un solo valor. Con `IN`: una lista.',
     '`EXISTS (…)`: ¿hay alguna fila? Suele ser correlacionada (usa columnas de fuera).',
     '`NOT IN` con un NULL en la lista no devuelve nada: usa `NOT EXISTS`.',
-    'ANY y ALL no existen en SQLite: usa MIN, MAX o IN.',
+    '`> ALL (…)`: mayor que todos (como `> MAX`); `> ANY (…)`: mayor que alguno (como `> MIN`).',
   ],
 };
 
@@ -187,7 +188,7 @@ const L_WITH = {
         { type: 'p', text: 'Con **RECURSIVE**, la consulta con nombre se usa a sí misma: empieza con unas filas iniciales y, con **UNION ALL**, añade filas nuevas a partir de las anteriores hasta que una condición la para:' },
         { type: 'code', run: true, code: 'WITH RECURSIVE n(x) AS (\n  SELECT 1                          -- punto de partida\n  UNION ALL\n  SELECT x + 1 FROM n WHERE x < 5   -- siguiente, hasta 5\n)\nSELECT x FROM n;', pagina: 'tienda' },
         { type: 'p', text: 'Muy útil con fechas: los días de una semana, aunque no haya pedidos en todos.' },
-        { type: 'code', run: true, code: "WITH RECURSIVE dias(dia) AS (\n  SELECT '2025-12-01'\n  UNION ALL\n  SELECT date(dia, '+1 day') FROM dias WHERE dia < '2025-12-07'\n)\nSELECT dia FROM dias;", pagina: 'tienda' },
+        { type: 'code', run: true, code: "WITH RECURSIVE dias(dia) AS (\n  SELECT '2025-12-01'\n  UNION ALL\n  SELECT DATE_ADD(dia, INTERVAL 1 DAY) FROM dias WHERE dia < '2025-12-07'\n)\nSELECT dia FROM dias;", pagina: 'tienda' },
         { type: 'callout', tone: 'warn', title: 'Que pare', text: 'Sin la condición del WHERE, la recursión no terminaría nunca. Moonix la cortaría a los 3 segundos; prueba a quitar el `WHERE x < 5` y verás el aviso.' },
         {
           type: 'check', id: 'sql-q-recursive', concept: 'sql-with', mode: 'text',
@@ -238,8 +239,8 @@ const L_CONJUNTOS = {
         {
           type: 'more', summary: 'En otras bases de datos', items: [
             'Oracle llama MINUS a EXCEPT.',
-            'MySQL solo tiene INTERSECT y EXCEPT desde la versión 8.0.31.',
-            'Como MySQL no tiene FULL JOIN, se simula con `… LEFT JOIN … UNION … RIGHT JOIN …`.',
+            'MariaDB tiene INTERSECT y EXCEPT desde la versión 10.3; MySQL, desde la 8.0.31.',
+            'Como MariaDB y MySQL no tienen FULL JOIN, se simula con `… LEFT JOIN … UNION … RIGHT JOIN …` (lo viste en el módulo 6).',
           ],
         },
         {
@@ -403,7 +404,7 @@ export const ACTIVITIES_M7 = conBase({
 export const REVIEW_M7 = [
   { id: 'sql-r-subescalar', concept: 'sql-subconsultas', mode: 'choice', question: 'Para comparar con `>` con una subconsulta, la subconsulta debe devolver…', options: [{ text: 'un solo valor', correct: true }, { text: 'una lista de valores' }, { text: 'una tabla completa' }], explain: 'Con una lista se usa IN.' },
   { id: 'sql-r-notin', concept: 'sql-subconsultas', mode: 'choice', question: 'Para «los que no tienen…», lo más seguro es…', options: [{ text: 'NOT EXISTS', correct: true }, { text: 'NOT IN siempre' }, { text: '<> ANY' }], explain: 'NOT IN falla si la subconsulta devuelve un NULL.' },
-  { id: 'sql-r-all', concept: 'sql-subconsultas', mode: 'choice', question: 'En SQLite, `precio > ALL (SELECT precio …)` se escribe…', options: [{ text: 'precio > (SELECT MAX(precio) …)', correct: true }, { text: 'precio > (SELECT MIN(precio) …)' }, { text: 'precio IN (SELECT precio …)' }], explain: 'Mayor que todos = mayor que el máximo.' },
+  { id: 'sql-r-all', concept: 'sql-subconsultas', mode: 'choice', question: '`precio > ALL (SELECT precio …)` equivale a…', options: [{ text: 'precio > (SELECT MAX(precio) …)', correct: true }, { text: 'precio > (SELECT MIN(precio) …)' }, { text: 'precio IN (SELECT precio …)' }], explain: 'Mayor que todos = mayor que el máximo.' },
   { id: 'sql-r-anidar', concept: 'sql-sub-from', mode: 'choice', question: 'Para la media de los totales de cada pedido…', options: [{ text: 'calculas los totales en una subconsulta (o WITH) y haces la media después', correct: true }, { text: 'escribes AVG(SUM(…))' }, { text: 'no se puede en SQL' }], explain: 'Los agregados no se anidan: hacen falta dos pasos.' },
   { id: 'sql-r-with', concept: 'sql-with', mode: 'text', question: '¿Qué palabra hay que añadir a WITH para que una consulta con nombre se use a sí misma?', answer: 'RECURSIVE', explain: '`WITH RECURSIVE n(x) AS (…)`' },
   { id: 'sql-r-unionall', concept: 'sql-conjuntos', mode: 'choice', question: '¿Qué diferencia a UNION de UNION ALL?', options: [{ text: 'UNION quita las filas repetidas', correct: true }, { text: 'UNION ALL quita las filas repetidas' }, { text: 'Ninguna' }], explain: 'UNION ALL deja todas (y es más rápido).' },

@@ -62,7 +62,7 @@ const L_QUE_ES = {
             ';': 'Marca el final de la sentencia. Con una sola consulta no es obligatorio, pero es buena costumbre.',
           },
         },
-        { type: 'callout', tone: 'info', title: 'SQLite, MySQL, PostgreSQL…', text: 'Hay muchas bases de datos (SQLite, MySQL, PostgreSQL, SQL Server, Oracle…) y todas hablan SQL. El núcleo es el mismo; cambian algunos detalles, que te iremos señalando. Moonix usa **SQLite**, la base de datos que llevan dentro casi todos los móviles y navegadores.' },
+        { type: 'callout', tone: 'info', title: 'MariaDB, MySQL, PostgreSQL…', text: 'Hay muchas bases de datos (MariaDB, MySQL, PostgreSQL, SQLite, SQL Server, Oracle…) y todas hablan SQL. El núcleo es el mismo; cambian algunos detalles. Este curso usa **MariaDB**, la versión libre de MySQL: es la que encontrarás en la mayoría de hostings y servidores web, y casi todo lo que aprendas aquí funciona igual en MySQL.' },
         {
           type: 'check', id: 'sql-q-asterisco', concept: 'sql-select', mode: 'choice',
           question: 'En `SELECT * FROM pedidos;`, ¿qué significa el asterisco?',
@@ -79,7 +79,7 @@ const L_QUE_ES = {
       blocks: [
         { type: 'p', text: 'Si la base de datos no entiende la consulta, responde con un **error** y no devuelve nada. Moonix te explica qué significa. Ejecuta esta consulta, lee el error y corrígela:' },
         { type: 'code', run: true, code: 'SELECT * FROM cliente;', pagina: 'tienda', error: true },
-        { type: 'p', text: 'La tabla se llama `clientes`, en plural. Los nombres tienen que coincidir **exactamente** (salvo las mayúsculas, que en SQLite dan igual).' },
+        { type: 'p', text: 'La tabla se llama `clientes`, en plural. Los nombres tienen que coincidir **exactamente** : en un servidor Linux (lo normal en un hosting), para MariaDB `Clientes` y `clientes` son tablas distintas.' },
         {
           type: 'check', id: 'sql-q-error', concept: 'sql-select', mode: 'choice',
           question: '¿Qué pasa al ejecutar `SELECT * FROM productos;` si la base de datos no tiene ninguna tabla `productos`?',
@@ -118,7 +118,7 @@ const L_COLUMNAS = {
         { type: 'p', text: 'En lugar del asterisco, escribe detrás de SELECT las columnas que quieres, **separadas por comas**. El resultado las muestra **en el orden en que las escribes**:' },
         { type: 'code', run: true, code: 'SELECT nombre, ciudad FROM clientes;', pagina: 'tienda' },
         { type: 'code', run: true, code: 'SELECT ciudad, nombre, id FROM clientes;', pagina: 'tienda' },
-        { type: 'callout', tone: 'warn', title: 'La coma de más', text: 'Después de la **última** columna no va coma. `SELECT nombre, ciudad, FROM clientes` da error: SQLite espera otra columna y se encuentra FROM.' },
+        { type: 'callout', tone: 'warn', title: 'La coma de más', text: 'Después de la **última** columna no va coma. `SELECT nombre, ciudad, FROM clientes` da error: MariaDB espera otra columna y se encuentra FROM.' },
         {
           type: 'check', id: 'sql-q-cuantas', concept: 'sql-columnas', mode: 'text',
           question: '¿Cuántas columnas devuelve esta consulta?', code: 'SELECT nombre, precio, stock FROM productos;', answer: '3',
@@ -138,7 +138,7 @@ const L_COLUMNAS = {
     {
       id: 'estilo', title: 'Mayúsculas, saltos de línea y comentarios', concepts: ['sql-columnas'],
       blocks: [
-        { type: 'p', text: 'A SQL le dan igual las mayúsculas en las palabras clave (`SELECT`, `select`) y en los nombres de tablas y columnas. Por costumbre, las palabras clave se escriben en **MAYÚSCULAS** y los nombres en minúsculas, para leer la consulta de un vistazo.' },
+        { type: 'p', text: 'A SQL le dan igual las mayúsculas en las palabras clave (`SELECT`, `select`) y en los nombres de columnas. Los nombres de **tablas**, en cambio, escríbelos siempre igual: en un servidor Linux, MariaDB sí los distingue. Por costumbre, las palabras clave se escriben en **MAYÚSCULAS** y los nombres en minúsculas, para leer la consulta de un vistazo.' },
         { type: 'p', text: 'También puedes partir una consulta en varias líneas, y dejar **comentarios**: `--` comenta hasta el final de la línea, y `/* … */` puede ocupar varias.' },
         { type: 'code', run: true, code: '-- Clientes y su fecha de alta\nSELECT nombre,\n       fecha_alta   /* formato AAAA-MM-DD */\nFROM clientes;', pagina: 'tienda' },
         { type: 'p', text: 'Puedes escribir varias consultas seguidas, terminadas con `;`. Moonix te enseña el resultado de cada una:' },
@@ -167,7 +167,7 @@ const L_COLUMNAS = {
   summary: [
     '`SELECT col1, col2 FROM tabla;`: las columnas van separadas por comas, sin coma tras la última.',
     'El resultado muestra las columnas en el orden en que las escribes.',
-    'Las palabras clave y los nombres no distinguen mayúsculas; por costumbre, palabras clave en MAYÚSCULAS.',
+    'Las palabras clave y las columnas no distinguen mayúsculas (los nombres de tabla, escríbelos siempre igual); por costumbre, palabras clave en MAYÚSCULAS.',
     'Comentarios: `-- hasta el final de la línea` y `/* de varias líneas */`.',
   ],
 };
@@ -177,7 +177,7 @@ const L_CALCULAR = {
   id: 'sql-calcular', moduleId: 'sql-m1', code: '1.3', title: 'Calcular, renombrar y quitar repetidos', minutes: 25, bonusXp: 25,
   teaser: 'Una consulta no solo copia columnas: puede calcular otras nuevas, ponerles un nombre claro y quitar las filas repetidas.',
   celebration: 'Ya calculas columnas nuevas, les pones nombre con AS, unes textos y quitas repetidos con DISTINCT.',
-  objectives: ['Calcular columnas con + - * /', 'Poner nombre a una columna con AS', 'Unir textos con ||', 'Quitar filas repetidas con DISTINCT'],
+  objectives: ['Calcular columnas con + - * /', 'Poner nombre a una columna con AS', 'Unir textos con CONCAT', 'Quitar filas repetidas con DISTINCT'],
   prerequisites: ['Lección 1.2'],
   steps: [
     {
@@ -187,8 +187,8 @@ const L_CALCULAR = {
         { type: 'code', run: true, code: 'SELECT nombre, precio, precio * 1.21 FROM productos;', pagina: 'tienda' },
         { type: 'p', text: 'La columna calculada se llama como la operación: `precio * 1.21`. Para darle un nombre claro, usa **AS** (alias):' },
         { type: 'code', run: true, code: 'SELECT nombre, precio * 1.21 AS precio_con_iva FROM productos;', pagina: 'tienda' },
-        { type: 'callout', tone: 'tip', title: 'Un alias no cambia la tabla', text: 'AS solo pone nombre a la columna **del resultado**. La tabla `productos` sigue igual. Si el alias lleva espacios, va entre comillas dobles: `AS "Precio con IVA"`.' },
-        { type: 'callout', tone: 'warn', title: 'Dividir enteros', text: 'En SQLite, `7 / 2` da `3`: si los dos números son enteros, la división también lo es. Para obtener `3.5`, haz que uno sea decimal: `7 / 2.0`.' },
+        { type: 'callout', tone: 'tip', title: 'Un alias no cambia la tabla', text: 'AS solo pone nombre a la columna **del resultado**. La tabla `productos` sigue igual. Si el alias lleva espacios, ponlo entre comillas: `AS \'Precio con IVA\'`.' },
+        { type: 'callout', tone: 'info', title: 'Dividir', text: 'En MariaDB, `/` siempre da decimales: `7 / 2` da `3.5` (MariaDB lo muestra como `3.5000`). Si quieres la **división entera**, usa `DIV`: `7 DIV 2` da `3`. Y el resto de la división es `MOD`: `7 MOD 2` da `1`.' },
         {
           type: 'check', id: 'sql-q-alias', concept: 'sql-expresiones', mode: 'choice',
           question: '¿Qué hace `SELECT stock * 2 AS doble FROM productos;`?',
@@ -201,14 +201,15 @@ const L_CALCULAR = {
       ],
     },
     {
-      id: 'unir', title: 'Unir textos con ||', concepts: ['sql-expresiones'],
+      id: 'unir', title: 'Unir textos con CONCAT', concepts: ['sql-expresiones'],
       blocks: [
-        { type: 'p', text: 'Para pegar textos, SQLite usa `||` (dos barras verticales). Los textos fijos van entre **comillas simples**:' },
-        { type: 'code', run: true, code: "SELECT nombre || ' vive en ' || ciudad AS frase FROM clientes;", pagina: 'tienda' },
-        { type: 'p', text: 'Mira la fila de Pablo Núñez: su ciudad está **vacía** (`NULL`), y al pegar algo con `NULL` el resultado entero es `NULL`. Lo arreglarás en el módulo 4.' },
+        { type: 'p', text: 'Para pegar textos se usa la función **CONCAT**: le das las piezas separadas por comas y las une en orden. Los textos fijos van entre **comillas simples**:' },
+        { type: 'code', run: true, code: "SELECT CONCAT(nombre, ' vive en ', ciudad) AS frase FROM clientes;", pagina: 'tienda' },
+        { type: 'p', text: 'Mira la fila de Pablo Núñez: su ciudad está **vacía** (`NULL`), y al unir algo con `NULL` el resultado entero es `NULL`. Lo arreglarás en el módulo 4.' },
+        { type: 'callout', tone: 'warn', title: '|| no une textos en MariaDB', text: 'En otros sitios verás `nombre || \' vive en \' || ciudad`. Eso funciona en SQLite, PostgreSQL u Oracle, pero en MariaDB y MySQL `||` significa **OR** (la condición «o»): no une nada. Usa siempre CONCAT.' },
         {
           type: 'more', summary: 'En otras bases de datos', items: [
-            'MySQL y SQL Server usan `CONCAT(nombre, \' vive en \', ciudad)`. SQLite también la entiende desde la versión 3.44.',
+            'SQLite, PostgreSQL y Oracle unen textos con `||` (y también entienden CONCAT).',
             'SQL Server permite además `nombre + \' vive en \' + ciudad`.',
           ],
         },
@@ -217,8 +218,8 @@ const L_CALCULAR = {
           question: "¿Qué comillas usa SQL para los **textos** (como `' vive en '`)?",
           options: [
             { text: 'Simples: \'texto\'', correct: true },
-            { text: 'Dobles: "texto"', why: 'En SQL estándar, las dobles son para nombres de columnas o tablas. Los textos van entre simples.' },
-            { text: 'Da igual', why: 'No da igual: "ciudad" es la columna ciudad, mientras que \'ciudad\' es la palabra ciudad.' },
+            { text: 'Dobles: "texto"', why: 'MariaDB las acepta, pero en el SQL estándar (y en PostgreSQL, SQLite u Oracle) las dobles son para nombres de columnas: "ciudad" sería la columna. Con simples no hay dudas en ninguna base de datos.' },
+            { text: 'Acentos graves (la tecla de al lado de la P)', why: 'Los acentos graves son para **nombres** de tablas y columnas (por ejemplo, uno con espacios). Un texto entre acentos graves se busca como columna.' },
           ],
         },
       ],
@@ -245,7 +246,7 @@ const L_CALCULAR = {
   summary: [
     'Puedes calcular columnas: `precio * 1.21`. Se calcula para cada fila y la tabla no cambia.',
     '`AS nombre` pone nombre a una columna del resultado.',
-    'Los textos van entre comillas simples y se unen con `||`. Algo unido con NULL da NULL.',
+    'Los textos van entre comillas simples y se unen con `CONCAT(a, b, …)`. Algo unido con NULL da NULL. En MariaDB, `||` es OR: no une textos.',
     '`SELECT DISTINCT` quita las filas repetidas (NULL cuenta como un valor más).',
     'Entero entre entero da entero: `7 / 2` es 3; `7 / 2.0` es 3.5.',
   ],
@@ -275,12 +276,12 @@ export const ACTIVITIES_M1 = conBase({
     starter: 'SELEC * FORM productos;',
     spec: { solucion: 'SELECT * FROM productos;', variantes: [OTROS_DATOS.tienda] },
     hints: [
-      { level: 'Orientación', text: 'Ejecuta y fíjate en qué palabra dice SQLite que no esperaba.' },
+      { level: 'Orientación', text: 'Ejecuta y fíjate en qué palabra dice MariaDB que no esperaba.' },
       { level: 'Razonamiento', text: 'Las dos palabras clave de la consulta más sencilla son las de «qué columnas» y «de qué tabla».' },
       { level: 'Pseudocódigo', text: 'SELECCIONA todas las columnas DE la tabla productos', pre: true },
       { level: 'Ayuda técnica', text: '`SELECT * FROM productos;`' },
     ],
-    solution: { code: 'SELECT * FROM productos;', explanation: 'Las palabras clave son **SELECT** (qué columnas) y **FROM** (de qué tabla). Con una letra de menos o cambiada, SQLite no las reconoce.' },
+    solution: { code: 'SELECT * FROM productos;', explanation: 'Las palabras clave son **SELECT** (qué columnas) y **FROM** (de qué tabla). Con una letra de menos o cambiada, MariaDB no las reconoce.' },
     reference: ['select * from productos'],
     wrongs: [{ code: 'SELECT * FROM producto;', category: 'ejecucion' }, { code: 'SELECT * FROM clientes;', category: 'logica' }],
   },
@@ -356,18 +357,18 @@ export const ACTIVITIES_M1 = conBase({
     statement: 'La tienda quiere un catálogo con **dos columnas**:\n\n- `producto`: el nombre seguido de la categoría entre paréntesis, por ejemplo `Taza térmica (Hogar)`.\n- `precio_con_iva`: el precio con un 21 % de IVA.',
     starter: '-- Escribe aquí tu consulta\n',
     spec: {
-      solucion: "SELECT nombre || ' (' || categoria || ')' AS producto, precio * 1.21 AS precio_con_iva FROM productos;", nombres: true, variantes: [OTROS_DATOS.tienda],
-      misconceptions: [{ sql: "SELECT nombre || '(' || categoria || ')' AS producto, precio * 1.21 AS precio_con_iva FROM productos;", title: 'Falta un espacio', msg: 'Entre el nombre y el paréntesis va un espacio: `\' (\'`, con el espacio dentro de las comillas.', category: 'logica' }],
+      solucion: "SELECT CONCAT(nombre, ' (', categoria, ')') AS producto, precio * 1.21 AS precio_con_iva FROM productos;", nombres: true, variantes: [OTROS_DATOS.tienda],
+      misconceptions: [{ sql: "SELECT CONCAT(nombre, '(', categoria, ')') AS producto, precio * 1.21 AS precio_con_iva FROM productos;", title: 'Falta un espacio', msg: 'Entre el nombre y el paréntesis va un espacio: `\' (\'`, con el espacio dentro de las comillas.', category: 'logica' }],
     },
     hints: [
       { level: 'Orientación', text: 'Las dos columnas son calculadas: una une textos y la otra multiplica.' },
-      { level: 'Razonamiento', text: 'Para la primera, une cuatro piezas: el nombre, el texto « (», la categoría y el texto «)». Añadir un 21 % es multiplicar por 1.21.' },
-      { level: 'Pseudocódigo', text: "SELECT nombre || ' (' || categoria || ')' con nombre producto,\n       precio por 1.21 con nombre precio_con_iva\nFROM productos", pre: true },
-      { level: 'Ayuda técnica', text: "`SELECT nombre || ' (' || categoria || ')' AS producto, precio * 1.21 AS precio_con_iva FROM productos;`" },
+      { level: 'Razonamiento', text: 'Para la primera, CONCAT une cuatro piezas: el nombre, el texto « (», la categoría y el texto «)». Añadir un 21 % es multiplicar por 1.21.' },
+      { level: 'Pseudocódigo', text: "SELECT CONCAT(nombre, ' (', categoria, ')') con nombre producto,\n       precio por 1.21 con nombre precio_con_iva\nFROM productos", pre: true },
+      { level: 'Ayuda técnica', text: "`SELECT CONCAT(nombre, ' (', categoria, ')') AS producto, precio * 1.21 AS precio_con_iva FROM productos;`" },
     ],
-    solution: { code: "SELECT nombre || ' (' || categoria || ')' AS producto,\n       precio * 1.21 AS precio_con_iva\nFROM productos;", explanation: '`||` pega las cuatro piezas (los textos fijos van entre comillas simples) y AS pone a cada columna el nombre pedido.' },
+    solution: { code: "SELECT CONCAT(nombre, ' (', categoria, ')') AS producto,\n       precio * 1.21 AS precio_con_iva\nFROM productos;", explanation: 'CONCAT pega las cuatro piezas (los textos fijos van entre comillas simples) y AS pone a cada columna el nombre pedido.' },
     reference: ["SELECT CONCAT(nombre, ' (', categoria, ')') AS producto, precio + precio * 0.21 AS precio_con_iva FROM productos;"],
-    wrongs: [{ code: "SELECT nombre || '(' || categoria || ')' AS producto, precio * 1.21 AS precio_con_iva FROM productos;", category: 'logica' }, { code: 'SELECT nombre, categoria, precio * 1.21 FROM productos;', category: 'logica' }],
+    wrongs: [{ code: "SELECT CONCAT(nombre, '(', categoria, ')') AS producto, precio * 1.21 AS precio_con_iva FROM productos;", category: 'logica' }, { code: 'SELECT nombre, categoria, precio * 1.21 FROM productos;', category: 'logica' }],
   },
 });
 
@@ -380,5 +381,5 @@ export const REVIEW_M1 = [
   { id: 'sql-r-coma', concept: 'sql-columnas', mode: 'choice', question: '¿Qué falla en `SELECT nombre, precio, FROM productos;`?', options: [{ text: 'Sobra la coma antes de FROM', correct: true }, { text: 'Falta el asterisco' }, { text: 'FROM va en minúsculas' }], explain: 'Tras la última columna no va coma.' },
   { id: 'sql-r-alias', concept: 'sql-expresiones', mode: 'text', question: '¿Qué palabra clave pone nombre a una columna del resultado?', answer: 'AS', explain: '`precio * 1.21 AS precio_con_iva`' },
   { id: 'sql-r-distinct', concept: 'sql-distinct', mode: 'text', question: '¿Qué palabra se pone tras SELECT para quitar las filas repetidas?', answer: 'DISTINCT', explain: '`SELECT DISTINCT ciudad FROM clientes;`' },
-  { id: 'sql-r-division', concept: 'sql-expresiones', mode: 'text', question: 'En SQLite, ¿cuánto da `SELECT 7 / 2;`?', answer: '3', explain: 'Entero entre entero da entero. `7 / 2.0` daría 3.5.' },
+  { id: 'sql-r-division', concept: 'sql-expresiones', mode: 'text', question: 'En MariaDB, ¿cuánto da `SELECT 7 DIV 2;`?', answer: '3', explain: '`DIV` es la división entera. `7 / 2` daría 3.5.' },
 ];

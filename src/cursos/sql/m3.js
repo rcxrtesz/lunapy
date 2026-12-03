@@ -43,13 +43,14 @@ const L_ORDER = {
         { type: 'p', text: 'Puedes ordenar por **varias columnas**, separadas por comas: primero por la primera y, si empatan, por la segunda. Cada una lleva su propio ASC o DESC:' },
         { type: 'code', run: true, code: 'SELECT nombre, ciudad\nFROM clientes\nORDER BY ciudad, nombre;', pagina: 'tienda' },
         { type: 'code', run: true, code: 'SELECT categoria, nombre, precio\nFROM productos\nORDER BY categoria ASC, precio DESC;', pagina: 'tienda' },
-        { type: 'p', text: 'Fíjate en el cliente sin ciudad: en SQLite, **NULL va el primero** al ordenar de menor a mayor (y el último con DESC). Si los quieres al final, añade **NULLS LAST**: `ORDER BY ciudad NULLS LAST`.' },
+        { type: 'p', text: 'Fíjate en el cliente sin ciudad: en MariaDB, **NULL va el primero** al ordenar de menor a mayor (y el último con DESC). Si los quieres al final, ordena antes por `ciudad IS NULL` (vale 0 si hay ciudad y 1 si no): `ORDER BY ciudad IS NULL, ciudad`.' },
+        { type: 'code', run: true, code: 'SELECT nombre, ciudad\nFROM clientes\nORDER BY ciudad IS NULL, ciudad;', pagina: 'tienda' },
         { type: 'p', text: 'También puedes ordenar por una columna calculada, usando su alias:' },
         { type: 'code', run: true, code: 'SELECT nombre, precio * stock AS valor_almacen\nFROM productos\nORDER BY valor_almacen DESC;', pagina: 'tienda' },
         {
           type: 'more', summary: 'En otras bases de datos', items: [
-            'PostgreSQL y Oracle colocan los NULL **al final** en ASC (al revés que SQLite, MySQL y SQL Server).',
-            'NULLS FIRST / NULLS LAST funcionan en SQLite, PostgreSQL y Oracle; en MySQL y SQL Server no existen.',
+            'PostgreSQL y Oracle colocan los NULL **al final** en ASC (al revés que MariaDB, MySQL, SQLite y SQL Server).',
+            'PostgreSQL, Oracle y SQLite tienen `NULLS FIRST` / `NULLS LAST`; en MariaDB y MySQL no existen (da error de sintaxis).',
             'También se puede ordenar por la posición de la columna (`ORDER BY 2`), pero es fácil equivocarse si cambias las columnas: mejor el nombre.',
           ],
         },
@@ -72,7 +73,7 @@ const L_ORDER = {
     '`ORDER BY col` ordena de menor a mayor (ASC); `ORDER BY col DESC`, de mayor a menor.',
     'Va al final de la consulta, después de WHERE.',
     'Varias columnas: la primera manda y las siguientes desempatan; cada una con su ASC o DESC.',
-    'En SQLite, los NULL van primero en ASC; `NULLS LAST` los manda al final.',
+    'En MariaDB, los NULL van primero en ASC; `ORDER BY col IS NULL, col` los manda al final.',
     'Se puede ordenar por un alias o por una columna calculada.',
   ],
 };
@@ -93,17 +94,18 @@ const L_LIMIT = {
         { type: 'callout', tone: 'warn', title: 'LIMIT sin ORDER BY', text: 'Sin ORDER BY, «las 3 primeras» son las que la base de datos encuentre antes, y eso puede cambiar de un día para otro. Si te importa cuáles salen, ordena siempre.' },
         {
           type: 'more', summary: 'En otras bases de datos', items: [
-            'MySQL, PostgreSQL y SQLite: `… ORDER BY precio DESC LIMIT 3`.',
+            'MariaDB, MySQL, PostgreSQL y SQLite: `… ORDER BY precio DESC LIMIT 3`.',
+            'MariaDB también admite `LIMIT 2, 3` (sáltate 2 y toma 3), que es lo mismo que `LIMIT 3 OFFSET 2`.',
             'SQL Server: `SELECT TOP 3 nombre, precio FROM productos ORDER BY precio DESC` (TOP va justo después de SELECT).',
-            'Estándar SQL, Oracle y PostgreSQL: `… ORDER BY precio DESC FETCH FIRST 3 ROWS ONLY`.',
+            'Estándar SQL, Oracle, PostgreSQL y MariaDB (desde la 10.6): `… ORDER BY precio DESC FETCH FIRST 3 ROWS ONLY`.',
           ],
         },
         {
           type: 'check', id: 'sql-q-top', concept: 'sql-limit', mode: 'choice',
           question: 'Ejecutas `SELECT TOP 3 * FROM productos;` en Moonix. ¿Qué pasa?',
           options: [
-            { text: 'Da error: TOP es de SQL Server y SQLite no lo entiende', correct: true },
-            { text: 'Devuelve los 3 primeros productos', why: 'Eso pasaría en SQL Server. En SQLite se escribe `LIMIT 3` al final.' },
+            { text: 'Da error: TOP es de SQL Server y MariaDB no lo entiende', correct: true },
+            { text: 'Devuelve los 3 primeros productos', why: 'Eso pasaría en SQL Server. En MariaDB se escribe `LIMIT 3` al final.' },
             { text: 'Devuelve los 3 más caros', why: 'Ni siquiera en SQL Server: sin ORDER BY no hay «más caros».' },
           ],
         },
@@ -136,9 +138,9 @@ const L_LIMIT = {
             '6 · LIMIT / OFFSET': 'Se corta el resultado ya ordenado.',
           },
         },
-        { type: 'p', text: 'Por eso un alias de SELECT se puede usar en ORDER BY (que va después), pero en el estándar **no** en WHERE (que va antes). SQLite lo permite por comodidad, pero en otras bases de datos da error, así que mejor no acostumbrarse:' },
-        { type: 'code', run: true, code: '-- En SQLite funciona; en PostgreSQL o SQL Server, error\nSELECT nombre, precio * 1.21 AS con_iva\nFROM productos\nWHERE con_iva > 100;', pagina: 'tienda' },
-        { type: 'code', run: true, code: '-- Así funciona en todas: se repite el cálculo en WHERE\nSELECT nombre, precio * 1.21 AS con_iva\nFROM productos\nWHERE precio * 1.21 > 100;', pagina: 'tienda' },
+        { type: 'p', text: 'Por eso un alias de SELECT se puede usar en ORDER BY (que va después), pero **no** en WHERE (que va antes): cuando se filtra, el alias todavía no existe. Compruébalo:' },
+        { type: 'code', run: true, error: true, code: "-- Error: Unknown column 'con_iva' in 'where clause'\nSELECT nombre, precio * 1.21 AS con_iva\nFROM productos\nWHERE con_iva > 100;", pagina: 'tienda' },
+        { type: 'code', run: true, code: '-- Así sí: se repite el cálculo en WHERE\nSELECT nombre, precio * 1.21 AS con_iva\nFROM productos\nWHERE precio * 1.21 > 100;', pagina: 'tienda' },
         { type: 'p', text: 'Y por eso LIMIT corta **después** de ordenar: primero se ordenan todas las filas y luego se toman las primeras. En el módulo 5 añadirás GROUP BY y HAVING a esta lista.' },
         {
           type: 'check', id: 'sql-q-orden', concept: 'sql-orden-logico', mode: 'choice',
@@ -158,7 +160,7 @@ const L_LIMIT = {
     '`LIMIT n` deja las n primeras filas; `OFFSET m` se salta las m primeras.',
     'Para «los N más…», ORDER BY y LIMIT juntos. Sin ORDER BY, las primeras filas son impredecibles.',
     'Paginar: `LIMIT tamaño OFFSET (página − 1) × tamaño`.',
-    'Otras bases de datos: `TOP n` (SQL Server) o `FETCH FIRST n ROWS ONLY` (estándar).',
+    'Otras formas: `LIMIT m, n` (MariaDB y MySQL), `FETCH FIRST n ROWS ONLY` (estándar) y `TOP n` (SQL Server, no funciona en MariaDB).',
     'Orden de ejecución: FROM → WHERE → SELECT → DISTINCT → ORDER BY → LIMIT.',
   ],
 };

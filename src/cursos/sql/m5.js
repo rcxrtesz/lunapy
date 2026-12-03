@@ -47,7 +47,7 @@ const L_AGREGADOS = {
         { type: 'code', run: true, code: 'SELECT COUNT(*) AS clientes,\n       COUNT(ciudad) AS con_ciudad,\n       COUNT(email) AS con_email,\n       COUNT(DISTINCT ciudad) AS ciudades\nFROM clientes;', pagina: 'tienda' },
         { type: 'p', text: 'SUM, AVG, MIN y MAX también **ignoran los NULL**. Y si no hay ninguna fila, COUNT da 0, pero SUM, AVG, MIN y MAX dan **NULL** (no hay nada que sumar):' },
         { type: 'code', run: true, code: 'SELECT COUNT(*) AS cuantos, SUM(precio) AS suma, MAX(precio) AS maximo\nFROM productos\nWHERE precio > 1000;', pagina: 'tienda' },
-        { type: 'callout', tone: 'warn', title: 'Columnas sueltas junto a un agregado', text: '`SELECT nombre, MAX(precio) FROM productos` da error en casi todas las bases de datos: hay un MAX para toda la tabla, pero ¿qué `nombre` va al lado? SQLite lo permite y pone el del producto más caro, pero no te acostumbres: para eso lo correcto es ordenar y limitar (`ORDER BY precio DESC LIMIT 1`) o una subconsulta (módulo 7).' },
+        { type: 'callout', tone: 'warn', title: 'Columnas sueltas junto a un agregado', text: '`SELECT nombre, MAX(precio) FROM productos` da error en casi todas las bases de datos: hay un MAX para toda la tabla, pero ¿qué `nombre` va al lado? MariaDB, con la configuración habitual, lo permite, pero pone el nombre de **una fila cualquiera** del grupo, que no tiene por qué ser la del más caro. Para eso lo correcto es ordenar y limitar (`ORDER BY precio DESC LIMIT 1`) o una subconsulta (módulo 7).' },
         {
           type: 'check', id: 'sql-q-countdistinct', concept: 'sql-agregados', mode: 'choice',
           question: '`SELECT DISTINCT ciudad FROM clientes` devuelve 6 filas (una de ellas NULL). ¿Cuánto da `COUNT(DISTINCT ciudad)`?',
@@ -99,14 +99,15 @@ const L_GROUP = {
         { type: 'p', text: 'Dentro de una función de agregado puede ir una operación. El total de cada pedido es la suma de `cantidad × precio_unidad` de sus líneas:' },
         { type: 'code', run: true, code: 'SELECT pedido_id,\n       SUM(cantidad * precio_unidad) AS total\nFROM lineas_pedido\nGROUP BY pedido_id\nORDER BY total DESC;', pagina: 'tienda' },
         { type: 'p', text: 'También se puede agrupar por un cálculo, por ejemplo el mes de cada pedido. Y con `GROUP_CONCAT` se unen los textos de un grupo en uno solo:' },
-        { type: 'code', run: true, code: "SELECT strftime('%m', fecha) AS mes, COUNT(*) AS pedidos\nFROM pedidos\nGROUP BY mes\nORDER BY mes;", pagina: 'tienda' },
-        { type: 'code', run: true, code: "SELECT categoria, GROUP_CONCAT(nombre, ', ') AS productos\nFROM productos\nGROUP BY categoria;", pagina: 'tienda' },
+        { type: 'code', run: true, code: 'SELECT MONTH(fecha) AS mes, COUNT(*) AS pedidos\nFROM pedidos\nGROUP BY mes\nORDER BY mes;', pagina: 'tienda' },
+        { type: 'code', run: true, code: "SELECT categoria, GROUP_CONCAT(nombre SEPARATOR ', ') AS productos\nFROM productos\nGROUP BY categoria;", pagina: 'tienda' },
+        { type: 'p', text: 'Sin SEPARATOR, los textos se separan con una coma sin espacio. Dentro de GROUP_CONCAT también puedes ordenar: `GROUP_CONCAT(nombre ORDER BY precio DESC SEPARATOR \', \')`. Ojo: una coma normal **no** es el separador, sino que une más piezas en cada fila (`GROUP_CONCAT(nombre, \' \', precio)` da «Libro 12.5,Lápiz 1.2…»).' },
         { type: 'p', text: 'Si agrupas por **varias columnas**, se forma un grupo por cada combinación distinta. Los NULL forman su propio grupo:' },
         { type: 'code', run: true, code: 'SELECT ciudad, COUNT(*) AS clientes\nFROM clientes\nGROUP BY ciudad;', pagina: 'tienda' },
         {
           type: 'more', summary: 'En otras bases de datos', items: [
-            "GROUP_CONCAT es de SQLite y MySQL. En PostgreSQL y SQL Server se llama `STRING_AGG(nombre, ', ')`.",
-            'En el estándar no se puede agrupar por un alias del SELECT (`GROUP BY mes`): hay que repetir el cálculo. SQLite, MySQL y PostgreSQL lo permiten.',
+            "GROUP_CONCAT existe en MariaDB, MySQL y SQLite (en SQLite el separador va tras una coma: `GROUP_CONCAT(nombre, ', ')`). En PostgreSQL y SQL Server se llama `STRING_AGG(nombre, ', ')`.",
+            'En el estándar no se puede agrupar por un alias del SELECT (`GROUP BY mes`): hay que repetir el cálculo. MariaDB, MySQL, PostgreSQL y SQLite lo permiten.',
           ],
         },
         {
@@ -128,7 +129,7 @@ const L_GROUP = {
     '`GROUP BY col` hace un grupo por cada valor distinto y resume cada uno: una fila por grupo.',
     'En el SELECT, solo las columnas agrupadas y funciones de agregado.',
     'Se puede agregar un cálculo (`SUM(cantidad * precio)`) y agrupar por un cálculo (el mes).',
-    "`GROUP_CONCAT(col, ', ')` une los textos del grupo. Los NULL forman su propio grupo.",
+    "`GROUP_CONCAT(col SEPARATOR ', ')` une los textos del grupo. Los NULL forman su propio grupo.",
   ],
 };
 
@@ -145,7 +146,7 @@ const L_HAVING = {
       blocks: [
         { type: 'p', text: 'WHERE actúa **antes** de agrupar, sobre cada fila. Para quedarte con los grupos según su resumen (cuántos tienen, cuánto suman…) usa **HAVING**, que va **después** de GROUP BY:' },
         { type: 'code', run: true, code: 'SELECT pedido_id, SUM(cantidad * precio_unidad) AS total\nFROM lineas_pedido\nGROUP BY pedido_id\nHAVING total > 100\nORDER BY total DESC;', pagina: 'tienda' },
-        { type: 'p', text: 'Si intentas filtrar un agregado en WHERE, SQLite protesta. Ejecuta y lee el error:' },
+        { type: 'p', text: 'Si intentas filtrar un agregado en WHERE, MariaDB protesta («Invalid use of group function»). Ejecuta y lee el error:' },
         { type: 'code', run: true, code: 'SELECT categoria, COUNT(*)\nFROM productos\nWHERE COUNT(*) > 2\nGROUP BY categoria;', pagina: 'tienda', error: true },
         { type: 'p', text: 'Los dos juntos: los clientes con **al menos dos pedidos**, sin contar los cancelados.' },
         { type: 'code', run: true, code: "SELECT cliente_id, COUNT(*) AS pedidos\nFROM pedidos\nWHERE estado <> 'cancelado'      -- filas: fuera los cancelados\nGROUP BY cliente_id\nHAVING COUNT(*) >= 2;           -- grupos: al menos dos", pagina: 'tienda' },
@@ -182,7 +183,7 @@ const L_HAVING = {
           question: '¿Qué se ejecuta antes, HAVING o SELECT?',
           options: [
             { text: 'HAVING', correct: true },
-            { text: 'SELECT', why: 'SELECT se calcula cuando ya se sabe qué grupos quedan. Por eso, en el estándar, HAVING no puede usar los alias del SELECT (SQLite sí lo permite).' },
+            { text: 'SELECT', why: 'SELECT se calcula cuando ya se sabe qué grupos quedan. Por eso, en el estándar, HAVING no puede usar los alias del SELECT (MariaDB y MySQL sí lo permiten).' },
           ],
         },
       ],
