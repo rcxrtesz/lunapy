@@ -132,6 +132,13 @@
         if (id === 'sql') {
           const r = await motor.run(code, [], 0, { pagina });
           log(conError ? r.status === 'error' : r.status === 'done', `${id} · ejecuta · ${nombre}`, r.error ? r.error.title : `${(r.segs || []).length} resultado(s)`);
+          // Paso a paso (orden lógico): sin fallos, y el último paso con tabla es el resultado real.
+          const tr = await motor.trace(code, [], 0, { pagina });
+          const ultTabla = [...(r.segs || [])].reverse().find(([k]) => k === 'tabla');
+          const ultPaso = [...tr.steps].reverse().find((s) => s.tabla);
+          const igual = !ultTabla || (ultPaso && JSON.stringify([ultPaso.tabla.columnas, ultPaso.tabla.total, ultPaso.tabla.filas.slice(0, 20)]) === JSON.stringify([ultTabla[1].columnas, ultTabla[1].total, ultTabla[1].filas.slice(0, 20)]));
+          const okTraza = conError ? tr.status === 'error' : tr.status === 'done' && tr.steps.length > 1 && igual;
+          log(okTraza, `${id} · paso a paso · ${nombre}`, tr.error ? tr.error.title : `${tr.steps.length - 1} paso(s)${igual ? '' : ' · el último paso no coincide con el resultado'}`);
           continue;
         }
         // JavaScript con página (DOM): se ejecuta dentro de la página, sin paso a paso.

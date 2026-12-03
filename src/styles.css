@@ -482,6 +482,18 @@ a.lesson-item:hover { border-color: var(--accent); background: var(--accent-soft
 .sql-null { color: var(--code-muted); font-style: italic; }
 .sql-pie { font-size: .74rem; color: var(--code-muted); margin-top: 4px; font-family: var(--font); }
 .console-body .sql-tabla-scroll { max-height: 260px; overflow: auto; }
+/* Paso a paso de SQL: orden lógico y filas marcadas */
+.traza-tabla { max-height: 340px; overflow: auto; background: var(--code-bg); }
+.sql-tabla tr.fuera td, .sql-tabla tr.borrada td { text-decoration: line-through; opacity: .42; }
+.sql-tabla tr.borrada td { background: rgba(255, 107, 112, .12); }
+.sql-tabla tr.nueva td { background: rgba(92, 207, 140, .16); }
+.sql-tabla tr.cambiada td { background: rgba(249, 169, 91, .18); }
+.orden-sql { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.orden-fase { font: 700 .72rem/1 var(--mono); padding: 5px 9px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+.orden-fase.hecho { color: var(--text); background: var(--accent-soft); border-color: transparent; }
+.orden-fase.actual { color: #fff; background: var(--accent); border-color: var(--accent); }
+.orden-fase.ausente { opacity: .38; text-decoration: line-through; }
+.orden-flecha { color: var(--muted); font-size: .75rem; }
 .esquema-bd .esquema-tablas { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
 .esquema-tabla { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
 .esquema-tabla:has(.sql-resultado) { grid-column: 1 / -1; }

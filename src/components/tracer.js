@@ -110,6 +110,55 @@ function TrazaWeb({ code, data, i, setI, playing, setPlaying }) {
   </div>`;
 }
 
+/** Paso a paso de SQL: el orden lógico de la consulta y la tabla en cada momento. */
+const FASES_SQL = ['WITH', 'FROM', 'JOIN', 'WHERE', 'GROUP BY', 'HAVING', 'SELECT', 'DISTINCT', 'ORDER BY', 'LIMIT'];
+
+function TablaTraza({ tabla, marcas }) {
+  if (!tabla || !tabla.columnas.length) return null;
+  const celda = (v) => (v === null ? html`<span class="sql-null">NULL</span>` : typeof v === 'number' && !Number.isInteger(v) ? String(Math.round(v * 1e6) / 1e6) : String(v));
+  const mostradas = tabla.filas.length;
+  return html`<div class="sql-resultado">
+    <div class="sql-tabla-scroll traza-tabla"><table class="sql-tabla">
+      <thead><tr>${tabla.columnas.map((c) => html`<th>${c}</th>`)}</tr></thead>
+      <tbody>${tabla.filas.map((f, k) => html`<tr class=${(marcas && marcas[k]) || ''}>${f.map((v) => html`<td class=${typeof v === 'number' ? 'num' : ''}>${celda(v)}</td>`)}</tr>`)}</tbody>
+    </table></div>
+    <div class="sql-pie">${tabla.total === 0 ? t('Ninguna fila', 'No rows') : `${tabla.total} ${tabla.total === 1 ? 'fila' : 'filas'}`}${tabla.total > mostradas && !(marcas && marcas.length) ? ` · se muestran las ${mostradas} primeras` : ''}</div>
+  </div>`;
+}
+
+function TrazaSQL({ code, data, i, setI, playing, setPlaying }) {
+  const steps = data.steps;
+  const last = steps.length - 1;
+  const step = steps[i] || steps[last];
+  // Las fases de la sentencia actual (para la tira del orden lógico).
+  const deLaSentencia = steps.filter((s) => s.fase && s.desde === step.desde && FASES_SQL.includes(s.fase));
+  const fasesPresentes = new Set(deLaSentencia.map((s) => s.fase));
+  const posActual = FASES_SQL.indexOf(step.fase);
+  const enConsulta = FASES_SQL.includes(step.fase);
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); setI(Math.min(last, i + 1)); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); setI(Math.max(0, i - 1)); }
+  };
+  return html`<div class="stack" style="gap:12px" onKeyDown=${onKey}>
+    <div class="code-block">
+      <div class="code-block-head"><${Icon} name="footsteps" size=${14} /> ${t('Cómo piensa SQLite tu consulta', 'How SQLite thinks through your query')} <span class="spacer" />
+        <span class="tiny">${t('← → para moverte', '← → to move')}</span></div>
+      <${CodeView} code=${code} next=${step.error ? null : step.line} rango=${step.error || !step.fase ? null : [step.line, step.lineFin]} errLine=${step.error ? step.error.line : null} />
+      <${Controles} i=${i} setI=${setI} last=${last} playing=${playing} setPlaying=${setPlaying} />
+    </div>
+    ${enConsulta && html`<div class="orden-sql" aria-label=${t('Orden lógico de la consulta', 'Logical order of the query')}>
+      ${FASES_SQL.filter((f) => fasesPresentes.has(f) || ['FROM', 'WHERE', 'GROUP BY', 'HAVING', 'SELECT', 'ORDER BY', 'LIMIT'].includes(f)).map((f, k, lista) => {
+        const pos = FASES_SQL.indexOf(f);
+        const cls = !fasesPresentes.has(f) ? 'ausente' : pos === posActual ? 'actual' : pos < posActual ? 'hecho' : '';
+        return html`${k > 0 && html`<span class="orden-flecha" aria-hidden="true">→</span>`}<span class=${`orden-fase ${cls}`}>${f}</span>`;
+      })}
+    </div>`}
+    <div class="narration" aria-live="polite" dangerouslySetInnerHTML=${{ __html: step.desc }} />
+    ${step.tabla && html`<${TablaTraza} tabla=${step.tabla} marcas=${step.marcas} />`}
+    ${step.error && html`<${ErrorCard} error=${step.error} />`}
+  </div>`;
+}
+
 export function Tracer({ code, pagina, autoStart = true, onFinish }) {
   const [data, setData] = useState(null);
   const [i, setI] = useState(0);
@@ -149,6 +198,7 @@ export function Tracer({ code, pagina, autoStart = true, onFinish }) {
   if (!data) return html`<div class="card flat"><${EngineLoading} />${engine.state === 'ready' && html`<div class="loading-line"><span class="spinner" /> ${t('Preparando la visualización…', 'Preparing the visualisation…')}</div>`}</div>`;
 
   if (data.tipo === 'web') return html`<${TrazaWeb} code=${code} data=${data} i=${i} setI=${setI} playing=${playing} setPlaying=${setPlaying} />`;
+  if (data.tipo === 'sql') return html`<${TrazaSQL} code=${code} data=${data} i=${i} setI=${setI} playing=${playing} setPlaying=${setPlaying} />`;
   const steps = data.steps || [];
   // Sin pasos (p. ej. se agotó el tiempo dentro de una operación muy larga): no hay nada que recorrer.
   if (!steps.length) {

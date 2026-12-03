@@ -191,7 +191,7 @@ function compararTablas(esperada, obtenida, spec) {
 class MotorSQL extends MotorBase {
   constructor() {
     super({ nombre: 'SQL', etiqueta: t('SQLite · listo', 'SQLite · ready'), carga: t('Preparando SQLite…', 'Getting SQLite ready…') });
-    this.puedeTrazar = false;
+    this.puedeTrazar = true;
     this.worker = null;
     this.siguiente = 1;
     this.esquemas = {};
@@ -317,6 +317,105 @@ class MotorSQL extends MotorBase {
         cases: resultados,
       };
     });
+  }
+
+  /**
+   * Paso a paso: el orden lógico de cada consulta (FROM → JOIN → WHERE → GROUP BY → HAVING →
+   * SELECT → DISTINCT → ORDER BY → LIMIT) con la tabla en cada momento, y un paso por cada
+   * sentencia que cambia datos. Los pasos los calcula sql-traza.js en el proceso de SQLite.
+   */
+  trace(code, _stdin, _seed, { pagina } = {}) {
+    this.start();
+    const bd = pagina || BASE_INICIAL;
+    return this._enCola(async () => {
+      const r = await this._pedir({ op: 'trazar', datos: datosDe(bd), codigo: code });
+      const pasos = r.pasos || [];
+      const hayConsulta = pasos.some((p) => p.fase !== 'CAMBIO');
+      const primera = pasos.length ? lineaDe(code, pasos[0].desde + pasos[0].ini) : 1;
+      const steps = [{
+        fase: null, line: primera, lineFin: primera,
+        desc: hayConsulta
+          ? 'SQLite no lee una consulta de arriba abajo. Primero mira <b>de dónde</b> salen los datos (FROM y JOIN), después <b>filtra</b> las filas (WHERE), las <b>agrupa</b> (GROUP BY y HAVING), <b>calcula las columnas</b> (SELECT) y, al final, <b>ordena y recorta</b> (ORDER BY y LIMIT). Pulsa <b>Siguiente</b> para verlo.'
+          : 'Las sentencias se ejecutan una detrás de otra. Pulsa <b>Siguiente</b> para ver qué hace cada una con los datos.',
+      }];
+      for (let k = 0; k < pasos.length; k++) {
+        const p = pasos[k];
+        let fin = p.desde + p.fin;
+        while (fin > p.desde + p.ini && /\s|;/.test(code[fin - 1])) fin--;
+        const ultimoDeSentencia = !pasos[k + 1] || pasos[k + 1].desde !== p.desde;
+        steps.push({
+          fase: p.fase, desde: p.desde, line: lineaDe(code, p.desde + p.ini), lineFin: lineaDe(code, fin - 1),
+          tabla: p.tabla || null, marcas: p.marcas || null,
+          desc: narrarPaso(p) + (p.final && ultimoDeSentencia && p.fase !== 'CAMBIO' ? ' <b>Este es el resultado de la consulta.</b>' : ''),
+        });
+      }
+      if (r.error) {
+        const err = explicarErrorSQL(r.error, code, bd);
+        steps.push({ fase: 'ERROR', line: err.line, lineFin: err.line, error: err, desc: `<span style="color:var(--err)">SQLite se detiene: ${esc(err.title)}.</span>` });
+      } else if (steps.length > 1) {
+        steps[steps.length - 1].desc += r.limitado ? ' (Hay más sentencias: el paso a paso muestra solo las primeras.)' : '';
+      } else {
+        steps[0].desc = 'No hay ninguna sentencia que ejecutar.';
+      }
+      return { tipo: 'sql', status: r.error ? 'error' : 'done', steps, segs: [], error: r.error ? steps[steps.length - 1].error : null };
+    });
+  }
+}
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const filas = (n) => `${n} ${n === 1 ? 'fila' : 'filas'}`;
+
+/** Lo que pasa en cada paso, en palabras (pendiente de traducir, como el resto del curso de SQL). */
+function narrarPaso(p) {
+  const i = p.info || {};
+  const n = p.tabla ? p.tabla.total : 0;
+  switch (p.fase) {
+    case 'WITH': return `<b>WITH</b>: primero se calcula la consulta con nombre <code>${esc(i.nombre)}</code> (${filas(n)}). El resto la usará como si fuera una tabla.`;
+    case 'FROM': return `<b>FROM</b>: SQLite empieza por la tabla <code>${esc(i.tabla)}</code>${i.alias ? ` (que aquí se llama <code>${esc(i.alias)}</code>)` : ''}: ${filas(n)}, con todas sus columnas. Todavía no ha filtrado ni elegido nada.`;
+    case 'JOIN': {
+      const tipo = i.tipo || 'JOIN';
+      let txt = `<b>${esc(tipo)}</b>: junta cada fila con las de <code>${esc(i.tabla)}</code> que cumplen la condición del ON. De ${filas(i.antes)} pasa a ${filas(n)}.`;
+      if (/LEFT|FULL/.test(tipo)) txt += ' Las filas sin pareja no se pierden: se quedan con NULL en las columnas de la otra tabla.';
+      if (/RIGHT/.test(tipo)) txt += ' Las filas de la tabla de la derecha sin pareja también se quedan, con NULL en las demás columnas.';
+      if (/CROSS/.test(tipo)) txt += ' Sin condición, cada fila se combina con todas las de la otra tabla.';
+      if (n > i.antes && !/CROSS/.test(tipo)) txt += ' Hay más filas que antes porque algunas tienen varias parejas.';
+      return txt;
+    }
+    case 'WHERE': return `<b>WHERE</b>: mira las filas de una en una y se queda con las que cumplen la condición: <b>${i.n}</b> de ${i.antes}. Las tachadas se descartan.`;
+    case 'GROUP BY': return `<b>GROUP BY</b>: junta las ${filas(i.filas ?? n)} en <b>${i.grupos}</b> ${i.grupos === 1 ? 'grupo' : 'grupos'}, uno por cada valor distinto. A partir de aquí, cada grupo será una fila del resultado.`;
+    case 'HAVING': return `<b>HAVING</b>: filtra los <b>grupos</b> (no las filas sueltas): se quedan <b>${i.n}</b> de ${i.antes}.`;
+    case 'SELECT': {
+      if (i.sinFrom) return `<b>SELECT</b>: no hay FROM, así que solo calcula las expresiones: ${filas(n)}.`;
+      let txt = `<b>SELECT</b>: ahora sí, calcula las ${i.columnas} ${i.columnas === 1 ? 'columna pedida' : 'columnas pedidas'}${i.grupos != null ? ', una fila por grupo' : ''}: ${filas(n)}.`;
+      if (i.agregados && i.grupos == null) txt += ' Como hay funciones de grupo (COUNT, SUM, AVG…) y no hay GROUP BY, todas las filas forman un solo grupo.';
+      if (i.ventana) txt += ' Las funciones de ventana (OVER) se calculan aquí, con las filas que han quedado.';
+      txt += ' Por eso los alias del SELECT no existen todavía en WHERE ni en GROUP BY (SQLite los perdona, pero otras bases de datos no).';
+      return txt;
+    }
+    case 'DISTINCT': return `<b>DISTINCT</b>: quita las filas repetidas: de ${filas(i.antes)} quedan ${filas(n)}.`;
+    case 'ORDER BY': return `<b>ORDER BY</b>: ordena el resultado por <code>${esc(i.criterio)}</code>. Aquí sí se pueden usar los alias del SELECT, porque ya existen.`;
+    case 'LIMIT': return `<b>LIMIT</b>: por último, se queda con ${filas(n)} de ${i.antes ?? 'las'}${i.antes != null ? '' : ' que había'}.`;
+    case 'PARTE': return `${i.operador ? `Después del <b>${esc(i.operador)}</b>, la` : 'Primero se calcula la'} ${i.n === 1 ? 'primera' : `${i.n}.ª`} consulta por separado: ${filas(n)}.`;
+    case 'CONJUNTO': {
+      const op = (i.operadores || [])[0] || 'UNION';
+      const que = { UNION: 'todas sus filas, sin repetidas', 'UNION ALL': 'todas sus filas, también las repetidas', INTERSECT: 'solo las filas que están en las dos', EXCEPT: 'las filas de la primera que no están en la segunda' }[op] || 'sus filas';
+      return `<b>${esc(op)}</b>: junta los resultados y se queda con ${que}: ${filas(n)}.${i.ordena ? ' El ORDER BY del final ordena el conjunto entero.' : ''}`;
+    }
+    case 'CAMBIO': {
+      const v = i.verbo;
+      const t = i.tabla ? ` <code>${esc(i.tabla)}</code>` : '';
+      if (v === 'INSERT' || v === 'REPLACE') return `<b>INSERT</b>: ${filas(i.n)} ${i.n === 1 ? 'insertada' : 'insertadas'} en${t}. Las nuevas están marcadas en verde.`;
+      if (v === 'UPDATE') return `<b>UPDATE</b>: ${filas(i.n)} ${i.n === 1 ? 'modificada' : 'modificadas'} en${t}${i.n ? '; están marcadas en naranja' : ' (ninguna cumplía el WHERE)'}.`;
+      if (v === 'DELETE') return `<b>DELETE</b>: ${filas(i.n)} ${i.n === 1 ? 'borrada' : 'borradas'} de${t}${i.n ? '; aparecen tachadas' : ''}.`;
+      if (v === 'CREATE') return `<b>CREATE</b>: se crea ${{ TABLE: 'la tabla', VIEW: 'la vista', INDEX: 'el índice', TRIGGER: 'el disparador' }[(i.objeto || '').toUpperCase()] || ''}${t}.`;
+      if (v === 'DROP') return `<b>DROP</b>: se borra ${{ TABLE: 'la tabla', VIEW: 'la vista', INDEX: 'el índice' }[(i.objeto || '').toUpperCase()] || 'el objeto'}, con todo lo que tenía.`;
+      if (v === 'ALTER') return `<b>ALTER TABLE</b>: se cambia la tabla${t}. Así queda:`;
+      if (v === 'BEGIN') return '<b>BEGIN</b>: empieza una transacción. Los cambios que vienen son provisionales hasta el COMMIT.';
+      if (v === 'COMMIT' || v === 'END') return '<b>COMMIT</b>: se confirman todos los cambios de la transacción.';
+      if (v === 'ROLLBACK') return '<b>ROLLBACK</b>: se deshacen todos los cambios desde el BEGIN.';
+      return `Se ejecuta <b>${esc(v)}</b>.`;
+    }
+    default: return `El resultado: ${filas(n)}.`;
   }
 }
 

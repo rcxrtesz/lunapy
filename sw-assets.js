@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "1292c4d32ee9";
+self.LUNAPY_VERSION = "8ffd8ea115a3";
 self.LUNAPY_ASSETS = [
   "./app/",
   "./app/index.html",
@@ -178,6 +178,7 @@ self.LUNAPY_ASSETS = [
   "./src/engine/js.js",
   "./src/engine/python.js",
   "./src/engine/runtime.py",
+  "./src/engine/sql-traza.js",
   "./src/engine/sql-worker.js",
   "./src/engine/sql.js",
   "./src/engine/web-traza.js",

@@ -4,6 +4,7 @@
 // detiene este proceso y crea otro: la página nunca se bloquea.
 /* global initSqlJs */
 importScripts('../../vendor/sqljs/sql-wasm.js');
+importScripts('./sql-traza.js'); // self.SQLTraza: el paso a paso
 
 const BASE_VENDOR = new URL('../../vendor/sqljs/', self.location.href).href;
 const listo = initSqlJs({ locateFile: (f) => BASE_VENDOR + f });
@@ -100,6 +101,7 @@ self.onmessage = async (e) => {
   try {
     const SQL = await listo;
     if (op === 'esquema') self.postMessage({ id, esquema: esquema(SQL, datos) });
+    else if (op === 'trazar') self.postMessage({ id, ...self.SQLTraza.trazar(SQL, datos, codigo) });
     else self.postMessage({ id, ...ejecutar(SQL, datos, codigo, despues) });
   } catch (err) {
     self.postMessage({ id, resultados: [], error: { message: String(err && err.message || err), desde: 0, interno: true } });

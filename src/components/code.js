@@ -9,11 +9,13 @@ import { CURSO, PYTHON, WEB, QUIEN } from '../lib/curso.js';
 import { registrarModos } from '../lib/modos.js';
 
 /** Código de solo lectura con resaltado y marcas de línea. */
-export function CodeView({ code, next = null, prev = null, errLine = null, lang }) {
+export function CodeView({ code, next = null, prev = null, errLine = null, lang, rango = null }) {
   const lines = code.split('\n');
   return html`<pre class="code-pre"><code>${lines.map((ln, i) => {
     const n = i + 1;
-    const cls = n === errLine ? 'errline' : n === next ? 'next' : n === prev ? 'prev' : '';
+    // `rango` = [desde, hasta]: varias líneas resaltadas a la vez (una cláusula de SQL); la flecha va en la primera.
+    const enRango = rango && n > rango[0] && n <= rango[1];
+    const cls = n === errLine ? 'errline' : n === next || enRango ? 'next' : n === prev ? 'prev' : '';
     return html`<div class=${`code-line ${cls}`} key=${n}>
       <span class="marker">${n === next ? '➜' : ''}</span>
       <span class="ln">${n}</span>
@@ -192,7 +194,7 @@ export function EsquemaBD({ bd, abierta = false }) {
     if (engine.esquema) engine.esquema(bd).then((e) => { if (vivo) setEsquema(e); });
     return () => { vivo = false; };
   }, [bd]);
-  const nombreBD = { tienda: t('Tienda', 'Shop'), biblioteca: t('Biblioteca', 'Library'), motos: t('Club de motos', 'Motorbike club') }[bd] || bd;
+  const nombreBD = { tienda: t('Tienda', 'Shop'), biblioteca: t('Biblioteca', 'Library'), motos: t('Club de motos', 'Motorbike club'), hoja: t('Hoja de cálculo del club', "The club's spreadsheet") }[bd] || bd;
   return html`<details class="more pagina-fija esquema-bd" open=${abierta}>
     <summary><span class="chev"><${Icon} name="chevRight" size=${14} /></span> ${t('Las tablas de la base de datos', 'The database tables')} <span class="tiny muted">· ${nombreBD} · ${t('cada ejecución parte de los datos originales', 'every run starts from the original data')}</span></summary>
     ${!esquema ? html`<div class="small muted" style="margin-top:8px">${t('Cargando…', 'Loading…')}</div>` : html`<div class="esquema-tablas">
