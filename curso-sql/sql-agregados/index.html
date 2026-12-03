@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Contar, sumar y hacer medias en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="¿Cuántos clientes hay? ¿Cuántas unidades en el almacén? ¿Cuál es el precio medio? Las funciones de agregado resumen muchas filas en un solo valor. Contar filas con COUNT() y valores con COUNT(columna) · Sumar y hacer medias con SUM y AVG" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-agregados/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-agregados/" />
+  <meta property="og:title" content="Contar, sumar y hacer medias en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="¿Cuántos clientes hay? ¿Cuántas unidades en el almacén? ¿Cuál es el precio medio? Las funciones de agregado resumen muchas filas en un solo valor. Contar filas con COUNT() y valores con COUNT(columna) · Sumar y hacer medias con SUM y AVG" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Contar, sumar y hacer medias"}]},{"@type":"LearningResource","name":"Contar, sumar y hacer medias en SQL","description":"¿Cuántos clientes hay? ¿Cuántas unidades en el almacén? ¿Cuál es el precio medio? Las funciones de agregado resumen muchas filas en un solo valor. Contar filas con COUNT() y valores con COUNT(columna) · Sumar y hacer medias con SUM y AVG","url":"https://moonix.lunadev.es/curso-sql/sql-agregados/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Contar filas con COUNT() y valores con COUNT(columna)","Sumar y hacer medias con SUM y AVG","Encontrar el mínimo y el máximo","Saber qué hacen las funciones de agregado con los NULL"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-agregados">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Contar, sumar y hacer medias</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Agrupar y resumir</p>
+        <h1>Contar, sumar y hacer medias en SQL</h1>
+        <p class="pc-entradilla">¿Cuántos clientes hay? ¿Cuántas unidades en el almacén? ¿Cuál es el precio medio? Las funciones de agregado resumen muchas filas en un solo valor.</p>
+        <p class="pc-meta">5.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Contar filas con COUNT(*) y valores con COUNT(columna)</li><li>Sumar y hacer medias con SUM y AVG</li><li>Encontrar el mínimo y el máximo</li><li>Saber qué hacen las funciones de agregado con los NULL</li></ul></section>
+      <section class="pc-paso"><h2>Muchas filas, un resultado</h2><p>Las <strong>funciones de agregado</strong> reciben <strong>todas las filas</strong> y devuelven <strong>un único valor</strong>. Por eso, sin agrupar, el resultado tiene una sola fila:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> COUNT(*) <span class="kw">AS</span> productos,
+       SUM(stock) <span class="kw">AS</span> unidades,
+       AVG(precio) <span class="kw">AS</span> precio_medio,
+       MIN(precio) <span class="kw">AS</span> mas_barato,
+       MAX(precio) <span class="kw">AS</span> mas_caro
+<span class="kw">FROM</span> productos;</code></pre><dl class="pc-cinco"><div><dt>COUNT(*)</dt><dd>Cuántas filas hay.</dd></div><div><dt>SUM(col)</dt><dd>La suma de los valores.</dd></div><div><dt>AVG(col)</dt><dd>La media.</dd></div><div><dt>MIN(col) y MAX(col)</dt><dd>El valor más pequeño y el más grande. También sirven con textos (el primero y el último alfabéticamente) y fechas.</dd></div></dl><p>Con WHERE, se resume solo lo que pasa el filtro: el precio medio de la electrónica, redondeado.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> ROUND(AVG(precio), <span class="nm">2</span>) <span class="kw">AS</span> precio_medio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> categoria = <span class="st">&#x27;Electrónica&#x27;</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuántas filas tiene el <strong>resultado</strong> de esta consulta?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> COUNT(*) <span class="kw">FROM</span> clientes;</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 1</p><p>Una sola fila, con un solo valor: 10. Las funciones de agregado resumen todas las filas en una.</p></details></div></section><section class="pc-paso"><h2>COUNT y los NULL</h2><p><code>COUNT(*)</code> cuenta <strong>filas</strong>; <code>COUNT(columna)</code> cuenta los <strong>valores que no son NULL</strong> de esa columna, y <code>COUNT(DISTINCT columna)</code> los valores distintos (sin contar NULL):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> COUNT(*) <span class="kw">AS</span> clientes,
+       COUNT(ciudad) <span class="kw">AS</span> con_ciudad,
+       COUNT(email) <span class="kw">AS</span> con_email,
+       COUNT(<span class="kw">DISTINCT</span> ciudad) <span class="kw">AS</span> ciudades
+<span class="kw">FROM</span> clientes;</code></pre><p>SUM, AVG, MIN y MAX también <strong>ignoran los NULL</strong>. Y si no hay ninguna fila, COUNT da 0, pero SUM, AVG, MIN y MAX dan <strong>NULL</strong> (no hay nada que sumar):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> COUNT(*) <span class="kw">AS</span> cuantos, SUM(precio) <span class="kw">AS</span> suma, MAX(precio) <span class="kw">AS</span> maximo
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> precio &gt; <span class="nm">1000</span>;</code></pre><aside class="pc-aviso pc-warn"><strong>Columnas sueltas junto a un agregado</strong><p><code>SELECT nombre, MAX(precio) FROM productos</code> da error en casi todas las bases de datos: hay un MAX para toda la tabla, pero ¿qué <code>nombre</code> va al lado? SQLite lo permite y pone el del producto más caro, pero no te acostumbres: para eso lo correcto es ordenar y limitar (<code>ORDER BY precio DESC LIMIT 1</code>) o una subconsulta (módulo 7).</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado"><code>SELECT DISTINCT ciudad FROM clientes</code> devuelve 6 filas (una de ellas NULL). ¿Cuánto da <code>COUNT(DISTINCT ciudad)</code>?</p><ul class="pc-opciones"><li>5</li><li>6</li><li>10</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 5</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-agregados">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-case/"><small>Lección anterior</small>Decidir con CASE y sustituir los NULL</a><a class="pc-sig" href="../sql-group-by/"><small>Lección siguiente</small>Agrupar con GROUP BY</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

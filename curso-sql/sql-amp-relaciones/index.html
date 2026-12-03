@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Relaciones entre tablas en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Un cliente tiene muchos pedidos; un pedido tiene muchos productos y un producto está en muchos pedidos. Diseñar una base de datos empieza por ver cómo se relacionan las cosas. Distinguir relaciones 1:N, N:M y 1:1 · Representar una relación 1:N con una clave ajena" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-amp-relaciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-amp-relaciones/" />
+  <meta property="og:title" content="Relaciones entre tablas en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Un cliente tiene muchos pedidos; un pedido tiene muchos productos y un producto está en muchos pedidos. Diseñar una base de datos empieza por ver cómo se relacionan las cosas. Distinguir relaciones 1:N, N:M y 1:1 · Representar una relación 1:N con una clave ajena" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Relaciones entre tablas"}]},{"@type":"LearningResource","name":"Relaciones entre tablas en SQL","description":"Un cliente tiene muchos pedidos; un pedido tiene muchos productos y un producto está en muchos pedidos. Diseñar una base de datos empieza por ver cómo se relacionan las cosas. Distinguir relaciones 1:N, N:M y 1:1 · Representar una relación 1:N con una clave ajena","url":"https://moonix.lunadev.es/curso-sql/sql-amp-relaciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Distinguir relaciones 1:N, N:M y 1:1","Representar una relación 1:N con una clave ajena","Representar una relación N:M con una tabla intermedia","Consultar a través de una tabla intermedia"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-amp-relaciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Relaciones entre tablas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A3 · Diseñar una base de datos</p>
+        <h1>Relaciones entre tablas en SQL</h1>
+        <p class="pc-entradilla">Un cliente tiene muchos pedidos; un pedido tiene muchos productos y un producto está en muchos pedidos. Diseñar una base de datos empieza por ver cómo se relacionan las cosas.</p>
+        <p class="pc-meta">A3.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Distinguir relaciones 1:N, N:M y 1:1</li><li>Representar una relación 1:N con una clave ajena</li><li>Representar una relación N:M con una tabla intermedia</li><li>Consultar a través de una tabla intermedia</li></ul></section>
+      <section class="pc-paso"><h2>Tres tipos de relación</h2><p>Para diseñar, pregúntate en las dos direcciones: «¿un cliente puede tener <strong>varios</strong> pedidos?» y «¿un pedido puede ser de <strong>varios</strong> clientes?». Las respuestas dan el tipo de relación:</p><dl class="pc-cinco"><div><dt>Uno a muchos (1:N)</dt><dd>Un cliente, muchos pedidos; cada pedido, de un cliente. Se hace con una <strong>clave ajena en el lado «muchos»</strong>: <code>pedidos.cliente_id</code>.</dd></div><div><dt>Muchos a muchos (N:M)</dt><dd>Un pedido tiene muchos productos y un producto está en muchos pedidos. Hace falta una <strong>tabla intermedia</strong>: <code>lineas_pedido</code>.</dd></div><div><dt>Uno a uno (1:1)</dt><dd>Una socia, una ficha médica. Una clave ajena con UNIQUE (o la misma clave primaria en las dos tablas). Es poco frecuente.</dd></div></dl><p>En el club, socias y rutas son muchos a muchos: una socia hace muchas rutas y en cada ruta van muchas socias. La tabla intermedia es <code>salidas</code>, que además guarda la <strong>fecha</strong>. Para leerla se une con las dos tablas:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> sa.fecha, r.nombre <span class="kw">AS</span> ruta, so.nombre <span class="kw">AS</span> socia
+<span class="kw">FROM</span> salidas sa
+<span class="kw">JOIN</span> rutas r   <span class="kw">ON</span> r.id = sa.ruta_id
+<span class="kw">JOIN</span> socias so <span class="kw">ON</span> so.id = sa.socia_id
+<span class="kw">ORDER</span> <span class="kw">BY</span> sa.fecha, so.nombre;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En un instituto, cada alumna cursa varias asignaturas y en cada asignatura hay muchas alumnas. ¿Qué relación es?</p><ul class="pc-opciones"><li>Muchos a muchos: hace falta una tabla intermedia (matrículas)</li><li>Uno a muchos: una columna asignatura_id en alumnas</li><li>Uno a muchos: una columna alumna_id en asignaturas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Muchos a muchos: hace falta una tabla intermedia (matrículas)</p></details></div></section><section class="pc-paso"><h2>La tabla intermedia</h2><p>En la biblioteca, cada libro tiene <strong>un</strong> autor (<code>libros.autor_id</code>). Pero hay libros escritos a cuatro manos: es una relación N:M. La solución es una tabla intermedia con <strong>dos claves ajenas</strong> y, como clave primaria, la <strong>pareja</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> libros_autores (
+  libro_id <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> libros(id),
+  autor_id <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> autores(id),
+  <span class="kw">PRIMARY</span> <span class="kw">KEY</span> (libro_id, autor_id)
+);
+
+<span class="cm">-- Cada libro con su autor de siempre…</span>
+<span class="kw">INSERT</span> <span class="kw">INTO</span> libros_autores <span class="kw">SELECT</span> id, autor_id <span class="kw">FROM</span> libros <span class="kw">WHERE</span> autor_id <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;
+<span class="cm">-- …y la antología, escrita por dos autoras</span>
+<span class="kw">INSERT</span> <span class="kw">INTO</span> libros_autores <span class="kw">VALUES</span> (<span class="nm">12</span>, <span class="nm">7</span>), (<span class="nm">12</span>, <span class="nm">8</span>);
+
+<span class="kw">SELECT</span> l.titulo, a.nombre
+<span class="kw">FROM</span> libros_autores la
+<span class="kw">JOIN</span> libros l  <span class="kw">ON</span> l.id = la.libro_id
+<span class="kw">JOIN</span> autores a <span class="kw">ON</span> a.id = la.autor_id
+<span class="kw">WHERE</span> l.id = <span class="nm">12</span>;</code></pre><p>La tabla intermedia puede guardar datos <strong>de la relación</strong>: la cantidad y el precio de cada producto en un pedido (<code>lineas_pedido</code>) o la fecha de cada salida. No son datos del pedido ni del producto, sino de los dos juntos.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿En qué tabla debe ir la <strong>nota</strong> que saca cada alumna en cada asignatura?</p><ul class="pc-opciones"><li>En la tabla intermedia (matrículas)</li><li>En alumnas</li><li>En asignaturas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> En la tabla intermedia (matrículas)</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-amp-relaciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-amp-alter/"><small>Lección anterior</small>Cambiar y borrar tablas</a><a class="pc-sig" href="../sql-amp-normalizar/"><small>Lección siguiente</small>Normalizar: cada dato en su sitio</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

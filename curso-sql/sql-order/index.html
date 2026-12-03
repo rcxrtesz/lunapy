@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ordenar con ORDER BY en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Sin ORDER BY, las filas salen en el orden que le resulte cómodo a la base de datos. Si el orden importa, hay que pedirlo. Ordenar con ORDER BY, de menor a mayor (ASC) y de mayor a menor (DESC) · Ordenar por varias columnas para desempatar" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-order/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-order/" />
+  <meta property="og:title" content="Ordenar con ORDER BY en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Sin ORDER BY, las filas salen en el orden que le resulte cómodo a la base de datos. Si el orden importa, hay que pedirlo. Ordenar con ORDER BY, de menor a mayor (ASC) y de mayor a menor (DESC) · Ordenar por varias columnas para desempatar" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Ordenar con ORDER BY"}]},{"@type":"LearningResource","name":"Ordenar con ORDER BY en SQL","description":"Sin ORDER BY, las filas salen en el orden que le resulte cómodo a la base de datos. Si el orden importa, hay que pedirlo. Ordenar con ORDER BY, de menor a mayor (ASC) y de mayor a menor (DESC) · Ordenar por varias columnas para desempatar","url":"https://moonix.lunadev.es/curso-sql/sql-order/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Ordenar con ORDER BY, de menor a mayor (ASC) y de mayor a menor (DESC)","Ordenar por varias columnas para desempatar","Ordenar por un alias o una columna calculada","Saber dónde colocan los NULL las bases de datos"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-order">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Ordenar con ORDER BY</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Ordenar y limitar</p>
+        <h1>Ordenar con ORDER BY en SQL</h1>
+        <p class="pc-entradilla">Sin ORDER BY, las filas salen en el orden que le resulte cómodo a la base de datos. Si el orden importa, hay que pedirlo.</p>
+        <p class="pc-meta">3.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Ordenar con ORDER BY, de menor a mayor (ASC) y de mayor a menor (DESC)</li><li>Ordenar por varias columnas para desempatar</li><li>Ordenar por un alias o una columna calculada</li><li>Saber dónde colocan los NULL las bases de datos</li></ul></section>
+      <section class="pc-paso"><h2>De menor a mayor y al revés</h2><p><strong>ORDER BY</strong> va al <strong>final</strong> de la consulta. Por defecto ordena de menor a mayor (<strong>ASC</strong>, ascendente); con <strong>DESC</strong>, de mayor a menor:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> precio;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">DESC</span>;</code></pre><p>Los textos se ordenan alfabéticamente y las fechas <code>AAAA-MM-DD</code>, de la más antigua a la más reciente. ORDER BY va detrás de WHERE:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> titulo, anio
+<span class="kw">FROM</span> libros
+<span class="kw">WHERE</span> genero = <span class="st">&#x27;Novela&#x27;</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> anio <span class="kw">DESC</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué producto sale <strong>el primero</strong> con <code>ORDER BY precio DESC</code>?</p><ul class="pc-opciones"><li>El más caro</li><li>El más barato</li><li>El primero que se insertó en la tabla</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> El más caro</p></details></div></section><section class="pc-paso"><h2>Desempatar con varias columnas</h2><p>Puedes ordenar por <strong>varias columnas</strong>, separadas por comas: primero por la primera y, si empatan, por la segunda. Cada una lleva su propio ASC o DESC:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, ciudad
+<span class="kw">FROM</span> clientes
+<span class="kw">ORDER</span> <span class="kw">BY</span> ciudad, nombre;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria, nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> categoria <span class="kw">ASC</span>, precio <span class="kw">DESC</span>;</code></pre><p>Fíjate en el cliente sin ciudad: en SQLite, <strong>NULL va el primero</strong> al ordenar de menor a mayor (y el último con DESC). Si los quieres al final, añade <strong>NULLS LAST</strong>: <code>ORDER BY ciudad NULLS LAST</code>.</p><p>También puedes ordenar por una columna calculada, usando su alias:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio * stock <span class="kw">AS</span> valor_almacen
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> valor_almacen <span class="kw">DESC</span>;</code></pre><details class="pc-mas"><summary>En otras bases de datos</summary><ul><li>PostgreSQL y Oracle colocan los NULL <strong>al final</strong> en ASC (al revés que SQLite, MySQL y SQL Server).</li><li>NULLS FIRST / NULLS LAST funcionan en SQLite, PostgreSQL y Oracle; en MySQL y SQL Server no existen.</li><li>También se puede ordenar por la posición de la columna (<code>ORDER BY 2</code>), pero es fácil equivocarse si cambias las columnas: mejor el nombre.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>ORDER BY ciudad, nombre</code>, ¿cuándo se mira el nombre?</p><ul class="pc-opciones"><li>Solo para ordenar a los clientes que tienen la misma ciudad</li><li>Siempre: primero se ordena por nombre</li><li>Nunca: solo cuenta la primera columna</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Solo para ordenar a los clientes que tienen la misma ciudad</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-order">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-null/"><small>Lección anterior</small>Datos vacíos: NULL</a><a class="pc-sig" href="../sql-limit/"><small>Lección siguiente</small>Los primeros: LIMIT y OFFSET</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

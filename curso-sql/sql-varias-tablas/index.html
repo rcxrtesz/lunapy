@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Varias tablas y resúmenes en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Un pedido completo está repartido en cuatro tablas: el pedido, su cliente, sus líneas y los productos. Encadenando JOIN se juntan todas, y después se puede agrupar. Encadenar varios JOIN · Agrupar y resumir después de unir" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-varias-tablas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-varias-tablas/" />
+  <meta property="og:title" content="Varias tablas y resúmenes en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Un pedido completo está repartido en cuatro tablas: el pedido, su cliente, sus líneas y los productos. Encadenando JOIN se juntan todas, y después se puede agrupar. Encadenar varios JOIN · Agrupar y resumir después de unir" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Varias tablas y resúmenes"}]},{"@type":"LearningResource","name":"Varias tablas y resúmenes en SQL","description":"Un pedido completo está repartido en cuatro tablas: el pedido, su cliente, sus líneas y los productos. Encadenando JOIN se juntan todas, y después se puede agrupar. Encadenar varios JOIN · Agrupar y resumir después de unir","url":"https://moonix.lunadev.es/curso-sql/sql-varias-tablas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Encadenar varios JOIN","Agrupar y resumir después de unir","Contar bien con LEFT JOIN (COUNT de una columna)","Unir una tabla consigo misma y conocer CROSS JOIN"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-varias-tablas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Varias tablas y resúmenes</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Unir tablas (JOIN)</p>
+        <h1>Varias tablas y resúmenes en SQL</h1>
+        <p class="pc-entradilla">Un pedido completo está repartido en cuatro tablas: el pedido, su cliente, sus líneas y los productos. Encadenando JOIN se juntan todas, y después se puede agrupar.</p>
+        <p class="pc-meta">6.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Encadenar varios JOIN</li><li>Agrupar y resumir después de unir</li><li>Contar bien con LEFT JOIN (COUNT de una columna)</li><li>Unir una tabla consigo misma y conocer CROSS JOIN</li></ul></section>
+      <section class="pc-paso"><h2>Encadenar JOIN</h2><p>Cada JOIN añade una tabla más. Para ver qué compró cada cliente en sus dos primeros pedidos hacen falta cuatro tablas: <code>pedidos</code> → <code>clientes</code>, <code>pedidos</code> → <code>lineas_pedido</code> → <code>productos</code>.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> p.id <span class="kw">AS</span> pedido, c.nombre <span class="kw">AS</span> cliente,
+       pr.nombre <span class="kw">AS</span> producto, l.cantidad
+<span class="kw">FROM</span> pedidos p
+<span class="kw">JOIN</span> clientes c       <span class="kw">ON</span> c.id = p.cliente_id
+<span class="kw">JOIN</span> lineas_pedido l  <span class="kw">ON</span> l.pedido_id = p.id
+<span class="kw">JOIN</span> productos pr     <span class="kw">ON</span> pr.id = l.producto_id
+<span class="kw">WHERE</span> p.id <span class="kw">IN</span> (<span class="nm">1</span>, <span class="nm">2</span>)
+<span class="kw">ORDER</span> <span class="kw">BY</span> p.id, pr.nombre;</code></pre><p>Ahora se puede agrupar lo que se ha unido. Unidades vendidas de cada categoría:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> pr.categoria, SUM(l.cantidad) <span class="kw">AS</span> unidades
+<span class="kw">FROM</span> lineas_pedido l
+<span class="kw">JOIN</span> productos pr <span class="kw">ON</span> pr.id = l.producto_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> pr.categoria
+<span class="kw">ORDER</span> <span class="kw">BY</span> unidades <span class="kw">DESC</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Para mostrar el <strong>título del libro</strong> y el <strong>nombre del socio</strong> de cada préstamo, ¿cuántos JOIN hacen falta partiendo de <code>prestamos</code>?</p><ul class="pc-opciones"><li>Dos: uno con libros y otro con socios</li><li>Uno</li><li>Tres</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Dos: uno con libros y otro con socios</p></details></div></section><section class="pc-paso"><h2>Contar bien después de un LEFT JOIN</h2><p>Para contar los pedidos de <strong>todos</strong> los clientes, incluidos los que no tienen ninguno, hace falta LEFT JOIN. Pero ojo con <strong>qué</strong> cuentas:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> c.nombre,
+       COUNT(*)    <span class="kw">AS</span> con_asterisco,
+       COUNT(p.id) <span class="kw">AS</span> con_columna
+<span class="kw">FROM</span> clientes c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> pedidos p <span class="kw">ON</span> p.cliente_id = c.id
+<span class="kw">GROUP</span> <span class="kw">BY</span> c.id
+<span class="kw">ORDER</span> <span class="kw">BY</span> c.id;</code></pre><p>Mira a Pablo y a Hugo: <code>COUNT(*)</code> les da <strong>1</strong>, porque cuenta la fila que el LEFT JOIN rellena con NULL. <code>COUNT(p.id)</code> no cuenta los NULL y da <strong>0</strong>, que es lo correcto.</p><aside class="pc-aviso pc-warn"><strong>JOIN y SUM: ¿cuentas de más?</strong><p>Al unir con una tabla de «muchos», cada fila se repite tantas veces como parejas tenga. Si después sumas una columna de la tabla de «uno» (por ejemplo, un dato del cliente), se suma repetida. Cuenta con <code>COUNT(DISTINCT …)</code> cuando haga falta.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con <code>clientes LEFT JOIN pedidos</code>, ¿qué cuenta los pedidos de cada cliente correctamente?</p><ul class="pc-opciones"><li><code>COUNT(p.id)</code></li><li><code>COUNT(*)</code></li><li><code>COUNT(c.id)</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>COUNT(p.id)</code></p></details></div></section><section class="pc-paso"><h2>Una tabla consigo misma y CROSS JOIN</h2><p>Una tabla se puede unir <strong>consigo misma</strong> (self join), dándole dos alias. Parejas de socias que viven en la misma ciudad (con <code>a.id &lt; b.id</code> para no repetir cada pareja ni emparejar a una socia consigo misma):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> a.nombre, b.nombre, a.ciudad
+<span class="kw">FROM</span> socias a
+<span class="kw">JOIN</span> socias b <span class="kw">ON</span> a.ciudad = b.ciudad <span class="kw">AND</span> a.id &lt; b.id;</code></pre><p><strong>CROSS JOIN</strong> combina <strong>cada</strong> fila de una tabla con <strong>cada</strong> fila de la otra, sin condición. Útil para generar todas las combinaciones (por ejemplo, un calendario de rutas y socias):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> r.nombre <span class="kw">AS</span> ruta, s.nombre <span class="kw">AS</span> socia
+<span class="kw">FROM</span> rutas r
+<span class="kw">CROSS</span> <span class="kw">JOIN</span> socias s
+<span class="kw">WHERE</span> r.id &lt;= <span class="nm">2</span> <span class="kw">AND</span> s.id &lt;= <span class="nm">2</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Hay 5 rutas y 6 socias. ¿Cuántas filas da <code>SELECT * FROM rutas CROSS JOIN socias</code>?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 30</p><p>Cada una de las 5 rutas con cada una de las 6 socias: 5 × 6 = 30.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-varias-tablas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-left-join/"><small>Lección anterior</small>LEFT, RIGHT y FULL JOIN</a><a class="pc-sig" href="../sql-subconsultas/"><small>Lección siguiente</small>Subconsultas en WHERE</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

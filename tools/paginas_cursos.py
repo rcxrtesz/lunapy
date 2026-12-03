@@ -25,9 +25,10 @@ RUTAS = {
     "html": {"es": "curso-html", "en": None},
     "css": {"es": "curso-css", "en": None},
     "js": {"es": "curso-javascript", "en": None},
+    "sql": {"es": "curso-sql", "en": None},
 }
-NOMBRE = {"python": "Python", "html": "HTML", "css": "CSS", "js": "JavaScript"}
-LENGUAJE_CODIGO = {"python": "python", "html": "html", "css": "css", "js": "javascript"}
+NOMBRE = {"python": "Python", "html": "HTML", "css": "CSS", "js": "JavaScript", "sql": "SQL"}
+LENGUAJE_CODIGO = {"python": "python", "html": "html", "css": "css", "js": "javascript", "sql": "sql"}
 
 TXT = {
     "es": {
@@ -84,6 +85,7 @@ def num_lecciones(curso):
 # ---------- Resaltado sencillo del código (mismos colores que la app) ----------
 KW = {
     "python": r"\b(def|return|if|elif|else|for|while|in|not|and|or|import|from|as|class|try|except|finally|raise|with|lambda|pass|break|continue|None|True|False|is|global|yield)\b",
+    "sql": r"\b(SELECT|FROM|WHERE|AND|OR|NOT|IN|IS|NULL|AS|ON|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|GROUP|BY|HAVING|ORDER|ASC|DESC|LIMIT|OFFSET|DISTINCT|UNION|ALL|INTERSECT|EXCEPT|WITH|CASE|WHEN|THEN|ELSE|END|LIKE|BETWEEN|EXISTS|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|TABLE|VIEW|INDEX|DROP|ALTER|ADD|COLUMN|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|CHECK|DEFAULT|BEGIN|COMMIT|ROLLBACK|OVER|PARTITION|INTEGER|TEXT|REAL)\b",
     "javascript": r"\b(const|let|var|function|return|if|else|for|while|of|in|new|class|try|catch|finally|throw|async|await|null|undefined|true|false|typeof|this|import|export|from)\b",
 }
 
@@ -91,9 +93,10 @@ KW = {
 def resaltar(codigo, lenguaje):
     if lenguaje not in KW:
         return e(codigo)
-    comentario = r"#[^\n]*" if lenguaje == "python" else r"//[^\n]*"
+    comentario = {"python": r"#[^\n]*", "sql": r"--[^\n]*"}.get(lenguaje, r"//[^\n]*")
     patron = re.compile(r"(?P<com>" + comentario + r")|(?P<str>\"(?:\\.|[^\"\\\n])*\"|'(?:\\.|[^'\\\n])*'|`[^`]*`)"
-                        r"|(?P<kw>" + KW[lenguaje] + r")|(?P<num>\b\d+(?:\.\d+)?\b)")
+                        r"|(?P<kw>" + KW[lenguaje] + r")|(?P<num>\b\d+(?:\.\d+)?\b)",
+                        re.I if lenguaje == "sql" else 0)  # SQL: palabras clave sin distinguir mayúsculas
     out, i = [], 0
     for m in patron.finditer(codigo):
         out.append(e(codigo[i:m.start()]))

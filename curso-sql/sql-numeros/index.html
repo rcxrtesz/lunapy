@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Números: redondear, dividir y convertir en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Precios con dos decimales, cajas completas y unidades sueltas, porcentajes… Para calcular bien hay que conocer cómo divide y redondea SQLite. Redondear con ROUND · Usar la división entera y el resto (%)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-numeros/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-numeros/" />
+  <meta property="og:title" content="Números: redondear, dividir y convertir en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Precios con dos decimales, cajas completas y unidades sueltas, porcentajes… Para calcular bien hay que conocer cómo divide y redondea SQLite. Redondear con ROUND · Usar la división entera y el resto (%)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Números: redondear, dividir y convertir"}]},{"@type":"LearningResource","name":"Números: redondear, dividir y convertir en SQL","description":"Precios con dos decimales, cajas completas y unidades sueltas, porcentajes… Para calcular bien hay que conocer cómo divide y redondea SQLite. Redondear con ROUND · Usar la división entera y el resto (%)","url":"https://moonix.lunadev.es/curso-sql/sql-numeros/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Redondear con ROUND","Usar la división entera y el resto (%)","Convertir tipos con CAST","Calcular valores absolutos con ABS"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-numeros">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Números: redondear, dividir y convertir</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones: texto, números, fechas y CASE</p>
+        <h1>Números: redondear, dividir y convertir en SQL</h1>
+        <p class="pc-entradilla">Precios con dos decimales, cajas completas y unidades sueltas, porcentajes… Para calcular bien hay que conocer cómo divide y redondea SQLite.</p>
+        <p class="pc-meta">4.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Redondear con ROUND</li><li>Usar la división entera y el resto (%)</li><li>Convertir tipos con CAST</li><li>Calcular valores absolutos con ABS</li></ul></section>
+      <section class="pc-paso"><h2>Redondear con ROUND</h2><p><code>ROUND(número, decimales)</code> redondea. Sin decimales, redondea al entero. Los precios con IVA, con dos decimales:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio,
+       ROUND(precio * <span class="nm">1.21</span>, <span class="nm">2</span>) <span class="kw">AS</span> precio_iva
+<span class="kw">FROM</span> productos;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> ROUND(<span class="nm">59.9</span>), ROUND(<span class="nm">2.5</span>), ROUND(-<span class="nm">2.5</span>), ROUND(<span class="nm">3.14159</span>, <span class="nm">3</span>);</code></pre><p>Los medios (2.5) se redondean alejándose del cero: 3 y −3.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué devuelve <code>ROUND(7.456, 1)</code>?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 7.5</p><p>Un decimal: 7.456 queda más cerca de 7.5 que de 7.4.</p></details></div></section><section class="pc-paso"><h2>Dividir, resto y CAST</h2><p>Recuerda: en SQLite, entero entre entero da <strong>entero</strong> (sin decimales). Eso, que a veces molesta, es útil para repartir: con <code>%</code> obtienes el <strong>resto</strong>. ¿Cuántas cajas de 12 se llenan con el stock, y cuántas unidades quedan sueltas?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, stock,
+       stock / <span class="nm">12</span> <span class="kw">AS</span> cajas,
+       stock % <span class="nm">12</span> <span class="kw">AS</span> sueltas
+<span class="kw">FROM</span> productos;</code></pre><p><strong>CAST(valor AS tipo)</strong> convierte: a <code>REAL</code> (decimal) para dividir con decimales, a <code>INTEGER</code> para quitar los decimales (sin redondear) o a <code>TEXT</code>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> <span class="nm">7</span> / <span class="nm">2</span>, CAST(<span class="nm">7</span> <span class="kw">AS</span> <span class="kw">REAL</span>) / <span class="nm">2</span>, CAST(<span class="nm">59.9</span> <span class="kw">AS</span> <span class="kw">INTEGER</span>), CAST(<span class="st">&#x27;42&#x27;</span> <span class="kw">AS</span> <span class="kw">INTEGER</span>) + <span class="nm">1</span>, ABS(-<span class="nm">3</span>);</code></pre><details class="pc-mas"><summary>En otras bases de datos</summary><ul><li>PostgreSQL y SQL Server también dan división entera con dos enteros; MySQL y Oracle dan decimales.</li><li>En MySQL, <code>DIV</code> es la división entera: <code>7 DIV 2</code>.</li><li>Hay muchas más funciones: <code>CEIL</code>/<code>FLOOR</code> (subir y bajar al entero), <code>POWER</code>, <code>SQRT</code>… SQLite las incluye en las versiones modernas.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">El Ratón ergonómico tiene 40 unidades en stock. ¿Cuántas <strong>sueltas</strong> quedan tras llenar cajas de 12 (<code>stock % 12</code>)?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p>3 cajas de 12 son 36; sobran 4.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-numeros">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-texto/"><small>Lección anterior</small>Funciones de texto</a><a class="pc-sig" href="../sql-fechas/"><small>Lección siguiente</small>Fechas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Funciones de ventana y rankings en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="GROUP BY resume y pierde las filas. Las funciones de ventana calculan sobre un grupo pero conservan cada fila: el precio de cada producto junto a la media de su categoría, o su puesto en un ranking. Calcular sobre un grupo sin perder las filas con OVER · Separar grupos con PARTITION BY" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-ventana/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-ventana/" />
+  <meta property="og:title" content="Funciones de ventana y rankings en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="GROUP BY resume y pierde las filas. Las funciones de ventana calculan sobre un grupo pero conservan cada fila: el precio de cada producto junto a la media de su categoría, o su puesto en un ranking. Calcular sobre un grupo sin perder las filas con OVER · Separar grupos con PARTITION BY" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Funciones de ventana y rankings"}]},{"@type":"LearningResource","name":"Funciones de ventana y rankings en SQL","description":"GROUP BY resume y pierde las filas. Las funciones de ventana calculan sobre un grupo pero conservan cada fila: el precio de cada producto junto a la media de su categoría, o su puesto en un ranking. Calcular sobre un grupo sin perder las filas con OVER · Separar grupos con PARTITION BY","url":"https://moonix.lunadev.es/curso-sql/sql-ventana/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Calcular sobre un grupo sin perder las filas con OVER","Separar grupos con PARTITION BY","Numerar y clasificar con ROW_NUMBER, RANK y DENSE_RANK","Sacar los N primeros de cada grupo"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-ventana">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Funciones de ventana y rankings</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Funciones de ventana y proyecto final</p>
+        <h1>Funciones de ventana y rankings en SQL</h1>
+        <p class="pc-entradilla">GROUP BY resume y pierde las filas. Las funciones de ventana calculan sobre un grupo pero conservan cada fila: el precio de cada producto junto a la media de su categoría, o su puesto en un ranking.</p>
+        <p class="pc-meta">8.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Calcular sobre un grupo sin perder las filas con OVER</li><li>Separar grupos con PARTITION BY</li><li>Numerar y clasificar con ROW_NUMBER, RANK y DENSE_RANK</li><li>Sacar los N primeros de cada grupo</li></ul></section>
+      <section class="pc-paso"><h2>OVER: calcular sin agrupar</h2><p>Una <strong>función de ventana</strong> es una función (como AVG o COUNT) seguida de <strong>OVER (…)</strong>. Calcula sobre un conjunto de filas, la <strong>ventana</strong>, pero <strong>no las junta</strong>: cada fila conserva sus columnas y recibe el resultado al lado.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, categoria, precio,
+       COUNT(*) <span class="kw">OVER</span> () <span class="kw">AS</span> total_productos,
+       ROUND(AVG(precio) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> categoria), <span class="nm">2</span>) <span class="kw">AS</span> media_categoria
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> categoria, precio <span class="kw">DESC</span>;</code></pre><dl class="pc-cinco"><div><dt>OVER ()</dt><dd>La ventana es toda la tabla: cada fila ve el total.</dd></div><div><dt>PARTITION BY col</dt><dd>La ventana es el grupo de la fila: cada producto ve la media de su categoría. Es como GROUP BY, pero sin juntar las filas.</dd></div><div><dt>ORDER BY col</dt><dd>Dentro de la ventana, en qué orden se recorren las filas (para rankings y acumulados).</dd></div></dl><p>Con eso, comparar cada fila con su grupo es inmediato. Qué parte del precio total del catálogo es cada producto:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio,
+       ROUND(<span class="nm">100.0</span> * precio / SUM(precio) <span class="kw">OVER</span> (), <span class="nm">1</span>) <span class="kw">AS</span> porcentaje
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> porcentaje <span class="kw">DESC</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">La tabla productos tiene 12 filas. ¿Cuántas filas devuelve esta consulta?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria, AVG(precio) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> categoria)
+<span class="kw">FROM</span> productos;</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 12</p><p>Las funciones de ventana no juntan filas: salen las 12, cada una con la media de su categoría. Con GROUP BY saldrían 4.</p></details></div></section><section class="pc-paso"><h2>ROW_NUMBER, RANK y DENSE_RANK</h2><p>Tres funciones numeran las filas según el <strong>ORDER BY</strong> de la ventana. Se diferencian en qué hacen con los <strong>empates</strong> (aquí, las dos motos de 125 cc):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> modelo, cc,
+       ROW_NUMBER() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> cc) <span class="kw">AS</span> row_number,
+       RANK()       <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> cc) <span class="kw">AS</span> rank,
+       DENSE_RANK() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> cc) <span class="kw">AS</span> dense_rank
+<span class="kw">FROM</span> motos
+<span class="kw">ORDER</span> <span class="kw">BY</span> cc;</code></pre><dl class="pc-cinco"><div><dt>ROW_NUMBER</dt><dd>1, 2, 3, 4… Siempre distinto. Entre empatadas, el orden es arbitrario.</dd></div><div><dt>RANK</dt><dd>1, 1, 3, 4… Las empatadas comparten puesto y se salta los siguientes (como en una carrera).</dd></div><div><dt>DENSE_RANK</dt><dd>1, 1, 2, 3… Comparten puesto sin saltarse números.</dd></div></dl><p>Con <strong>PARTITION BY</strong>, el ranking vuelve a empezar en cada grupo. El puesto de cada producto <strong>dentro de su categoría</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria, nombre, precio,
+       RANK() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> categoria <span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">DESC</span>) <span class="kw">AS</span> puesto
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> categoria, puesto;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Tres corredoras: dos empatan en primer lugar y la tercera llega después. ¿Qué puestos da RANK?</p><ul class="pc-opciones"><li>1, 1, 3</li><li>1, 1, 2</li><li>1, 2, 3</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 1, 1, 3</p></details></div></section><section class="pc-paso"><h2>Los N primeros de cada grupo</h2><p>Las funciones de ventana se calculan <strong>después</strong> de WHERE (junto con el SELECT), así que no se pueden usar para filtrar directamente. Ejecuta y lee el error:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> ROW_NUMBER() <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> precio) &lt;= <span class="nm">3</span>;</code></pre><p>La solución: calcular el número en un primer paso (WITH) y filtrar en el segundo. Los <strong>dos productos más caros de cada categoría</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">WITH</span> ranking <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> categoria, nombre, precio,
+         ROW_NUMBER() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> categoria <span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">DESC</span>) <span class="kw">AS</span> n
+  <span class="kw">FROM</span> productos
+)
+<span class="kw">SELECT</span> categoria, nombre, precio
+<span class="kw">FROM</span> ranking
+<span class="kw">WHERE</span> n &lt;= <span class="nm">2</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> categoria, n;</code></pre><details class="pc-mas"><summary>Más funciones de ventana</summary><ul><li><code>NTILE(n)</code> reparte las filas en n grupos iguales (por ejemplo, tercios de precio).</li><li><code>FIRST_VALUE(col)</code> y <code>LAST_VALUE(col)</code> dan el primer y el último valor de la ventana.</li><li>Las funciones de ventana existen en SQLite (desde 2018), PostgreSQL, SQL Server, Oracle y MySQL 8.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué hace falta el WITH para quedarse con los 2 primeros de cada categoría?</p><ul class="pc-opciones"><li>Porque WHERE se ejecuta antes que las funciones de ventana</li><li>Porque ROW_NUMBER solo funciona dentro de WITH</li><li>No hace falta: valdría HAVING</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque WHERE se ejecuta antes que las funciones de ventana</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-ventana">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-conjuntos/"><small>Lección anterior</small>Juntar resultados: UNION, INTERSECT y EXCEPT</a><a class="pc-sig" href="../sql-acumulados/"><small>Lección siguiente</small>Acumulados, LAG y LEAD</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

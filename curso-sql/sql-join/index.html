@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Relaciones y JOIN en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Un pedido solo guarda el número de su cliente, no su nombre. Para juntar los datos de las dos tablas hace falta un JOIN: la operación más importante de SQL. Explicar qué es una clave foránea · Unir dos tablas con JOIN … ON" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-join/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-join/" />
+  <meta property="og:title" content="Relaciones y JOIN en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Un pedido solo guarda el número de su cliente, no su nombre. Para juntar los datos de las dos tablas hace falta un JOIN: la operación más importante de SQL. Explicar qué es una clave foránea · Unir dos tablas con JOIN … ON" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Relaciones y JOIN"}]},{"@type":"LearningResource","name":"Relaciones y JOIN en SQL","description":"Un pedido solo guarda el número de su cliente, no su nombre. Para juntar los datos de las dos tablas hace falta un JOIN: la operación más importante de SQL. Explicar qué es una clave foránea · Unir dos tablas con JOIN … ON","url":"https://moonix.lunadev.es/curso-sql/sql-join/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Explicar qué es una clave foránea","Unir dos tablas con JOIN … ON","Usar alias de tabla y tabla.columna","Evitar el error de columna ambigua"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-join">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Relaciones y JOIN</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Unir tablas (JOIN)</p>
+        <h1>Relaciones y JOIN en SQL</h1>
+        <p class="pc-entradilla">Un pedido solo guarda el número de su cliente, no su nombre. Para juntar los datos de las dos tablas hace falta un JOIN: la operación más importante de SQL.</p>
+        <p class="pc-meta">6.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué es una clave foránea</li><li>Unir dos tablas con JOIN … ON</li><li>Usar alias de tabla y tabla.columna</li><li>Evitar el error de columna ambigua</li></ul></section>
+      <section class="pc-paso"><h2>Tablas que se apuntan entre sí</h2><p>En la tabla <code>pedidos</code>, la columna <code>cliente_id</code> guarda el <strong>id</strong> de un cliente. Es una <strong>clave foránea</strong>: un valor que apunta a la clave primaria de otra tabla. Así, los datos del cliente se guardan <strong>una sola vez</strong>, aunque tenga muchos pedidos.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> * <span class="kw">FROM</span> pedidos;</code></pre><p>Despliega las tablas: las flechas (→ clientes.id) marcan las claves foráneas. Es una relación <strong>uno a muchos</strong>: un cliente puede tener muchos pedidos, y cada pedido es de un solo cliente.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué <code>pedidos</code> guarda <code>cliente_id</code> y no el nombre y el email del cliente?</p><ul class="pc-opciones"><li>Para no repetir los datos del cliente en cada pedido (y que no se contradigan)</li><li>Porque los textos no se pueden guardar en dos tablas</li><li>Por seguridad</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Para no repetir los datos del cliente en cada pedido (y que no se contradigan)</p></details></div></section><section class="pc-paso"><h2>JOIN … ON</h2><p><strong>JOIN</strong> junta las filas de dos tablas que cumplen una condición, escrita tras <strong>ON</strong>. Normalmente la condición es que la clave foránea coincida con la clave primaria:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> pedidos.id, pedidos.fecha, clientes.nombre
+<span class="kw">FROM</span> pedidos
+<span class="kw">JOIN</span> clientes <span class="kw">ON</span> clientes.id = pedidos.cliente_id;</code></pre><p>Para cada pedido, se busca el cliente cuyo <code>id</code> es igual al <code>cliente_id</code> del pedido, y se forma una fila con las columnas de los dos. Como las dos tablas tienen una columna <code>id</code>, se escribe <strong>tabla.columna</strong> para que no haya dudas.</p><p>Escribir el nombre de la tabla cada vez cansa: con un <strong>alias de tabla</strong> (detrás del nombre, con o sin AS) se acorta:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> l.titulo, a.nombre <span class="kw">AS</span> autor
+<span class="kw">FROM</span> libros <span class="kw">AS</span> l
+<span class="kw">JOIN</span> autores <span class="kw">AS</span> a <span class="kw">ON</span> a.id = l.autor_id;</code></pre><aside class="pc-aviso pc-warn"><strong>Columna ambigua</strong><p>Si una columna existe en las dos tablas (como <code>id</code>) y no dices de cuál es, SQLite da el error «ambiguous column name». Ponle siempre delante la tabla o su alias.</p></aside><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, id
+<span class="kw">FROM</span> pedidos
+<span class="kw">JOIN</span> clientes <span class="kw">ON</span> clientes.id = pedidos.cliente_id;</code></pre><details class="pc-mas"><summary>Otras formas de escribirlo</summary><ul><li><code>INNER JOIN</code> es lo mismo que <code>JOIN</code> (el INNER es opcional).</li><li>Si las dos columnas se llaman igual, <code>JOIN … USING (columna)</code> ahorra el ON.</li><li>La forma antigua, <code>FROM pedidos, clientes WHERE clientes.id = pedidos.cliente_id</code>, funciona, pero si olvidas el WHERE combina <strong>todas</strong> las filas con todas (12 pedidos × 10 clientes = 120 filas). Mejor JOIN … ON.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Hay 12 libros y uno no tiene autor (<code>autor_id</code> es NULL). ¿Cuántas filas devuelve el JOIN de libros con autores de arriba?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 11</p><p>JOIN solo deja las filas que encuentran pareja. El libro sin autor no cumple <code>a.id = l.autor_id</code> con ningún autor, así que no sale.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-join">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-having/"><small>Lección anterior</small>Filtrar grupos con HAVING</a><a class="pc-sig" href="../sql-left-join/"><small>Lección siguiente</small>LEFT, RIGHT y FULL JOIN</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

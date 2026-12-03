@@ -168,7 +168,7 @@ export const REVIEW_ITEMS = [...REVIEW_M1, ...REVIEW_M2, ...REVIEW_M3, ...REVIEW
 
 export const MAPA = {
   intro: 'Aprende a preguntarle cosas a una base de datos con SQL: elegir, filtrar, ordenar, resumir y cruzar datos de varias tablas. Primero, todo lo necesario para consultar (siguiendo el temario de W3Schools y algo más); después, en la Ampliación, modificar datos y diseñar tus propias tablas. Todo con SQLite, la base de datos que llevan dentro móviles y navegadores.',
-  estado: 'En preparación: Consultas (8 módulos) y Ampliación (3 módulos) completos; falta el inglés.',
+  estado: 'Curso completo: Consultas (8 módulos) y Ampliación (3 módulos); de momento solo en español.',
 };
 
 export const LAB = {

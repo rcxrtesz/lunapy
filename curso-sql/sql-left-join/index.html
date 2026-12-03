@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>LEFT, RIGHT y FULL JOIN en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="¿Qué clientes no han comprado nunca? ¿Qué producto no se ha vendido? JOIN deja fuera las filas sin pareja; LEFT JOIN las conserva, y eso sirve justo para encontrar lo que falta. Conservar todas las filas de una tabla con LEFT JOIN · Encontrar filas sin pareja con IS NULL" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-left-join/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-left-join/" />
+  <meta property="og:title" content="LEFT, RIGHT y FULL JOIN en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="¿Qué clientes no han comprado nunca? ¿Qué producto no se ha vendido? JOIN deja fuera las filas sin pareja; LEFT JOIN las conserva, y eso sirve justo para encontrar lo que falta. Conservar todas las filas de una tabla con LEFT JOIN · Encontrar filas sin pareja con IS NULL" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"LEFT, RIGHT y FULL JOIN"}]},{"@type":"LearningResource","name":"LEFT, RIGHT y FULL JOIN en SQL","description":"¿Qué clientes no han comprado nunca? ¿Qué producto no se ha vendido? JOIN deja fuera las filas sin pareja; LEFT JOIN las conserva, y eso sirve justo para encontrar lo que falta. Conservar todas las filas de una tabla con LEFT JOIN · Encontrar filas sin pareja con IS NULL","url":"https://moonix.lunadev.es/curso-sql/sql-left-join/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Conservar todas las filas de una tabla con LEFT JOIN","Encontrar filas sin pareja con IS NULL","Conocer RIGHT JOIN y FULL JOIN","Distinguir una condición en ON de una en WHERE"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-left-join">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">LEFT, RIGHT y FULL JOIN</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 6 · Unir tablas (JOIN)</p>
+        <h1>LEFT, RIGHT y FULL JOIN en SQL</h1>
+        <p class="pc-entradilla">¿Qué clientes no han comprado nunca? ¿Qué producto no se ha vendido? JOIN deja fuera las filas sin pareja; LEFT JOIN las conserva, y eso sirve justo para encontrar lo que falta.</p>
+        <p class="pc-meta">6.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Conservar todas las filas de una tabla con LEFT JOIN</li><li>Encontrar filas sin pareja con IS NULL</li><li>Conocer RIGHT JOIN y FULL JOIN</li><li>Distinguir una condición en ON de una en WHERE</li></ul></section>
+      <section class="pc-paso"><h2>LEFT JOIN: que no se pierda nadie</h2><p><strong>LEFT JOIN</strong> conserva <strong>todas las filas de la tabla de la izquierda</strong> (la del FROM), tengan pareja o no. Donde no hay pareja, las columnas de la otra tabla salen a <strong>NULL</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> c.nombre, p.id <span class="kw">AS</span> pedido
+<span class="kw">FROM</span> clientes c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> pedidos p <span class="kw">ON</span> p.cliente_id = c.id
+<span class="kw">ORDER</span> <span class="kw">BY</span> c.id;</code></pre><p>Pablo Núñez y Hugo Sanz no tienen pedidos: aparecen con <code>pedido</code> a NULL. Con un JOIN normal no saldrían. Ese NULL sirve para <strong>encontrar lo que falta</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- Clientes que nunca han hecho un pedido</span>
+<span class="kw">SELECT</span> c.nombre
+<span class="kw">FROM</span> clientes c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> pedidos p <span class="kw">ON</span> p.cliente_id = c.id
+<span class="kw">WHERE</span> p.id <span class="kw">IS</span> <span class="kw">NULL</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>FROM libros l LEFT JOIN autores a ON a.id = l.autor_id</code>, ¿qué pasa con el libro que no tiene autor?</p><ul class="pc-opciones"><li>Sale, con las columnas del autor a NULL</li><li>No sale</li><li>Sale una vez por cada autor</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Sale, con las columnas del autor a NULL</p></details></div></section><section class="pc-paso"><h2>RIGHT JOIN y FULL JOIN</h2><p><strong>RIGHT JOIN</strong> es el espejo: conserva todas las filas de la tabla de la <strong>derecha</strong>. <code>A RIGHT JOIN B</code> es lo mismo que <code>B LEFT JOIN A</code>, así que casi todo el mundo usa LEFT y cambia el orden de las tablas.</p><p><strong>FULL JOIN</strong> (o FULL OUTER JOIN) conserva las filas de <strong>las dos</strong> tablas: las que tienen pareja, las de la izquierda sin pareja y las de la derecha sin pareja. En el club hay una moto sin dueña:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> s.nombre, m.marca, m.modelo
+<span class="kw">FROM</span> socias s
+<span class="kw">FULL</span> <span class="kw">JOIN</span> motos m <span class="kw">ON</span> m.socia_id = s.id;</code></pre><details class="pc-mas"><summary>En otras bases de datos</summary><ul><li>SQLite admite RIGHT y FULL JOIN desde la versión 3.39 (2022). Las versiones anteriores solo tenían LEFT.</li><li>MySQL no tiene FULL JOIN: se simula uniendo un LEFT JOIN y un RIGHT JOIN con UNION (lo verás en el módulo 7).</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿A qué equivale <code>FROM motos m RIGHT JOIN socias s ON …</code>?</p><ul class="pc-opciones"><li><code>FROM socias s LEFT JOIN motos m ON …</code></li><li><code>FROM motos m LEFT JOIN socias s ON …</code></li><li><code>FROM motos m JOIN socias s ON …</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>FROM socias s LEFT JOIN motos m ON …</code></p></details></div></section><section class="pc-paso"><h2>¿La condición va en ON o en WHERE?</h2><p>Con JOIN normal da igual, pero con LEFT JOIN <strong>no</strong>. Queremos todos los clientes y, al lado, sus pedidos pendientes. Compara:</p><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- Condición en ON: se conservan todos los clientes</span>
+<span class="kw">SELECT</span> c.nombre, p.id <span class="kw">AS</span> pendiente
+<span class="kw">FROM</span> clientes c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> pedidos p <span class="kw">ON</span> p.cliente_id = c.id <span class="kw">AND</span> p.estado = <span class="st">&#x27;pendiente&#x27;</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> c.id;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- Condición en WHERE: solo quedan 3 clientes</span>
+<span class="kw">SELECT</span> c.nombre, p.id <span class="kw">AS</span> pendiente
+<span class="kw">FROM</span> clientes c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> pedidos p <span class="kw">ON</span> p.cliente_id = c.id
+<span class="kw">WHERE</span> p.estado = <span class="st">&#x27;pendiente&#x27;</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> c.id;</code></pre><p>En ON, la condición decide <strong>qué pedidos se emparejan</strong>, y los clientes sin pareja siguen ahí (con NULL). En WHERE se aplica <strong>después</strong> del JOIN, y las filas con NULL no cumplen <code>p.estado = &#x27;pendiente&#x27;</code>: el LEFT JOIN se queda en un JOIN normal.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con un LEFT JOIN, poner en WHERE una condición sobre una columna de la tabla de la derecha…</p><ul class="pc-opciones"><li>quita las filas sin pareja (porque tienen NULL)</li><li>no cambia nada respecto a ponerla en ON</li><li>da error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> quita las filas sin pareja (porque tienen NULL)</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-left-join">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-join/"><small>Lección anterior</small>Relaciones y JOIN</a><a class="pc-sig" href="../sql-varias-tablas/"><small>Lección siguiente</small>Varias tablas y resúmenes</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

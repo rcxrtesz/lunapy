@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Subconsultas en WHERE en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="¿Qué productos cuestan más que la media? ¿Qué clientes tienen algún pedido pendiente? A veces, para filtrar, primero hay que calcular algo: una consulta dentro de otra. Comparar con el resultado de otra consulta · Filtrar con IN y NOT IN (SELECT …)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-subconsultas/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-subconsultas/" />
+  <meta property="og:title" content="Subconsultas en WHERE en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="¿Qué productos cuestan más que la media? ¿Qué clientes tienen algún pedido pendiente? A veces, para filtrar, primero hay que calcular algo: una consulta dentro de otra. Comparar con el resultado de otra consulta · Filtrar con IN y NOT IN (SELECT …)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Subconsultas en WHERE"}]},{"@type":"LearningResource","name":"Subconsultas en WHERE en SQL","description":"¿Qué productos cuestan más que la media? ¿Qué clientes tienen algún pedido pendiente? A veces, para filtrar, primero hay que calcular algo: una consulta dentro de otra. Comparar con el resultado de otra consulta · Filtrar con IN y NOT IN (SELECT …)","url":"https://moonix.lunadev.es/curso-sql/sql-subconsultas/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Comparar con el resultado de otra consulta","Filtrar con IN y NOT IN (SELECT …)","Usar EXISTS y NOT EXISTS","Evitar la trampa de NOT IN con NULL"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-subconsultas">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Subconsultas en WHERE</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Subconsultas, WITH y conjuntos</p>
+        <h1>Subconsultas en WHERE en SQL</h1>
+        <p class="pc-entradilla">¿Qué productos cuestan más que la media? ¿Qué clientes tienen algún pedido pendiente? A veces, para filtrar, primero hay que calcular algo: una consulta dentro de otra.</p>
+        <p class="pc-meta">7.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Comparar con el resultado de otra consulta</li><li>Filtrar con IN y NOT IN (SELECT …)</li><li>Usar EXISTS y NOT EXISTS</li><li>Evitar la trampa de NOT IN con NULL</li></ul></section>
+      <section class="pc-paso"><h2>Comparar con un valor calculado</h2><p>Una <strong>subconsulta</strong> es un SELECT entre paréntesis dentro de otra consulta. Si devuelve <strong>un solo valor</strong>, se puede usar como si fuera un número. Productos más caros que la media:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> precio &gt; (<span class="kw">SELECT</span> AVG(precio) <span class="kw">FROM</span> productos);</code></pre><p>Primero se calcula la subconsulta (la media, 50.12 €) y después se compara cada producto con ella. Así se responde, por fin, «¿cuál es el producto más caro?» sin trucos:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> precio = (<span class="kw">SELECT</span> MAX(precio) <span class="kw">FROM</span> productos);</code></pre><aside class="pc-aviso pc-warn"><strong>Un solo valor</strong><p>Con <code>=</code>, <code>&gt;</code> o <code>&lt;</code>, la subconsulta tiene que devolver <strong>una fila y una columna</strong>. Si devuelve varias, la mayoría de bases de datos dan error; SQLite, en cambio, se queda con la primera sin avisar. Si puede haber varias, usa IN.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>WHERE precio &gt; (SELECT AVG(precio) FROM productos)</code>, ¿cuántas veces hace falta calcular la media?</p><ul class="pc-opciones"><li>Una: es la misma para todas las filas</li><li>Una por cada producto</li><li>Ninguna: AVG no se puede usar en WHERE</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Una: es la misma para todas las filas</p></details></div></section><section class="pc-paso"><h2>IN y EXISTS</h2><p>Si la subconsulta devuelve <strong>una lista</strong>, se usa con <strong>IN</strong>. Clientes con algún pedido pendiente:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre
+<span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> id <span class="kw">IN</span> (<span class="kw">SELECT</span> cliente_id <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> estado = <span class="st">&#x27;pendiente&#x27;</span>);</code></pre><p><strong>EXISTS</strong> pregunta si la subconsulta devuelve <strong>alguna fila</strong>. Suele ser <strong>correlacionada</strong>: usa una columna de la consulta de fuera (<code>c.id</code>) y se evalúa para cada fila. Lo mismo, con EXISTS:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> c.nombre
+<span class="kw">FROM</span> clientes c
+<span class="kw">WHERE</span> <span class="kw">EXISTS</span> (
+  <span class="kw">SELECT</span> <span class="nm">1</span> <span class="kw">FROM</span> pedidos p
+  <span class="kw">WHERE</span> p.cliente_id = c.id <span class="kw">AND</span> p.estado = <span class="st">&#x27;pendiente&#x27;</span>
+);</code></pre><p>El <code>SELECT 1</code> es una costumbre: a EXISTS solo le importa si hay filas, no qué columnas tienen.</p><details class="pc-mas"><summary>ANY y ALL (en otras bases de datos)</summary><ul><li><code>precio &gt; ALL (SELECT precio FROM …)</code>: mayor que todos los de la lista. <code>precio &gt; ANY (…)</code>: mayor que alguno.</li><li>Existen en MySQL, PostgreSQL, SQL Server y Oracle, pero <strong>no en SQLite</strong>.</li><li>Equivalentes que funcionan en todas: <code>&gt; ALL (…)</code> es <code>&gt; (SELECT MAX(…) …)</code> y <code>&gt; ANY (…)</code> es <code>&gt; (SELECT MIN(…) …)</code>. <code>= ANY (…)</code> es IN.</li></ul></details><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- «Más que todas las Honda», sin ALL: más que la mayor</span>
+<span class="kw">SELECT</span> modelo, cc
+<span class="kw">FROM</span> motos
+<span class="kw">WHERE</span> cc &gt; (<span class="kw">SELECT</span> MAX(cc) <span class="kw">FROM</span> motos <span class="kw">WHERE</span> marca = <span class="st">&#x27;Honda&#x27;</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué hace <code>WHERE NOT EXISTS (SELECT 1 FROM pedidos p WHERE p.cliente_id = c.id)</code>?</p><ul class="pc-opciones"><li>Deja los clientes que no tienen ningún pedido</li><li>Deja los clientes cuyo id no es 1</li><li>Da error porque c.id no está en la subconsulta</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Deja los clientes que no tienen ningún pedido</p></details></div></section><section class="pc-paso"><h2>La trampa de NOT IN</h2><p>Queremos los autores que <strong>no</strong> tienen ni novelas ni libros de cuentos. Son cuatro (Cervantes, Austen, Le Guin y Lindo). Ejecuta:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre
+<span class="kw">FROM</span> autores
+<span class="kw">WHERE</span> id <span class="kw">NOT</span> <span class="kw">IN</span> (
+  <span class="kw">SELECT</span> autor_id <span class="kw">FROM</span> libros
+  <span class="kw">WHERE</span> genero <span class="kw">IN</span> (<span class="st">&#x27;Novela&#x27;</span>, <span class="st">&#x27;Cuentos&#x27;</span>)
+);</code></pre><p>¡Ninguno! La antología de cuentos no tiene autor: la subconsulta devuelve un <strong>NULL</strong>. Y <code>5 NOT IN (1, 2, NULL)</code> es «desconocido» (quizá el NULL era un 5), así que WHERE descarta <strong>todas</strong> las filas. Con NOT EXISTS no pasa:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> a.nombre
+<span class="kw">FROM</span> autores a
+<span class="kw">WHERE</span> <span class="kw">NOT</span> <span class="kw">EXISTS</span> (
+  <span class="kw">SELECT</span> <span class="nm">1</span> <span class="kw">FROM</span> libros l
+  <span class="kw">WHERE</span> l.autor_id = a.id <span class="kw">AND</span> l.genero <span class="kw">IN</span> (<span class="st">&#x27;Novela&#x27;</span>, <span class="st">&#x27;Cuentos&#x27;</span>)
+);</code></pre><aside class="pc-aviso pc-tip"><strong>La regla práctica</strong><p>Para «los que no están en…», usa <strong>NOT EXISTS</strong> (o un LEFT JOIN con IS NULL). Si usas NOT IN, asegúrate de que la subconsulta no puede devolver NULL: <code>WHERE autor_id IS NOT NULL</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Si la subconsulta de un <code>NOT IN</code> devuelve algún NULL, el resultado es…</p><ul class="pc-opciones"><li>ninguna fila</li><li>el mismo que si el NULL no estuviera</li><li>un error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> ninguna fila</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-subconsultas">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-varias-tablas/"><small>Lección anterior</small>Varias tablas y resúmenes</a><a class="pc-sig" href="../sql-sub-from/"><small>Lección siguiente</small>Subconsultas en FROM y en SELECT</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

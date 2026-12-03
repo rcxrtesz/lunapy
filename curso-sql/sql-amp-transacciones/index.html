@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Transacciones: todo o nada en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Registrar un pedido son varios pasos: el pedido, sus líneas y bajar el stock. Si algo falla a mitad, la base queda a medias. Las transacciones juntan varios cambios en uno solo: o se hacen todos, o ninguno. Agrupar varios cambios con BEGIN y COMMIT · Deshacer cambios con ROLLBACK" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-amp-transacciones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-amp-transacciones/" />
+  <meta property="og:title" content="Transacciones: todo o nada en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Registrar un pedido son varios pasos: el pedido, sus líneas y bajar el stock. Si algo falla a mitad, la base queda a medias. Las transacciones juntan varios cambios en uno solo: o se hacen todos, o ninguno. Agrupar varios cambios con BEGIN y COMMIT · Deshacer cambios con ROLLBACK" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Transacciones: todo o nada"}]},{"@type":"LearningResource","name":"Transacciones: todo o nada en SQL","description":"Registrar un pedido son varios pasos: el pedido, sus líneas y bajar el stock. Si algo falla a mitad, la base queda a medias. Las transacciones juntan varios cambios en uno solo: o se hacen todos, o ninguno. Agrupar varios cambios con BEGIN y COMMIT · Deshacer cambios con ROLLBACK","url":"https://moonix.lunadev.es/curso-sql/sql-amp-transacciones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Agrupar varios cambios con BEGIN y COMMIT","Deshacer cambios con ROLLBACK","Saber qué significan las siglas ACID","Registrar un pedido completo de forma segura"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-amp-transacciones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Transacciones: todo o nada</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A1 · Modificar datos</p>
+        <h1>Transacciones: todo o nada en SQL</h1>
+        <p class="pc-entradilla">Registrar un pedido son varios pasos: el pedido, sus líneas y bajar el stock. Si algo falla a mitad, la base queda a medias. Las transacciones juntan varios cambios en uno solo: o se hacen todos, o ninguno.</p>
+        <p class="pc-meta">A1.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Agrupar varios cambios con BEGIN y COMMIT</li><li>Deshacer cambios con ROLLBACK</li><li>Saber qué significan las siglas ACID</li><li>Registrar un pedido completo de forma segura</li></ul></section>
+      <section class="pc-paso"><h2>BEGIN y COMMIT</h2><p>Una <strong>transacción</strong> es un grupo de sentencias que se aplican <strong>juntas</strong>. Empieza con <strong>BEGIN</strong> y termina con <strong>COMMIT</strong> (confirmar). Hasta el COMMIT, los cambios son provisionales: si algo falla, no queda nada a medias.</p><p>Marta (cliente 3) compra un teclado y dos cuadernos. Fíjate en que la línea guarda el <strong>precio de ese momento</strong> (<code>precio_unidad</code>): si mañana cambia el precio del producto, el pedido antiguo no debe cambiar.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">BEGIN</span>;
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> pedidos (cliente_id, fecha, estado)
+<span class="kw">VALUES</span> (<span class="nm">3</span>, <span class="st">&#x27;2025-12-01&#x27;</span>, <span class="st">&#x27;pendiente&#x27;</span>);
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> lineas_pedido (pedido_id, producto_id, cantidad, precio_unidad)
+<span class="kw">VALUES</span> ((<span class="kw">SELECT</span> MAX(id) <span class="kw">FROM</span> pedidos), <span class="nm">2</span>, <span class="nm">1</span>, <span class="nm">89.00</span>),
+       ((<span class="kw">SELECT</span> MAX(id) <span class="kw">FROM</span> pedidos), <span class="nm">5</span>, <span class="nm">2</span>, <span class="nm">7.95</span>);
+
+<span class="kw">UPDATE</span> productos <span class="kw">SET</span> stock = stock - <span class="nm">1</span> <span class="kw">WHERE</span> id = <span class="nm">2</span>;
+<span class="kw">UPDATE</span> productos <span class="kw">SET</span> stock = stock - <span class="nm">2</span> <span class="kw">WHERE</span> id = <span class="nm">5</span>;
+
+<span class="kw">COMMIT</span>;
+
+<span class="kw">SELECT</span> l.pedido_id, pr.nombre, l.cantidad, pr.stock
+<span class="kw">FROM</span> lineas_pedido l <span class="kw">JOIN</span> productos pr <span class="kw">ON</span> pr.id = l.producto_id
+<span class="kw">WHERE</span> l.pedido_id = <span class="nm">13</span>;</code></pre><dl class="pc-cinco"><div><dt>Atomicidad</dt><dd>Todo o nada: o se aplican todos los cambios, o ninguno.</dd></div><div><dt>Consistencia</dt><dd>Al terminar, se siguen cumpliendo todas las reglas de las tablas.</dd></div><div><dt>Aislamiento</dt><dd>Quien consulte a la vez no ve el pedido a medias.</dd></div><div><dt>Durabilidad</dt><dd>Después del COMMIT, los cambios se quedan aunque se vaya la luz.</dd></div></dl><p>Son las propiedades <strong>ACID</strong>, la razón por la que los bancos y las tiendas confían en las bases de datos.</p></section><section class="pc-paso"><h2>ROLLBACK: deshacer</h2><p>Si en lugar de COMMIT escribes <strong>ROLLBACK</strong>, todos los cambios desde el BEGIN se deshacen. Este UPDATE deja todo sin stock… y el ROLLBACK lo devuelve como estaba (615 unidades en total):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">BEGIN</span>;
+<span class="kw">UPDATE</span> productos <span class="kw">SET</span> stock = <span class="nm">0</span>;
+<span class="kw">ROLLBACK</span>;
+
+<span class="kw">SELECT</span> SUM(stock) <span class="kw">AS</span> unidades <span class="kw">FROM</span> productos;</code></pre><p>En una aplicación real, el programa hace ROLLBACK cuando algo sale mal a mitad (un error, un producto sin stock…) y COMMIT cuando todo ha ido bien.</p><details class="pc-mas"><summary>Transacciones en otras bases de datos</summary><ul><li>También se escribe <code>BEGIN TRANSACTION</code> o <code>START TRANSACTION</code> (MySQL).</li><li>Sin BEGIN, cada sentencia es su propia transacción (por eso un INSERT de varias filas es «todo o nada»).</li><li><code>SAVEPOINT nombre</code> y <code>ROLLBACK TO nombre</code> deshacen solo una parte de la transacción.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">La tabla motos tiene 9 filas. ¿Cuántas tiene después de esto?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">BEGIN</span>;
+<span class="kw">DELETE</span> <span class="kw">FROM</span> motos <span class="kw">WHERE</span> cc &lt; <span class="nm">500</span>;
+<span class="kw">ROLLBACK</span>;</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 9</p><p>ROLLBACK deshace el DELETE: la tabla queda como antes del BEGIN.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-amp-transacciones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-amp-modificar/"><small>Lección anterior</small>Modificar y borrar: UPDATE y DELETE</a><a class="pc-sig" href="../sql-amp-crear/"><small>Lección siguiente</small>Crear tablas y tipos de datos</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

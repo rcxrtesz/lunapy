@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Datos vacíos: NULL en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Un cliente sin email, una moto sin color, un préstamo que aún no se ha devuelto… NULL significa «no sabemos» y tiene sus propias reglas. Explicar qué significa NULL · Buscar valores vacíos con IS NULL e IS NOT NULL" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-null/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-null/" />
+  <meta property="og:title" content="Datos vacíos: NULL en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Un cliente sin email, una moto sin color, un préstamo que aún no se ha devuelto… NULL significa «no sabemos» y tiene sus propias reglas. Explicar qué significa NULL · Buscar valores vacíos con IS NULL e IS NOT NULL" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Datos vacíos: NULL"}]},{"@type":"LearningResource","name":"Datos vacíos: NULL en SQL","description":"Un cliente sin email, una moto sin color, un préstamo que aún no se ha devuelto… NULL significa «no sabemos» y tiene sus propias reglas. Explicar qué significa NULL · Buscar valores vacíos con IS NULL e IS NOT NULL","url":"https://moonix.lunadev.es/curso-sql/sql-null/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Explicar qué significa NULL","Buscar valores vacíos con IS NULL e IS NOT NULL","Saber por qué = NULL no funciona","Tener en cuenta los NULL al filtrar con <>"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-null">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Datos vacíos: NULL</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Filtrar con WHERE</p>
+        <h1>Datos vacíos: NULL en SQL</h1>
+        <p class="pc-entradilla">Un cliente sin email, una moto sin color, un préstamo que aún no se ha devuelto… NULL significa «no sabemos» y tiene sus propias reglas.</p>
+        <p class="pc-meta">2.4 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Explicar qué significa NULL</li><li>Buscar valores vacíos con IS NULL e IS NOT NULL</li><li>Saber por qué = NULL no funciona</li><li>Tener en cuenta los NULL al filtrar con &lt;&gt;</li></ul></section>
+      <section class="pc-paso"><h2>NULL no es cero ni texto vacío</h2><p><strong>NULL</strong> significa que el dato <strong>no existe o no se conoce</strong>. No es 0 ni el texto vacío <code>&#x27;&#x27;</code>: es la ausencia de valor. En la biblioteca, un préstamo con <code>fecha_devolucion</code> NULL es un libro que <strong>aún no han devuelto</strong>.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> * <span class="kw">FROM</span> prestamos;</code></pre><p>Para buscar los vacíos no sirve <code>=</code>: hay que usar <strong>IS NULL</strong> (o <strong>IS NOT NULL</strong> para los que tienen valor).</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> id, libro_id, fecha_salida
+<span class="kw">FROM</span> prestamos
+<span class="kw">WHERE</span> fecha_devolucion <span class="kw">IS</span> <span class="kw">NULL</span>;</code></pre><p>Prueba a cambiar <code>IS NULL</code> por <code>= NULL</code>: no sale ninguna fila, y tampoco da error.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué condición encuentra los clientes <strong>sin</strong> email?</p><ul class="pc-opciones"><li><code>WHERE email IS NULL</code></li><li><code>WHERE email = NULL</code></li><li><code>WHERE email = &#x27;&#x27;</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> <code>WHERE email IS NULL</code></p></details></div></section><section class="pc-paso"><h2>NULL se escapa de las comparaciones</h2><p>Cualquier comparación con NULL da como resultado «desconocido», y WHERE solo deja pasar lo que es <strong>verdadero</strong>. Por eso, el cliente sin ciudad <strong>no sale</strong> ni en <code>= &#x27;Madrid&#x27;</code> ni en <code>&lt;&gt; &#x27;Madrid&#x27;</code>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, ciudad
+<span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> ciudad &lt;&gt; <span class="st">&#x27;Madrid&#x27;</span>;</code></pre><p>Si también quieres los que no tienen ciudad, dilo expresamente:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, ciudad
+<span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> ciudad &lt;&gt; <span class="st">&#x27;Madrid&#x27;</span> <span class="kw">OR</span> ciudad <span class="kw">IS</span> <span class="kw">NULL</span>;</code></pre><aside class="pc-aviso pc-warn"><strong>Un error muy frecuente</strong><p><code>&lt;&gt;</code>, <code>NOT IN</code> y <code>NOT LIKE</code> dejan fuera las filas con NULL en esa columna. Cuando una columna puede estar vacía, pregúntate siempre: ¿qué quiero hacer con los NULL?</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">El club tiene 9 motos: 2 negras, 6 de otros colores y 1 sin color (NULL). ¿Cuántas filas devuelve esta consulta?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> modelo <span class="kw">FROM</span> motos <span class="kw">WHERE</span> color &lt;&gt; <span class="st">&#x27;negro&#x27;</span>;</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 6</p><p>La moto sin color no cumple <code>&lt;&gt; &#x27;negro&#x27;</code>: comparar NULL da «desconocido» y WHERE la deja fuera.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-null">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-patrones/"><small>Lección anterior</small>Listas, rangos y patrones: IN, BETWEEN y LIKE</a><a class="pc-sig" href="../sql-order/"><small>Lección siguiente</small>Ordenar con ORDER BY</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

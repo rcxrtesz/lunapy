@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Calcular, renombrar y quitar repetidos en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Una consulta no solo copia columnas: puede calcular otras nuevas, ponerles un nombre claro y quitar las filas repetidas. Calcular columnas con + -  / · Poner nombre a una columna con AS" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-calcular/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-calcular/" />
+  <meta property="og:title" content="Calcular, renombrar y quitar repetidos en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Una consulta no solo copia columnas: puede calcular otras nuevas, ponerles un nombre claro y quitar las filas repetidas. Calcular columnas con + -  / · Poner nombre a una columna con AS" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Calcular, renombrar y quitar repetidos"}]},{"@type":"LearningResource","name":"Calcular, renombrar y quitar repetidos en SQL","description":"Una consulta no solo copia columnas: puede calcular otras nuevas, ponerles un nombre claro y quitar las filas repetidas. Calcular columnas con + -  / · Poner nombre a una columna con AS","url":"https://moonix.lunadev.es/curso-sql/sql-calcular/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Calcular columnas con + -  /","Poner nombre a una columna con AS","Unir textos con ||","Quitar filas repetidas con DISTINCT"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-calcular">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Calcular, renombrar y quitar repetidos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 1 · Bases de datos y SELECT</p>
+        <h1>Calcular, renombrar y quitar repetidos en SQL</h1>
+        <p class="pc-entradilla">Una consulta no solo copia columnas: puede calcular otras nuevas, ponerles un nombre claro y quitar las filas repetidas.</p>
+        <p class="pc-meta">1.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Calcular columnas con + - * /</li><li>Poner nombre a una columna con AS</li><li>Unir textos con ||</li><li>Quitar filas repetidas con DISTINCT</li></ul></section>
+      <section class="pc-paso"><h2>Columnas calculadas</h2><p>Detrás de SELECT puedes poner <strong>operaciones</strong> con columnas: <code>+</code>, <code>-</code>, <code>*</code> y <code>/</code>. Se calculan para cada fila. Por ejemplo, el precio con el 21 % de IVA:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio, precio * <span class="nm">1.21</span> <span class="kw">FROM</span> productos;</code></pre><p>La columna calculada se llama como la operación: <code>precio * 1.21</code>. Para darle un nombre claro, usa <strong>AS</strong> (alias):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio * <span class="nm">1.21</span> <span class="kw">AS</span> precio_con_iva <span class="kw">FROM</span> productos;</code></pre><aside class="pc-aviso pc-tip"><strong>Un alias no cambia la tabla</strong><p>AS solo pone nombre a la columna <strong>del resultado</strong>. La tabla <code>productos</code> sigue igual. Si el alias lleva espacios, va entre comillas dobles: <code>AS &quot;Precio con IVA&quot;</code>.</p></aside><aside class="pc-aviso pc-warn"><strong>Dividir enteros</strong><p>En SQLite, <code>7 / 2</code> da <code>3</code>: si los dos números son enteros, la división también lo es. Para obtener <code>3.5</code>, haz que uno sea decimal: <code>7 / 2.0</code>.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué hace <code>SELECT stock * 2 AS doble FROM productos;</code>?</p><ul class="pc-opciones"><li>Muestra una columna llamada doble con el stock multiplicado por 2</li><li>Duplica el stock guardado en la tabla</li><li>Crea una columna nueva llamada doble en la tabla productos</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Muestra una columna llamada doble con el stock multiplicado por 2</p></details></div></section><section class="pc-paso"><h2>Unir textos con ||</h2><p>Para pegar textos, SQLite usa <code>||</code> (dos barras verticales). Los textos fijos van entre <strong>comillas simples</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre || <span class="st">&#x27; vive en &#x27;</span> || ciudad <span class="kw">AS</span> frase <span class="kw">FROM</span> clientes;</code></pre><p>Mira la fila de Pablo Núñez: su ciudad está <strong>vacía</strong> (<code>NULL</code>), y al pegar algo con <code>NULL</code> el resultado entero es <code>NULL</code>. Lo arreglarás en el módulo 4.</p><details class="pc-mas"><summary>En otras bases de datos</summary><ul><li>MySQL y SQL Server usan <code>CONCAT(nombre, &#x27; vive en &#x27;, ciudad)</code>. SQLite también la entiende desde la versión 3.44.</li><li>SQL Server permite además <code>nombre + &#x27; vive en &#x27; + ciudad</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué comillas usa SQL para los <strong>textos</strong> (como <code>&#x27; vive en &#x27;</code>)?</p><ul class="pc-opciones"><li>Simples: &#x27;texto&#x27;</li><li>Dobles: &quot;texto&quot;</li><li>Da igual</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Simples: &#x27;texto&#x27;</p></details></div></section><section class="pc-paso"><h2>Quitar repetidos con DISTINCT</h2><p>¿En qué ciudades tenemos clientes? Si pides la columna <code>ciudad</code>, Madrid sale tres veces. <strong>DISTINCT</strong> quita las filas repetidas:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> ciudad <span class="kw">FROM</span> clientes;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> ciudad <span class="kw">FROM</span> clientes;</code></pre><p>Fíjate en que <code>NULL</code> (el cliente sin ciudad) también aparece, una vez. Con varias columnas, DISTINCT quita las filas en las que <strong>todas</strong> coinciden:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> categoria, stock &gt; <span class="nm">0</span> <span class="kw">AS</span> hay_stock <span class="kw">FROM</span> productos;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Cuántas filas devuelve esta consulta?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> categoria <span class="kw">FROM</span> productos;</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 4</p><p>Electrónica, Papelería, Accesorios y Hogar: cuatro categorías distintas entre los 12 productos.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-calcular">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-columnas/"><small>Lección anterior</small>Elegir columnas</a><a class="pc-sig" href="../sql-where/"><small>Lección siguiente</small>Elegir filas con WHERE</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

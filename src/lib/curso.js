@@ -22,9 +22,9 @@ const TODOS = [
     conexion: t('Necesita conexión a internet', 'Needs an internet connection') },
 ];
 
-// Cursos publicados (los que salen en el selector). Java y SQL están en preparación:
-// solo se pueden abrir en local con ?curso=java o ?curso=sql (ver BACKLOG.md).
-const EN_PREPARACION = new Set(['java', 'sql']);
+// Cursos publicados (los que salen en el selector). Java está en preparación:
+// solo se puede abrir en local con ?curso=java (ver BACKLOG.md).
+const EN_PREPARACION = new Set(['java']);
 const LOCAL = (() => { try { return ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname); } catch { return false; } })();
 export const CURSOS = TODOS.filter((c) => !EN_PREPARACION.has(c.id));
 const DISPONIBLES = LOCAL ? TODOS : CURSOS;

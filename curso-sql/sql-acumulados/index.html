@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Acumulados, LAG y LEAD en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="¿Cuánto llevamos vendido a cada fecha? ¿Cuántos días pasan entre un pedido y el siguiente del mismo cliente? Las ventanas ordenadas miran a las filas de antes y de después. Calcular un total acumulado con SUM() OVER (ORDER BY …) · Mirar la fila anterior con LAG y la siguiente con LEAD" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-acumulados/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-acumulados/" />
+  <meta property="og:title" content="Acumulados, LAG y LEAD en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="¿Cuánto llevamos vendido a cada fecha? ¿Cuántos días pasan entre un pedido y el siguiente del mismo cliente? Las ventanas ordenadas miran a las filas de antes y de después. Calcular un total acumulado con SUM() OVER (ORDER BY …) · Mirar la fila anterior con LAG y la siguiente con LEAD" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Acumulados, LAG y LEAD"}]},{"@type":"LearningResource","name":"Acumulados, LAG y LEAD en SQL","description":"¿Cuánto llevamos vendido a cada fecha? ¿Cuántos días pasan entre un pedido y el siguiente del mismo cliente? Las ventanas ordenadas miran a las filas de antes y de después. Calcular un total acumulado con SUM() OVER (ORDER BY …) · Mirar la fila anterior con LAG y la siguiente con LEAD","url":"https://moonix.lunadev.es/curso-sql/sql-acumulados/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Calcular un total acumulado con SUM() OVER (ORDER BY …)","Mirar la fila anterior con LAG y la siguiente con LEAD","Combinar LAG con fechas para medir intervalos","Conocer los marcos de ventana (ROWS BETWEEN)"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-acumulados">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Acumulados, LAG y LEAD</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Funciones de ventana y proyecto final</p>
+        <h1>Acumulados, LAG y LEAD en SQL</h1>
+        <p class="pc-entradilla">¿Cuánto llevamos vendido a cada fecha? ¿Cuántos días pasan entre un pedido y el siguiente del mismo cliente? Las ventanas ordenadas miran a las filas de antes y de después.</p>
+        <p class="pc-meta">8.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Calcular un total acumulado con SUM() OVER (ORDER BY …)</li><li>Mirar la fila anterior con LAG y la siguiente con LEAD</li><li>Combinar LAG con fechas para medir intervalos</li><li>Conocer los marcos de ventana (ROWS BETWEEN)</li></ul></section>
+      <section class="pc-paso"><h2>Totales acumulados</h2><p>Si la ventana lleva <strong>ORDER BY</strong>, las funciones de agregado se calculan desde la primera fila <strong>hasta la actual</strong>. <code>SUM(…) OVER (ORDER BY fecha)</code> es un <strong>total acumulado</strong>. Primero, el total de cada pedido (WITH); después, cuánto se lleva vendido:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">WITH</span> totales <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> p.id, p.fecha, SUM(l.cantidad * l.precio_unidad) <span class="kw">AS</span> total
+  <span class="kw">FROM</span> pedidos p
+  <span class="kw">JOIN</span> lineas_pedido l <span class="kw">ON</span> l.pedido_id = p.id
+  <span class="kw">WHERE</span> p.estado &lt;&gt; <span class="st">&#x27;cancelado&#x27;</span>
+  <span class="kw">GROUP</span> <span class="kw">BY</span> p.id
+)
+<span class="kw">SELECT</span> id, fecha, total,
+       ROUND(SUM(total) <span class="kw">OVER</span> (<span class="kw">ORDER</span> <span class="kw">BY</span> fecha), <span class="nm">2</span>) <span class="kw">AS</span> acumulado
+<span class="kw">FROM</span> totales
+<span class="kw">ORDER</span> <span class="kw">BY</span> fecha;</code></pre><p>Con <strong>PARTITION BY</strong>, el acumulado vuelve a empezar en cada grupo (por ejemplo, lo acumulado por cada cliente).</p><details class="pc-mas"><summary>Marcos de ventana: ROWS BETWEEN</summary><ul><li>Por defecto, con ORDER BY la ventana va del principio hasta la fila actual.</li><li><code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> usa solo las dos filas anteriores y la actual: una <strong>media móvil</strong> de 3.</li><li><code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>: toda la partición.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con ventas de 10, 20 y 5 (en ese orden), ¿qué da <code>SUM(ventas) OVER (ORDER BY orden)</code>?</p><ul class="pc-opciones"><li>10, 30, 35</li><li>35, 35, 35</li><li>10, 20, 5</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10, 30, 35</p></details></div></section><section class="pc-paso"><h2>LAG y LEAD: la fila de antes y la de después</h2><p><code>LAG(col)</code> da el valor de la <strong>fila anterior</strong> de la ventana y <code>LEAD(col)</code>, el de la <strong>siguiente</strong> (NULL si no hay). Cada pedido junto a la fecha del pedido anterior <strong>del mismo cliente</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> cliente_id, id, fecha,
+       LAG(fecha) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> cliente_id <span class="kw">ORDER</span> <span class="kw">BY</span> fecha) <span class="kw">AS</span> pedido_anterior
+<span class="kw">FROM</span> pedidos
+<span class="kw">ORDER</span> <span class="kw">BY</span> cliente_id, fecha;</code></pre><p>Con julianday, cuántos días pasan entre un pedido y el anterior:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> cliente_id, id, fecha,
+       CAST(julianday(fecha) - julianday(LAG(fecha) <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> cliente_id <span class="kw">ORDER</span> <span class="kw">BY</span> fecha)) <span class="kw">AS</span> <span class="kw">INTEGER</span>) <span class="kw">AS</span> dias
+<span class="kw">FROM</span> pedidos
+<span class="kw">WHERE</span> cliente_id = <span class="nm">1</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> fecha;</code></pre><p><code>LAG(col, n)</code> mira n filas atrás, y <code>LAG(col, 1, 0)</code> pone 0 en lugar de NULL cuando no hay fila anterior.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué devuelve LAG en la <strong>primera</strong> fila de cada partición?</p><ul class="pc-opciones"><li>NULL (o el valor por defecto que le pases)</li><li>El valor de la última fila de la partición anterior</li><li>Su propio valor</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> NULL (o el valor por defecto que le pases)</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-acumulados">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-ventana/"><small>Lección anterior</small>Funciones de ventana y rankings</a><a class="pc-sig" href="../sql-proyecto/"><small>Lección siguiente</small>Proyecto final: el informe de ventas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

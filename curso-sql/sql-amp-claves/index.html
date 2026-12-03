@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Restricciones y claves en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="En A1 te chocaste con las reglas de las tablas. Ahora las escribes tú: qué datos son obligatorios, cuáles no se repiten, qué valores son válidos y cómo se enlazan las tablas. Elegir la clave primaria (simple o compuesta) · Poner NOT NULL, UNIQUE, DEFAULT y CHECK" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-amp-claves/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-amp-claves/" />
+  <meta property="og:title" content="Restricciones y claves en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="En A1 te chocaste con las reglas de las tablas. Ahora las escribes tú: qué datos son obligatorios, cuáles no se repiten, qué valores son válidos y cómo se enlazan las tablas. Elegir la clave primaria (simple o compuesta) · Poner NOT NULL, UNIQUE, DEFAULT y CHECK" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Restricciones y claves"}]},{"@type":"LearningResource","name":"Restricciones y claves en SQL","description":"En A1 te chocaste con las reglas de las tablas. Ahora las escribes tú: qué datos son obligatorios, cuáles no se repiten, qué valores son válidos y cómo se enlazan las tablas. Elegir la clave primaria (simple o compuesta) · Poner NOT NULL, UNIQUE, DEFAULT y CHECK","url":"https://moonix.lunadev.es/curso-sql/sql-amp-claves/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Elegir la clave primaria (simple o compuesta)","Poner NOT NULL, UNIQUE, DEFAULT y CHECK","Enlazar tablas con FOREIGN KEY … REFERENCES","Decidir qué pasa al borrar con ON DELETE CASCADE o SET NULL"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-amp-claves">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Restricciones y claves</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A2 · Crear tablas</p>
+        <h1>Restricciones y claves en SQL</h1>
+        <p class="pc-entradilla">En A1 te chocaste con las reglas de las tablas. Ahora las escribes tú: qué datos son obligatorios, cuáles no se repiten, qué valores son válidos y cómo se enlazan las tablas.</p>
+        <p class="pc-meta">A2.2 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Elegir la clave primaria (simple o compuesta)</li><li>Poner NOT NULL, UNIQUE, DEFAULT y CHECK</li><li>Enlazar tablas con FOREIGN KEY … REFERENCES</li><li>Decidir qué pasa al borrar con ON DELETE CASCADE o SET NULL</li></ul></section>
+      <section class="pc-paso"><h2>NOT NULL, UNIQUE, DEFAULT y CHECK</h2><p>Las restricciones se escriben <strong>detrás del tipo</strong> de cada columna (o al final, para varias columnas). La tienda crea sus cupones de descuento:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> cupones (
+  codigo     <span class="kw">TEXT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  descuento  <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (descuento <span class="kw">BETWEEN</span> <span class="nm">5</span> <span class="kw">AND</span> <span class="nm">50</span>),
+  usos       <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">DEFAULT</span> <span class="nm">0</span>,
+  cliente_id <span class="kw">INTEGER</span> <span class="kw">UNIQUE</span>
+);
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> cupones (codigo, descuento, cliente_id) <span class="kw">VALUES</span> (<span class="st">&#x27;LUNA10&#x27;</span>, <span class="nm">10</span>, <span class="nm">1</span>);
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> cupones;</code></pre><dl class="pc-cinco"><div><dt>NOT NULL</dt><dd>Obligatorio.</dd></div><div><dt>UNIQUE</dt><dd>No se repite (pero admite varios NULL: un cupón puede no ser de nadie).</dd></div><div><dt>DEFAULT valor</dt><dd>El valor si el INSERT no da ninguno (usos empieza en 0).</dd></div><div><dt>CHECK (condición)</dt><dd>Cualquier condición, como en un WHERE. Si da falso, la fila no entra.</dd></div></dl><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> cupones (
+  codigo    <span class="kw">TEXT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  descuento <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">CHECK</span> (descuento <span class="kw">BETWEEN</span> <span class="nm">5</span> <span class="kw">AND</span> <span class="nm">50</span>)
+);
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> cupones <span class="kw">VALUES</span> (<span class="st">&#x27;LOCURA&#x27;</span>, <span class="nm">80</span>);</code></pre><p>Si la regla afecta a <strong>varias columnas</strong>, va al final, separada por una coma: <code>UNIQUE (producto_id, cliente_id)</code> impide que un cliente valore dos veces el mismo producto, pero deja que valore muchos productos.</p></section><section class="pc-paso"><h2>La clave primaria</h2><p>La <strong>clave primaria</strong> (PRIMARY KEY) identifica cada fila: no se repite y no puede ser NULL. Lo más habitual es <code>id INTEGER PRIMARY KEY</code>, que SQLite numera solo.</p><dl class="pc-cinco"><div><dt>INTEGER PRIMARY KEY</dt><dd>Al insertar sin id, pone el mayor + 1. Si borras la última fila, ese número se puede reutilizar.</dd></div><div><dt>AUTOINCREMENT</dt><dd><code>INTEGER PRIMARY KEY AUTOINCREMENT</code> nunca reutiliza un id (en MySQL se escribe AUTO_INCREMENT; en SQL Server, IDENTITY).</dd></div><div><dt>Clave compuesta</dt><dd><code>PRIMARY KEY (ruta_id, socia_id, fecha)</code>: lo que no se repite es la combinación. Es la clave de la tabla salidas.</dd></div></dl><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- La clave de salidas es (ruta_id, socia_id, fecha):</span>
+<span class="cm">-- la misma socia no puede apuntarse dos veces a la misma salida.</span>
+<span class="kw">INSERT</span> <span class="kw">INTO</span> salidas <span class="kw">VALUES</span> (<span class="nm">1</span>, <span class="nm">1</span>, <span class="st">&#x27;2025-04-12&#x27;</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué no conviene usar el email como clave primaria de clientes?</p><ul class="pc-opciones"><li>Porque puede cambiar, y la clave la usan otras tablas para apuntar al cliente</li><li>Porque el texto no puede ser clave primaria</li><li>Porque los emails se repiten</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque puede cambiar, y la clave la usan otras tablas para apuntar al cliente</p></details></div></section><section class="pc-paso"><h2>Claves ajenas: FOREIGN KEY</h2><p>Una <strong>clave ajena</strong> dice que una columna apunta a la clave de otra tabla: <code>moto_id INTEGER REFERENCES motos(id)</code>. Así no puede haber un seguro de una moto que no existe. Con <strong>ON DELETE</strong> decides qué pasa si se borra la moto:</p><dl class="pc-cinco"><div><dt>Sin nada (NO ACTION)</dt><dd>No se puede borrar la moto mientras tenga seguros. Es lo que viste con los pedidos en A1.</dd></div><div><dt>ON DELETE CASCADE</dt><dd>Al borrar la moto se borran sus seguros.</dd></div><div><dt>ON DELETE SET NULL</dt><dd>Los seguros se quedan, con moto_id a NULL.</dd></div></dl><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> seguros (
+  id       <span class="kw">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  moto_id  <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span> <span class="kw">REFERENCES</span> motos(id) <span class="kw">ON</span> <span class="kw">DELETE</span> CASCADE,
+  compania <span class="kw">TEXT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>
+);
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> seguros (moto_id, compania) <span class="kw">VALUES</span> (<span class="nm">1</span>, <span class="st">&#x27;Segura&#x27;</span>), (<span class="nm">1</span>, <span class="st">&#x27;Rueda&#x27;</span>), (<span class="nm">2</span>, <span class="st">&#x27;Segura&#x27;</span>);
+<span class="kw">DELETE</span> <span class="kw">FROM</span> motos <span class="kw">WHERE</span> id = <span class="nm">1</span>;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> seguros;</code></pre><p>También se puede escribir al final de la tabla: <code>FOREIGN KEY (moto_id) REFERENCES motos(id)</code>. Es obligatorio así cuando la clave ajena tiene varias columnas.</p><aside class="pc-aviso pc-info"><strong>Un detalle de SQLite</strong><p>SQLite solo comprueba las claves ajenas si se activan con <code>PRAGMA foreign_keys = ON;</code> (las bases de este curso ya las tienen activadas). En otras bases de datos siempre están activas.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-amp-claves">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-amp-crear/"><small>Lección anterior</small>Crear tablas y tipos de datos</a><a class="pc-sig" href="../sql-amp-alter/"><small>Lección siguiente</small>Cambiar y borrar tablas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

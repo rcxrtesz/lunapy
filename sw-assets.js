@@ -1,5 +1,5 @@
 // Generado por tools/build_sw.py — no editar a mano.
-self.LUNAPY_VERSION = "8ffd8ea115a3";
+self.LUNAPY_VERSION = "66e37c1cf23f";
 self.LUNAPY_ASSETS = [
   "./app/",
   "./app/index.html",

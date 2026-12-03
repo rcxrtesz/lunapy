@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cambiar y borrar tablas en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Las tablas cambian con la aplicación: una columna nueva, un nombre mejor, una tabla que sobra. ALTER TABLE y DROP TABLE, y lo que SQLite no deja hacer. Añadir, renombrar y quitar columnas con ALTER TABLE · Añadir una columna obligatoria con DEFAULT" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-amp-alter/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-amp-alter/" />
+  <meta property="og:title" content="Cambiar y borrar tablas en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Las tablas cambian con la aplicación: una columna nueva, un nombre mejor, una tabla que sobra. ALTER TABLE y DROP TABLE, y lo que SQLite no deja hacer. Añadir, renombrar y quitar columnas con ALTER TABLE · Añadir una columna obligatoria con DEFAULT" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Cambiar y borrar tablas"}]},{"@type":"LearningResource","name":"Cambiar y borrar tablas en SQL","description":"Las tablas cambian con la aplicación: una columna nueva, un nombre mejor, una tabla que sobra. ALTER TABLE y DROP TABLE, y lo que SQLite no deja hacer. Añadir, renombrar y quitar columnas con ALTER TABLE · Añadir una columna obligatoria con DEFAULT","url":"https://moonix.lunadev.es/curso-sql/sql-amp-alter/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT20M","teaches":["Añadir, renombrar y quitar columnas con ALTER TABLE","Añadir una columna obligatoria con DEFAULT","Borrar tablas con DROP TABLE","Distinguir DELETE de DROP"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-amp-alter">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Cambiar y borrar tablas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A2 · Crear tablas</p>
+        <h1>Cambiar y borrar tablas en SQL</h1>
+        <p class="pc-entradilla">Las tablas cambian con la aplicación: una columna nueva, un nombre mejor, una tabla que sobra. ALTER TABLE y DROP TABLE, y lo que SQLite no deja hacer.</p>
+        <p class="pc-meta">A2.3 · 20 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Añadir, renombrar y quitar columnas con ALTER TABLE</li><li>Añadir una columna obligatoria con DEFAULT</li><li>Borrar tablas con DROP TABLE</li><li>Distinguir DELETE de DROP</li></ul></section>
+      <section class="pc-paso"><h2>ALTER TABLE</h2><p><strong>ALTER TABLE</strong> cambia una tabla que ya existe, <strong>sin perder sus filas</strong>. En SQLite permite cuatro cosas:</p><dl class="pc-cinco"><div><dt>ADD COLUMN</dt><dd><code>ALTER TABLE socias ADD COLUMN telefono TEXT;</code> Las filas que ya había quedan con NULL (o con el DEFAULT).</dd></div><div><dt>RENAME COLUMN … TO</dt><dd><code>ALTER TABLE rutas RENAME COLUMN km TO kilometros;</code></dd></div><div><dt>RENAME TO</dt><dd><code>ALTER TABLE rutas RENAME TO recorridos;</code> cambia el nombre de la tabla.</dd></div><div><dt>DROP COLUMN</dt><dd><code>ALTER TABLE motos DROP COLUMN color;</code> quita una columna (y sus datos).</dd></div></dl><pre class="pc-codigo"><code class="language-sql"><span class="kw">ALTER</span> <span class="kw">TABLE</span> socias <span class="kw">ADD</span> <span class="kw">COLUMN</span> telefono <span class="kw">TEXT</span>;
+<span class="kw">UPDATE</span> socias <span class="kw">SET</span> telefono = <span class="st">&#x27;600 111 222&#x27;</span> <span class="kw">WHERE</span> nombre = <span class="st">&#x27;Lunakiri&#x27;</span>;
+
+<span class="kw">SELECT</span> id, nombre, telefono <span class="kw">FROM</span> socias;</code></pre><p>Una columna nueva <strong>NOT NULL</strong> necesita un <strong>DEFAULT</strong>: las filas que ya existen tienen que recibir algún valor. Prueba sin él:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">ALTER</span> <span class="kw">TABLE</span> productos <span class="kw">ADD</span> <span class="kw">COLUMN</span> descatalogado <span class="kw">INTEGER</span> <span class="kw">NOT</span> <span class="kw">NULL</span>;</code></pre><details class="pc-mas"><summary>Lo que ALTER TABLE no hace en SQLite</summary><ul><li>No puede cambiar el tipo de una columna ni añadirle una restricción a una columna que ya existe (otras bases tienen <code>ALTER COLUMN</code> o <code>MODIFY</code>).</li><li>La receta: crear la tabla nueva como debe ser, copiar los datos con <code>INSERT INTO nueva SELECT … FROM vieja</code>, borrar la vieja y renombrar la nueva. Todo dentro de una transacción.</li></ul></details></section><section class="pc-paso"><h2>DROP TABLE</h2><p><strong>DROP TABLE</strong> borra la tabla entera: estructura y filas. No hay papelera. <code>DROP TABLE IF EXISTS</code> no da error si la tabla no existe.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">DROP</span> <span class="kw">TABLE</span> salidas;
+
+<span class="kw">SELECT</span> name <span class="kw">FROM</span> sqlite_master <span class="kw">WHERE</span> type = <span class="st">&#x27;table&#x27;</span>;</code></pre><p><code>sqlite_master</code> es la tabla donde SQLite guarda la lista de tablas. Las claves ajenas también protegen al borrar tablas: mientras haya motos y salidas que apunten a las socias, no se puede borrar socias.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué diferencia hay entre <code>DELETE FROM rutas;</code> y <code>DROP TABLE rutas;</code>?</p><ul class="pc-opciones"><li>DELETE vacía la tabla; DROP la hace desaparecer</li><li>Ninguna: las dos borran todo</li><li>DROP solo borra la estructura y deja las filas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> DELETE vacía la tabla; DROP la hace desaparecer</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-amp-alter">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-amp-claves/"><small>Lección anterior</small>Restricciones y claves</a><a class="pc-sig" href="../sql-amp-relaciones/"><small>Lección siguiente</small>Relaciones entre tablas</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

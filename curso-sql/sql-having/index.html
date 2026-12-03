@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Filtrar grupos con HAVING en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="¿Qué clientes han hecho al menos dos pedidos? ¿Qué pedidos pasan de 100 €? Para filtrar por un resumen no sirve WHERE: hace falta HAVING. Filtrar grupos con HAVING · Distinguir cuándo usar WHERE y cuándo HAVING" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-having/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-having/" />
+  <meta property="og:title" content="Filtrar grupos con HAVING en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="¿Qué clientes han hecho al menos dos pedidos? ¿Qué pedidos pasan de 100 €? Para filtrar por un resumen no sirve WHERE: hace falta HAVING. Filtrar grupos con HAVING · Distinguir cuándo usar WHERE y cuándo HAVING" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Filtrar grupos con HAVING"}]},{"@type":"LearningResource","name":"Filtrar grupos con HAVING en SQL","description":"¿Qué clientes han hecho al menos dos pedidos? ¿Qué pedidos pasan de 100 €? Para filtrar por un resumen no sirve WHERE: hace falta HAVING. Filtrar grupos con HAVING · Distinguir cuándo usar WHERE y cuándo HAVING","url":"https://moonix.lunadev.es/curso-sql/sql-having/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Filtrar grupos con HAVING","Distinguir cuándo usar WHERE y cuándo HAVING","Combinar WHERE, GROUP BY, HAVING y ORDER BY","Conocer el orden completo de ejecución de una consulta"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-having">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Filtrar grupos con HAVING</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 5 · Agrupar y resumir</p>
+        <h1>Filtrar grupos con HAVING en SQL</h1>
+        <p class="pc-entradilla">¿Qué clientes han hecho al menos dos pedidos? ¿Qué pedidos pasan de 100 €? Para filtrar por un resumen no sirve WHERE: hace falta HAVING.</p>
+        <p class="pc-meta">5.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Filtrar grupos con HAVING</li><li>Distinguir cuándo usar WHERE y cuándo HAVING</li><li>Combinar WHERE, GROUP BY, HAVING y ORDER BY</li><li>Conocer el orden completo de ejecución de una consulta</li></ul></section>
+      <section class="pc-paso"><h2>WHERE filtra filas, HAVING filtra grupos</h2><p>WHERE actúa <strong>antes</strong> de agrupar, sobre cada fila. Para quedarte con los grupos según su resumen (cuántos tienen, cuánto suman…) usa <strong>HAVING</strong>, que va <strong>después</strong> de GROUP BY:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> pedido_id, SUM(cantidad * precio_unidad) <span class="kw">AS</span> total
+<span class="kw">FROM</span> lineas_pedido
+<span class="kw">GROUP</span> <span class="kw">BY</span> pedido_id
+<span class="kw">HAVING</span> total &gt; <span class="nm">100</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> total <span class="kw">DESC</span>;</code></pre><p>Si intentas filtrar un agregado en WHERE, SQLite protesta. Ejecuta y lee el error:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria, COUNT(*)
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> COUNT(*) &gt; <span class="nm">2</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> categoria;</code></pre><p>Los dos juntos: los clientes con <strong>al menos dos pedidos</strong>, sin contar los cancelados.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> cliente_id, COUNT(*) <span class="kw">AS</span> pedidos
+<span class="kw">FROM</span> pedidos
+<span class="kw">WHERE</span> estado &lt;&gt; <span class="st">&#x27;cancelado&#x27;</span>      <span class="cm">-- filas: fuera los cancelados</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> cliente_id
+<span class="kw">HAVING</span> COUNT(*) &gt;= <span class="nm">2</span>;           <span class="cm">-- grupos: al menos dos</span></code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Quieres las categorías cuyo precio <strong>medio</strong> supera 25 €. ¿Dónde va la condición?</p><ul class="pc-opciones"><li>En HAVING: <code>HAVING AVG(precio) &gt; 25</code></li><li>En WHERE: <code>WHERE AVG(precio) &gt; 25</code></li><li>En WHERE: <code>WHERE precio &gt; 25</code></li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> En HAVING: <code>HAVING AVG(precio) &gt; 25</code></p></details></div></section><section class="pc-paso"><h2>El orden completo</h2><p>Ya conoces todas las partes de una consulta de una tabla. Se escriben en este orden y se ejecutan en este otro:</p><dl class="pc-cinco"><div><dt>1 · FROM</dt><dd>Qué tabla.</dd></div><div><dt>2 · WHERE</dt><dd>Qué filas.</dd></div><div><dt>3 · GROUP BY</dt><dd>Cómo se agrupan.</dd></div><div><dt>4 · HAVING</dt><dd>Qué grupos.</dd></div><div><dt>5 · SELECT</dt><dd>Qué columnas y cálculos (y los alias).</dd></div><div><dt>6 · ORDER BY</dt><dd>En qué orden.</dd></div><div><dt>7 · LIMIT</dt><dd>Cuántas filas.</dd></div></dl><p>El informe de la tienda por categorías, con todo: solo productos con stock, categorías con al menos dos, de la de más unidades a la de menos.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> categoria,
+       COUNT(*) <span class="kw">AS</span> productos,
+       SUM(stock) <span class="kw">AS</span> unidades
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> stock &gt; <span class="nm">0</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> categoria
+<span class="kw">HAVING</span> COUNT(*) &gt;= <span class="nm">2</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> unidades <span class="kw">DESC</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué se ejecuta antes, HAVING o SELECT?</p><ul class="pc-opciones"><li>HAVING</li><li>SELECT</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> HAVING</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-having">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-group-by/"><small>Lección anterior</small>Agrupar con GROUP BY</a><a class="pc-sig" href="../sql-join/"><small>Lección siguiente</small>Relaciones y JOIN</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

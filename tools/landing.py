@@ -37,6 +37,9 @@ CURSOS = [
     {"id": "js", "chip": "JS", "color": "#d4a017", "nombre": "JavaScript", "lecciones": 25, "ejercicios": 80,
      "es": ("Páginas que responden", "Lógica, funciones, arrays, objetos, JSON, el DOM, eventos, async y fetch. Terminas con una app completa."),
      "en": ("Pages that respond", "Logic, functions, arrays, objects, JSON, the DOM, events, async and fetch. You finish with a complete app.")},
+    {"id": "sql", "chip": "SQL", "color": "#0f6e8c", "nombre": "SQL", "lecciones": 35, "ejercicios": 83,
+     "es": ("Pregunta a los datos", "Consultas, filtros, JOIN, agrupaciones, subconsultas y funciones de ventana con SQLite real. Y después, crear y diseñar tus propias bases de datos."),
+     "en": ("Ask the data", "Queries, filters, JOINs, grouping, subqueries and window functions with real SQLite. Then, create and design your own databases.")},
 ]
 # Las lecciones se cuentan del contenido real de cada curso; los ejercicios, a mano (arriba).
 for _c in CURSOS:
@@ -122,8 +125,8 @@ T = {
             ("¿Tengo que instalar algo?", "No. Moonix funciona en el navegador: el código se ejecuta dentro de la propia página. Si quieres, puedes instalarla como app en el móvil o el ordenador."),
             ("¿Funciona sin conexión?", "Sí. Una vez abierta, Moonix guarda todo lo necesario en tu dispositivo y sigue funcionando sin internet."),
             ("¿Para qué sirve crear una cuenta?", "Para guardar tu progreso en la nube y seguir en otro dispositivo, y para tener perfil en la comunidad. Sin cuenta, el progreso se guarda en tu navegador."),
-            ("¿Por qué lenguaje empiezo?", "Si nunca has programado, por Python: es el más fácil de leer. Si te interesa la web, empieza por HTML y sigue con CSS y JavaScript."),
-            ("¿Está en inglés?", "La app está en español y en inglés, y el curso de Python también. Los cursos de HTML, CSS y JavaScript, de momento, solo en español."),
+            ("¿Por qué lenguaje empiezo?", "Si nunca has programado, por Python: es el más fácil de leer. Si te interesa la web, empieza por HTML y sigue con CSS y JavaScript. Si trabajas con datos, SQL se entiende sin saber programar."),
+            ("¿Está en inglés?", "La app está en español y en inglés, y el curso de Python también. Los cursos de HTML, CSS, JavaScript y SQL, de momento, solo en español."),
         ],
         "final_h2": "¿Arrancamos?",
         "final_sub": "Sin registro y sin instalar nada. Abre Moonix y escribe tu primera línea.",
@@ -201,8 +204,8 @@ T = {
             ("Do I have to install anything?", "No. Moonix runs in your browser: the code runs inside the page itself. If you like, you can install it as an app on your phone or computer."),
             ("Does it work offline?", "Yes. Once opened, Moonix saves everything it needs on your device and keeps working without internet."),
             ("Why create an account?", "To keep your progress in the cloud and carry on from another device, and to have a community profile. Without an account, progress is saved in your browser."),
-            ("Which language should I start with?", "If you've never programmed, Python: it's the easiest to read. If you're into the web, start with HTML and carry on with CSS and JavaScript."),
-            ("Is it in Spanish too?", "The app is in English and Spanish, and so is the Python course. The HTML, CSS and JavaScript courses are in Spanish only for now."),
+            ("Which language should I start with?", "If you've never programmed, Python: it's the easiest to read. If you're into the web, start with HTML and carry on with CSS and JavaScript. If you work with data, SQL makes sense even without knowing how to program."),
+            ("Is it in Spanish too?", "The app is in English and Spanish, and so is the Python course. The HTML, CSS, JavaScript and SQL courses are in Spanish only for now."),
         ],
         "final_h2": "Ready to ride?",
         "final_sub": "No sign-up and nothing to install. Open Moonix and write your first line.",

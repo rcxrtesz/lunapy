@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Subconsultas en FROM y en SELECT en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="El resultado de una consulta es otra tabla, así que se puede consultar a su vez. Y una subconsulta también puede calcular una columna fila a fila. Usar una subconsulta como tabla en FROM · Resumir un resumen (la media de los totales)" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-sub-from/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-sub-from/" />
+  <meta property="og:title" content="Subconsultas en FROM y en SELECT en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="El resultado de una consulta es otra tabla, así que se puede consultar a su vez. Y una subconsulta también puede calcular una columna fila a fila. Usar una subconsulta como tabla en FROM · Resumir un resumen (la media de los totales)" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Subconsultas en FROM y en SELECT"}]},{"@type":"LearningResource","name":"Subconsultas en FROM y en SELECT en SQL","description":"El resultado de una consulta es otra tabla, así que se puede consultar a su vez. Y una subconsulta también puede calcular una columna fila a fila. Usar una subconsulta como tabla en FROM · Resumir un resumen (la media de los totales)","url":"https://moonix.lunadev.es/curso-sql/sql-sub-from/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Usar una subconsulta como tabla en FROM","Resumir un resumen (la media de los totales)","Calcular una columna con una subconsulta en SELECT","Comparar cada fila con su grupo (subconsulta correlacionada)"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-sub-from">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Subconsultas en FROM y en SELECT</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Subconsultas, WITH y conjuntos</p>
+        <h1>Subconsultas en FROM y en SELECT en SQL</h1>
+        <p class="pc-entradilla">El resultado de una consulta es otra tabla, así que se puede consultar a su vez. Y una subconsulta también puede calcular una columna fila a fila.</p>
+        <p class="pc-meta">7.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Usar una subconsulta como tabla en FROM</li><li>Resumir un resumen (la media de los totales)</li><li>Calcular una columna con una subconsulta en SELECT</li><li>Comparar cada fila con su grupo (subconsulta correlacionada)</li></ul></section>
+      <section class="pc-paso"><h2>Una consulta como tabla</h2><p>Una subconsulta en <strong>FROM</strong> (tabla derivada) se trata como una tabla más. Sirve para hacer un resumen <strong>de un resumen</strong>: ¿cuál es el importe medio de un pedido? Primero el total de cada pedido, después su media:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> ROUND(AVG(total), <span class="nm">2</span>) <span class="kw">AS</span> pedido_medio
+<span class="kw">FROM</span> (
+  <span class="kw">SELECT</span> pedido_id, SUM(cantidad * precio_unidad) <span class="kw">AS</span> total
+  <span class="kw">FROM</span> lineas_pedido
+  <span class="kw">GROUP</span> <span class="kw">BY</span> pedido_id
+) <span class="kw">AS</span> totales;</code></pre><p>No se puede escribir <code>AVG(SUM(…))</code> directamente: hace falta calcular los totales en un paso y la media en otro. (Ponle un alias a la tabla derivada: algunas bases de datos lo exigen.)</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Por qué no vale <code>SELECT AVG(SUM(cantidad * precio_unidad)) FROM lineas_pedido GROUP BY pedido_id</code>?</p><ul class="pc-opciones"><li>Porque no se pueden anidar funciones de agregado: hacen falta dos pasos</li><li>Porque AVG no admite operaciones</li><li>Sí vale</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Porque no se pueden anidar funciones de agregado: hacen falta dos pasos</p></details></div></section><section class="pc-paso"><h2>Una subconsulta como columna</h2><p>En el SELECT, una subconsulta que devuelve un valor calcula una columna. Si es <strong>correlacionada</strong>, se calcula para cada fila. Pedidos de cada cliente, sin JOIN ni GROUP BY:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> c.nombre,
+       (<span class="kw">SELECT</span> COUNT(*) <span class="kw">FROM</span> pedidos p <span class="kw">WHERE</span> p.cliente_id = c.id) <span class="kw">AS</span> pedidos
+<span class="kw">FROM</span> clientes c
+<span class="kw">ORDER</span> <span class="kw">BY</span> c.id;</code></pre><p>Las correlacionadas permiten comparar <strong>cada fila con su propio grupo</strong>. El producto más caro <strong>de cada categoría</strong>:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, categoria, precio
+<span class="kw">FROM</span> productos p
+<span class="kw">WHERE</span> precio = (
+  <span class="kw">SELECT</span> MAX(precio) <span class="kw">FROM</span> productos
+  <span class="kw">WHERE</span> categoria = p.categoria
+)
+<span class="kw">ORDER</span> <span class="kw">BY</span> categoria;</code></pre><p>Para cada producto, la subconsulta busca el máximo <strong>de su categoría</strong> (<code>p.categoria</code>) y se queda con el producto si coincide.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué hace que una subconsulta sea «correlacionada»?</p><ul class="pc-opciones"><li>Que usa una columna de la consulta de fuera</li><li>Que va dentro del SELECT</li><li>Que usa un JOIN</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Que usa una columna de la consulta de fuera</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-sub-from">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-subconsultas/"><small>Lección anterior</small>Subconsultas en WHERE</a><a class="pc-sig" href="../sql-with/"><small>Lección siguiente</small>WITH: consultas con nombre</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

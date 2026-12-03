@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Crear tablas y tipos de datos en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Hasta ahora usabas tablas que ya existían. Ahora las creas tú: qué columnas tienen, de qué tipo es cada una y cómo los guarda SQLite (que es más flexible de lo que crees). Crear una tabla con CREATE TABLE · Elegir el tipo de cada columna" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-amp-crear/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-amp-crear/" />
+  <meta property="og:title" content="Crear tablas y tipos de datos en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Hasta ahora usabas tablas que ya existían. Ahora las creas tú: qué columnas tienen, de qué tipo es cada una y cómo los guarda SQLite (que es más flexible de lo que crees). Crear una tabla con CREATE TABLE · Elegir el tipo de cada columna" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Crear tablas y tipos de datos"}]},{"@type":"LearningResource","name":"Crear tablas y tipos de datos en SQL","description":"Hasta ahora usabas tablas que ya existían. Ahora las creas tú: qué columnas tienen, de qué tipo es cada una y cómo los guarda SQLite (que es más flexible de lo que crees). Crear una tabla con CREATE TABLE · Elegir el tipo de cada columna","url":"https://moonix.lunadev.es/curso-sql/sql-amp-crear/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Crear una tabla con CREATE TABLE","Elegir el tipo de cada columna","Entender la afinidad de tipos de SQLite y las tablas STRICT","Crear una tabla a partir de una consulta"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-amp-crear">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Crear tablas y tipos de datos</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A2 · Crear tablas</p>
+        <h1>Crear tablas y tipos de datos en SQL</h1>
+        <p class="pc-entradilla">Hasta ahora usabas tablas que ya existían. Ahora las creas tú: qué columnas tienen, de qué tipo es cada una y cómo los guarda SQLite (que es más flexible de lo que crees).</p>
+        <p class="pc-meta">A2.1 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Crear una tabla con CREATE TABLE</li><li>Elegir el tipo de cada columna</li><li>Entender la afinidad de tipos de SQLite y las tablas STRICT</li><li>Crear una tabla a partir de una consulta</li></ul></section>
+      <section class="pc-paso"><h2>CREATE TABLE</h2><p><strong>CREATE TABLE</strong> crea una tabla vacía: su nombre y, entre paréntesis, sus <strong>columnas</strong> separadas por comas, cada una con su <strong>tipo</strong>. El club de motos quiere guardar sus talleres de confianza:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> talleres (
+  id <span class="kw">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  nombre <span class="kw">TEXT</span> <span class="kw">NOT</span> <span class="kw">NULL</span>,
+  ciudad <span class="kw">TEXT</span>,
+  telefono <span class="kw">TEXT</span>
+);
+
+<span class="kw">INSERT</span> <span class="kw">INTO</span> talleres (nombre, ciudad, telefono)
+<span class="kw">VALUES</span> (<span class="st">&#x27;Motos Luna&#x27;</span>, <span class="st">&#x27;Madrid&#x27;</span>, <span class="st">&#x27;910 000 000&#x27;</span>);
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> talleres;</code></pre><dl class="pc-cinco"><div><dt>id INTEGER PRIMARY KEY</dt><dd>La clave primaria: identifica cada fila y SQLite la numera sola.</dd></div><div><dt>NOT NULL</dt><dd>Dato obligatorio. Lo verás a fondo en la lección A2.2.</dd></div><div><dt>El teléfono es TEXT</dt><dd>Los teléfonos, códigos postales o DNI se guardan como texto: no se suman y pueden empezar por 0 o llevar espacios.</dd></div></dl><p>Crear una tabla que ya existe da error. <code>CREATE TABLE IF NOT EXISTS</code> la crea solo si no está.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> productos (
+  id <span class="kw">INTEGER</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span>,
+  nombre <span class="kw">TEXT</span>
+);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué tipo le pondrías a una columna <code>codigo_postal</code>?</p><ul class="pc-opciones"><li>TEXT</li><li>INTEGER</li><li>REAL</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> TEXT</p></details></div></section><section class="pc-paso"><h2>Tipos de datos (y la flexibilidad de SQLite)</h2><p>SQLite guarda cada valor con uno de cinco tipos: <strong>INTEGER</strong> (enteros), <strong>REAL</strong> (decimales), <strong>TEXT</strong>, <strong>BLOB</strong> (datos binarios, como una imagen) y <strong>NULL</strong>. Los tipos de otras bases de datos también se aceptan y se traducen:</p><dl class="pc-cinco"><div><dt>VARCHAR(50), CHAR(10)</dt><dd>Se guardan como TEXT. SQLite no corta a 50 caracteres; MySQL o PostgreSQL sí.</dd></div><div><dt>DECIMAL(6,2), FLOAT</dt><dd>Números con decimales (REAL). Para dinero exacto, otras bases tienen DECIMAL de verdad.</dd></div><div><dt>BOOLEAN</dt><dd>No existe: se usa 0 y 1 (TRUE y FALSE valen 1 y 0).</dd></div><div><dt>DATE, DATETIME</dt><dd>Se guardan como texto con el formato AAAA-MM-DD (por eso se pueden ordenar y comparar).</dd></div></dl><p>El tipo de una columna en SQLite es una <strong>preferencia</strong> (se llama <strong>afinidad</strong>): intenta convertir el valor y, si no puede, lo guarda tal cual. <code>typeof()</code> dice cómo se ha guardado cada uno:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> prueba (n <span class="kw">INTEGER</span>, t <span class="kw">TEXT</span>);
+<span class="kw">INSERT</span> <span class="kw">INTO</span> prueba <span class="kw">VALUES</span> (<span class="st">&#x27;12&#x27;</span>, <span class="nm">5</span>), (<span class="st">&#x27;doce&#x27;</span>, <span class="nm">3.5</span>);
+
+<span class="kw">SELECT</span> n, typeof(n), t, typeof(t) <span class="kw">FROM</span> prueba;</code></pre><p>Con <strong>STRICT</strong> al final, la tabla se vuelve estricta, como en otras bases de datos: &#x27;doce&#x27; en una columna INTEGER da error.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> prueba (n <span class="kw">INTEGER</span>) STRICT;
+<span class="kw">INSERT</span> <span class="kw">INTO</span> prueba <span class="kw">VALUES</span> (<span class="st">&#x27;doce&#x27;</span>);</code></pre></section><section class="pc-paso"><h2>Crear una tabla desde una consulta</h2><p><code>CREATE TABLE nueva AS SELECT …</code> crea una tabla con las columnas y las filas que devuelve la consulta. Es lo que en W3Schools aparece como <code>SELECT … INTO</code>. Sirve para copias de seguridad o tablas de trabajo:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">CREATE</span> <span class="kw">TABLE</span> clientes_madrid <span class="kw">AS</span>
+<span class="kw">SELECT</span> id, nombre, email
+<span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> ciudad = <span class="st">&#x27;Madrid&#x27;</span>;
+
+<span class="kw">SELECT</span> * <span class="kw">FROM</span> clientes_madrid;</code></pre><aside class="pc-aviso pc-warn"><strong>Se copian los datos, no las reglas</strong><p>La tabla nueva no tiene clave primaria, ni NOT NULL, ni UNIQUE: solo columnas y filas. Si necesitas las reglas, crea la tabla con CREATE TABLE y llénala con INSERT INTO … SELECT.</p></aside><details class="pc-mas"><summary>¿Y CREATE DATABASE?</summary><ul><li>En SQLite cada base de datos es <strong>un archivo</strong>: se crea al abrirlo (<code>sqlite3 tienda.db</code>), se borra borrando el archivo y se copia copiándolo (o con <code>VACUUM INTO &#x27;copia.db&#x27;</code>).</li><li>En MySQL, PostgreSQL o SQL Server hay <code>CREATE DATABASE tienda;</code>, <code>DROP DATABASE tienda;</code> y <code>BACKUP DATABASE</code> (este último, en SQL Server).</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-amp-crear">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-amp-transacciones/"><small>Lección anterior</small>Transacciones: todo o nada</a><a class="pc-sig" href="../sql-amp-claves/"><small>Lección siguiente</small>Restricciones y claves</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

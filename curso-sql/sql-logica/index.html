@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Varias condiciones: AND, OR y NOT en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Casi siempre buscas por más de una cosa a la vez: productos de electrónica y baratos, clientes de Madrid o de Sevilla. Ojo con mezclar AND y OR sin paréntesis. Exigir varias condiciones con AND · Aceptar una u otra con OR" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-logica/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-logica/" />
+  <meta property="og:title" content="Varias condiciones: AND, OR y NOT en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Casi siempre buscas por más de una cosa a la vez: productos de electrónica y baratos, clientes de Madrid o de Sevilla. Ojo con mezclar AND y OR sin paréntesis. Exigir varias condiciones con AND · Aceptar una u otra con OR" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Varias condiciones: AND, OR y NOT"}]},{"@type":"LearningResource","name":"Varias condiciones: AND, OR y NOT en SQL","description":"Casi siempre buscas por más de una cosa a la vez: productos de electrónica y baratos, clientes de Madrid o de Sevilla. Ojo con mezclar AND y OR sin paréntesis. Exigir varias condiciones con AND · Aceptar una u otra con OR","url":"https://moonix.lunadev.es/curso-sql/sql-logica/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Exigir varias condiciones con AND","Aceptar una u otra con OR","Negar una condición con NOT","Usar paréntesis cuando se mezclan AND y OR"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-logica">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Varias condiciones: AND, OR y NOT</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Filtrar con WHERE</p>
+        <h1>Varias condiciones: AND, OR y NOT en SQL</h1>
+        <p class="pc-entradilla">Casi siempre buscas por más de una cosa a la vez: productos de electrónica y baratos, clientes de Madrid o de Sevilla. Ojo con mezclar AND y OR sin paréntesis.</p>
+        <p class="pc-meta">2.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Exigir varias condiciones con AND</li><li>Aceptar una u otra con OR</li><li>Negar una condición con NOT</li><li>Usar paréntesis cuando se mezclan AND y OR</li></ul></section>
+      <section class="pc-paso"><h2>AND y OR</h2><p><strong>AND</strong> exige que se cumplan <strong>las dos</strong> condiciones; <strong>OR</strong>, que se cumpla <strong>al menos una</strong>. Productos de electrónica de menos de 50 €:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, categoria, precio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> categoria = <span class="st">&#x27;Electrónica&#x27;</span> <span class="kw">AND</span> precio &lt; <span class="nm">50</span>;</code></pre><p>Clientes de Madrid <strong>o</strong> de Sevilla:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, ciudad
+<span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> ciudad = <span class="st">&#x27;Madrid&#x27;</span> <span class="kw">OR</span> ciudad = <span class="st">&#x27;Sevilla&#x27;</span>;</code></pre><aside class="pc-aviso pc-warn"><strong>OR repite la columna</strong><p><code>WHERE ciudad = &#x27;Madrid&#x27; OR &#x27;Sevilla&#x27;</code> no hace lo que parece: la segunda parte no compara nada. Cada lado del OR tiene que ser una condición completa: <code>ciudad = &#x27;Madrid&#x27; OR ciudad = &#x27;Sevilla&#x27;</code>.</p></aside><p><strong>NOT</strong> da la vuelta a una condición: <code>NOT (precio &lt; 20)</code> es lo mismo que <code>precio &gt;= 20</code>.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, categoria
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> <span class="kw">NOT</span> categoria = <span class="st">&#x27;Electrónica&#x27;</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué filas deja <code>WHERE precio &gt; 10 AND precio &lt; 5</code>?</p><ul class="pc-opciones"><li>Ninguna: ningún precio es a la vez mayor que 10 y menor que 5</li><li>Las de precio mayor que 10 y las de precio menor que 5</li><li>Da error</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Ninguna: ningún precio es a la vez mayor que 10 y menor que 5</p></details></div></section><section class="pc-paso"><h2>AND va antes que OR</h2><p>Como en matemáticas la multiplicación va antes que la suma, en SQL <strong>AND se evalúa antes que OR</strong>. Queremos los productos de Papelería o de Hogar que cuesten más de 15 €. Compara estas dos consultas:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, categoria, precio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> categoria = <span class="st">&#x27;Papelería&#x27;</span> <span class="kw">OR</span> categoria = <span class="st">&#x27;Hogar&#x27;</span> <span class="kw">AND</span> precio &gt; <span class="nm">15</span>;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, categoria, precio
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> (categoria = <span class="st">&#x27;Papelería&#x27;</span> <span class="kw">OR</span> categoria = <span class="st">&#x27;Hogar&#x27;</span>) <span class="kw">AND</span> precio &gt; <span class="nm">15</span>;</code></pre><p>La primera se lee como «Papelería <strong>o</strong> (Hogar <strong>y</strong> más de 15 €)»: salen todos los de Papelería, aunque sean baratos. Los <strong>paréntesis</strong> de la segunda dicen lo que de verdad queremos.</p><aside class="pc-aviso pc-tip"><strong>Ante la duda, paréntesis</strong><p>Siempre que mezcles AND y OR, pon paréntesis aunque no hagan falta: la consulta se lee mejor y no te llevas sorpresas.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Con los datos de la tienda, ¿cuántas filas devuelve la <strong>segunda</strong> consulta (la de los paréntesis)?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2</p><p>La Taza térmica y la Lámpara de escritorio: ningún producto de Papelería cuesta más de 15 €.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-logica">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-where/"><small>Lección anterior</small>Elegir filas con WHERE</a><a class="pc-sig" href="../sql-patrones/"><small>Lección siguiente</small>Listas, rangos y patrones: IN, BETWEEN y LIKE</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

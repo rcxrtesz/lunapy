@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Listas, rangos y patrones: IN, BETWEEN y LIKE en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Tres atajos para condiciones muy frecuentes: estar en una lista, estar entre dos valores y parecerse a un patrón de texto. Comprobar si un valor está en una lista con IN · Filtrar un rango (incluidos los extremos) con BETWEEN" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-patrones/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-patrones/" />
+  <meta property="og:title" content="Listas, rangos y patrones: IN, BETWEEN y LIKE en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Tres atajos para condiciones muy frecuentes: estar en una lista, estar entre dos valores y parecerse a un patrón de texto. Comprobar si un valor está en una lista con IN · Filtrar un rango (incluidos los extremos) con BETWEEN" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Listas, rangos y patrones: IN, BETWEEN y LIKE"}]},{"@type":"LearningResource","name":"Listas, rangos y patrones: IN, BETWEEN y LIKE en SQL","description":"Tres atajos para condiciones muy frecuentes: estar en una lista, estar entre dos valores y parecerse a un patrón de texto. Comprobar si un valor está en una lista con IN · Filtrar un rango (incluidos los extremos) con BETWEEN","url":"https://moonix.lunadev.es/curso-sql/sql-patrones/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Comprobar si un valor está en una lista con IN","Filtrar un rango (incluidos los extremos) con BETWEEN","Buscar textos con LIKE y los comodines % y _","Usar NOT IN, NOT BETWEEN y NOT LIKE"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-patrones">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Listas, rangos y patrones: IN, BETWEEN y LIKE</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 2 · Filtrar con WHERE</p>
+        <h1>Listas, rangos y patrones: IN, BETWEEN y LIKE en SQL</h1>
+        <p class="pc-entradilla">Tres atajos para condiciones muy frecuentes: estar en una lista, estar entre dos valores y parecerse a un patrón de texto.</p>
+        <p class="pc-meta">2.3 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Comprobar si un valor está en una lista con IN</li><li>Filtrar un rango (incluidos los extremos) con BETWEEN</li><li>Buscar textos con LIKE y los comodines % y _</li><li>Usar NOT IN, NOT BETWEEN y NOT LIKE</li></ul></section>
+      <section class="pc-paso"><h2>IN: estar en una lista</h2><p><code>IN (…)</code> es un atajo para varios OR sobre la misma columna. Estos dos WHERE son equivalentes:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> id, estado <span class="kw">FROM</span> pedidos
+<span class="kw">WHERE</span> estado = <span class="st">&#x27;pendiente&#x27;</span> <span class="kw">OR</span> estado = <span class="st">&#x27;enviado&#x27;</span>;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> id, estado <span class="kw">FROM</span> pedidos
+<span class="kw">WHERE</span> estado <span class="kw">IN</span> (<span class="st">&#x27;pendiente&#x27;</span>, <span class="st">&#x27;enviado&#x27;</span>);</code></pre><p>Con <strong>NOT IN</strong> te quedas con lo que <strong>no</strong> está en la lista. Prueba a cambiar <code>IN</code> por <code>NOT IN</code>.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué socias del club devuelve <code>WHERE carnet IN (&#x27;A2&#x27;, &#x27;A1&#x27;)</code>?</p><ul class="pc-opciones"><li>Las que tienen carnet A2 o A1</li><li>Las que tienen los dos carnets a la vez</li><li>Las que no tienen carnet A</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Las que tienen carnet A2 o A1</p></details></div></section><section class="pc-paso"><h2>BETWEEN: entre dos valores</h2><p><code>BETWEEN a AND b</code> deja los valores desde <code>a</code> hasta <code>b</code>, <strong>ambos incluidos</strong>. Es lo mismo que <code>&gt;= a AND &lt;= b</code>. Libros publicados en los años 60:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> titulo, anio
+<span class="kw">FROM</span> libros
+<span class="kw">WHERE</span> anio <span class="kw">BETWEEN</span> <span class="nm">1960</span> <span class="kw">AND</span> <span class="nm">1969</span>;</code></pre><p>También sirve con fechas (como textos <code>AAAA-MM-DD</code>). Préstamos que salieron en octubre de 2025:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> id, fecha_salida
+<span class="kw">FROM</span> prestamos
+<span class="kw">WHERE</span> fecha_salida <span class="kw">BETWEEN</span> <span class="st">&#x27;2025-10-01&#x27;</span> <span class="kw">AND</span> <span class="st">&#x27;2025-10-31&#x27;</span>;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Incluye <code>WHERE cc BETWEEN 125 AND 400</code> una moto de exactamente 125 cc?</p><ul class="pc-opciones"><li>Sí: BETWEEN incluye los dos extremos</li><li>No: BETWEEN deja solo los valores de en medio</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Sí: BETWEEN incluye los dos extremos</p></details></div></section><section class="pc-paso"><h2>LIKE: parecerse a un patrón</h2><p><strong>LIKE</strong> compara un texto con un <strong>patrón</strong> que lleva comodines:</p><dl class="pc-cinco"><div><dt>%</dt><dd>Cualquier cantidad de caracteres (también ninguno). <code>&#x27;C%&#x27;</code>: empieza por C. <code>&#x27;%de%&#x27;</code>: contiene «de».</dd></div><div><dt>_</dt><dd>Exactamente <strong>un</strong> carácter cualquiera. <code>&#x27;_u%&#x27;</code>: la segunda letra es u.</dd></div></dl><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre <span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> nombre <span class="kw">LIKE</span> <span class="st">&#x27;%de%&#x27;</span>;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre <span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> nombre <span class="kw">LIKE</span> <span class="st">&#x27;_u%&#x27;</span>;</code></pre><aside class="pc-aviso pc-info"><strong>LIKE no distingue mayúsculas (en SQLite)</strong><p>En SQLite, <code>LIKE &#x27;madrid&#x27;</code> encuentra «Madrid», al contrario que <code>=</code>. Pero solo con las letras sin tilde: «Á» y «á» sí se consideran distintas. En otras bases de datos depende de cómo esté configurada.</p></aside><details class="pc-mas"><summary>Más sobre los patrones</summary><ul><li><code>NOT LIKE</code> deja los textos que <strong>no</strong> encajan en el patrón.</li><li>Sin comodines, <code>LIKE &#x27;Madrid&#x27;</code> es como <code>=</code> pero sin distinguir mayúsculas.</li><li>Para buscar un <code>%</code> o un <code>_</code> de verdad, se usa ESCAPE: <code>LIKE &#x27;%10!%%&#x27; ESCAPE &#x27;!&#x27;</code> busca «10%».</li><li>SQL Server admite también <code>[abc]</code> (una letra de la lista) dentro de LIKE. SQLite tiene GLOB, que distingue mayúsculas y usa <code>*</code> y <code>?</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué títulos encuentra <code>WHERE titulo LIKE &#x27;la %&#x27;</code>?</p><ul class="pc-opciones"><li>Los que empiezan por «La » (con espacio), como «La casa de los espíritus»</li><li>Los que contienen «la» en cualquier sitio</li><li>Ninguno, porque los títulos empiezan por mayúscula</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Los que empiezan por «La » (con espacio), como «La casa de los espíritus»</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-patrones">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-logica/"><small>Lección anterior</small>Varias condiciones: AND, OR y NOT</a><a class="pc-sig" href="../sql-null/"><small>Lección siguiente</small>Datos vacíos: NULL</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proyecto final: el informe de ventas en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="La dirección de la tienda quiere un informe mensual de ventas. Es el tipo de consulta que se escribe en una empresa de verdad, y lo vas a construir paso a paso con todo lo que has aprendido. Descomponer un informe en pasos · Construir cada paso y comprobarlo antes de seguir" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-proyecto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-proyecto/" />
+  <meta property="og:title" content="Proyecto final: el informe de ventas en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="La dirección de la tienda quiere un informe mensual de ventas. Es el tipo de consulta que se escribe en una empresa de verdad, y lo vas a construir paso a paso con todo lo que has aprendido. Descomponer un informe en pasos · Construir cada paso y comprobarlo antes de seguir" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Proyecto final: el informe de ventas"}]},{"@type":"LearningResource","name":"Proyecto final: el informe de ventas en SQL","description":"La dirección de la tienda quiere un informe mensual de ventas. Es el tipo de consulta que se escribe en una empresa de verdad, y lo vas a construir paso a paso con todo lo que has aprendido. Descomponer un informe en pasos · Construir cada paso y comprobarlo antes de seguir","url":"https://moonix.lunadev.es/curso-sql/sql-proyecto/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT45M","teaches":["Descomponer un informe en pasos","Construir cada paso y comprobarlo antes de seguir","Juntar JOIN, GROUP BY, WITH y funciones de ventana en una consulta","Revisar el resultado con ojo crítico"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-proyecto">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Proyecto final: el informe de ventas</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 8 · Funciones de ventana y proyecto final</p>
+        <h1>Proyecto final: el informe de ventas en SQL</h1>
+        <p class="pc-entradilla">La dirección de la tienda quiere un informe mensual de ventas. Es el tipo de consulta que se escribe en una empresa de verdad, y lo vas a construir paso a paso con todo lo que has aprendido.</p>
+        <p class="pc-meta">8.3 · 45 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Descomponer un informe en pasos</li><li>Construir cada paso y comprobarlo antes de seguir</li><li>Juntar JOIN, GROUP BY, WITH y funciones de ventana en una consulta</li><li>Revisar el resultado con ojo crítico</li></ul></section>
+      <section class="pc-paso"><h2>El encargo y el plan</h2><p>El encargo: «Queremos ver, <strong>mes a mes</strong>, cuántos pedidos hemos tenido, cuánto hemos vendido y cuánto llevamos vendido desde el primer mes. Los pedidos <strong>cancelados</strong> no cuentan».</p><p>Antes de escribir nada, descompón: ¿de qué tablas sale cada dato? El mes y el estado están en <code>pedidos</code>; el dinero, en <code>lineas_pedido</code>. Plan en tres pasos:</p><dl class="pc-cinco"><div><dt>Paso 1</dt><dd>Unir pedidos con sus líneas, sin los cancelados, y sacar el mes de cada pedido.</dd></div><div><dt>Paso 2</dt><dd>Agrupar por mes: pedidos distintos y suma de las ventas.</dd></div><div><dt>Paso 3</dt><dd>Añadir el acumulado con una función de ventana.</dd></div></dl><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Al unir pedidos con sus líneas, ¿cómo hay que contar los pedidos de cada mes?</p><ul class="pc-opciones"><li>Con COUNT(DISTINCT p.id)</li><li>Con COUNT(*)</li><li>Con SUM(p.id)</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Con COUNT(DISTINCT p.id)</p></details></div></section><section class="pc-paso"><h2>Construir y comprobar cada paso</h2><p><strong>Paso 1.</strong> Ejecuta y comprueba que no hay cancelados y que el mes sale bien:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> p.id, strftime(<span class="st">&#x27;%Y-%m&#x27;</span>, p.fecha) <span class="kw">AS</span> mes, p.estado,
+       l.cantidad * l.precio_unidad <span class="kw">AS</span> importe
+<span class="kw">FROM</span> pedidos p
+<span class="kw">JOIN</span> lineas_pedido l <span class="kw">ON</span> l.pedido_id = p.id
+<span class="kw">WHERE</span> p.estado &lt;&gt; <span class="st">&#x27;cancelado&#x27;</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> p.fecha;</code></pre><p><strong>Paso 2.</strong> Agrupa por mes. Comprueba un mes a mano: en marzo hubo dos pedidos (83.75 € y 123.50 €).</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> strftime(<span class="st">&#x27;%Y-%m&#x27;</span>, p.fecha) <span class="kw">AS</span> mes,
+       COUNT(<span class="kw">DISTINCT</span> p.id) <span class="kw">AS</span> pedidos,
+       SUM(l.cantidad * l.precio_unidad) <span class="kw">AS</span> ventas
+<span class="kw">FROM</span> pedidos p
+<span class="kw">JOIN</span> lineas_pedido l <span class="kw">ON</span> l.pedido_id = p.id
+<span class="kw">WHERE</span> p.estado &lt;&gt; <span class="st">&#x27;cancelado&#x27;</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> mes
+<span class="kw">ORDER</span> <span class="kw">BY</span> mes;</code></pre><p><strong>Paso 3</strong> te toca a ti: mete el paso 2 en un WITH y añade el acumulado. Redondea <code>ventas</code> y <code>acumulado</code> a 2 decimales.</p><aside class="pc-aviso pc-tip"><strong>Revisar con ojo crítico</strong><p>Cuando termines, comprueba: ¿la última cifra del acumulado es la suma de todas las ventas? ¿Faltan meses (meses sin pedidos)? ¿Has contado bien los pedidos? Un informe que «parece bien» puede estar mal.</p></aside></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-proyecto">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-acumulados/"><small>Lección anterior</small>Acumulados, LAG y LEAD</a><a class="pc-sig" href="../sql-amp-insertar/"><small>Lección siguiente</small>Insertar filas: INSERT INTO</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

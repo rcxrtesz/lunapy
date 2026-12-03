@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>WITH: consultas con nombre en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Las subconsultas anidadas se vuelven difíciles de leer. WITH les pone nombre y las coloca delante, como si fueran pasos de una receta. Y con RECURSIVE, hasta generan filas. Ponerle nombre a una subconsulta con WITH · Usar la misma consulta con nombre varias veces" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-with/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-with/" />
+  <meta property="og:title" content="WITH: consultas con nombre en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Las subconsultas anidadas se vuelven difíciles de leer. WITH les pone nombre y las coloca delante, como si fueran pasos de una receta. Y con RECURSIVE, hasta generan filas. Ponerle nombre a una subconsulta con WITH · Usar la misma consulta con nombre varias veces" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"WITH: consultas con nombre"}]},{"@type":"LearningResource","name":"WITH: consultas con nombre en SQL","description":"Las subconsultas anidadas se vuelven difíciles de leer. WITH les pone nombre y las coloca delante, como si fueran pasos de una receta. Y con RECURSIVE, hasta generan filas. Ponerle nombre a una subconsulta con WITH · Usar la misma consulta con nombre varias veces","url":"https://moonix.lunadev.es/curso-sql/sql-with/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Ponerle nombre a una subconsulta con WITH","Usar la misma consulta con nombre varias veces","Encadenar varios pasos con WITH","Generar series con WITH RECURSIVE"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-with">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">WITH: consultas con nombre</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 7 · Subconsultas, WITH y conjuntos</p>
+        <h1>WITH: consultas con nombre en SQL</h1>
+        <p class="pc-entradilla">Las subconsultas anidadas se vuelven difíciles de leer. WITH les pone nombre y las coloca delante, como si fueran pasos de una receta. Y con RECURSIVE, hasta generan filas.</p>
+        <p class="pc-meta">7.3 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Ponerle nombre a una subconsulta con WITH</li><li>Usar la misma consulta con nombre varias veces</li><li>Encadenar varios pasos con WITH</li><li>Generar series con WITH RECURSIVE</li></ul></section>
+      <section class="pc-paso"><h2>Pasos con nombre</h2><p><strong>WITH nombre AS (consulta)</strong> define una tabla temporal con nombre (en inglés, *CTE*: *common table expression*) que se puede usar en la consulta que va detrás. Pedidos por encima del importe medio:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">WITH</span> totales <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> pedido_id, SUM(cantidad * precio_unidad) <span class="kw">AS</span> total
+  <span class="kw">FROM</span> lineas_pedido
+  <span class="kw">GROUP</span> <span class="kw">BY</span> pedido_id
+)
+<span class="kw">SELECT</span> pedido_id, total
+<span class="kw">FROM</span> totales
+<span class="kw">WHERE</span> total &gt; (<span class="kw">SELECT</span> AVG(total) <span class="kw">FROM</span> totales)
+<span class="kw">ORDER</span> <span class="kw">BY</span> total <span class="kw">DESC</span>;</code></pre><p>Fíjate en que <code>totales</code> se usa <strong>dos veces</strong> (para listar y para la media) y solo se escribe una. Se pueden definir varias, separadas por comas, y cada una puede usar las anteriores:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">WITH</span> activos <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> * <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> estado &lt;&gt; <span class="st">&#x27;cancelado&#x27;</span>
+),
+por_cliente <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> cliente_id, COUNT(*) <span class="kw">AS</span> pedidos <span class="kw">FROM</span> activos <span class="kw">GROUP</span> <span class="kw">BY</span> cliente_id
+)
+<span class="kw">SELECT</span> c.nombre, pc.pedidos
+<span class="kw">FROM</span> por_cliente pc
+<span class="kw">JOIN</span> clientes c <span class="kw">ON</span> c.id = pc.cliente_id
+<span class="kw">ORDER</span> <span class="kw">BY</span> pc.pedidos <span class="kw">DESC</span>, c.nombre;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué ventaja tiene WITH frente a una subconsulta en FROM?</p><ul class="pc-opciones"><li>Se lee de arriba abajo, por pasos, y se puede reutilizar</li><li>Guarda la tabla para siempre en la base de datos</li><li>Hace cosas que una subconsulta no puede</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Se lee de arriba abajo, por pasos, y se puede reutilizar</p></details></div></section><section class="pc-paso"><h2>WITH RECURSIVE: generar filas</h2><p>Con <strong>RECURSIVE</strong>, la consulta con nombre se usa a sí misma: empieza con unas filas iniciales y, con <strong>UNION ALL</strong>, añade filas nuevas a partir de las anteriores hasta que una condición la para:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">WITH</span> RECURSIVE n(x) <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="nm">1</span>                          <span class="cm">-- punto de partida</span>
+  <span class="kw">UNION</span> <span class="kw">ALL</span>
+  <span class="kw">SELECT</span> x + <span class="nm">1</span> <span class="kw">FROM</span> n <span class="kw">WHERE</span> x &lt; <span class="nm">5</span>   <span class="cm">-- siguiente, hasta 5</span>
+)
+<span class="kw">SELECT</span> x <span class="kw">FROM</span> n;</code></pre><p>Muy útil con fechas: los días de una semana, aunque no haya pedidos en todos.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">WITH</span> RECURSIVE dias(dia) <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> <span class="st">&#x27;2025-12-01&#x27;</span>
+  <span class="kw">UNION</span> <span class="kw">ALL</span>
+  <span class="kw">SELECT</span> date(dia, <span class="st">&#x27;+1 day&#x27;</span>) <span class="kw">FROM</span> dias <span class="kw">WHERE</span> dia &lt; <span class="st">&#x27;2025-12-07&#x27;</span>
+)
+<span class="kw">SELECT</span> dia <span class="kw">FROM</span> dias;</code></pre><aside class="pc-aviso pc-warn"><strong>Que pare</strong><p>Sin la condición del WHERE, la recursión no terminaría nunca. Moonix la cortaría a los 3 segundos; prueba a quitar el <code>WHERE x &lt; 5</code> y verás el aviso.</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Si en el primer ejemplo cambias <code>x &lt; 5</code> por <code>x &lt; 10</code>, ¿cuántas filas salen?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 10</p><p>Empieza en 1 y añade filas mientras x &lt; 10: del 1 al 10.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-with">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-sub-from/"><small>Lección anterior</small>Subconsultas en FROM y en SELECT</a><a class="pc-sig" href="../sql-conjuntos/"><small>Lección siguiente</small>Juntar resultados: UNION, INTERSECT y EXCEPT</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

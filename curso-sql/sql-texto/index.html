@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Funciones de texto en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Mayúsculas, longitud, trozos de un texto, buscar y sustituir… Las funciones de texto preparan los datos para mostrarlos o compararlos. Pasar a mayúsculas y minúsculas con UPPER y LOWER · Medir un texto con LENGTH" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-texto/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-texto/" />
+  <meta property="og:title" content="Funciones de texto en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Mayúsculas, longitud, trozos de un texto, buscar y sustituir… Las funciones de texto preparan los datos para mostrarlos o compararlos. Pasar a mayúsculas y minúsculas con UPPER y LOWER · Medir un texto con LENGTH" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Funciones de texto"}]},{"@type":"LearningResource","name":"Funciones de texto en SQL","description":"Mayúsculas, longitud, trozos de un texto, buscar y sustituir… Las funciones de texto preparan los datos para mostrarlos o compararlos. Pasar a mayúsculas y minúsculas con UPPER y LOWER · Medir un texto con LENGTH","url":"https://moonix.lunadev.es/curso-sql/sql-texto/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT30M","teaches":["Pasar a mayúsculas y minúsculas con UPPER y LOWER","Medir un texto con LENGTH","Sacar trozos con SUBSTR y buscar con INSTR","Sustituir con REPLACE y limpiar espacios con TRIM"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-texto">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Funciones de texto</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 4 · Funciones: texto, números, fechas y CASE</p>
+        <h1>Funciones de texto en SQL</h1>
+        <p class="pc-entradilla">Mayúsculas, longitud, trozos de un texto, buscar y sustituir… Las funciones de texto preparan los datos para mostrarlos o compararlos.</p>
+        <p class="pc-meta">4.1 · 30 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Pasar a mayúsculas y minúsculas con UPPER y LOWER</li><li>Medir un texto con LENGTH</li><li>Sacar trozos con SUBSTR y buscar con INSTR</li><li>Sustituir con REPLACE y limpiar espacios con TRIM</li></ul></section>
+      <section class="pc-paso"><h2>Mayúsculas, minúsculas y longitud</h2><p>Una <strong>función</strong> recibe valores entre paréntesis y devuelve otro. Se usa como una columna calculada, y se aplica a cada fila:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, UPPER(nombre), LOWER(nombre), LENGTH(nombre)
+<span class="kw">FROM</span> socias;</code></pre><p>Las funciones también sirven en WHERE. Comparar en minúsculas es una forma de que no importen las mayúsculas:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, ciudad
+<span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> LOWER(ciudad) = <span class="st">&#x27;madrid&#x27;</span>;</code></pre><aside class="pc-aviso pc-warn"><strong>SQLite y las tildes</strong><p>En SQLite, UPPER y LOWER solo cambian las letras sin tilde: <code>UPPER(&#x27;Pérez&#x27;)</code> da <code>PéREZ</code>. Otras bases de datos (MySQL, PostgreSQL…) sí cambian las letras con tilde y la ñ.</p></aside><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> UPPER(<span class="st">&#x27;Pérez&#x27;</span>), LOWER(<span class="st">&#x27;ÁNGEL&#x27;</span>), LENGTH(<span class="st">&#x27;Núñez&#x27;</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué devuelve <code>LENGTH(&#x27;Moonix&#x27;)</code>?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 6</p><p>LENGTH cuenta los caracteres: M-o-o-n-i-x.</p></details></div></section><section class="pc-paso"><h2>Trozos de un texto: SUBSTR e INSTR</h2><p><code>SUBSTR(texto, inicio, longitud)</code> saca un trozo. <strong>Las posiciones empiezan en 1</strong> (no en 0 como en Python o JavaScript). Si no pones la longitud, llega hasta el final:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre,
+       SUBSTR(nombre, <span class="nm">1</span>, <span class="nm">1</span>) <span class="kw">AS</span> inicial,
+       SUBSTR(fecha_alta, <span class="nm">1</span>, <span class="nm">4</span>) <span class="kw">AS</span> anio_alta
+<span class="kw">FROM</span> clientes;</code></pre><p><code>INSTR(texto, buscado)</code> dice en qué posición aparece algo (0 si no está). Combinadas, separan el nombre del apellido en el primer espacio:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre,
+       SUBSTR(nombre, <span class="nm">1</span>, INSTR(nombre, <span class="st">&#x27; &#x27;</span>) - <span class="nm">1</span>) <span class="kw">AS</span> nombre_pila,
+       SUBSTR(nombre, INSTR(nombre, <span class="st">&#x27; &#x27;</span>) + <span class="nm">1</span>) <span class="kw">AS</span> apellido
+<span class="kw">FROM</span> clientes;</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué devuelve <code>SUBSTR(&#x27;Kawasaki&#x27;, 1, 4)</code>?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Kawa</p><p>Desde la posición 1 (la primera letra), 4 caracteres.</p></details></div></section><section class="pc-paso"><h2>Sustituir, limpiar y unir</h2><p><code>REPLACE(texto, buscado, nuevo)</code> cambia cada aparición de un texto por otro. <code>TRIM</code> quita los espacios del principio y del final (y <code>LTRIM</code>, <code>RTRIM</code>, solo de un lado):</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> email, REPLACE(email, <span class="st">&#x27;@correo.es&#x27;</span>, <span class="st">&#x27;@moonix.es&#x27;</span>) <span class="kw">AS</span> email_nuevo
+<span class="kw">FROM</span> clientes
+<span class="kw">ORDER</span> <span class="kw">BY</span> id;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> <span class="st">&#x27;[&#x27;</span> || TRIM(<span class="st">&#x27;   hola  &#x27;</span>) || <span class="st">&#x27;]&#x27;</span> <span class="kw">AS</span> limpio;</code></pre><aside class="pc-aviso pc-info"><strong>¿Por qué ORDER BY id?</strong><p>Sin ORDER BY, SQLite puede recorrer la tabla por el índice del email y sacar primero los clientes sin email. El orden «natural» no está garantizado: si importa, ordena.</p></aside><details class="pc-mas"><summary>Unir con || o con CONCAT</summary><ul><li><code>&#x27;a&#x27; || NULL</code> da NULL: si una pieza falta, se pierde todo.</li><li><code>CONCAT(&#x27;a&#x27;, NULL, &#x27;b&#x27;)</code> da <code>&#x27;ab&#x27;</code>: CONCAT se salta los NULL (SQLite 3.44+, MySQL, PostgreSQL, SQL Server).</li><li><code>CONCAT_WS(&#x27;, &#x27;, a, b, c)</code> une con un separador y también se salta los NULL.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué devuelve <code>REPLACE(&#x27;2025-10-03&#x27;, &#x27;-&#x27;, &#x27;/&#x27;)</code>?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 2025/10/03</p><p>Sustituye <strong>cada</strong> guion por una barra.</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-texto">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-limit/"><small>Lección anterior</small>Los primeros: LIMIT y OFFSET</a><a class="pc-sig" href="../sql-numeros/"><small>Lección siguiente</small>Números: redondear, dividir y convertir</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

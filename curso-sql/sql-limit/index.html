@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Los primeros: LIMIT y OFFSET en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Los tres más caros, los cinco más recientes, la segunda página de resultados… LIMIT corta el resultado, y ORDER BY decide qué queda arriba. Quedarse con las primeras filas con LIMIT · Saltarse filas con OFFSET para paginar" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-limit/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-limit/" />
+  <meta property="og:title" content="Los primeros: LIMIT y OFFSET en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Los tres más caros, los cinco más recientes, la segunda página de resultados… LIMIT corta el resultado, y ORDER BY decide qué queda arriba. Quedarse con las primeras filas con LIMIT · Saltarse filas con OFFSET para paginar" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Los primeros: LIMIT y OFFSET"}]},{"@type":"LearningResource","name":"Los primeros: LIMIT y OFFSET en SQL","description":"Los tres más caros, los cinco más recientes, la segunda página de resultados… LIMIT corta el resultado, y ORDER BY decide qué queda arriba. Quedarse con las primeras filas con LIMIT · Saltarse filas con OFFSET para paginar","url":"https://moonix.lunadev.es/curso-sql/sql-limit/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Quedarse con las primeras filas con LIMIT","Saltarse filas con OFFSET para paginar","Combinar ORDER BY y LIMIT para sacar «los N mejores»","Reconocer TOP y FETCH FIRST de otras bases de datos"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-limit">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Los primeros: LIMIT y OFFSET</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo 3 · Ordenar y limitar</p>
+        <h1>Los primeros: LIMIT y OFFSET en SQL</h1>
+        <p class="pc-entradilla">Los tres más caros, los cinco más recientes, la segunda página de resultados… LIMIT corta el resultado, y ORDER BY decide qué queda arriba.</p>
+        <p class="pc-meta">3.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Quedarse con las primeras filas con LIMIT</li><li>Saltarse filas con OFFSET para paginar</li><li>Combinar ORDER BY y LIMIT para sacar «los N mejores»</li><li>Reconocer TOP y FETCH FIRST de otras bases de datos</li></ul></section>
+      <section class="pc-paso"><h2>LIMIT: solo las primeras filas</h2><p><strong>LIMIT n</strong> va al final de todo y deja solo las <strong>n primeras filas</strong> del resultado. Junto con ORDER BY sirve para sacar «los N más…». Los tres productos más caros:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> precio <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="nm">3</span>;</code></pre><aside class="pc-aviso pc-warn"><strong>LIMIT sin ORDER BY</strong><p>Sin ORDER BY, «las 3 primeras» son las que la base de datos encuentre antes, y eso puede cambiar de un día para otro. Si te importa cuáles salen, ordena siempre.</p></aside><details class="pc-mas"><summary>En otras bases de datos</summary><ul><li>MySQL, PostgreSQL y SQLite: <code>… ORDER BY precio DESC LIMIT 3</code>.</li><li>SQL Server: <code>SELECT TOP 3 nombre, precio FROM productos ORDER BY precio DESC</code> (TOP va justo después de SELECT).</li><li>Estándar SQL, Oracle y PostgreSQL: <code>… ORDER BY precio DESC FETCH FIRST 3 ROWS ONLY</code>.</li></ul></details><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Ejecutas <code>SELECT TOP 3 * FROM productos;</code> en Moonix. ¿Qué pasa?</p><ul class="pc-opciones"><li>Da error: TOP es de SQL Server y SQLite no lo entiende</li><li>Devuelve los 3 primeros productos</li><li>Devuelve los 3 más caros</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Da error: TOP es de SQL Server y SQLite no lo entiende</p></details></div></section><section class="pc-paso"><h2>OFFSET: paginar resultados</h2><p><strong>OFFSET n</strong> se salta las n primeras filas. Así funcionan las páginas de una tienda online: si cada página tiene 4 productos, la segunda es <code>LIMIT 4 OFFSET 4</code>, la tercera <code>LIMIT 4 OFFSET 8</code>…</p><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- Página 2 del catálogo, del más barato al más caro</span>
+<span class="kw">SELECT</span> nombre, precio
+<span class="kw">FROM</span> productos
+<span class="kw">ORDER</span> <span class="kw">BY</span> precio
+<span class="kw">LIMIT</span> <span class="nm">4</span> <span class="kw">OFFSET</span> <span class="nm">4</span>;</code></pre><p>Cambia el OFFSET a 0 y a 8 para ver las páginas 1 y 3.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">Si cada página tiene 10 filas, ¿qué número va en OFFSET para la <strong>página 3</strong>?</p><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 20</p><p>Hay que saltarse las páginas 1 y 2: 2 × 10 = 20 filas. En general, OFFSET = (página − 1) × tamaño.</p></details></div></section><section class="pc-paso"><h2>Cómo lee SQL una consulta</h2><p>Las partes de una consulta se <strong>escriben</strong> en un orden, pero se <strong>ejecutan</strong> en otro. Entenderlo explica muchas cosas:</p><dl class="pc-cinco"><div><dt>1 · FROM</dt><dd>Qué tabla se lee.</dd></div><div><dt>2 · WHERE</dt><dd>Qué filas se quedan.</dd></div><div><dt>3 · SELECT</dt><dd>Qué columnas se calculan (y sus alias).</dd></div><div><dt>4 · DISTINCT</dt><dd>Se quitan las filas repetidas.</dd></div><div><dt>5 · ORDER BY</dt><dd>Se ordena el resultado.</dd></div><div><dt>6 · LIMIT / OFFSET</dt><dd>Se corta el resultado ya ordenado.</dd></div></dl><p>Por eso un alias de SELECT se puede usar en ORDER BY (que va después), pero en el estándar <strong>no</strong> en WHERE (que va antes). SQLite lo permite por comodidad, pero en otras bases de datos da error, así que mejor no acostumbrarse:</p><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- En SQLite funciona; en PostgreSQL o SQL Server, error</span>
+<span class="kw">SELECT</span> nombre, precio * <span class="nm">1.21</span> <span class="kw">AS</span> con_iva
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> con_iva &gt; <span class="nm">100</span>;</code></pre><pre class="pc-codigo"><code class="language-sql"><span class="cm">-- Así funciona en todas: se repite el cálculo en WHERE</span>
+<span class="kw">SELECT</span> nombre, precio * <span class="nm">1.21</span> <span class="kw">AS</span> con_iva
+<span class="kw">FROM</span> productos
+<span class="kw">WHERE</span> precio * <span class="nm">1.21</span> &gt; <span class="nm">100</span>;</code></pre><p>Y por eso LIMIT corta <strong>después</strong> de ordenar: primero se ordenan todas las filas y luego se toman las primeras. En el módulo 5 añadirás GROUP BY y HAVING a esta lista.</p><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En <code>SELECT … FROM … WHERE … ORDER BY … LIMIT 3</code>, ¿qué se hace <strong>antes</strong>?</p><ul class="pc-opciones"><li>Ordenar (ORDER BY) y después quedarse con 3 (LIMIT)</li><li>Quedarse con 3 filas cualesquiera y después ordenarlas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Ordenar (ORDER BY) y después quedarse con 3 (LIMIT)</p></details></div></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-limit">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-order/"><small>Lección anterior</small>Ordenar con ORDER BY</a><a class="pc-sig" href="../sql-texto/"><small>Lección siguiente</small>Funciones de texto</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>

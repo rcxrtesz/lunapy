@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Modificar y borrar: UPDATE y DELETE en SQL · Curso de SQL · Moonix</title>
+  <meta name="description" content="Subir precios, marcar un libro como devuelto, borrar clientes que nunca compraron. Dos sentencias muy útiles y muy peligrosas: sin WHERE, cambian toda la tabla. Cambiar valores con UPDATE … SET … WHERE · Borrar filas con DELETE FROM … WHERE" />
+  <script>document.documentElement.className = 'js';</script>
+  <!-- Generado por tools/landing.py (tools/paginas_cursos.py): no editar a mano. -->
+  <link rel="canonical" href="https://moonix.lunadev.es/curso-sql/sql-amp-modificar/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f7f3fc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121015" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Moonix" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:url" content="https://moonix.lunadev.es/curso-sql/sql-amp-modificar/" />
+  <meta property="og:title" content="Modificar y borrar: UPDATE y DELETE en SQL · Curso de SQL · Moonix" />
+  <meta property="og:description" content="Subir precios, marcar un libro como devuelto, borrar clientes que nunca compraron. Dos sentencias muy útiles y muy peligrosas: sin WHERE, cambian toda la tabla. Cambiar valores con UPDATE … SET … WHERE · Borrar filas con DELETE FROM … WHERE" />
+  <meta property="og:image" content="https://moonix.lunadev.es/landing/og-es.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../icons/favicon.png" type="image/png" sizes="64x64" />
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png" />
+  <link rel="preload" href="../../vendor/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../landing/landing.css" />
+  <link rel="stylesheet" href="../../landing/paginas.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://moonix.lunadev.es/"},{"@type":"ListItem","position":2,"name":"Curso de SQL desde cero","item":"https://moonix.lunadev.es/curso-sql/"},{"@type":"ListItem","position":3,"name":"Modificar y borrar: UPDATE y DELETE"}]},{"@type":"LearningResource","name":"Modificar y borrar: UPDATE y DELETE en SQL","description":"Subir precios, marcar un libro como devuelto, borrar clientes que nunca compraron. Dos sentencias muy útiles y muy peligrosas: sin WHERE, cambian toda la tabla. Cambiar valores con UPDATE … SET … WHERE · Borrar filas con DELETE FROM … WHERE","url":"https://moonix.lunadev.es/curso-sql/sql-amp-modificar/","inLanguage":"es","learningResourceType":"Lesson","educationalLevel":"Beginner","isAccessibleForFree":true,"timeRequired":"PT25M","teaches":["Cambiar valores con UPDATE … SET … WHERE","Borrar filas con DELETE FROM … WHERE","Comprobar con un SELECT antes de cambiar nada","Entender por qué a veces no se puede borrar una fila"],"isPartOf":{"@type":"Course","name":"Curso de SQL desde cero","url":"https://moonix.lunadev.es/curso-sql/"},"provider":{"@type":"Organization","name":"Lunadev","url":"https://lunadev.es/"}}]}</script>
+</head>
+<body>
+  <header class="nav" id="nav">
+    <a class="marca" href="../../" aria-label="Moonix"><img src="../../icons/icon-192.png" width="38" height="38" alt="" /><span><span class="marca-nombre">Moonix</span><span class="marca-sub">Aprende a programar pensando</span></span></a>
+    <nav class="nav-enlaces" aria-label="Secciones"><a href="../../#app">Así es Moonix</a><a href="../../#cursos">Cursos</a><a href="../../#metodo">Método</a><a href="../../#preguntas">Preguntas</a></nav>
+    <div class="nav-acciones">
+      <a class="nav-idioma" href="../../en/" hreflang="en" lang="en">EN</a>
+      <a class="btn primary" href="../../app/?curso=sql#/leccion/sql-amp-modificar">Abrir Moonix</a>
+    </div>
+  </header>
+  <main class="contenedor pc pc-leccion" id="contenido">
+    <nav class="pc-migas" aria-label="Breadcrumb"><ol><li><a href="../../">Inicio</a></li><li><a href="../">Curso de SQL desde cero</a></li><li aria-current="page">Modificar y borrar: UPDATE y DELETE</li></ol></nav>
+    <article>
+      <header class="pc-cabecera">
+        <p class="eyebrow">Módulo A1 · Modificar datos</p>
+        <h1>Modificar y borrar: UPDATE y DELETE en SQL</h1>
+        <p class="pc-entradilla">Subir precios, marcar un libro como devuelto, borrar clientes que nunca compraron. Dos sentencias muy útiles y muy peligrosas: sin WHERE, cambian toda la tabla.</p>
+        <p class="pc-meta">A1.2 · 25 min</p>
+      </header>
+      <section class="card pc-objetivos"><h2>Al terminar sabrás</h2><ul><li>Cambiar valores con UPDATE … SET … WHERE</li><li>Borrar filas con DELETE FROM … WHERE</li><li>Comprobar con un SELECT antes de cambiar nada</li><li>Entender por qué a veces no se puede borrar una fila</li></ul></section>
+      <section class="pc-paso"><h2>UPDATE … SET … WHERE</h2><p><strong>UPDATE</strong> cambia valores de filas que ya existen. <strong>SET</strong> dice qué columnas y con qué valor; <strong>WHERE</strong>, a qué filas. Subimos un 10 % los productos de Papelería:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">UPDATE</span> productos
+<span class="kw">SET</span> precio = ROUND(precio * <span class="nm">1.10</span>, <span class="nm">2</span>)
+<span class="kw">WHERE</span> categoria = <span class="st">&#x27;Papelería&#x27;</span>;
+
+<span class="kw">SELECT</span> nombre, precio <span class="kw">FROM</span> productos <span class="kw">WHERE</span> categoria = <span class="st">&#x27;Papelería&#x27;</span>;</code></pre><p>El nuevo valor puede usar el antiguo (<code>precio * 1.10</code>) y se pueden cambiar <strong>varias columnas</strong> separándolas con comas. Reponer 20 unidades de lo agotado y bajarle un euro:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">UPDATE</span> productos
+<span class="kw">SET</span> stock = stock + <span class="nm">20</span>, precio = precio - <span class="nm">1</span>
+<span class="kw">WHERE</span> stock = <span class="nm">0</span>;
+
+<span class="kw">SELECT</span> id, nombre, precio, stock <span class="kw">FROM</span> productos <span class="kw">WHERE</span> id <span class="kw">IN</span> (<span class="nm">7</span>, <span class="nm">12</span>);</code></pre><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">En la biblioteca hay 4 préstamos sin devolver (fecha_devolucion IS NULL). ¿Cuántas filas cambia esta sentencia?</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">UPDATE</span> prestamos
+<span class="kw">SET</span> fecha_devolucion = <span class="st">&#x27;2025-12-03&#x27;</span>
+<span class="kw">WHERE</span> socio_id = <span class="nm">1</span> <span class="kw">AND</span> fecha_devolucion <span class="kw">IS</span> <span class="kw">NULL</span>;</code></pre><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> 1</p><p>De los préstamos de Irene (socio 1), solo el 8 está sin devolver. Los otros dos ya tenían fecha y no se tocan.</p></details></div></section><section class="pc-paso"><h2>El peligro: olvidar el WHERE</h2><p>Un UPDATE o un DELETE <strong>sin WHERE</strong> afecta a <strong>todas</strong> las filas. Fíjate en el mensaje: «12 filas modificadas». Aquí no pasa nada, porque cada ejecución parte de una base nueva; en una base de datos de verdad, acabas de dejar sin stock toda la tienda.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">UPDATE</span> productos
+<span class="kw">SET</span> stock = <span class="nm">0</span>;</code></pre><aside class="pc-aviso pc-warn"><strong>La regla de oro</strong><p>Antes de un UPDATE o un DELETE, escribe un <strong>SELECT con el mismo WHERE</strong> y mira qué filas salen. Si son las que quieres, cambia <code>SELECT *</code> por <code>UPDATE … SET …</code> o <code>DELETE</code>. Y en una base de verdad, hazlo dentro de una transacción (lección A1.3).</p></aside><div class="pc-pregunta"><p class="pc-etiqueta">Pregunta</p><p class="pc-enunciado">¿Qué hace <code>DELETE FROM salidas;</code>?</p><ul class="pc-opciones"><li>Borra todas las filas de salidas (la tabla sigue existiendo, vacía)</li><li>Da error porque falta el WHERE</li><li>Borra la tabla salidas</li></ul><details class="pc-respuesta"><summary>Ver la respuesta</summary><p><strong>Respuesta:</strong> Borra todas las filas de salidas (la tabla sigue existiendo, vacía)</p></details></div></section><section class="pc-paso"><h2>DELETE FROM … WHERE</h2><p><strong>DELETE FROM</strong> borra las filas que cumplen el WHERE. El WHERE puede llevar subconsultas: borramos los clientes que <strong>nunca han hecho un pedido</strong>.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">DELETE</span> <span class="kw">FROM</span> clientes
+<span class="kw">WHERE</span> id <span class="kw">NOT</span> <span class="kw">IN</span> (<span class="kw">SELECT</span> cliente_id <span class="kw">FROM</span> pedidos);
+
+<span class="kw">SELECT</span> id, nombre <span class="kw">FROM</span> clientes;</code></pre><p>Las claves ajenas también protegen al borrar: el pedido 4 tiene líneas que apuntan a él, así que no se puede borrar y dejarlas huérfanas.</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">DELETE</span> <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> id = <span class="nm">4</span>;</code></pre><p>Primero hay que borrar lo que depende de él (sus líneas) y después el pedido:</p><pre class="pc-codigo"><code class="language-sql"><span class="kw">DELETE</span> <span class="kw">FROM</span> lineas_pedido <span class="kw">WHERE</span> pedido_id = <span class="nm">4</span>;
+<span class="kw">DELETE</span> <span class="kw">FROM</span> pedidos <span class="kw">WHERE</span> id = <span class="nm">4</span>;
+
+<span class="kw">SELECT</span> COUNT(*) <span class="kw">AS</span> pedidos <span class="kw">FROM</span> pedidos;</code></pre><details class="pc-mas"><summary>Más sobre UPDATE y DELETE</summary><ul><li><code>TRUNCATE TABLE</code> (vaciar una tabla) no existe en SQLite: se escribe <code>DELETE FROM tabla;</code>.</li><li>Con <code>ON DELETE CASCADE</code> en la clave ajena, borrar el pedido borraría también sus líneas. Lo verás al crear tablas (A2).</li><li>El SET puede usar una subconsulta correlacionada: <code>UPDATE productos SET stock = stock - (SELECT …) WHERE …</code>.</li><li>En la vida real muchas apps no borran: marcan la fila (<code>estado = &#x27;cancelado&#x27;</code>, <code>activo = 0</code>). Se llama <strong>borrado lógico</strong> y permite deshacer.</li></ul></details></section>
+      <aside class="hero pc-practica"><div class="hero-estrellas" aria-hidden="true"></div><div><h2>Practica esta lección en Moonix</h2><p>Ejecuta los ejemplos, responde a las preguntas y resuelve los ejercicios con corrección al momento. Sin registro.</p></div><a class="btn lg primary" href="../../app/?curso=sql#/leccion/sql-amp-modificar">Abrir la lección</a></aside>
+      <nav class="pc-navegacion" aria-label="Temario"><a href="../sql-amp-insertar/"><small>Lección anterior</small>Insertar filas: INSERT INTO</a><a class="pc-sig" href="../sql-amp-transacciones/"><small>Lección siguiente</small>Transacciones: todo o nada</a></nav>
+    </article>
+  </main>
+  <footer class="pie">
+    <div class="contenedor pie-fila">
+      <a class="marca" href="../../"><img src="../../icons/icon-192.png" width="32" height="32" alt="" /><span><span class="marca-nombre">Moonix</span></span></a>
+      <nav class="pie-enlaces" aria-label="Cursos"><a href="../../curso-python/">Curso de Python</a><a href="../../curso-html/">Curso de HTML</a><a href="../../curso-css/">Curso de CSS</a><a href="../../curso-javascript/">Curso de JavaScript</a><a href="../../curso-sql/">Curso de SQL</a></nav>
+      <p>Hecho por <a href="https://lunadev.es/">Lunadev</a> · © 2026</p>
+    </div>
+  </footer>
+  <script src="../../landing/landing.js" defer></script>
+</body>
+</html>
